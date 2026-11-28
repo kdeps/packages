@@ -2755,7 +2755,7 @@
       ]
     },
     "defaults/executors": {
-      "latest": "1.5.0",
+      "latest": "1.6.0",
       "category": "workflow",
       "versions": [
         {
@@ -2811,6 +2811,12 @@
           "sha256": "1839eacaa8ee7a8b7b70008fd18ae13f60786283295436e7f528621a3a2053ef",
           "commit": "3d4f788561ee105719904950dcf0eaf501c4e0c7",
           "date": "2026-11-22T09:23:43.647809138Z"
+        },
+        {
+          "version": "1.6.0",
+          "sha256": "a3729eafb94b9cdf8abd6c36d18baa41bcc9c2f7a26c1712662fe118aa79d4c2",
+          "commit": "a1bf332cc74cf427809275fd58c365122e79b953",
+          "date": "2026-11-28T18:53:14.497258459Z"
         }
       ]
     },
@@ -5975,7 +5981,7 @@
       ]
     },
     "k8s/manifests": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "category": "deploy",
       "versions": [
         {
@@ -5990,6 +5996,13 @@
           "kdeps": "\u003e=3.7.0",
           "commit": "dd461db9b59c7dd47f4bbf8be8709a6e418c0faa",
           "date": "2026-11-28T09:49:06.891729284Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "58dc3d3e692d2af241411fe5f679d15799fc434838465058b5df41732fd564b3",
+          "kdeps": "\u003e=3.7.0",
+          "commit": "a1bf332cc74cf427809275fd58c365122e79b953",
+          "date": "2026-11-28T18:53:14.497258459Z"
         }
       ]
     },
@@ -10985,15 +10998,10 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
-        "kdeps exec",
-        "kdeps test"
+        "kdeps exec"
       ],
       "code": [
         "kdeps (agent loop)",
-        "executor.(*Engine).Execute",
-        "parallel.Run",
-        "judge.Panel",
-        "llm.(*Executor).reviewWithJudges",
         "config.GetDefaults"
       ]
     },
