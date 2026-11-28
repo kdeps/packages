@@ -2755,7 +2755,7 @@
       ]
     },
     "defaults/executors": {
-      "latest": "1.6.0",
+      "latest": "1.7.0",
       "category": "workflow",
       "versions": [
         {
@@ -2817,6 +2817,12 @@
           "sha256": "a3729eafb94b9cdf8abd6c36d18baa41bcc9c2f7a26c1712662fe118aa79d4c2",
           "commit": "a1bf332cc74cf427809275fd58c365122e79b953",
           "date": "2026-11-28T18:53:14.497258459Z"
+        },
+        {
+          "version": "1.7.0",
+          "sha256": "2cbcb2b6cd2ea8af3a129b72c49ad67e43134c418af01d5ee2ba3eba630ee056",
+          "commit": "85dea5cf84ebb8829700b77bee337c3c64fd03c0",
+          "date": "2026-11-28T19:52:54.736070332Z"
         }
       ]
     },
@@ -11198,7 +11204,7 @@
       ],
       "code": [
         "kdeps (agent loop)",
-        "listen.Run",
+        "listen.WakeAddrs",
         "listen.readListenerAsset"
       ]
     },
