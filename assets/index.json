@@ -467,6 +467,42 @@
         }
       ]
     },
+    "components/browser": {
+      "latest": "1.0.0",
+      "description": "Drive a real browser with Playwright through the kdeps API",
+      "category": "workflow",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "45cfbf93ed03fe5ade76a59e999c9e90ac45ed85de354eec805779b61c5b53f8",
+          "requires": {
+            "schemas/v1": "",
+            "tools/browser": ""
+          },
+          "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
+          "tokens": 431,
+          "date": "2026-11-28T21:22:57.17452413Z"
+        }
+      ]
+    },
+    "components/browser_cdp_open": {
+      "latest": "1.0.0",
+      "description": "Find the DevTools websocket of a running Chrome through the kdeps API",
+      "category": "workflow",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "c06ae95e1c46781c394f9e3b0881f58a297c584a3001c8ec3fd057f0eade2bf5",
+          "requires": {
+            "schemas/v1": "",
+            "tools/browser_cdp_open": ""
+          },
+          "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
+          "tokens": 23,
+          "date": "2026-11-28T21:22:57.17452413Z"
+        }
+      ]
+    },
     "components/calculator": {
       "latest": "1.1.1",
       "description": "Evaluate a math expression through the kdeps API",
@@ -6266,6 +6302,23 @@
         }
       ]
     },
+    "listeners/browser_cdp": {
+      "latest": "1.0.0",
+      "description": "Tab events from a running Chrome over the DevTools Protocol: runs the workflow once each time a tab opens or its URL or title changes. The event is the tab: input('url'), input('title'), input('targetId'), input('type'). Start Chrome with --remote-debugging-port=9222, or set KDEPS_BROWSER_CDP_URL. Drive a page with the browser component.",
+      "category": "workflow",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "60bf9d777c22878d30d49e4d1dcd933ff202aef197b912d9ddb9998f87ec39f6",
+          "kdeps": "\u003e=3.6.0",
+          "requires": {
+            "tools/browser_cdp_open": ""
+          },
+          "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
+          "date": "2026-11-28T21:22:57.17452413Z"
+        }
+      ]
+    },
     "listeners/discord_gateway": {
       "latest": "1.0.0",
       "description": "Discord messages over the Gateway: runs the workflow once for each new message in a guild channel or a DM. The event is the message: input('content'), input('channel_id'), input('author').username. Messages from bots are left out. Reply with the discord_post component. Enable the Message Content intent for the bot. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
@@ -7115,7 +7168,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.4.7",
+      "latest": "1.4.8",
       "category": "guardrails",
       "versions": [
         {
@@ -7189,6 +7242,12 @@
           "sha256": "cdd9b1680efcd74dd03c0e60a30861d7872c77b0afac5478d3a5c83e763bc576",
           "commit": "202f9554d45c48ffc2667320eae3325d26373f1d",
           "date": "2026-11-27T05:45:58.877554761Z"
+        },
+        {
+          "version": "1.4.8",
+          "sha256": "6d9832295a61430d183a0117a5b7410354006f1764f44f3800fd1124fb22cad6",
+          "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
+          "date": "2026-11-28T21:22:57.17452413Z"
         }
       ]
     },
@@ -9456,6 +9515,34 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 73,
           "date": "2026-10-10T03:09:18.488367863Z"
+        }
+      ]
+    },
+    "tools/browser": {
+      "latest": "1.0.0",
+      "description": "Drive a real browser with Playwright: open a page, run ordered steps (navigate, click, fill, type, upload, select, check, uncheck, hover, scroll, press, clear, evaluate, screenshot, wait), then return the page URL, title, text and each step's result. Use for pages that need JavaScript, a login or a form. Use web_scraper for a plain page.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "d3c4dd3e36747ecd0ba2fceb53173f662bb85edb62cc0c72d029101ae58e4a71",
+          "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
+          "tokens": 589,
+          "date": "2026-11-28T21:22:57.17452413Z"
+        }
+      ]
+    },
+    "tools/browser_cdp_open": {
+      "latest": "1.0.0",
+      "description": "Find the DevTools websocket of a running Chrome: GET \u003cbase\u003e/json/version and return its JSON with webSocketDebuggerUrl. The browser_cdp listener calls it before each connect. Base: KDEPS_BROWSER_CDP_URL, default http://127.0.0.1:9222 (Chrome started with --remote-debugging-port=9222).",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "baa081da7feb749dd1981a4c2c8f9426385a283b12ba1e57458e4683aeaba03d",
+          "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
+          "tokens": 78,
+          "date": "2026-11-28T21:22:57.17452413Z"
         }
       ]
     },
