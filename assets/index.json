@@ -2791,7 +2791,7 @@
       ]
     },
     "defaults/executors": {
-      "latest": "1.8.1",
+      "latest": "1.8.2",
       "category": "workflow",
       "versions": [
         {
@@ -2871,6 +2871,12 @@
           "sha256": "9f892acb50e4ef127421ef165d64f3f5281743d66232a205c6e6357cd59ea46f",
           "commit": "be5dc4cde1f42e6bf2f5c830bea8c6744c3ded48",
           "date": "2026-11-29T17:05:27.352730666Z"
+        },
+        {
+          "version": "1.8.2",
+          "sha256": "cdfbdbb713a39d1fd7e7e1ea2a800a8f22cbb9e9f8650acaf1ce662877c83314",
+          "commit": "4dd4e35e8cccdfab066b2d30416591d3295722ab",
+          "date": "2026-11-30T08:50:20.045945384Z"
         }
       ]
     },
