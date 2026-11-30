@@ -1,0 +1,125 @@
+version: 1.4.2
+kdeps: ">=3.10.0"
+# kdeps installs these with this preset: the events it tunes, the actions they run, and the components whose tools those events limit
+requires:
+  actions/block: any
+  actions/cap: any
+  actions/compact: any
+  actions/drop_oldest: any
+  actions/truncate: any
+  components/bash_exec: any
+  components/edit_file: any
+  components/exec: any
+  components/list_files: any
+  components/memory_query: any
+  components/memory_search: any
+  components/read_file: any
+  components/search_local: any
+  components/web_scraper: any
+  components/web_search: any
+  components/write_file: any
+  events/auto-compact: any
+  events/bash-call-budget: any
+  events/code-call-budget: any
+  events/file-call-budget: any
+  events/fold: any
+  events/force-answer-digest: any
+  events/history-window-old-result: any
+  events/history-window-trim: any
+  events/memory-capture-limit: any
+  events/memory-chain-max: any
+  events/memory-focus-max: any
+  events/memory-keys-limit: any
+  events/memory-prompt-limit: any
+  events/memory-search-limit: any
+  events/memory-value-limit: any
+  events/rel-memory-limit: any
+  events/tool-error-truncate: any
+  events/tool-result-truncate: any
+  events/web-call-budget: any
+name: frugal
+description: >-
+  Minimizes token usage: compacts and folds history sooner, injects far
+  less memory context, truncates tool output harder, and caps tool-call
+  budgets tighter. Best for cost-sensitive sessions or a small-context-
+  window local model.
+events:
+  - name: auto-compact
+    on:
+      tokens: 8000
+      ctxWindowFraction: 0.5
+      minTurns: 2
+    run: compact
+  - name: fold
+    on:
+      tokensSinceCheckpoint: 500
+      minTurns: 2
+    items: 3
+    run: compact
+  - name: memory-prompt-limit
+    on:
+      tokens: 150
+    run: truncate
+  - name: memory-keys-limit
+    items: 20
+    run: cap
+  - name: memory-focus-max
+    items: 2
+    run: cap
+  - name: memory-chain-max
+    items: 3
+    run: cap
+  - name: rel-memory-limit
+    items: 100
+    run: cap
+  - name: memory-search-limit
+    items: 10
+    run: cap
+  - name: memory-value-limit
+    on:
+      bytes: 300
+    run: truncate
+  - name: memory-capture-limit
+    on:
+      bytes: 200
+    run: truncate
+  - name: tool-result-truncate
+    on:
+      bytes: 4096
+    run: truncate
+  - name: tool-error-truncate
+    on:
+      bytes: 200
+    run: truncate
+  - name: force-answer-digest
+    on:
+      bytes: 4096
+    run: truncate
+  - name: history-window-old-result
+    on:
+      bytes: 512
+    run: truncate
+  - name: history-window-trim
+    on:
+      bytes: 8192
+    run: drop_oldest
+  - name: web-call-budget
+    tools: [web_search, wikipedia, web_scraper, exa_search, wolfram_alpha]
+    on:
+      distinctCalls: 8
+    run: block
+  - name: bash-call-budget
+    tools: [bash_exec]
+    on:
+      distinctCalls: 20
+    run: block
+  - name: file-call-budget
+    tools: [read_file, list_files]
+    on:
+      distinctCalls: 30
+    run: block
+  - name: code-call-budget
+    tools: [search_local]
+    on:
+      distinctCalls: 12
+    run: block

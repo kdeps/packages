@@ -141,7 +141,7 @@
       ]
     },
     "components/airtable_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the Airtable API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -155,11 +155,23 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 67,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "991b53bc17108c6569886ed10008376a1697f36f790f45b1e0964171e4d1cec5",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 67,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/airtable_patch": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Update Airtable records through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -173,11 +185,23 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 87,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "4047a49e43429b3461973c691ce5ab8d286fb3e9503e6b3cb7a4d4ba484f28e7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_patch": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 87,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/airtable_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write to the Airtable API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -191,11 +215,23 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 84,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6fc40064257b523f40c0978f933511c0fcd631700092b8906b0695a63e439b70",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 84,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/approval_grant": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Grant a pending approval token through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -230,11 +266,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 45,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "d8ab1984a1d7003c7c8bd2e7827eef4a30d8ddc6dd3bf1e536e4bb9b6328a9ff",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_grant": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 45,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/approval_list": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "List approval tokens through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -269,11 +317,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 15,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "dd0ba32acd8e6a54b59d733ce1ccdaf10f31320c19a664430cfe781c9e6dcd0c",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_list": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 15,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/approval_request": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Request an approval token through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -308,11 +368,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 72,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "9c577114b13417dabb7ecfc387404320deb1fb2a1241a624858164dc218f549e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_request": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 72,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/approval_revoke": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Revoke an approval token through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -347,11 +419,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 37,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "e925a1cd608189a22d42c9a83e44fc2289974ea52715676edac22b89fd2ded92",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_revoke": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 37,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/bash_exec": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Run a shell command through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -386,11 +470,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 34,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "0250c342c7109e3886e11dedad13318d74fe6be365282a85c874de8f66c34d7e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_exec": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 34,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/bash_job_list": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "List background shell jobs through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -425,11 +521,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 17,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "1ba1f739cd3a1e89aa307194ae98e8cbf5ee462b516e7dd65aad18a39e86c792",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_job_list": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 17,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/bash_job_wait": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Wait for a background shell job through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -464,11 +572,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 46,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "4ffb8350c54c41742d0d748937aa78e67f3f618db676603ba0167536b2b829ad",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_job_wait": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 46,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/browser": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Drive a real browser with Playwright through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -482,11 +602,23 @@
           "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
           "tokens": 431,
           "date": "2026-11-28T21:22:57.17452413Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c9919e0e01bf87f14979cd7e98293cdc67e3db3f511cac51f55a206f1f1e8550",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/browser": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 431,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/browser_cdp_open": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Find the DevTools websocket of a running Chrome through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -500,11 +632,23 @@
           "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
           "tokens": 23,
           "date": "2026-11-28T21:22:57.17452413Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2c4ba1fa9a8cf68269f267335b714804c92854e2874e9b59a7b2db5f63feb495",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/browser_cdp_open": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 23,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/calculator": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "description": "Evaluate a math expression through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -550,11 +694,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 47,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "e3c26a599848878101a734fc7112b26565e3e1a33690c142199d0b6eadf8569b",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/calculator": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 47,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/clipboard_copy": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Copy text to the system clipboard through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -579,11 +735,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 37,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "4c58fb1705efa873153ebc52cb1b2b345758a4ddefd7762a9cabedd7466fe8e0",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/clipboard_copy": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 37,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/cohere_rerank": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Rerank documents by relevance to a query through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -618,11 +786,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 130,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "4ec95f602d6cfa976716c415ef704415cdf340483758ee4f38942ce403a206d0",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/cohere_rerank": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 130,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/discord_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the Discord API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -636,11 +816,23 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 44,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "cc5af72691c2aaae5a15e378c6c3d76b833602132718f5409d93b74842daad26",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/discord_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 44,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/discord_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write to the Discord API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -654,11 +846,23 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 79,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "24b2ef5c199b46a7d07f1022979e084c424ea6df11d66e030d652c8e9c7843e4",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/discord_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 79,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/edit_file": {
-      "latest": "2.0.1",
+      "latest": "2.0.2",
       "description": "Edit a file through the kdeps API and return the changed snippet",
       "category": "workflow",
       "versions": [
@@ -704,11 +908,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 158,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "2.0.2",
+          "sha256": "84c518ea65ea4307f4c59a0c3c9472acd500633d4a3cab89bb594b22ef0e4a96",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/edit_file": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 158,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/embedding": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Run one embedding operation through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -733,11 +949,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 368,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "0e55912d8afca9585bc0f42aff86f658fbf1e1e11cbde6e1105cc6382676ab8d",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/embedding": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 368,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/embedding_search": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "description": "Search the local embedding database through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -782,11 +1010,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 91,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "d2fcb278bad32bedd5ed49b367c10af63b8bd31abb8d76a03753ccb7f577492b",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/embedding_search": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 91,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/embedding_vectorize": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "description": "Convert text into embeddings through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -831,11 +1071,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 100,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "edc644b58cd65b312449c39029aaf0f7a51023758e80fc771a482f5bd33a68ea",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/embedding_vectorize": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 100,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/exa_search": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Search the web with Exa neural search through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -870,11 +1122,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 47,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "6b805ab1eaddd11346b27e898dccd126467f01116f6db661de4d09a53317abbc",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/exa_search": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 47,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/exec": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Run a shell command through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -899,11 +1163,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 181,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c2164b6287276f362a1dd7ea5e47d43de2b90fe014009199be07081a5e0bfae3",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/exec": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 181,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/file": {
-      "latest": "1.0.3",
+      "latest": "1.0.4",
       "description": "Structured filesystem operations (read, write, patch, list, delete, exists, mkdir, copy, move, append)",
       "category": "workflow",
       "versions": [
@@ -948,11 +1224,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 414,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "2a13832f45c5d5df778f14948c43438eae7b3999ca06af9156cdcf609ab82dd7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/file_ops": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 393,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/git": {
-      "latest": "1.0.4",
+      "latest": "1.0.5",
       "description": "Structured git operations (status, diff, log, show, branch, remote, add, commit, checkout, init, clone, push, pull)",
       "category": "workflow",
       "versions": [
@@ -1003,11 +1291,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 340,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "d4d6a881a3c0b6b00e01af49c68b7c9e9fff5490c2c299bf520fb4ac4dd190ea",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/git_ops": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 319,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/github_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the GitHub REST API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1021,11 +1321,23 @@
           "commit": "ef4f049084e9f0988751b15d27398e2c27e5f2ed",
           "tokens": 56,
           "date": "2026-11-26T14:35:15.045301Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "76d5b9697f075c6a98052f4b014f2de1aacef4f15e07261ec2f661e97a7887ba",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/github_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 56,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/github_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write to the GitHub REST API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1039,11 +1351,23 @@
           "commit": "ef4f049084e9f0988751b15d27398e2c27e5f2ed",
           "tokens": 85,
           "date": "2026-11-26T14:35:15.045301Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0102e735b1a91627d67c123c2214a28bdac14d1d864067ea88a0ba32f7acfe5b",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/github_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 85,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/google_cache_create": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Create a Google AI cached content entry through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1078,11 +1402,23 @@
           "commit": "5ff6d7ae5ceb5b151c439d8bdf258bb1dd7f6051",
           "tokens": 97,
           "date": "2026-10-24T03:30:15.343259609Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "0e48da85110532e4baa7803b723c91a9fc8247c1971ed7ef7610316551684a64",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/google_cache_create": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 97,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/google_cache_delete": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Delete a Google AI cached content entry through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1106,11 +1442,23 @@
           "commit": "2e804fa323e1f78e25184126870e7bb081b5c1e7",
           "tokens": 49,
           "date": "2026-10-21T11:44:36.787763914Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "2939f358e082a5630f09af69d59bf230feafd39001c8742b31ad50da16995352",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/google_cache_delete": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 49,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/google_cache_list": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "List Google AI cached content entries through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1134,11 +1482,23 @@
           "commit": "2e804fa323e1f78e25184126870e7bb081b5c1e7",
           "tokens": 21,
           "date": "2026-10-21T11:44:36.787763914Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "1e02a5292f61bfa901845c5f931065d091fe2067fca853edd0e4ad7e2d709f6e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/google_cache_list": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 21,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/hf_repo_files": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "List a HuggingFace repo's GGUF files through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1163,11 +1523,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 43,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "3a106f34fe0568c3dca8847b058b3f6d954ceadcbba2471830b485a6fe5a9f99",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/hf_repo_files": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 43,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/hf_search": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Search HuggingFace for GGUF repos through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1192,11 +1564,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 65,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c79cf8ea33f8effb3f9ed593cfc40cd0de853ca794eff4f381f7b90a2718993b",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/hf_search": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 65,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/http_request": {
-      "latest": "1.2.1",
+      "latest": "1.2.2",
       "description": "Make an HTTP request through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1252,11 +1636,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 438,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.2.2",
+          "sha256": "6e605bd13e330093e409bc56553052682a4bf06389a13360b04f7125abd7bc73",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/http_request": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 438,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/instruct": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Read one harness section or briefing through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1291,11 +1687,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 63,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "08b21c4c8ee9b8c45e85841d5618f936db9c4758d056d031a016569890c8b28e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/instruct": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 63,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/jina_rerank": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Rerank documents by relevance to a query through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1330,11 +1738,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 129,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "976e6de0bbcf9d3bf4726624d44f0d3d32ce9e0e890294b290194cc58a2d3215",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jina_rerank": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 129,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/jira_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the Jira API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1348,11 +1768,23 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 57,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9c07ff4f94fa2a0c73e86a4a965e787715f398cacd6d12c7235fecccda55b1a1",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jira_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 57,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/jira_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write to the Jira API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1366,11 +1798,23 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 103,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "31c3d7e031c06f01469f328eedc21f75916ac98d3516b67d3bdb97f01e2f89fd",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jira_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 103,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/jira_put": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Update Jira issues through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1384,11 +1828,23 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 79,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "10c6e1b7c7f27dc10f0e8292799ecc0bc417b663247dc3cb741b6af7be647013",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jira_put": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 79,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/knowledge_recall": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Recall knowledge vault notes for a query through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1413,11 +1869,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 55,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "d38579c3accb0a2325b9e67b9e4fea5f1ca1e7590fbe50701dfc2e0012579e7d",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/knowledge_recall": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 55,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/list_files": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "List a directory through the kdeps API and return names and types",
       "category": "workflow",
       "versions": [
@@ -1452,11 +1920,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 48,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "7a5ebc1ecfca89ec6c2a49e610ff18edf94f5d4a2d8b0648cbfeb74eb23e15b2",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/list_files": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 48,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/load_document": {
-      "latest": "1.2.1",
+      "latest": "1.2.2",
       "description": "Load a document through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1512,11 +1992,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 233,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.2.2",
+          "sha256": "12c58fec70b0d4ae007835b16b7623d595ac414e6330adb0440aa0a5c3c50652",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/load_document": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 233,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/md5_file": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Hash a file through the kdeps API and return the path and MD5",
       "category": "workflow",
       "versions": [
@@ -1551,11 +2043,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 41,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "d0ce723c0147fb69a3eb4652e83d21b502cdf773f2a1545fd9817e4310c6d1d5",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/md5_file": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 41,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/memory_delete": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Delete a memory entry through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1590,11 +2094,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 36,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "1c76dbf42ab97c0a729fc972117d2e06c12a62ea1b32545b218c97c1b577703c",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/memory_delete": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 36,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/memory_query": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "description": "Run a relational memory query through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1639,11 +2155,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 80,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "ce19a4c650eced95f5cfbc58e47bc53249426617a228baa96bd6aaa69bf0a075",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/memory_query": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 80,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/memory_save": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Save a fact through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1678,11 +2206,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 51,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "0cd4a88ce9f20ed53b737b1c7d3cbd000c0a668723fd07c7fa088ac3b646ceef",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/memory_save": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 51,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/memory_search": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Search persistent memory through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1717,11 +2257,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 40,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "2cce6c15a4da750ade97f38ef107767a99ce805a244e22ec0ba4e207b13541c3",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/memory_search": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 40,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/notion_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the Notion API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1735,11 +2287,23 @@
           "commit": "0a13021c756e566e2913a8826d77e4cb512c0af5",
           "tokens": 50,
           "date": "2026-11-26T15:21:22.363797175Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a6c8a1ccb18cde7f6100de5f579ee4cd465d4f90c844f2d5c10874205a9ffb8a",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/notion_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 50,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/notion_patch": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Update Notion pages and blocks through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1753,11 +2317,23 @@
           "commit": "0a13021c756e566e2913a8826d77e4cb512c0af5",
           "tokens": 87,
           "date": "2026-11-26T15:21:22.363797175Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c908f7d44f582c3174d842c3ef7ddabb0c9143ac8ed4056d7947253f4b6085fb",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/notion_patch": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 87,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/notion_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Search, query and create in Notion through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1771,11 +2347,23 @@
           "commit": "0a13021c756e566e2913a8826d77e4cb512c0af5",
           "tokens": 88,
           "date": "2026-11-26T15:21:22.363797175Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "540519c33b0e4bbb832fada30912472b4bb1b0cb7b39d4014dc0b7527574e241",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/notion_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 88,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/ocr_image": {
-      "latest": "1.0.3",
+      "latest": "1.0.4",
       "description": "Extract text from an image with tesseract through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1810,11 +2398,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 159,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "5f8bc845dfa8db8c59d8f017c74a889ca0473d7854236f800a5e8ae10793bfb0",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/ocr_image": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 159,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/python": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Run a Python script through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1839,11 +2439,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 276,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "e7b954c6e6f0279664a79894353fd1b3836701ea82c537a1b874a4d0638b78fa",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/python": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 276,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/read_file": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "description": "Read a file through the kdeps API and return its text",
       "category": "workflow",
       "versions": [
@@ -1888,11 +2500,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 210,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "10d18e505566ba76083fb31bdaf8c5cd1a47aa4deaa7d4dbf6c3e1c80565bb66",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/read_file": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 210,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/retrieve_context": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Retrieve relevant chunks from the RAG index through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1927,11 +2551,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 76,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "9bf2c2c0e59f17f9c8645d154578abe8044ad84f88cb05ef754fa517667b40cc",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/retrieve_context": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 76,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/search_local": {
-      "latest": "1.3.1",
+      "latest": "1.3.2",
       "description": "Search local files through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -1998,11 +2634,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 277,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.3.2",
+          "sha256": "eaf0209a60dc570bccdbee83f19406bf2dff8a4a82fc88b48d27b7f0ecc424b7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/search_local": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 277,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/slack_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the Slack Web API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2016,11 +2664,23 @@
           "commit": "9dda3e8d25ccc4118188d6deb9ccfd3a18aaf09c",
           "tokens": 56,
           "date": "2026-11-26T15:00:10.79845771Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "17bfbac3053cb59022684deb59556325a4cf27c5e8db8abdffed7b06f9ca8750",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/slack_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 56,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/slack_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write to the Slack Web API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2034,11 +2694,23 @@
           "commit": "9dda3e8d25ccc4118188d6deb9ccfd3a18aaf09c",
           "tokens": 84,
           "date": "2026-11-26T15:00:10.79845771Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "add1ab102d9fa4b37631bdbb6d85fc02484b0c4f0933136afb70668c5b50e8d6",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/slack_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 84,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/slack_socket_open": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Open a Slack Socket Mode connection through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2052,11 +2724,23 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 20,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "78a2965a00d1c28f92febb732bed602813fc6d39c9f20f588b34e027545974f4",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/slack_socket_open": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 20,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/sql": {
-      "latest": "1.0.3",
+      "latest": "1.0.4",
       "description": "Run SQL against PostgreSQL, MySQL/MariaDB, SQLite, SQL Server or Oracle - one query, or several in a transaction",
       "category": "workflow",
       "versions": [
@@ -2101,11 +2785,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 331,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "5ad20bfeda216a90424f05a7f56994a26fd68e1095bb237ab2f4155c4a0f6b89",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "\u003e=1.0.4",
+            "tools/sql_ops": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 320,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/sql_describe_table": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Describe one SQLite table through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2140,11 +2836,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 65,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "74a3580b986e106db36be51d3a7302086c4ce9c2634d99a58803003cfd1cd615",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_describe_table": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 62,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/sql_list_tables": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "List SQLite tables through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2179,11 +2887,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 45,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "d8c8a3f1d32c80bcbfd66f6707a3c5a10e2275a3ae147ec5385f7141d6e28114",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_list_tables": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 41,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/sql_query": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Run a read-only SQL query through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2218,11 +2938,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 66,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "58562f7c3ff479e8209de7f92ee0c514e173916b70ac27af470e04d7d55dee5d",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_query": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 63,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/stripe_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the Stripe API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2236,11 +2968,23 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 62,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e81fb03d33d419aa15f1cdeb8e76e921f8aee8cbac31ecd9d640dde4624cc451",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/stripe_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 62,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/stripe_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write to the Stripe API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2254,11 +2998,23 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 104,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d5bf90f1e54b3ea8d102d9e317b1be6cdb6f6794ef3540185875b3d2add904f8",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/stripe_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 104,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/tail_file": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Read the last lines of a file through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2293,11 +3049,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 67,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "e871afc1ff3dfc9e32c3c50368dc287ab1cd6833af42fae0ba6c37276ca1c5a3",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/tail_file": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 67,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/telegram_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the Telegram Bot API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2311,11 +3079,23 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 48,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1c332eaf91627beace8921337d328b73bb889b3b240a09be8e442672c3c436d8",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/telegram_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 48,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/telegram_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write to the Telegram Bot API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2329,11 +3109,23 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 72,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a9a6d5867b1516df516c1b97550f01f23c63567d09dae29e3cf048b8e4ee445e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/telegram_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 72,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/transcribe_audio": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "description": "Transcribe audio or video through a Whisper API with the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2378,11 +3170,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 269,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "1b3f373828565f164b6e4864efdc317d087a86fb5b24695a4778853bfb4b1f37",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/transcribe_audio": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 266,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/transcribe_audio_offline": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Transcribe audio offline with whisper.cpp through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2417,11 +3221,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 114,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "f800cfc34355d5e4edb1292128b71ad6ee42eb6df1c72453743be8c72dda9790",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/transcribe_audio_offline": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 110,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/vector_store": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "description": "Run one vector store operation through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2457,11 +3273,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 409,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "60c6896ba55c26415ad6d58eb65666a15bb7dce23a5f472290c3fc832e8cd450",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/vector_store": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 409,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/voyageai_rerank": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Rerank documents by relevance to a query through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2496,11 +3324,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 125,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "2a8bb1b40784c085b257afb15f92279db96c6124913087640fce7f04b07106f3",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/voyageai_rerank": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 125,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/web_scraper": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Fetch a page through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2535,11 +3375,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 29,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "3629fa0ac4b974902042852f1046e844a92d6fc126d41448975074f609f76abd",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/web_scraper": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 29,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/web_search": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Search the web through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2574,11 +3426,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 31,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "0c9fadb126f82a906f54a3a0b7fd19daf3fb15fd0cc65dbcfbcae1adfc724c27",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/web_search": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 31,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/whatsapp_post": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write to the WhatsApp Cloud API through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2592,11 +3456,23 @@
           "commit": "202f9554d45c48ffc2667320eae3325d26373f1d",
           "tokens": 96,
           "date": "2026-11-27T05:45:58.877554761Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2731de651d0fbaa8009b5a979b067cbd270c705ea188c86e90c9f60fc26f8bac",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/whatsapp_post": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 96,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/wikipedia": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Look up a Wikipedia topic through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2631,11 +3507,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 34,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "6dfb1cd46a5e29a8589bbcbfd994a44521dea2e278aca0a80ee24e073430f829",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/wikipedia": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 34,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/wolfram_alpha": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Query Wolfram Alpha for a computed answer through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2670,11 +3558,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 56,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "32e22c9dc721a5c56aea1605438697f5434de1989b16072a211c04825c14f55e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/wolfram_alpha": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 56,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/write_file": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Write or overwrite a text file through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2709,11 +3609,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 58,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "6b61b09764b7197280444a287bb7859274dfdcfd637769a4cdf672ac511ad194",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/write_file": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 58,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/zapier_list_actions": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "List the available Zapier NLA actions through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2748,11 +3660,23 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 21,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "43ff775e080ad40d4ac44646c4bdd5fd39286d4938b188584b1f2f60d94ce2f0",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/zapier_list_actions": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 21,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "components/zapier_run_action": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Run a Zapier NLA action through the kdeps API",
       "category": "workflow",
       "versions": [
@@ -2787,6 +3711,18 @@
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "tokens": 83,
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "a7ac7035249c57aa85168759c6fe838a0c4084ebedf1765a12a61286803d8819",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/zapier_run_action": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "tokens": 83,
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
@@ -2905,7 +3841,7 @@
       ]
     },
     "events/agent-max-rounds": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "guardrails",
       "versions": [
         {
@@ -2934,11 +3870,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "c3e265c5394fe6c1a02e49ac4138b0405d333c213a3f4472d1784f4f99a4d8b5",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/force_answer": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/auto-compact": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "context",
       "versions": [
         {
@@ -2988,11 +3934,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "8e555d5920187a8bd31ff896c7177c88043555198a2ef602e79cdd1cdf6a5012",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/compact": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/bash-call-budget": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "category": "guardrails",
       "versions": [
         {
@@ -3051,11 +4007,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "c4b7cc4a1cc36d58b3a96c0aca561cf607ebdea02e4963d0f2ff9135f6f5562a",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/block": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/chat-max-rounds": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "category": "guardrails",
       "versions": [
         {
@@ -3093,11 +4059,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "5c7def076a05f68c9f8fe8d6a9eb2ccea821b3e4e8003b3c985ba4694aa087c6",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/force_answer": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/chat-retries": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -3117,11 +4093,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "191aedf2bc38f047e74e624d3fd03a63a52b13963ea67121da6007564dc64a2f",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/code-call-budget": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "category": "guardrails",
       "versions": [
         {
@@ -3180,11 +4166,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "302d6312cc3446fb6719e90ef1fede31327618fd96c78e4ffd85acfcee0ead5b",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/block": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/context-segment-cap": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "context",
       "versions": [
         {
@@ -3204,11 +4200,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "72ba5d42e999d5809c3899e0b24f513a0ecc0359e50d038daf9b4df27ed85643",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/convergence-block": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "guardrails",
       "versions": [
         {
@@ -3258,11 +4264,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "c4ea8af6f17acfcd5b5651fed28df1c9f3ab814c60f45e96bd4e144fdd932b0d",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/force_answer": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/failure-briefs": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -3282,11 +4298,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "d29165833a30eb1287e0bd45db50749a06ce48548c722e953ab4ac0c5bc15caf",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/failure-context-bytes": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "guardrails",
       "versions": [
         {
@@ -3315,11 +4341,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "671fd3843679c1d54fb625e41479d024940df1716d1cde5449a00b3b62c833f7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/failure-dir-entries": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "guardrails",
       "versions": [
         {
@@ -3348,11 +4384,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "9fae9858066dc9cf600397dbb7724d68036835d59ab398e7123cd2a8689e80ef",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/file-call-budget": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "category": "guardrails",
       "versions": [
         {
@@ -3411,11 +4457,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "19315edeca56f03f69cc94a9c192367e54a5b27070c78f5488cc0d076cc9bf69",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/block": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/file-read-limit": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "guardrails",
       "versions": [
         {
@@ -3465,11 +4521,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "352f75d5cbef864845952796d73dc4f39f17afb3c05e69cea0bd7a63c073ca79",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/reject": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/fold": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "context",
       "versions": [
         {
@@ -3519,11 +4585,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "6b06c4025cb51b3a942ffa41473d21c7058d415a680f5deafbcd72d5c19329d2",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/compact": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/force-answer-digest": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "context",
       "versions": [
         {
@@ -3573,11 +4649,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "f4161fbd0521fe412f8d12647bfc9232bc53715c6d0a7ba1518ad26390f6e476",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/history-window-old-result": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "guardrails",
       "versions": [
         {
@@ -3606,11 +4692,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "ee9b85f2198156968209df9808d7adf7a86cb3a713af6c2fbcf6779f2d1094e6",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/history-window-trim": {
-      "latest": "1.0.6",
+      "latest": "1.0.7",
       "category": "context",
       "versions": [
         {
@@ -3669,11 +4765,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.7",
+          "sha256": "c03cc63a4d21007647f3554905365507c4a08af08b0237505c1e3bf5e362e7f9",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/drop_oldest": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/identical-tool-calls": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "guardrails",
       "versions": [
         {
@@ -3723,11 +4829,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "64f98d707b958b4e315814383078796e59baa65447fe848d84c7190dfa8c7948",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/force_answer": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/judge-iterations": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "evals",
       "versions": [
         {
@@ -3777,11 +4893,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "f37923835b8b21ebb5b35a2fc9d9813bf8c23a84560ca37bf84ff3013b291276",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/accept_last": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/judge-max-rounds": {
-      "latest": "1.0.6",
+      "latest": "1.0.7",
       "category": "evals",
       "versions": [
         {
@@ -3840,11 +4966,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.7",
+          "sha256": "ea8ad7f457f83a44900eac6a3a9022599331fbbb6d6d4cb15a761c90baa42e33",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/force_answer": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/knowledge-extract-seconds": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -3864,11 +5000,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "5496d74b0423ff2cf3e039e89505578a4070e204e18af812d19a8f06dd64b6dc",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/knowledge-extract-tokens": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -3888,11 +5034,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "7bc99f73f2644dd5866ca46c443b6cb9f422df7f05a41d70b67240cea4ee4606",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-capture-limit": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "memory",
       "versions": [
         {
@@ -3921,11 +5077,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "1885849576a75a2676a91c57784252188dc8c60787dc621158435fc1141b9b1e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-chain-max": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "memory",
       "versions": [
         {
@@ -3975,11 +5141,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "bda38c8d24947bbffa661a7008969f81fed7b45a1870c8653362b8a1609f733b",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-derived-key-chars": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -3999,11 +5175,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9fc1470923b59c05dec8dc15e79691f81dcd449f85a0a7b81db261e376276a14",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-focus-max": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "memory",
       "versions": [
         {
@@ -4053,11 +5239,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "47bb2742206d250c70851d0509f927741c14f41395bed2a6a584c504d0a9e9cd",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-focus-min-word": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4077,11 +5273,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "f2f3bf9eaefa10788367fb1a33f42542926bae03a0b3a507ed6e69ddc0537a2d",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-format-tokens": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4101,11 +5307,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "df0e691d471bb8f9b9c5835f34e9be3ebfe158a12139cedbc5060a5281a503f7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-key-chars": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4125,11 +5341,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "ca4871f08eb63abfa80e6a59531c13a4bfe0084d4e181674f2b27d7d4e01d96e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-keys-limit": {
-      "latest": "1.0.6",
+      "latest": "1.0.7",
       "category": "memory",
       "versions": [
         {
@@ -4188,11 +5414,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.7",
+          "sha256": "95a8e502545f748397230ea203a26fd3372698d27d2f01fb9b124516a92933ae",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-low-signal-limit": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "memory",
       "versions": [
         {
@@ -4212,11 +5448,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "5d50af88e7dd8a80e6c540d142811a326c55762f4ae54a93edef245129dce995",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-prompt-limit": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "context",
       "versions": [
         {
@@ -4266,11 +5512,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "4683449fcac6dd08402e90292919feb36da6cecd1620c0990a68dfc1f083f458",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-query-rows-max": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4290,11 +5546,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "99bc7436b545392c484795ac118df0a46c90d1d4d5f6f97a9728e744d0db5e36",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-search-limit": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "memory",
       "versions": [
         {
@@ -4323,11 +5589,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "6f1c3bce7f794c5dba095afff6cc9277c637812bcbfb641fe09cf0e4eb660346",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-status-limit": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "memory",
       "versions": [
         {
@@ -4347,11 +5623,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c43b5a7289a04c96020506d970a6a7520045737286219562b726d61e361f8b1f",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-summary-chars": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4371,11 +5657,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "6812f1e28cdb4e4d51a8206957a64b1cd0fb683df97a00b6c8fbc694a1f51cd0",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-thinking-limit": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "memory",
       "versions": [
         {
@@ -4395,11 +5691,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "84774503ba1d0098f500019381e9c7b79a45a06475d5fd4974fb32393cc6a1a1",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-tool-line-chars": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4419,11 +5725,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "bd76543e5e1fcc0240964cfb4cc2d3e7f3563dcb5612e624670df1b525fa6c5b",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-tool-results-limit": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "memory",
       "versions": [
         {
@@ -4443,11 +5759,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "1b08e91467acd54bdd2e2ff99679455d866967f94a366befd4b1909cf6dd8a21",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/memory-value-limit": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "memory",
       "versions": [
         {
@@ -4476,11 +5802,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "acdf2000462a8b19faf30b48ff389338990fcd4fd2ba9ee6c680e538e09932c4",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/model-record-limit": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4500,11 +5836,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "13072aeec5c9bdb2ade96bf091aa5dcda4c94e8bb3134ab9f1357835f61f4387",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/openrouter-free-per-minute": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4524,6 +5870,16 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "fda8b841412703ee48f14418b2d26d7516ca4727b1b834e1d6b2766a627681a4",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
@@ -4576,7 +5932,7 @@
       ]
     },
     "events/parallel": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4596,11 +5952,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "f6f84665719cec26b6c163cfdc9f12aa8a6afae2a1b4988da049283c32c47ed7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/preamble-token-limit": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4620,11 +5986,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "cea4a54eddd406fe3a0184b9e8fa0a1237827b0b340793175a0a2690361a2980",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/provider-body-limit-dashscope": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4644,11 +6020,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c008f9dfca9f98b818ed69a79f451c4295f0feb09b08e7576ca442fc7d7e506a",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/reject": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/provider-body-limit-openai": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4668,11 +6054,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "85de4f76e3e912a5c5014c58dfbfce8d36b3e374439b8b4292e262d44f0b2273",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/reject": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/provider-body-limit-xai": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4692,11 +6088,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "a8352a6405cb9b5d6e351de44c3fd5ffea9e70c8a8202e0a7d90a14f5cf3701e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/reject": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/provider-small-threshold": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -4716,11 +6122,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "8133fde2600178c9776ad91ea138d6ca025601e24d689da8da7d6d74268a5b4e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/reject": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/rel-memory-limit": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "memory",
       "versions": [
         {
@@ -4770,11 +6186,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "98b15be42dc30eb08ac59e4699eac2235b15ee47cd9c91a9cf1cf04457a2f179",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/side-call-max-tokens": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "guardrails",
       "versions": [
         {
@@ -4803,11 +6229,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "56d4f3ff5e410b98844422e554622af70e09c1b221540dd179449a30345939f2",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/subagent-max-rounds": {
-      "latest": "1.0.3",
+      "latest": "1.0.4",
       "category": "guardrails",
       "versions": [
         {
@@ -4845,11 +6281,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "47240f0b043412f500744629551d736fee0a9c2ccd36f305590e3fb9bd36b137",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/force_answer": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/thinking-budget-auto": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "model",
       "versions": [
         {
@@ -4878,11 +6324,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "3c2090c2a1fdc7a487b727e243569cd85a8226d4bc38405e358bbb7cb79954be",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/thinking-budget-high": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "model",
       "versions": [
         {
@@ -4911,11 +6367,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "87784bd9461ef871278b67cbd8a1f30c29caaede72253de579c3de2827f1f93c",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/thinking-budget-low": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "model",
       "versions": [
         {
@@ -4944,11 +6410,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "e7d652b2bb759d10793d25097851dccf6fb001f9a6f63dd1931cf02d3d616a3e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/thinking-budget-medium": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "model",
       "versions": [
         {
@@ -4977,11 +6453,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "c64a1e4ad390267c574180e12534a2d0b5ee5029e13e0e1cefc4316ecef597f8",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/thinking-budget-minimal": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "model",
       "versions": [
         {
@@ -5010,11 +6496,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "0e8e5c9b25c5654e38b45edb30fa698d33336dba32e218e39ae98694da0b28a0",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/thinking-budget-xhigh": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "model",
       "versions": [
         {
@@ -5043,11 +6539,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "80556315582e5da95449545dc6d1d7a134c65b3cf67575ae6b1ba85b0849a7f1",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/tool-allocation-increment": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -5067,11 +6573,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "f1d2140c6a1b63f37d42e5481a7856098fda1e376751662e4d40d5eab72171d4",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/tool-error-truncate": {
-      "latest": "1.0.5",
+      "latest": "1.0.6",
       "category": "context",
       "versions": [
         {
@@ -5121,11 +6637,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.6",
+          "sha256": "4b780838f874ccfe54ab3ab065648155ed23b6b289fcb72e13ebb2dadafc8823",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/tool-result-truncate": {
-      "latest": "1.0.6",
+      "latest": "1.0.7",
       "category": "context",
       "versions": [
         {
@@ -5184,11 +6710,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.7",
+          "sha256": "5156789fc73e485b51bdc3c85bca4e03e89ac8e6ca830d06b741407479820dc9",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/truncate": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/trivial-prompt-max": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -5208,11 +6744,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "859e17493c375cd94e2938d3353c3a978091d7f2c5708a523293cc00172895c2",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/trivial-prompt-short": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "guardrails",
       "versions": [
         {
@@ -5232,11 +6778,21 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9e45846b56b0361e505cb197140e28ccbe5c28ece41330f69c5e1ec712dbdeb2",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "events/web-call-budget": {
-      "latest": "1.1.2",
+      "latest": "1.1.3",
       "category": "guardrails",
       "versions": [
         {
@@ -5295,6 +6851,16 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "d79ba0c34469f81b8079e28a3db45ce1c027ebc0ec0f9cf66d02ae776727c4e4",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/block": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
@@ -6321,7 +7887,7 @@
       ]
     },
     "listeners/browser_cdp": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Tab events from a running Chrome over the DevTools Protocol: runs the workflow once each time a tab opens or its URL or title changes. The event is the tab: input('url'), input('title'), input('targetId'), input('type'). Start Chrome with --remote-debugging-port=9222, or set KDEPS_BROWSER_CDP_URL. Drive a page with the browser component.",
       "category": "workflow",
       "versions": [
@@ -6334,6 +7900,16 @@
           },
           "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
           "date": "2026-11-28T21:22:57.17452413Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "9cfd296426ba33ff09c79aa61ec12191408eb28752e763db72c63485c9196e6f",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "tools/browser_cdp_open": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
@@ -6352,7 +7928,7 @@
       ]
     },
     "listeners/slack_events": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Slack events over Socket Mode (no public URL): runs the workflow once for each message event. The event is the Slack event: input('text'), input('channel'), input('user'). Messages from bots are left out. Reply with the slack_post component (chat.postMessage). Needs SLACK_APP_TOKEN (xapp-) for the connection.",
       "category": "workflow",
       "versions": [
@@ -6365,11 +7941,21 @@
           },
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f7089fc457ac6073be2b85784a93c2c0dd07440f47e430d61e757bc2798e1642",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "tools/slack_socket_open": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "listeners/telegram_updates": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Telegram bot messages: polls getUpdates and runs the workflow once for each update. The event is the update: input('message').text, input('message').chat.id. Reply with the telegram_post component (sendMessage).",
       "category": "workflow",
       "versions": [
@@ -6382,6 +7968,16 @@
           },
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "007b24f058d7b561674bb85b45ee094b3c112b67ec9eb95d4b0a35ed662107fe",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "tools/telegram_get": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
@@ -6466,7 +8062,7 @@
       ]
     },
     "models/gguf": {
-      "latest": "1.0.50",
+      "latest": "1.0.51",
       "category": "model",
       "versions": [
         {
@@ -6774,11 +8370,17 @@
           "sha256": "dc68774301d608830bac3c9be7ea466acf7e3841ea632306b93942300cc07981",
           "commit": "6f81c1f4ab1ecd1619a3d05c99854e47c9fcc741",
           "date": "2026-11-29T10:17:51.360353069Z"
+        },
+        {
+          "version": "1.0.51",
+          "sha256": "56a1451bf87dd268c3a66910d84d41d0b8e0abc1855f46fc8396b7986d9846d8",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "models/llamafile": {
-      "latest": "1.0.50",
+      "latest": "1.0.51",
       "category": "model",
       "versions": [
         {
@@ -7086,6 +8688,12 @@
           "sha256": "941880e36f98f0bb65a14629ce43e4d2071e0cbb30db3eb2a26b28b5fba79ac4",
           "commit": "6f81c1f4ab1ecd1619a3d05c99854e47c9fcc741",
           "date": "2026-11-29T10:17:51.360353069Z"
+        },
+        {
+          "version": "1.0.51",
+          "sha256": "921718d1b24d08752addcb080902fee50826884bfe35e0f06524669a38c79711",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
@@ -7306,7 +8914,7 @@
       ]
     },
     "presets/balanced": {
-      "latest": "1.4.1",
+      "latest": "1.4.2",
       "description": "The shipped, out-of-the-box defaults for every token-economy event. Applying this after switching to \"frugal\" or \"thorough\" resets them all in one step, without needing to hand-edit or delete override files.",
       "category": "context",
       "versions": [
@@ -7745,6 +9353,50 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.4.2",
+          "sha256": "bf585e5efbcc091816ce8c17c9bf11c57da803adda905dd276825f7ff5ea8655",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/block": "any",
+            "actions/cap": "any",
+            "actions/compact": "any",
+            "actions/drop_oldest": "any",
+            "actions/truncate": "any",
+            "components/bash_exec": "any",
+            "components/edit_file": "any",
+            "components/exec": "any",
+            "components/list_files": "any",
+            "components/memory_query": "any",
+            "components/memory_search": "any",
+            "components/read_file": "any",
+            "components/search_local": "any",
+            "components/web_scraper": "any",
+            "components/web_search": "any",
+            "components/write_file": "any",
+            "events/auto-compact": "any",
+            "events/bash-call-budget": "any",
+            "events/code-call-budget": "any",
+            "events/file-call-budget": "any",
+            "events/fold": "any",
+            "events/force-answer-digest": "any",
+            "events/history-window-old-result": "any",
+            "events/history-window-trim": "any",
+            "events/memory-capture-limit": "any",
+            "events/memory-chain-max": "any",
+            "events/memory-focus-max": "any",
+            "events/memory-keys-limit": "any",
+            "events/memory-prompt-limit": "any",
+            "events/memory-search-limit": "any",
+            "events/memory-value-limit": "any",
+            "events/rel-memory-limit": "any",
+            "events/tool-error-truncate": "any",
+            "events/tool-result-truncate": "any",
+            "events/web-call-budget": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
@@ -7768,7 +9420,7 @@
       ]
     },
     "presets/frugal": {
-      "latest": "1.4.1",
+      "latest": "1.4.2",
       "description": "Minimizes token usage: compacts and folds history sooner, injects far less memory context, truncates tool output harder, and caps tool-call budgets tighter. Best for cost-sensitive sessions or a small-context- window local model.",
       "category": "context",
       "versions": [
@@ -8207,11 +9859,55 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.4.2",
+          "sha256": "e819270afffeb8be36d28b6b6327354b9144ae5a0415136159ce3baf3ec752f1",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/block": "any",
+            "actions/cap": "any",
+            "actions/compact": "any",
+            "actions/drop_oldest": "any",
+            "actions/truncate": "any",
+            "components/bash_exec": "any",
+            "components/edit_file": "any",
+            "components/exec": "any",
+            "components/list_files": "any",
+            "components/memory_query": "any",
+            "components/memory_search": "any",
+            "components/read_file": "any",
+            "components/search_local": "any",
+            "components/web_scraper": "any",
+            "components/web_search": "any",
+            "components/write_file": "any",
+            "events/auto-compact": "any",
+            "events/bash-call-budget": "any",
+            "events/code-call-budget": "any",
+            "events/file-call-budget": "any",
+            "events/fold": "any",
+            "events/force-answer-digest": "any",
+            "events/history-window-old-result": "any",
+            "events/history-window-trim": "any",
+            "events/memory-capture-limit": "any",
+            "events/memory-chain-max": "any",
+            "events/memory-focus-max": "any",
+            "events/memory-keys-limit": "any",
+            "events/memory-prompt-limit": "any",
+            "events/memory-search-limit": "any",
+            "events/memory-value-limit": "any",
+            "events/rel-memory-limit": "any",
+            "events/tool-error-truncate": "any",
+            "events/tool-result-truncate": "any",
+            "events/web-call-budget": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "presets/thorough": {
-      "latest": "1.4.1",
+      "latest": "1.4.2",
       "description": "Maximizes context retention: compacts and folds much less often, injects far more memory context, keeps more of every tool result, and allows larger tool-call budgets. Best for long research/investigation sessions where losing history hurts quality more than the extra tokens cost.",
       "category": "context",
       "versions": [
@@ -8650,6 +10346,50 @@
           },
           "commit": "6368138b8bbc7756182b51a819a5395daf69d569",
           "date": "2026-11-26T11:15:36.59586194Z"
+        },
+        {
+          "version": "1.4.2",
+          "sha256": "94a863db6b177a2e8f34eaa0bc092e321064a5acf1234b50465574c7ec7e4c89",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/block": "any",
+            "actions/cap": "any",
+            "actions/compact": "any",
+            "actions/drop_oldest": "any",
+            "actions/truncate": "any",
+            "components/bash_exec": "any",
+            "components/edit_file": "any",
+            "components/exec": "any",
+            "components/list_files": "any",
+            "components/memory_query": "any",
+            "components/memory_search": "any",
+            "components/read_file": "any",
+            "components/search_local": "any",
+            "components/web_scraper": "any",
+            "components/web_search": "any",
+            "components/write_file": "any",
+            "events/auto-compact": "any",
+            "events/bash-call-budget": "any",
+            "events/code-call-budget": "any",
+            "events/file-call-budget": "any",
+            "events/fold": "any",
+            "events/force-answer-digest": "any",
+            "events/history-window-old-result": "any",
+            "events/history-window-trim": "any",
+            "events/memory-capture-limit": "any",
+            "events/memory-chain-max": "any",
+            "events/memory-focus-max": "any",
+            "events/memory-keys-limit": "any",
+            "events/memory-prompt-limit": "any",
+            "events/memory-search-limit": "any",
+            "events/memory-value-limit": "any",
+            "events/rel-memory-limit": "any",
+            "events/tool-error-truncate": "any",
+            "events/tool-result-truncate": "any",
+            "events/web-call-budget": "any"
+          },
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
@@ -8829,7 +10569,7 @@
       ]
     },
     "recipes/gguf": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Alias for llama-server — GGUF weights via llama.cpp OpenAI-compatible /v1",
       "category": "model",
       "versions": [
@@ -8838,11 +10578,17 @@
           "sha256": "3cf4ac8795251099a653a1375b1c4e27f97e3e714bffb35f873462452d98d2a6",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d3571b7d56afbf06db349a177209535503d4b3b9126af25b877d8847de681e1e",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/llama-server": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "llama.cpp llama-server serving GGUF weights over OpenAI-compatible /v1",
       "category": "model",
       "versions": [
@@ -8851,11 +10597,17 @@
           "sha256": "f22dcc301d5b52988eff224304617a4d6814fa37415758a6cc783e75b4513b5e",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5f4b03f402adb704c9929cd6c72341cf085941be9872f601f561f7ad11bc875c",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/llamacpp": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Official llama.cpp server image (OpenAI-compatible /v1) for GGUF",
       "category": "model",
       "versions": [
@@ -8864,11 +10616,17 @@
           "sha256": "ea0c1830cb82a4b0fa5fae307cdd74c1e10693d1aeb512ffc43953eabd96d456",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "33b0403ee650c00295ca750b8d4e0f1c5a3b72f01297f5ee33efd7b91e8f7fa6",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/llamafile": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Self-contained .llamafile binary serving OpenAI-compatible /v1",
       "category": "model",
       "versions": [
@@ -8877,11 +10635,17 @@
           "sha256": "96baac40ca52a1fb65f8c7cf908f4cf559a908f5da544f7d49da7c4fff626a09",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "301b34450133e96a00a7fe781d831764554d70c76f862b97509c336c19cffe3e",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/localai": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "LocalAI drop-in OpenAI-compatible API (CPU/GPU images)",
       "category": "model",
       "versions": [
@@ -8890,11 +10654,17 @@
           "sha256": "5eec8d44252a412689e163053b3208ceffb6db5caf7fa764acc480a7295098d2",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "22f601badaa91f94e72f840518b1462ff8726ca8efcc4fee05eeb745c3f158e1",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/ollama": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Ollama inference server with OpenAI-compatible /v1 surface",
       "category": "model",
       "versions": [
@@ -8903,11 +10673,17 @@
           "sha256": "c7ba5c5f0ed06daa8c6e38694cfd327294c2475da06dc5871a69448e5c8d6d62",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a52d8c3bf2cb8d71acd643c8a81723001528d2ca947801b9709121b7b48d15ef",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/openai-compat": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Thin recipe for any image that already serves OpenAI-compatible /v1 on port 8000",
       "category": "model",
       "versions": [
@@ -8916,11 +10692,17 @@
           "sha256": "a9b45b2d289e4faa1c29171b2d9c0cba479b0b886b1f1c51dec99c134f807a4a",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "457510e058bc7b45d0fc71b7627e66241f89f8e8ede6f214b524eee8cd620b2a",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/sglang": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "SGLang OpenAI-compatible serving runtime (GPU)",
       "category": "model",
       "versions": [
@@ -8929,11 +10711,17 @@
           "sha256": "b96e0b0a2a5231a2c8217642cb5a767245314a10a4de189aa8364fff469d4dcf",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d0759a2d617ded54ceecf22e2053f2cd6517f6ca82a7c660c30e913d0cbc1ea8",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/tgi": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Hugging Face TGI with OpenAI-compatible /v1 (GPU-oriented)",
       "category": "model",
       "versions": [
@@ -8942,11 +10730,17 @@
           "sha256": "fb5ef9d40f2d147337faec444d1b644694da48ad56586e86bf5ff1bbfc0f3ca6",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5ee9796cb69860ba367374196524a964861b46815f935120b3c573ca4bed53db",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
     "recipes/vllm": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "High-throughput OpenAI-compatible server (vLLM) for GPU inference",
       "category": "model",
       "versions": [
@@ -8955,6 +10749,12 @@
           "sha256": "186808391231220b672e9da21a99122f2ef4c212bc213ba2b9609bacfd59516b",
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "20ed96670539e20b32a746f3085ffb9131d6f8c15dabc1ebd0cd713f55c46700",
+          "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
+          "date": "2026-11-30T11:07:04.047265851Z"
         }
       ]
     },
