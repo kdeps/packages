@@ -2007,6 +2007,25 @@
         }
       ]
     },
+    "components/mcp": {
+      "latest": "1.0.0",
+      "description": "Call one tool of an MCP server, local or remote, through the kdeps API",
+      "category": "workflow",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "538993de977df0fb4ab33d46d3aa160a1ca1469ceca58fac0e0231af68ef968d",
+          "kdeps": "\u003e=3.13.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/mcp_call": "any"
+          },
+          "commit": "5443fbae447272e507cdb955633721223b75a6c3",
+          "tokens": 283,
+          "date": "2026-11-30T15:31:50.194570135Z"
+        }
+      ]
+    },
     "components/md5_file": {
       "latest": "1.0.3",
       "description": "Hash a file through the kdeps API and return the path and MD5",
@@ -12065,6 +12084,21 @@
           "commit": "2dbc7ead3cb14d30c78b3a36586c68e0670fb7d0",
           "tokens": 87,
           "date": "2026-11-06T07:43:10.390008069Z"
+        }
+      ]
+    },
+    "tools/mcp_call": {
+      "latest": "1.0.0",
+      "description": "Call one tool of an MCP (Model Context Protocol) server, or list its tools. Give server (a command kdeps starts, stdio) or url (a remote server, Streamable HTTP). Returns the tool result as JSON: text, and structured when the server sends structuredContent.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "a2952d6e196f5ddd45d68d0b0fb7c40c3b44bd1c259470f7e4f19d4218380c54",
+          "kdeps": "\u003e=3.13.0",
+          "commit": "5443fbae447272e507cdb955633721223b75a6c3",
+          "tokens": 316,
+          "date": "2026-11-30T15:31:50.194570135Z"
         }
       ]
     },
