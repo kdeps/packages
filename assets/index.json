@@ -3727,7 +3727,7 @@
       ]
     },
     "defaults/executors": {
-      "latest": "1.8.2",
+      "latest": "1.8.3",
       "category": "workflow",
       "versions": [
         {
@@ -3813,6 +3813,12 @@
           "sha256": "cdfbdbb713a39d1fd7e7e1ea2a800a8f22cbb9e9f8650acaf1ce662877c83314",
           "commit": "4dd4e35e8cccdfab066b2d30416591d3295722ab",
           "date": "2026-11-30T08:50:20.045945384Z"
+        },
+        {
+          "version": "1.8.3",
+          "sha256": "e149938ccb97b7763e530531bc6f8d9fe65f9a841aa67c50c9058941ce82b81e",
+          "commit": "b9bef0cb6098c0814146977b4230c1ef94362507",
+          "date": "2026-11-30T11:53:09.909436949Z"
         }
       ]
     },
@@ -7914,7 +7920,7 @@
       ]
     },
     "listeners/discord_gateway": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Discord messages over the Gateway: runs the workflow once for each new message in a guild channel or a DM. The event is the message: input('content'), input('channel_id'), input('author').username. Messages from bots are left out. Reply with the discord_post component. Enable the Message Content intent for the bot. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
       "category": "workflow",
       "versions": [
@@ -7924,11 +7930,18 @@
           "kdeps": "\u003e=3.6.0",
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e7cbe107e3de0cf2b624a03a1d6d75d646ee6305803e57393f72c80bfa14d0d7",
+          "kdeps": "\u003e=3.6.0",
+          "commit": "b9bef0cb6098c0814146977b4230c1ef94362507",
+          "date": "2026-11-30T11:53:09.909436949Z"
         }
       ]
     },
     "listeners/slack_events": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Slack events over Socket Mode (no public URL): runs the workflow once for each message event. The event is the Slack event: input('text'), input('channel'), input('user'). Messages from bots are left out. Reply with the slack_post component (chat.postMessage). Needs SLACK_APP_TOKEN (xapp-) for the connection.",
       "category": "workflow",
       "versions": [
@@ -7951,11 +7964,21 @@
           },
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "fe62eeedbf08efc44fd4ee693e7c77fdd89fe12f90a6ab2ef282c42fbceec401",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "tools/slack_socket_open": "any"
+          },
+          "commit": "b9bef0cb6098c0814146977b4230c1ef94362507",
+          "date": "2026-11-30T11:53:09.909436949Z"
         }
       ]
     },
     "listeners/telegram_updates": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Telegram bot messages: polls getUpdates and runs the workflow once for each update. The event is the update: input('message').text, input('message').chat.id. Reply with the telegram_post component (sendMessage).",
       "category": "workflow",
       "versions": [
@@ -7978,11 +8001,21 @@
           },
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "dd304669aed31c09c4181f0de130dac51e37160be4af500247878b93d9cd6841",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "tools/telegram_get": "any"
+          },
+          "commit": "b9bef0cb6098c0814146977b4230c1ef94362507",
+          "date": "2026-11-30T11:53:09.909436949Z"
         }
       ]
     },
     "listeners/whatsapp_webhook": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "WhatsApp Cloud API webhook on /whatsapp: answers the Meta verification handshake and runs the workflow once for each signed notification. The event is the notification: input('entry')[0].changes[0].value.messages[0]. Status callbacks (sent, delivered, read) get 200 and start no run. Reply with the whatsapp_post component. Needs WHATSAPP_VERIFY_TOKEN and WHATSAPP_APP_SECRET.",
       "category": "workflow",
       "versions": [
@@ -7992,6 +8025,13 @@
           "kdeps": "\u003e=3.6.0",
           "commit": "202f9554d45c48ffc2667320eae3325d26373f1d",
           "date": "2026-11-27T05:45:58.877554761Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "14a017799f54c181645647ebec74e11f7a42f277873ab4a5b374bdfe770b3bec",
+          "kdeps": "\u003e=3.6.0",
+          "commit": "b9bef0cb6098c0814146977b4230c1ef94362507",
+          "date": "2026-11-30T11:53:09.909436949Z"
         }
       ]
     },
@@ -10771,7 +10811,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.4.0",
+      "latest": "2.5.0",
       "category": "workflow",
       "versions": [
         {
@@ -10964,6 +11004,13 @@
           "kdeps": "\u003e=3.11.0",
           "commit": "0174455d27d2567438fa91448eda591e20449ac9",
           "date": "2026-11-30T11:30:08.222630536Z"
+        },
+        {
+          "version": "2.5.0",
+          "sha256": "fc66e53ad61cd33947b89416f8c28a09145603b6cc1fa5e133b39ee57eb6b460",
+          "kdeps": "\u003e=3.11.0",
+          "commit": "b9bef0cb6098c0814146977b4230c1ef94362507",
+          "date": "2026-11-30T11:53:09.909436949Z"
         }
       ]
     },
