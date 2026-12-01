@@ -3746,7 +3746,7 @@
       ]
     },
     "defaults/executors": {
-      "latest": "1.8.5",
+      "latest": "1.8.6",
       "category": "workflow",
       "versions": [
         {
@@ -3850,6 +3850,12 @@
           "sha256": "636716b87ceb8a3aa35354bbb46b43880081f5e3cd633deda183e4530cb5842c",
           "commit": "47eaf1625c7d29bbf5da889d02d71b65b848d2f5",
           "date": "2026-12-01T01:55:51.797491392Z"
+        },
+        {
+          "version": "1.8.6",
+          "sha256": "c34d1be4fc0fdb83b863f0dfbb616f39153733a8d8f5ab9425d6c4289b134c3e",
+          "commit": "d47e3e01cd556469c2fbc42bd28479c4ff0d00b5",
+          "date": "2026-12-01T02:56:12.331790738Z"
         }
       ]
     },
@@ -10842,7 +10848,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.5.0",
+      "latest": "2.6.0",
       "category": "workflow",
       "versions": [
         {
@@ -11042,6 +11048,13 @@
           "kdeps": "\u003e=3.11.0",
           "commit": "b9bef0cb6098c0814146977b4230c1ef94362507",
           "date": "2026-11-30T11:53:09.909436949Z"
+        },
+        {
+          "version": "2.6.0",
+          "sha256": "8a62edd3da7ecf5ba9f86556748d907d10724772cdef82a45d900396d10f63d8",
+          "kdeps": "\u003e=3.14.0",
+          "commit": "d47e3e01cd556469c2fbc42bd28479c4ff0d00b5",
+          "date": "2026-12-01T02:56:12.331790738Z"
         }
       ]
     },
