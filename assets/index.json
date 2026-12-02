@@ -7292,6 +7292,19 @@
         }
       ]
     },
+    "harness/nudge-done-signal": {
+      "latest": "1.0.0",
+      "category": "harness",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "70ab13a8999d91cfc9d268a58492cf1c474240b2f9fd3f81a53b5acf0c6ee5f1",
+          "commit": "609337d00c948c61eac9cbb593e580510a80877b",
+          "tokens": 81,
+          "date": "2026-12-02T11:20:30.065203214Z"
+        }
+      ]
+    },
     "harness/nudge-edit-unchanged": {
       "latest": "1.0.0",
       "category": "harness",
@@ -7405,7 +7418,7 @@
       ]
     },
     "harness/output": {
-      "latest": "1.1.0",
+      "latest": "1.4.0",
       "category": "harness",
       "versions": [
         {
@@ -7421,6 +7434,13 @@
           "commit": "dabd95f4e224568629e309c3e12baa1363f1fcb9",
           "tokens": 454,
           "date": "2026-10-17T19:14:40.431501918Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "0ad24aee4942d9623548646f66e4cb2cc10b57ed709ba8bc0eb9e2472726a1aa",
+          "commit": "609337d00c948c61eac9cbb593e580510a80877b",
+          "tokens": 561,
+          "date": "2026-12-02T11:20:30.065203214Z"
         }
       ]
     },
