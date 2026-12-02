@@ -140,6 +140,25 @@
         }
       ]
     },
+    "components/a2a": {
+      "latest": "1.0.0",
+      "description": "Call one skill of an A2A agent, local or remote, through the kdeps API",
+      "category": "workflow",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "7f4f04aad4c48aa5bcbab8a85f84e0890272ab0552865ab24661f2be050a4614",
+          "kdeps": "\u003e=3.17.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/a2a_call": "any"
+          },
+          "commit": "633e8b5cd77341cb72db66a522aab51d1e0d5b4b",
+          "tokens": 317,
+          "date": "2026-12-02T12:02:21.107920462Z"
+        }
+      ]
+    },
     "components/airtable_get": {
       "latest": "1.0.1",
       "description": "Read the Airtable API through the kdeps API",
@@ -11325,6 +11344,21 @@
           "kdeps": "\u003e=3.6.0",
           "commit": "202f9554d45c48ffc2667320eae3325d26373f1d",
           "date": "2026-11-27T05:45:58.877554761Z"
+        }
+      ]
+    },
+    "tools/a2a_call": {
+      "latest": "1.0.0",
+      "description": "Call one skill of an A2A agent (protocol 0.3.0), or list its skills. Give server (a command kdeps starts, one JSON-RPC message per line) or url (a remote agent). The arguments are one data part of message/send, so the remote run sees them as its body. Returns the agent message as JSON: text, and structured when the agent sends a data part.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "e412ffef7e34980e9c3fa725f42a7c8f240393aa2eea480d578d479db75da6c9",
+          "kdeps": "\u003e=3.17.0",
+          "commit": "633e8b5cd77341cb72db66a522aab51d1e0d5b4b",
+          "tokens": 374,
+          "date": "2026-12-02T12:02:21.107920462Z"
         }
       ]
     },
