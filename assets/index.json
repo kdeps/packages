@@ -820,6 +820,25 @@
         }
       ]
     },
+    "components/computer_use": {
+      "latest": "1.0.0",
+      "description": "Do a task on this computer's screen with Agent S through the kdeps API",
+      "category": "workflow",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "cc553d60a5e7e7968ec61d7fd511efddaf0c0ba89e56355354f7dfde057bdc56",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/computer_use": "any"
+          },
+          "commit": "76153d03da6524292d51c53894ff72e5ddbd9616",
+          "tokens": 496,
+          "date": "2026-12-03T18:47:59.821388968Z"
+        }
+      ]
+    },
     "components/discord_get": {
       "latest": "1.0.1",
       "description": "Read the Discord API through the kdeps API",
@@ -8970,7 +8989,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.4.8",
+      "latest": "1.4.9",
       "category": "guardrails",
       "versions": [
         {
@@ -9050,6 +9069,12 @@
           "sha256": "6d9832295a61430d183a0117a5b7410354006f1764f44f3800fd1124fb22cad6",
           "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
           "date": "2026-11-28T21:22:57.17452413Z"
+        },
+        {
+          "version": "1.4.9",
+          "sha256": "675f493387327d74701dbf5492b54a05645135fa11bc6992139d348a5d43bae6",
+          "commit": "76153d03da6524292d51c53894ff72e5ddbd9616",
+          "date": "2026-12-03T18:47:59.821388968Z"
         }
       ]
     },
@@ -11649,6 +11674,20 @@
           "commit": "eb2225e3bb536184501ac840c1ed3be966bad6fe",
           "tokens": 153,
           "date": "2026-10-13T10:21:23.350067888Z"
+        }
+      ]
+    },
+    "tools/computer_use": {
+      "latest": "1.0.0",
+      "description": "Do a task on this computer's screen with Agent S (gui-agents): it looks at a screenshot, picks the next click, type, scroll or hotkey with a vision model, grounds it to screen coordinates with a grounding model (UI-TARS-1.5), runs it, and repeats until the task is done. Works in any desktop or web app. Use browser for a page whose selectors you know.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "b79c43cedd56a092cf4f80c31749e2581f0740214ce3c9da0277e6aa2afaf15f",
+          "commit": "76153d03da6524292d51c53894ff72e5ddbd9616",
+          "tokens": 700,
+          "date": "2026-12-03T18:47:59.821388968Z"
         }
       ]
     },
