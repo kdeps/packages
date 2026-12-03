@@ -11632,8 +11632,8 @@
       ]
     },
     "tools/browser": {
-      "latest": "1.1.0",
-      "description": "Drive a real browser with Playwright: open a page, run ordered steps (navigate, click, fill, type, upload, select, check, uncheck, hover, scroll, press, clear, evaluate, screenshot, wait), then return the page URL, title, text and each step's result. Use for pages that need JavaScript, a login or a form. Use web_scraper for a plain page.",
+      "latest": "1.2.0",
+      "description": "Drive a real browser with Playwright: open a page, run ordered steps (navigate, click, fill, type, upload, download, select, check, uncheck, hover, scroll, press, clear, evaluate, screenshot, wait), then return the page URL, title, text and each step's result. Use for pages that need JavaScript, a login or a form. Use web_scraper for a plain page.",
       "category": "tools",
       "versions": [
         {
@@ -11649,6 +11649,13 @@
           "commit": "edcbc8179d95b82f20986da89b772985d525ab17",
           "tokens": 628,
           "date": "2026-12-03T19:27:43.995042463Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "62506091b818069e8193ab248507407ae37fa0ccd67b38c76e00d45366b68292",
+          "commit": "abd9d4c4526504c47af632c16b6bcb6570296c54",
+          "tokens": 631,
+          "date": "2026-12-03T21:04:11.05639601Z"
         }
       ]
     },
