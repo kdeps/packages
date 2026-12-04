@@ -679,8 +679,8 @@
       ]
     },
     "components/browser_session": {
-      "latest": "1.0.0",
-      "description": "Open, list or close a long-lived Chromium session with a CDP URL and a live view",
+      "latest": "1.1.0",
+      "description": "Open, list or close a long-lived Chromium session with a CDP URL, a live view and replays",
       "category": "workflow",
       "versions": [
         {
@@ -694,6 +694,18 @@
           "commit": "edcbc8179d95b82f20986da89b772985d525ab17",
           "tokens": 194,
           "date": "2026-12-03T19:27:43.995042463Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "d51b5d9846b60dc0b1f68ea2babc9ad461c3835017dfbc191d412dd36bf6253d",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/browser_session": "any"
+          },
+          "commit": "ded6f8cfd33340a8e36fe46a52fc488230708b97",
+          "tokens": 256,
+          "date": "2026-12-04T19:54:18.948422806Z"
         }
       ]
     },
@@ -11686,8 +11698,8 @@
       ]
     },
     "tools/browser_session": {
-      "latest": "1.0.0",
-      "description": "Open, list or close a long-lived Chromium session. open returns a CDP URL that Playwright, Puppeteer or the browser tool connects to, and a live view URL that shows the screen and takes mouse and keyboard input. The session stops after idleTimeout with no client. Cookies and storage stay in the session profile for the next open.",
+      "latest": "1.1.0",
+      "description": "Open, list or close a long-lived Chromium session, or list its replays. open returns a CDP URL that Playwright, Puppeteer or the browser tool connects to, and a live view URL that shows the screen and takes mouse and keyboard input. The session stops after idleTimeout with no client. Cookies and storage stay in the session profile for the next open.",
       "category": "tools",
       "versions": [
         {
@@ -11696,6 +11708,13 @@
           "commit": "edcbc8179d95b82f20986da89b772985d525ab17",
           "tokens": 375,
           "date": "2026-12-03T19:27:43.995042463Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "d55e39e8d6d2aa57c4b4e60ff2d682a68a598699d3454b1e3cd95facf60a8fdf",
+          "commit": "ded6f8cfd33340a8e36fe46a52fc488230708b97",
+          "tokens": 466,
+          "date": "2026-12-04T19:54:18.948422806Z"
         }
       ]
     },
