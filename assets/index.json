@@ -11051,7 +11051,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.7.2",
+      "latest": "2.8.0",
       "category": "workflow",
       "versions": [
         {
@@ -11279,6 +11279,13 @@
           "kdeps": "\u003e=3.15.0",
           "commit": "7446a7156345d1e53f7d79e87ae455d8962b7546",
           "date": "2026-12-01T21:56:09.675018419Z"
+        },
+        {
+          "version": "2.8.0",
+          "sha256": "2ad2da192e9e28cec9a802c2659d8f02e3b711b20ac5c4cd54e9a8684a590724",
+          "kdeps": "\u003e=3.20.0",
+          "commit": "bea10028cba12fee5109f907c927a1fcc63505cf",
+          "date": "2026-12-07T17:23:59.26288945Z"
         }
       ]
     },
