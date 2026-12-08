@@ -143,7 +143,7 @@
     "components/a2a": {
       "latest": "1.0.0",
       "description": "Call one skill of an A2A agent, local or remote, through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -162,7 +162,7 @@
     "components/airtable_get": {
       "latest": "1.0.1",
       "description": "Read the Airtable API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -192,7 +192,7 @@
     "components/airtable_patch": {
       "latest": "1.0.1",
       "description": "Update Airtable records through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -222,7 +222,7 @@
     "components/airtable_post": {
       "latest": "1.0.1",
       "description": "Write to the Airtable API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -252,7 +252,7 @@
     "components/approval_grant": {
       "latest": "1.0.3",
       "description": "Grant a pending approval token through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -303,7 +303,7 @@
     "components/approval_list": {
       "latest": "1.0.3",
       "description": "List approval tokens through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -354,7 +354,7 @@
     "components/approval_request": {
       "latest": "1.0.3",
       "description": "Request an approval token through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -405,7 +405,7 @@
     "components/approval_revoke": {
       "latest": "1.0.3",
       "description": "Revoke an approval token through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -456,7 +456,7 @@
     "components/bash_exec": {
       "latest": "1.0.3",
       "description": "Run a shell command through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -507,7 +507,7 @@
     "components/bash_job_list": {
       "latest": "1.0.3",
       "description": "List background shell jobs through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -558,7 +558,7 @@
     "components/bash_job_wait": {
       "latest": "1.0.3",
       "description": "Wait for a background shell job through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -609,7 +609,7 @@
     "components/browser": {
       "latest": "1.1.0",
       "description": "Drive a real browser with Playwright through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -651,7 +651,7 @@
     "components/browser_cdp_open": {
       "latest": "1.0.1",
       "description": "Find the DevTools websocket of a running Chrome through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -681,7 +681,7 @@
     "components/browser_session": {
       "latest": "1.1.0",
       "description": "Open, list or close a long-lived Chromium session with a CDP URL, a live view and replays",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -712,7 +712,7 @@
     "components/calculator": {
       "latest": "1.1.2",
       "description": "Evaluate a math expression through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -774,7 +774,7 @@
     "components/clipboard_copy": {
       "latest": "1.0.2",
       "description": "Copy text to the system clipboard through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -815,7 +815,7 @@
     "components/cohere_rerank": {
       "latest": "1.0.3",
       "description": "Rerank documents by relevance to a query through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -866,7 +866,7 @@
     "components/computer_use": {
       "latest": "1.0.0",
       "description": "Do a task on this computer's screen with Agent S through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -885,7 +885,7 @@
     "components/discord_get": {
       "latest": "1.0.1",
       "description": "Read the Discord API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -915,7 +915,7 @@
     "components/discord_post": {
       "latest": "1.0.1",
       "description": "Write to the Discord API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -945,7 +945,7 @@
     "components/edit_file": {
       "latest": "2.0.2",
       "description": "Edit a file through the kdeps API and return the changed snippet",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1007,7 +1007,7 @@
     "components/embedding": {
       "latest": "1.0.2",
       "description": "Run one embedding operation through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1048,7 +1048,7 @@
     "components/embedding_search": {
       "latest": "1.1.3",
       "description": "Search the local embedding database through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1109,7 +1109,7 @@
     "components/embedding_vectorize": {
       "latest": "1.1.3",
       "description": "Convert text into embeddings through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1170,7 +1170,7 @@
     "components/exa_search": {
       "latest": "1.0.3",
       "description": "Search the web with Exa neural search through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1221,7 +1221,7 @@
     "components/exec": {
       "latest": "1.0.2",
       "description": "Run a shell command through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1262,7 +1262,7 @@
     "components/file": {
       "latest": "1.0.4",
       "description": "Structured filesystem operations (read, write, patch, list, delete, exists, mkdir, copy, move, append)",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1323,7 +1323,7 @@
     "components/git": {
       "latest": "1.0.5",
       "description": "Structured git operations (status, diff, log, show, branch, remote, add, commit, checkout, init, clone, push, pull)",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1390,7 +1390,7 @@
     "components/github_get": {
       "latest": "1.0.1",
       "description": "Read the GitHub REST API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1420,7 +1420,7 @@
     "components/github_post": {
       "latest": "1.0.1",
       "description": "Write to the GitHub REST API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1450,7 +1450,7 @@
     "components/google_cache_create": {
       "latest": "1.1.1",
       "description": "Create a Google AI cached content entry through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1501,7 +1501,7 @@
     "components/google_cache_delete": {
       "latest": "1.0.2",
       "description": "Delete a Google AI cached content entry through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1541,7 +1541,7 @@
     "components/google_cache_list": {
       "latest": "1.0.2",
       "description": "List Google AI cached content entries through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1581,7 +1581,7 @@
     "components/hf_repo_files": {
       "latest": "1.0.2",
       "description": "List a HuggingFace repo's GGUF files through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1622,7 +1622,7 @@
     "components/hf_search": {
       "latest": "1.0.2",
       "description": "Search HuggingFace for GGUF repos through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1663,7 +1663,7 @@
     "components/http_request": {
       "latest": "1.2.2",
       "description": "Make an HTTP request through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1735,7 +1735,7 @@
     "components/instruct": {
       "latest": "1.0.3",
       "description": "Read one harness section or briefing through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1786,7 +1786,7 @@
     "components/jina_rerank": {
       "latest": "1.0.3",
       "description": "Rerank documents by relevance to a query through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1837,7 +1837,7 @@
     "components/jira_get": {
       "latest": "1.0.1",
       "description": "Read the Jira API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1867,7 +1867,7 @@
     "components/jira_post": {
       "latest": "1.0.1",
       "description": "Write to the Jira API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1897,7 +1897,7 @@
     "components/jira_put": {
       "latest": "1.0.1",
       "description": "Update Jira issues through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1927,7 +1927,7 @@
     "components/knowledge_recall": {
       "latest": "1.0.2",
       "description": "Recall knowledge vault notes for a query through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -1968,7 +1968,7 @@
     "components/list_files": {
       "latest": "1.0.3",
       "description": "List a directory through the kdeps API and return names and types",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2019,7 +2019,7 @@
     "components/load_document": {
       "latest": "1.2.2",
       "description": "Load a document through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2091,7 +2091,7 @@
     "components/mcp": {
       "latest": "1.0.0",
       "description": "Call one tool of an MCP server, local or remote, through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2110,7 +2110,7 @@
     "components/md5_file": {
       "latest": "1.0.3",
       "description": "Hash a file through the kdeps API and return the path and MD5",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2161,7 +2161,7 @@
     "components/memory_delete": {
       "latest": "1.0.3",
       "description": "Delete a memory entry through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2212,7 +2212,7 @@
     "components/memory_query": {
       "latest": "1.1.3",
       "description": "Run a relational memory query through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2273,7 +2273,7 @@
     "components/memory_save": {
       "latest": "1.0.3",
       "description": "Save a fact through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2324,7 +2324,7 @@
     "components/memory_search": {
       "latest": "1.0.3",
       "description": "Search persistent memory through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2375,7 +2375,7 @@
     "components/notion_get": {
       "latest": "1.0.1",
       "description": "Read the Notion API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2405,7 +2405,7 @@
     "components/notion_patch": {
       "latest": "1.0.1",
       "description": "Update Notion pages and blocks through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2435,7 +2435,7 @@
     "components/notion_post": {
       "latest": "1.0.1",
       "description": "Search, query and create in Notion through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2465,7 +2465,7 @@
     "components/ocr_image": {
       "latest": "1.0.4",
       "description": "Extract text from an image with tesseract through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.1",
@@ -2516,7 +2516,7 @@
     "components/python": {
       "latest": "1.0.2",
       "description": "Run a Python script through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2557,7 +2557,7 @@
     "components/read_file": {
       "latest": "1.1.3",
       "description": "Read a file through the kdeps API and return its text",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2618,7 +2618,7 @@
     "components/retrieve_context": {
       "latest": "1.0.3",
       "description": "Retrieve relevant chunks from the RAG index through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2669,7 +2669,7 @@
     "components/search_local": {
       "latest": "1.3.2",
       "description": "Search local files through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2752,7 +2752,7 @@
     "components/slack_get": {
       "latest": "1.0.1",
       "description": "Read the Slack Web API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2782,7 +2782,7 @@
     "components/slack_post": {
       "latest": "1.0.1",
       "description": "Write to the Slack Web API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2812,7 +2812,7 @@
     "components/slack_socket_open": {
       "latest": "1.0.1",
       "description": "Open a Slack Socket Mode connection through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2842,7 +2842,7 @@
     "components/sql": {
       "latest": "1.0.4",
       "description": "Run SQL against PostgreSQL, MySQL/MariaDB, SQLite, SQL Server or Oracle - one query, or several in a transaction",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2903,7 +2903,7 @@
     "components/sql_describe_table": {
       "latest": "1.0.3",
       "description": "Describe one SQLite table through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -2954,7 +2954,7 @@
     "components/sql_list_tables": {
       "latest": "1.0.3",
       "description": "List SQLite tables through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3005,7 +3005,7 @@
     "components/sql_query": {
       "latest": "1.0.3",
       "description": "Run a read-only SQL query through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3056,7 +3056,7 @@
     "components/stripe_get": {
       "latest": "1.0.1",
       "description": "Read the Stripe API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3086,7 +3086,7 @@
     "components/stripe_post": {
       "latest": "1.0.1",
       "description": "Write to the Stripe API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3116,7 +3116,7 @@
     "components/tail_file": {
       "latest": "1.0.3",
       "description": "Read the last lines of a file through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3167,7 +3167,7 @@
     "components/telegram_get": {
       "latest": "1.0.1",
       "description": "Read the Telegram Bot API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3197,7 +3197,7 @@
     "components/telegram_post": {
       "latest": "1.0.1",
       "description": "Write to the Telegram Bot API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3227,7 +3227,7 @@
     "components/transcribe_audio": {
       "latest": "1.1.3",
       "description": "Transcribe audio or video through a Whisper API with the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3288,7 +3288,7 @@
     "components/transcribe_audio_offline": {
       "latest": "1.0.3",
       "description": "Transcribe audio offline with whisper.cpp through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3339,7 +3339,7 @@
     "components/vector_store": {
       "latest": "1.1.2",
       "description": "Run one vector store operation through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3391,7 +3391,7 @@
     "components/voyageai_rerank": {
       "latest": "1.0.3",
       "description": "Rerank documents by relevance to a query through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3442,7 +3442,7 @@
     "components/web_scraper": {
       "latest": "1.0.3",
       "description": "Fetch a page through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3493,7 +3493,7 @@
     "components/web_search": {
       "latest": "1.0.3",
       "description": "Search the web through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3544,7 +3544,7 @@
     "components/whatsapp_post": {
       "latest": "1.0.1",
       "description": "Write to the WhatsApp Cloud API through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3574,7 +3574,7 @@
     "components/wikipedia": {
       "latest": "1.0.3",
       "description": "Look up a Wikipedia topic through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3625,7 +3625,7 @@
     "components/wolfram_alpha": {
       "latest": "1.0.3",
       "description": "Query Wolfram Alpha for a computed answer through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3676,7 +3676,7 @@
     "components/write_file": {
       "latest": "1.0.3",
       "description": "Write or overwrite a text file through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3727,7 +3727,7 @@
     "components/zapier_list_actions": {
       "latest": "1.0.3",
       "description": "List the available Zapier NLA actions through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3778,7 +3778,7 @@
     "components/zapier_run_action": {
       "latest": "1.0.3",
       "description": "Run a Zapier NLA action through the kdeps API",
-      "category": "workflow",
+      "category": "components",
       "versions": [
         {
           "version": "1.0.0",
@@ -3828,7 +3828,7 @@
     },
     "defaults/executors": {
       "latest": "1.8.6",
-      "category": "workflow",
+      "category": "defaults",
       "versions": [
         {
           "version": "1.0.0",
@@ -8033,7 +8033,7 @@
     "listeners/browser_cdp": {
       "latest": "1.0.1",
       "description": "Tab events from a running Chrome over the DevTools Protocol: runs the workflow once each time a tab opens or its URL or title changes. The event is the tab: input('url'), input('title'), input('targetId'), input('type'). Start Chrome with --remote-debugging-port=9222, or set KDEPS_BROWSER_CDP_URL. Drive a page with the browser component.",
-      "category": "workflow",
+      "category": "listeners",
       "versions": [
         {
           "version": "1.0.0",
@@ -8060,7 +8060,7 @@
     "listeners/discord_gateway": {
       "latest": "1.0.1",
       "description": "Discord messages over the Gateway: runs the workflow once for each new message in a guild channel or a DM. The event is the message: input('content'), input('channel_id'), input('author').username. Messages from bots are left out. Reply with the discord_post component. Enable the Message Content intent for the bot. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
-      "category": "workflow",
+      "category": "listeners",
       "versions": [
         {
           "version": "1.0.0",
@@ -8081,7 +8081,7 @@
     "listeners/slack_events": {
       "latest": "1.0.2",
       "description": "Slack events over Socket Mode (no public URL): runs the workflow once for each message event. The event is the Slack event: input('text'), input('channel'), input('user'). Messages from bots are left out. Reply with the slack_post component (chat.postMessage). Needs SLACK_APP_TOKEN (xapp-) for the connection.",
-      "category": "workflow",
+      "category": "listeners",
       "versions": [
         {
           "version": "1.0.0",
@@ -8118,7 +8118,7 @@
     "listeners/telegram_updates": {
       "latest": "1.0.2",
       "description": "Telegram bot messages: polls getUpdates and runs the workflow once for each update. The event is the update: input('message').text, input('message').chat.id. Reply with the telegram_post component (sendMessage).",
-      "category": "workflow",
+      "category": "listeners",
       "versions": [
         {
           "version": "1.0.0",
@@ -8155,7 +8155,7 @@
     "listeners/whatsapp_webhook": {
       "latest": "1.0.1",
       "description": "WhatsApp Cloud API webhook on /whatsapp: answers the Meta verification handshake and runs the workflow once for each signed notification. The event is the notification: input('entry')[0].changes[0].value.messages[0]. Status callbacks (sent, delivered, read) get 200 and start no run. Reply with the whatsapp_post component. Needs WHATSAPP_VERIFY_TOKEN and WHATSAPP_APP_SECRET.",
-      "category": "workflow",
+      "category": "listeners",
       "versions": [
         {
           "version": "1.0.0",
@@ -11070,7 +11070,7 @@
     },
     "schemas/v1": {
       "latest": "2.8.0",
-      "category": "workflow",
+      "category": "schemas",
       "versions": [
         {
           "version": "1.0.0",
@@ -11309,7 +11309,7 @@
     },
     "templates/agency": {
       "latest": "2.0.0",
-      "category": "workflow",
+      "category": "templates",
       "versions": [
         {
           "version": "1.0.0",
@@ -11327,7 +11327,7 @@
     },
     "templates/api-service": {
       "latest": "3.0.1",
-      "category": "workflow",
+      "category": "templates",
       "versions": [
         {
           "version": "1.0.0",
@@ -11357,7 +11357,7 @@
     },
     "templates/assistant": {
       "latest": "1.1.0",
-      "category": "workflow",
+      "category": "templates",
       "versions": [
         {
           "version": "1.0.0",
@@ -11375,7 +11375,7 @@
     },
     "templates/knowledge": {
       "latest": "3.0.0",
-      "category": "workflow",
+      "category": "templates",
       "versions": [
         {
           "version": "1.0.0",
@@ -11417,7 +11417,7 @@
     },
     "templates/resources": {
       "latest": "1.0.4",
-      "category": "workflow",
+      "category": "templates",
       "versions": [
         {
           "version": "1.0.0",
@@ -11453,7 +11453,7 @@
     },
     "templates/sql-agent": {
       "latest": "3.0.0",
-      "category": "workflow",
+      "category": "templates",
       "versions": [
         {
           "version": "1.0.0",
@@ -11483,7 +11483,7 @@
     },
     "templates/whatsapp-bot": {
       "latest": "4.0.0",
-      "category": "workflow",
+      "category": "templates",
       "versions": [
         {
           "version": "1.0.0",
