@@ -8996,7 +8996,7 @@
       ]
     },
     "models/openrouter": {
-      "latest": "1.0.20",
+      "latest": "1.0.21",
       "category": "model",
       "versions": [
         {
@@ -9124,6 +9124,12 @@
           "sha256": "a7f01102edb1f13bc938d8bbb8e945642b111df4ec3f24fbc58384da9e8b9d46",
           "commit": "b7ee7a84ea15fa8f255d20308b779cbbdd218d25",
           "date": "2026-12-09T20:44:39.14087006Z"
+        },
+        {
+          "version": "1.0.21",
+          "sha256": "2a0fea58aa961115d553500f104c29970994459e0e041c066ad7a71e8e5cff3d",
+          "commit": "ccfa8cc19ac2106e7a132231b12e5f137f04d98f",
+          "date": "2026-12-10T22:30:17.045733399Z"
         }
       ]
     },
