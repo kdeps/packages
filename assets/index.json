@@ -13943,11 +13943,11 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps install",
         "kdeps list",
         "kdeps uninstall",
-        "kdeps update",
-        "kdeps upgrade"
+        "kdeps update"
       ],
       "code": [
         "kdeps (agent loop)",
