@@ -9176,7 +9176,7 @@
       ]
     },
     "models/pybot": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "category": "model",
       "versions": [
         {
@@ -9184,6 +9184,12 @@
           "sha256": "05c92fb69e03b8321c3ed9c181c3c2686967d2c60a02e1134a822f11a8498e26",
           "commit": "eb6e4bdb8f4667bf14c753c108bf8ed2f6d6f42a",
           "date": "2026-11-22T21:22:43.341299015Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "ff3d80f952f16a16b6d030491a46989f2461166aa6d36b3eda96e01225bc98a4",
+          "commit": "63bf631eeba92877eb292ba097060819728ae20a",
+          "date": "2026-12-11T21:41:41.856491533Z"
         }
       ]
     },
