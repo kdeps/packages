@@ -11512,7 +11512,7 @@
       ]
     },
     "templates/sql-agent": {
-      "latest": "3.0.1",
+      "latest": "3.0.2",
       "category": "templates",
       "versions": [
         {
@@ -11544,6 +11544,12 @@
           "sha256": "dc1e2a09e37d8930784053d765fb913b6286867b25b3cc7bfd4a3861e78af731",
           "commit": "4462005aa4542aef40b7f9c8a0c6a5edeb080149",
           "date": "2026-12-10T13:36:08.173392796Z"
+        },
+        {
+          "version": "3.0.2",
+          "sha256": "6b7606c8f84817169f88ff7caa587b96e7ea7952ba886494092c9b302501052d",
+          "commit": "53a16b7d0ff7a8be7f1217b5d8214a4954bc87d2",
+          "date": "2026-12-11T00:18:12.8761078Z"
         }
       ]
     },
