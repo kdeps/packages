@@ -2840,7 +2840,7 @@
       ]
     },
     "components/sql": {
-      "latest": "1.0.4",
+      "latest": "1.0.5",
       "description": "Run SQL against PostgreSQL, MySQL/MariaDB, SQLite, SQL Server or Oracle - one query, or several in a transaction",
       "category": "components",
       "versions": [
@@ -2897,6 +2897,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 320,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "441c843580b87cb9dc7cf4125e6d30b685def24e0ede36fbea0240c6106aca31",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "\u003e=1.0.4",
+            "tools/sql_ops": "any"
+          },
+          "commit": "0d4e0ebd2aa91fb735253419ae6053a14a8b5ca0",
+          "tokens": 320,
+          "date": "2026-12-11T00:27:52.860899893Z"
         }
       ]
     },
