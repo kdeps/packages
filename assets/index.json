@@ -11523,6 +11523,18 @@
         }
       ]
     },
+    "templates/component": {
+      "latest": "1.0.0",
+      "category": "templates",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "fb76feaff423eebcf7f3641e203178559f9e5366f9f277617e335018accfc91f",
+          "commit": "b598320df45e337b583f795e0c462f3424a58c53",
+          "date": "2026-12-13T16:48:40.621965426Z"
+        }
+      ]
+    },
     "templates/knowledge": {
       "latest": "3.0.0",
       "category": "templates",
