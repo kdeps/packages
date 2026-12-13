@@ -3958,6 +3958,18 @@
         }
       ]
     },
+    "defaults/shell": {
+      "latest": "1.0.0",
+      "category": "defaults",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "697510124c9c2ad8a054541c9f1dde340204334d68d774af1d9b464c5fb97155",
+          "commit": "bbde401d21ad9d414159e8e394995963544cdc99",
+          "date": "2026-12-13T19:34:28.983572179Z"
+        }
+      ]
+    },
     "docker/image": {
       "latest": "1.3.1",
       "category": "deploy",
@@ -13533,6 +13545,7 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
+        "kdeps validate",
         "kdeps exec"
       ],
       "code": [
