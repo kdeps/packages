@@ -3971,7 +3971,7 @@
       ]
     },
     "docker/image": {
-      "latest": "1.3.1",
+      "latest": "1.3.2",
       "category": "deploy",
       "versions": [
         {
@@ -4003,6 +4003,12 @@
           "sha256": "980c8df7abb4e4f89755603353b3f7fc16929fe3618d8e3e1e958db8e1221e7e",
           "commit": "fab9e050638405552c5b5c91923d17a19639b0b2",
           "date": "2026-12-11T20:59:52.078000742Z"
+        },
+        {
+          "version": "1.3.2",
+          "sha256": "7c140c9e4cf8770b01adbe8546b15d0c2a7ac50078fef35fd885bd1d6b05e641",
+          "commit": "10ec9ad35c3013506db7a2c17558996451b838c7",
+          "date": "2026-12-14T11:38:15.984964718Z"
         }
       ]
     },
