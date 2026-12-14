@@ -4245,7 +4245,7 @@
       ]
     },
     "events/chat-retries": {
-      "latest": "1.0.2",
+      "latest": "1.1.0",
       "category": "guardrails",
       "versions": [
         {
@@ -4275,6 +4275,16 @@
           },
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "31f175b08aa9bc4b08767c5d3db6623c6456dacaa31a3ee9121173e8d5bd8015",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "actions/cap": "any"
+          },
+          "commit": "8b9717741557773285168e1c30596f50319f8433",
+          "date": "2026-12-14T14:58:35.274058935Z"
         }
       ]
     },
@@ -5984,6 +5994,19 @@
           },
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        }
+      ]
+    },
+    "events/model-busy-fallback": {
+      "latest": "1.0.0",
+      "category": "guardrails",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "b4bb5e824ab48b9d7b1616f1923aad1f9b7e62b258af2ff633ab0dcccc763e0a",
+          "kdeps": "\u003e=3.10.0",
+          "commit": "8b9717741557773285168e1c30596f50319f8433",
+          "date": "2026-12-14T14:58:35.274058935Z"
         }
       ]
     },
