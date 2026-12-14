@@ -13528,10 +13528,10 @@
         "kdeps validate",
         "kdeps run",
         "kdeps bundle package",
+        "kdeps doctor",
         "kdeps env",
         "kdeps export k8s",
-        "kdeps test",
-        "kdeps bundle build"
+        "kdeps test"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -13985,9 +13985,9 @@
         "kdeps validate",
         "kdeps run",
         "kdeps bundle package",
+        "kdeps doctor",
         "kdeps env",
-        "kdeps export k8s",
-        "kdeps test"
+        "kdeps export k8s"
       ],
       "code": [
         "kdeps (agent loop)",
