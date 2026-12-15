@@ -13602,7 +13602,7 @@
         "kdeps doctor",
         "kdeps env",
         "kdeps export k8s",
-        "kdeps test"
+        "kdeps bundle build"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -13994,8 +13994,7 @@
         "kdeps doctor",
         "kdeps config",
         "kdeps env",
-        "kdeps exec",
-        "kdeps test"
+        "kdeps exec"
       ],
       "code": [
         "kdeps (agent loop)",
