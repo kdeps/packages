@@ -11697,7 +11697,7 @@
       ]
     },
     "templates/sql-agent": {
-      "latest": "3.0.4",
+      "latest": "3.1.0",
       "category": "templates",
       "versions": [
         {
@@ -11747,11 +11747,17 @@
           "sha256": "5eb1f90a9b193df130d233b36e335eb713a14bdb11de4733738fc82376d00c2a",
           "commit": "55ad4a7c8b1a2fc46044360eabf2888ddb5a1a66",
           "date": "2026-12-14T11:18:29.440710232Z"
+        },
+        {
+          "version": "3.1.0",
+          "sha256": "c814768d4fd31bcce6a8ffd8e154763c62fe0ac65f256ba4f51f5a95efb35911",
+          "commit": "be1f8a8220c06c0c5fd3e6fba15b9335af8f1109",
+          "date": "2026-12-15T05:02:24.19808656Z"
         }
       ]
     },
     "templates/whatsapp-bot": {
-      "latest": "4.0.0",
+      "latest": "4.1.0",
       "category": "templates",
       "versions": [
         {
@@ -11784,6 +11790,13 @@
           "kdeps": "\u003e=3.6.0",
           "commit": "202f9554d45c48ffc2667320eae3325d26373f1d",
           "date": "2026-11-27T05:45:58.877554761Z"
+        },
+        {
+          "version": "4.1.0",
+          "sha256": "e877e0821f5582fb9c38397a4e62459a914f4f6850ac785760e332b862dc70d4",
+          "kdeps": "\u003e=3.6.0",
+          "commit": "be1f8a8220c06c0c5fd3e6fba15b9335af8f1109",
+          "date": "2026-12-15T05:02:24.19808656Z"
         }
       ]
     },
@@ -13629,6 +13642,7 @@
         "kdeps (agent loop)",
         "kdeps run",
         "kdeps validate",
+        "kdeps new",
         "kdeps exec"
       ],
       "code": [
