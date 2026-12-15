@@ -13565,13 +13565,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps new",
+        "kdeps validate",
         "kdeps run",
+        "kdeps new",
+        "kdeps exec",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall",
-        "kdeps update",
-        "kdeps upgrade"
+        "kdeps test"
       ],
       "code": [
         "kdeps (agent loop)",
