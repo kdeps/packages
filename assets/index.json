@@ -9259,7 +9259,7 @@
       ]
     },
     "models/pybot": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "model",
       "versions": [
         {
@@ -9273,6 +9273,12 @@
           "sha256": "ff3d80f952f16a16b6d030491a46989f2461166aa6d36b3eda96e01225bc98a4",
           "commit": "63bf631eeba92877eb292ba097060819728ae20a",
           "date": "2026-12-11T21:41:41.856491533Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "9fcc050c3652209bf9a8e3f0dcb6152a8cb37d8323933723dac978bbc1ecccff",
+          "commit": "194871f4d77a2c19cc97a26a0f59f2c9c644e8da",
+          "date": "2026-12-15T02:56:31.305312166Z"
         }
       ]
     },
