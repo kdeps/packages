@@ -8299,7 +8299,7 @@
       ]
     },
     "models/cloud": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "category": "model",
       "versions": [
         {
@@ -8313,6 +8313,12 @@
           "sha256": "3339d8b88bb891a790b4d03bdfc100f86fb8eb638c75538fd13618ad5ab29b0f",
           "commit": "d1fd532ea47f9eb512f629d436df3c1d400a6afe",
           "date": "2026-11-17T00:15:44.408224462Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "f209585288039ae695a528511f0c92444b826be175c929348a509ca90e0f77d7",
+          "commit": "72a1862a2834421f990dbe50ed865da01996deeb",
+          "date": "2026-12-15T05:18:14.276384114Z"
         }
       ]
     },
