@@ -3959,7 +3959,7 @@
       ]
     },
     "defaults/shell": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "category": "defaults",
       "versions": [
         {
@@ -3967,6 +3967,12 @@
           "sha256": "697510124c9c2ad8a054541c9f1dde340204334d68d774af1d9b464c5fb97155",
           "commit": "bbde401d21ad9d414159e8e394995963544cdc99",
           "date": "2026-12-13T19:34:28.983572179Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "5ff45999b84de254f8dd64dc622581f4a26cdc1bcb2cf6e085bbb5828c09c86e",
+          "commit": "b2e6f926e6879e07255211b000f01d17b4b8dbaf",
+          "date": "2026-12-15T04:29:11.82678704Z"
         }
       ]
     },
