@@ -13617,11 +13617,11 @@
         "kdeps (agent loop)",
         "kdeps validate",
         "kdeps run",
+        "kdeps add",
+        "kdeps info",
         "kdeps bundle package",
         "kdeps doctor",
-        "kdeps env",
-        "kdeps export k8s",
-        "kdeps bundle build"
+        "kdeps env"
       ],
       "code": [
         "kdeps (agent loop)",
