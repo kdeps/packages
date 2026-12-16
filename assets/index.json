@@ -11535,7 +11535,7 @@
       ]
     },
     "templates/agency": {
-      "latest": "2.0.0",
+      "latest": "2.0.1",
       "category": "templates",
       "versions": [
         {
@@ -11549,6 +11549,12 @@
           "sha256": "8b945d0ffef1f84b9bbcd79134b97c604e1cc53280f7e2071ad6a4d1b03690a1",
           "commit": "ccdd77b0bc42d50404e2564fdf40d3d5c26ea408",
           "date": "2026-11-09T20:56:45.439617851Z"
+        },
+        {
+          "version": "2.0.1",
+          "sha256": "d8f064b7bd0b7e9865e4633e0c4ec2231bead2ec043be9018ba4185c8efc7e6a",
+          "commit": "da9054224dbb3c0de13d413c01b8fc551ee9d415",
+          "date": "2026-12-16T23:52:50.455790219Z"
         }
       ]
     },

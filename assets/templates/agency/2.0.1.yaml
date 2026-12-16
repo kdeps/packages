@@ -1,0 +1,86 @@
+version: 2.0.1
+files:
+    README.md.j2: |
+        # {{ name }}
+
+        {{ description }}
+
+        ## Structure
+
+        ```
+        {{ name }}/
+        ├── agency.yaml            # Agency configuration
+        └── agents/
+            └── example-agent/     # Individual agent
+                ├── workflow.yaml  # Agent workflow (its first steps are inline, under resources:)
+                └── resources/     # Steps kdeps add writes (one file each)
+        ```
+
+        ## Usage
+
+        ```bash
+        # Run the agency
+        kdeps run agency.yaml
+
+        # Run a specific agent
+        kdeps run agents/example-agent/workflow.yaml
+        ```
+
+        ## Adding agents and steps
+
+        ```bash
+        kdeps add agent helper                           # agents/helper/workflow.yaml, listed in agency.yaml
+        kdeps add chat ask --dir agents/helper           # a model step in that agent
+        kdeps add http_request fetch --dir agents/example-agent
+        ```
+
+        `kdeps add agent` prints the `agent:` resource that calls the new agent from
+        another one. `kdeps validate` checks the whole agency.
+    agency.yaml.j2: |
+        apiVersion: kdeps.io/v1
+        kind: Agency
+
+        metadata:
+          name: {{ name }}
+          description: {{ description }}
+          version: {{ version }}
+          # targetAgentId names the agent that acts as the agency entry point.
+          # When kdeps runs this agency, the named agent's workflow is executed first.
+          # Other agents are available for inter-agent calls via the `agent` resource type.
+          targetAgentId: example-agent
+
+        # List of agent directories (relative to this file).
+        # Each entry must contain a workflow.yaml / workflow.yml file.
+        # If this list is empty, KDeps auto-discovers agents under the agents/ directory.
+        agents:
+          - agents/example-agent
+    agents/example-agent/workflow.yaml.j2: |
+        apiVersion: kdeps.io/v1
+        kind: Workflow
+
+        metadata:
+          name: example-agent
+          description: Example agent in {{ name }}
+          version: "{{ version }}"
+          targetActionId: response
+
+        deploy:
+          runtime:
+            timezone: "UTC"
+
+        resources:
+          # Entry-point resource: runs when the agency enters this agent.
+          # To call another agent in the agency, add a resource like this and
+          # list it under `requires:` below:
+          #
+          #   - actionId: askHelper
+          #     name: Ask helper
+          #     agent:
+          #       name: helper-agent        # metadata.name of the target agent
+          #       params:
+          #         greeting: "{% raw %}{{ get('q') }}{% endraw %}"
+          - actionId: response
+            name: Response
+            apiResponse:
+              success: true
+              response: "Hello from example-agent!"
