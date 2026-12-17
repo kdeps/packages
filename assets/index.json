@@ -14172,14 +14172,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps run",
-        "kdeps exec",
-        "kdeps test"
+        "kdeps exec"
       ],
       "code": [
         "kdeps (agent loop)",
-        "executor.(*Engine).Execute",
-        "agent.InstallStagePermission",
+        "agent.PermissionSettings",
         "agent.loadPermissionPolicy"
       ]
     },
