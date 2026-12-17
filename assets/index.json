@@ -1795,6 +1795,25 @@
         }
       ]
     },
+    "components/jev_decide": {
+      "latest": "1.0.0",
+      "description": "Make one typed decision with confidence from the whole context, with TypeSafe's JEV model",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "5a5364de35a6563d54539db0c86f0dc5e306880ade2a726bfa1dcf4148cc3717",
+          "kdeps": "\u003e=3.33.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jev_decide": "any"
+          },
+          "commit": "2504d2f79a3f3d4a2c0031c0d29759db9e1c5434",
+          "tokens": 182,
+          "date": "2026-12-17T10:17:48.215620188Z"
+        }
+      ]
+    },
     "components/jina_rerank": {
       "latest": "1.0.3",
       "description": "Rerank documents by relevance to a query through the kdeps API",
@@ -9379,7 +9398,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.4.10",
+      "latest": "1.4.11",
       "category": "guardrails",
       "versions": [
         {
@@ -9471,6 +9490,12 @@
           "sha256": "b8c19a63b9d5c52ab7c9861855cd653f3f324921fd9ae605b97ee87d2874ea6b",
           "commit": "edcbc8179d95b82f20986da89b772985d525ab17",
           "date": "2026-12-03T19:27:43.995042463Z"
+        },
+        {
+          "version": "1.4.11",
+          "sha256": "a3aa2c168a69b5ad9cdb1cb877d1f7be6198a176d389e3033ab1af171609e27a",
+          "commit": "2504d2f79a3f3d4a2c0031c0d29759db9e1c5434",
+          "date": "2026-12-17T10:17:48.215620188Z"
         }
       ]
     },
@@ -12676,6 +12701,20 @@
           "commit": "22a0f30a47baa05b687bcd7a5c28a25e384c7509",
           "tokens": 261,
           "date": "2026-10-23T00:43:33.519248404Z"
+        }
+      ]
+    },
+    "tools/jev_decide": {
+      "latest": "1.0.0",
+      "description": "Make one typed decision with TypeSafe's JEV model: give it the whole context (the request, earlier step outputs, the conversation, the action about to run) and a question with fixed choices, and get back the chosen label, the probability of every choice and a confidence from 0 to 1. JEV writes no text, so it cannot invent an answer outside the choices. Use it to route, triage, or decide whether a person must approve a step. Requires TYPESAFE_API_KEY.",
+      "category": "guardrails",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "66a2415aff51b696bfa5ea9422e51b4a7fe08450ba00125b24dd700af27a4a06",
+          "commit": "2504d2f79a3f3d4a2c0031c0d29759db9e1c5434",
+          "tokens": 338,
+          "date": "2026-12-17T10:17:48.215620188Z"
         }
       ]
     },
