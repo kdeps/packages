@@ -313,7 +313,7 @@
       ]
     },
     "components/approval_list": {
-      "latest": "1.0.3",
+      "latest": "1.0.4",
       "description": "List approval tokens through the kdeps API",
       "category": "components",
       "versions": [
@@ -360,6 +360,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 15,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "3034758e716b2e4a144f2ae1365cf837c7872e696f79222b72c2e3bb2ee11fef",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_list": "any"
+          },
+          "commit": "c87fddf5a8b2e91d66f81a78f384996d6e7fa967",
+          "tokens": 58,
+          "date": "2026-12-17T11:42:16.265928377Z"
         }
       ]
     },
@@ -12063,7 +12075,7 @@
       ]
     },
     "tools/approval_list": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "List all approval tokens, their statuses, and scopes.",
       "category": "guardrails",
       "versions": [
@@ -12073,6 +12085,13 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 19,
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "fbf2f2b0d26ecd59c2b10c43dc2c99cd3a7d3894544e6ab933ce09f855cb136b",
+          "commit": "c87fddf5a8b2e91d66f81a78f384996d6e7fa967",
+          "tokens": 59,
+          "date": "2026-12-17T11:42:16.265928377Z"
         }
       ]
     },
