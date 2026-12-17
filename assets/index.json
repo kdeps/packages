@@ -9422,7 +9422,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.4.11",
+      "latest": "1.5.0",
       "category": "guardrails",
       "versions": [
         {
@@ -9520,6 +9520,12 @@
           "sha256": "a3aa2c168a69b5ad9cdb1cb877d1f7be6198a176d389e3033ab1af171609e27a",
           "commit": "2504d2f79a3f3d4a2c0031c0d29759db9e1c5434",
           "date": "2026-12-17T10:17:48.215620188Z"
+        },
+        {
+          "version": "1.5.0",
+          "sha256": "89930a192db5c14b2b5180977111ca1442a6431f76963a7983629c0fc01f774c",
+          "commit": "8934e07fa72e90539334f2c66aadef69e1faa93d",
+          "date": "2026-12-17T14:07:55.079230159Z"
         }
       ]
     },
