@@ -11559,7 +11559,7 @@
       ]
     },
     "templates/api-service": {
-      "latest": "3.0.11",
+      "latest": "3.0.12",
       "category": "templates",
       "versions": [
         {
@@ -11645,6 +11645,12 @@
           "sha256": "2c10051bb46bd32bce037ef886b6b7e013be80737e21041558ec2a7416901859",
           "commit": "0bac829c58f35fa9d8cce59bf7a8738538141d0a",
           "date": "2026-12-16T22:45:12.29738759Z"
+        },
+        {
+          "version": "3.0.12",
+          "sha256": "acc50a05764bbf1de782596b8cc0f4133cd85e5bfa121690cd675f1a99663a7c",
+          "commit": "7dfefa670c076ad664545093b534453244c4ad85",
+          "date": "2026-12-17T00:20:28.54823517Z"
         }
       ]
     },
@@ -11667,7 +11673,7 @@
       ]
     },
     "templates/component": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "category": "templates",
       "versions": [
         {
@@ -11675,6 +11681,12 @@
           "sha256": "fb76feaff423eebcf7f3641e203178559f9e5366f9f277617e335018accfc91f",
           "commit": "b598320df45e337b583f795e0c462f3424a58c53",
           "date": "2026-12-13T16:48:40.621965426Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "50f0f646e29ba46b9e9a8e6fbe4ec6564c56abe52e4439e75a301abe25747d53",
+          "commit": "7dfefa670c076ad664545093b534453244c4ad85",
+          "date": "2026-12-17T00:20:28.54823517Z"
         }
       ]
     },
@@ -13709,7 +13721,8 @@
         "kdeps run",
         "kdeps validate",
         "kdeps new",
-        "kdeps exec"
+        "kdeps exec",
+        "kdeps export k8s"
       ],
       "code": [
         "kdeps (agent loop)",
