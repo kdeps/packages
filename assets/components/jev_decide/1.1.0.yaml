@@ -1,0 +1,69 @@
+version: 1.1.0
+kdeps: '>=3.33.0'
+requires:
+    schemas/v1: any
+    tools/jev_decide: any
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: jev_decide
+          description: Make one typed decision with confidence from the whole context, with TypeSafe's JEV model
+          version: "1.1.0"
+        interface:
+          inputs:
+            - name: state
+              type: object
+              required: true
+              description: 'Everything to judge from: an object (request, step outputs, messages, the action) or text'
+            - name: question
+              type: string
+              required: true
+              description: The decision to make
+            - name: choices
+              type: object
+              required: true
+              description: 'Choice label to what it means, e.g. {approve: "safe to run", ask: "a person decides"}'
+            - name: model
+              type: string
+              default: jev-latest
+              description: JEV model
+            - name: long_context
+              type: boolean
+              default: false
+              description: true raises the context limit from 64k to 262k tokens
+            - name: on_error
+              type: string
+              default: ask
+              description: 'JEV did not answer: ask (choice null, confidence 0, so approval.when asks a person) or fail (the run stops)'
+          # {"choice": "approve", "confidence": 0.97, "probabilities": {...}, "model": "jev-..."}.
+          # When JEV does not answer: {"choice": null, "confidence": 0, "error": "..."}, or
+          # the run fails with on_error: fail. A missing TYPESAFE_API_KEY stops kdeps run before it starts.
+          output: "{{ fromJSON(output('call').body) }}"
+        resources:
+          - actionId: call
+            name: JEV decision
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/jev_decide/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 60s
+              data:
+                state: "{{ get('jev_decide.state') }}"
+                question: "{{ get('jev_decide.question') }}"
+                choices: "{{ get('jev_decide.choices') }}"
+                model: "{{ get('jev_decide.model') }}"
+                long_context: "{{ get('jev_decide.long_context') }}"
+            # JEV down, slow or refusing: answer "nobody decided", so a step whose
+            # approval.when reads this asks a person instead of failing the run.
+            flow:
+              onError:
+                action: continue
+                when:
+                  - "get('jev_decide.on_error') != 'fail'"
+                fallback:
+                  body: '{"choice": null, "confidence": 0, "probabilities": {}, "error": "JEV did not answer: a person decides"}'

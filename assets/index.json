@@ -1808,7 +1808,7 @@
       ]
     },
     "components/jev_decide": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Make one typed decision with confidence from the whole context, with TypeSafe's JEV model",
       "category": "components",
       "versions": [
@@ -1823,6 +1823,18 @@
           "commit": "2504d2f79a3f3d4a2c0031c0d29759db9e1c5434",
           "tokens": 182,
           "date": "2026-12-17T10:17:48.215620188Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "369ca6b9b6e5d02916c9f1ddb488c9acf83deffe2e7e2f8438136037e2094423",
+          "kdeps": "\u003e=3.33.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jev_decide": "any"
+          },
+          "commit": "be441549ea616042994db5d47f51f7fb93d82c28",
+          "tokens": 229,
+          "date": "2026-12-17T13:31:26.716469891Z"
         }
       ]
     },
@@ -14349,10 +14361,10 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
+        "kdeps add",
         "kdeps env",
         "kdeps install",
-        "kdeps list",
-        "kdeps uninstall"
+        "kdeps list"
       ],
       "code": [
         "kdeps (agent loop)",
