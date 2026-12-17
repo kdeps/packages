@@ -14230,7 +14230,7 @@
       ],
       "code": [
         "kdeps (agent loop)",
-        "config.PromptAndSaveLLMKey",
+        "config.LoadWithAgent",
         "config.assetProviders"
       ]
     },
@@ -14349,10 +14349,10 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
+        "kdeps env",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall",
-        "kdeps update"
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
