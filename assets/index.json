@@ -13833,11 +13833,11 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps install",
         "kdeps list",
         "kdeps uninstall",
-        "kdeps update",
-        "kdeps upgrade"
+        "kdeps update"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -13957,11 +13957,11 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps install",
         "kdeps list",
         "kdeps uninstall",
-        "kdeps update",
-        "kdeps upgrade"
+        "kdeps update"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -13996,11 +13996,11 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps knowledge build",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall",
-        "kdeps update"
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -14126,11 +14126,11 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps install",
         "kdeps list",
         "kdeps uninstall",
-        "kdeps update",
-        "kdeps upgrade"
+        "kdeps update"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -14157,11 +14157,11 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps llamafile list",
         "kdeps llm models",
         "kdeps model",
-        "kdeps install",
-        "kdeps list"
+        "kdeps install"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -14219,11 +14219,11 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps install",
         "kdeps list",
         "kdeps uninstall",
-        "kdeps update",
-        "kdeps upgrade"
+        "kdeps update"
       ],
       "code": [
         "kdeps (agent loop)",
