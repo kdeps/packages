@@ -3156,6 +3156,25 @@
         }
       ]
     },
+    "components/sql_read": {
+      "latest": "1.0.0",
+      "description": "Run one read-only SQL statement against a named connection through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "d0c199009fc66121924f47dc5e0d81cffa4e2597b8f8e803916032893c4e3017",
+          "kdeps": "\u003e=3.34.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_read": "any"
+          },
+          "commit": "ef92e56611b7d0387ac8d2bd4984c1a4fdd91eca",
+          "tokens": 193,
+          "date": "2026-12-19T10:43:15.006794867Z"
+        }
+      ]
+    },
     "components/stripe_get": {
       "latest": "1.0.1",
       "description": "Read the Stripe API through the kdeps API",
@@ -9458,7 +9477,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.5.0",
+      "latest": "1.6.0",
       "category": "guardrails",
       "versions": [
         {
@@ -9562,6 +9581,12 @@
           "sha256": "89930a192db5c14b2b5180977111ca1442a6431f76963a7983629c0fc01f774c",
           "commit": "8934e07fa72e90539334f2c66aadef69e1faa93d",
           "date": "2026-12-17T14:07:55.079230159Z"
+        },
+        {
+          "version": "1.6.0",
+          "sha256": "4d06666d67d1bbfae40cb72a585e4be97cded8b1a26277a4a9987ecd6305a78e",
+          "commit": "ef92e56611b7d0387ac8d2bd4984c1a4fdd91eca",
+          "date": "2026-12-19T10:43:15.006794867Z"
         }
       ]
     },
@@ -13429,6 +13454,20 @@
           "commit": "99376ff2da9c31bc7d2a302ff3bdabe7269305a5",
           "tokens": 118,
           "date": "2026-10-24T04:09:46.565061934Z"
+        }
+      ]
+    },
+    "tools/sql_read": {
+      "latest": "1.0.0",
+      "description": "Answer from a database: run one read-only SQL statement (SELECT, WITH, VALUES, SHOW, EXPLAIN, DESCRIBE) against a named connection in config.yaml sql_connections and return the rows. Databases: PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, Oracle. It cannot change data: the statement runs in a read-only transaction that is always rolled back. connectionName may be left out when one connection is set. To list tables, query the database catalog (information_schema.tables, or sqlite_master for SQLite).",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "446660c1684d0b9ba58bc28b2c6008e567d7832f2257b8f84fc062d67bbf468c",
+          "commit": "ef92e56611b7d0387ac8d2bd4984c1a4fdd91eca",
+          "tokens": 300,
+          "date": "2026-12-19T10:43:15.006794867Z"
         }
       ]
     },
