@@ -14391,10 +14391,7 @@
       ],
       "code": [
         "kdeps (agent loop)",
-        "executor.(*Engine).Execute",
-        "parallel.Run",
-        "judge.Panel",
-        "agent.runJudgePanel",
+        "agent.CheckLoopTools",
         "agent.definedAs"
       ]
     }
