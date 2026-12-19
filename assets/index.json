@@ -12453,8 +12453,8 @@
       ]
     },
     "tools/embedding_search": {
-      "latest": "1.1.0",
-      "description": "Search for documents semantically similar to a query in the local embedding database. Returns ranked results with similarity scores. Requires: query (natural language search query), collection (name of the document collection). Optional: limit (max results, default 5).",
+      "latest": "1.2.0",
+      "description": "Search the texts indexed in the local embedding database by keyword. A text matches when it holds any word of the query (by stem); rare words count most. Returns the texts best first, each with a score from 0 to 1. Put the words the answer would contain in the query (\"refund days\"), not only the question. Requires: query, collection (name of the document collection). Optional: limit (max results, default 5).",
       "category": "rag",
       "versions": [
         {
@@ -12470,6 +12470,13 @@
           "commit": "53592584e119221185e17f7533b24d9e1c136111",
           "tokens": 143,
           "date": "2026-11-03T12:32:29.438782042Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "839ce35eff445512d4e8baff7b102b620e33de61e7b546ae6beba815593f3557",
+          "commit": "b962a4ec2e0120a9fd597265a1d3df07157aa8ee",
+          "tokens": 186,
+          "date": "2026-12-19T07:31:54.941799087Z"
         }
       ]
     },
