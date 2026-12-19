@@ -1,0 +1,190 @@
+version: 3.1.2
+files:
+    README.md.j2: |
+        # {{ name }}
+
+        {{ description }}
+
+        ## Quick Start
+
+        1. Set the `main` database connection (machine-local, never in the workflow):
+           ```bash
+           export KDEPS_SQL_CONNECTIONS_MAIN_CONNECTION="postgres://user:password@localhost/dbname?sslmode=disable"
+           ```
+
+        2. Run in development mode:
+           ```bash
+           kdeps run --dev   # the first run makes an API token (print it: kdeps config --token)
+           ```
+
+        3. Test the API:
+           ```bash
+           curl -X POST http://localhost:{{ port }}/api/query \
+             -H "Authorization: Bearer $(kdeps config --token)" \
+             -H "Content-Type: application/json" \
+             -d '{"status": "active", "limit": 10}'
+           ```
+
+        ## Evals
+
+        `kdeps test .` runs the evals at the end of `workflow.yaml`, in-process.
+        They need no database and no API token: they check `/health` and the
+        `status` validation. Add a case for each behavior you want to keep.
+
+        ## Configuration
+
+        ### Database Connection
+
+        Resources use the named connection `main`. Its connection string lives in
+        `~/.kdeps/config.yaml` (or the variable above), not in `workflow.yaml`:
+
+        ```yaml
+        # ~/.kdeps/config.yaml
+        sql_connections:
+          main:
+            connection: "postgres://user:password@localhost/dbname?sslmode=disable"
+            # mysql://..., sqlite://./app.db, sqlserver://..., oracle://...
+        ```
+
+        Pool settings go on the `sql:` resource: `pool: { maxConnections: 10 }`.
+
+        ## API Endpoints
+
+        ### POST /api/query
+
+        Execute SQL query.
+
+        **Request**:
+        ```json
+        {
+          "status": "active",
+          "limit": 10
+        }
+        ```
+
+        **Response**:
+        ```json
+        {
+          "success": true,
+          "data": {
+            "results": [{"id": 1, "name": "ann", "status": "active"}],
+            "count": 1
+          }
+        }
+        ```
+
+        ## Let a model answer questions about the database
+
+        This template runs one fixed query. To let a model answer questions in its
+        own words from the same `main` connection, add a chat step with the
+        `sql_read` tool. It runs only statements that read, in a transaction that is
+        always rolled back, so the model cannot change the data:
+
+        ```yaml
+        # resources/ask.yaml
+        actionId: ask
+        name: Ask the database
+        validations:
+          routes: [/api/ask]       # add the route under deploy.apiServer.routes
+        chat:
+          context:
+            prompt: "{% raw %}{{ get('question') }}{% endraw %}"
+          loop:
+            tools: [sql_read]      # reads sql_connections.main; cannot change data
+        ```
+
+        ## License
+
+        MIT
+    resources/query.yaml.j2: |
+        actionId: executeQuery
+        name: Execute SQL Query
+
+        validations:
+          methods: [POST]
+          routes: [/api/query]
+          required: [status]     # kdeps run prints a curl command that sends every required field
+          rules:
+            - field: status
+              type: string
+              enum: [active, inactive, pending]   # the printed command sends the first value
+              message: "status must be active, inactive, or pending"
+
+        component:
+          name: sql
+          with:
+            connectionName: main          # sql_connections.main in ~/.kdeps/config.yaml
+            query: |
+              SELECT *
+              FROM users
+              WHERE status = $1
+              LIMIT $2
+            params:
+              - "{% raw %}{{ get('status') }}{% endraw %}"
+              - "{% raw %}{{ default(get('limit'), 10) }}{% endraw %}"
+            # The rows come back as {rowsAffected, data: [rows], columns}.
+    resources/response.yaml.j2: |
+        actionId: formatResponse
+        name: Format Response
+        flow:
+          requires:
+            - executeQuery
+
+        validations:
+          methods: [POST]
+          routes: [/api/query]
+
+        apiResponse:
+          success: true
+          response:
+            results: "{% raw %}{{ get('executeQuery').data }}{% endraw %}"
+            count: "{% raw %}{{ get('executeQuery').rowsAffected }}{% endraw %}"
+    workflow.yaml.j2: |
+        apiVersion: kdeps.io/v1
+        kind: Workflow
+
+        metadata:
+          name: {{ name }}
+          description: {{ description }}
+          version: "{{ version }}"
+          targetActionId: formatResponse
+
+        deploy:
+          apiServer:
+            hostIp: "0.0.0.0"
+            portNum: {{ port }}
+            routes:
+              - path: /api/query
+                methods: [POST]
+          # The `main` connection string is machine-local, never in this file:
+          # ~/.kdeps/config.yaml sql_connections.main.connection
+          # or export KDEPS_SQL_CONNECTIONS_MAIN_CONNECTION="postgres://..."
+
+        # kdeps test . runs these cases in-process, with no port bound.
+        # They need no database: the checks in resources/query.yaml run first.
+        # Add a case for each behavior you want to keep.
+        evals:
+          - name: health
+            request:
+              path: /health
+            assert:
+              status: 200
+
+          - name: rejects a missing status
+            request:
+              method: POST
+              path: /api/query
+              body: {}
+            assert:
+              status: 400
+
+          - name: rejects an unknown status
+            request:
+              method: POST
+              path: /api/query
+              body:
+                status: deleted
+            assert:
+              status: 400
+              body:
+                contains: status must be active, inactive, or pending
