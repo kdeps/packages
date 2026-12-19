@@ -1029,7 +1029,7 @@
       ]
     },
     "components/embedding": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "description": "Run one embedding operation through the kdeps API",
       "category": "components",
       "versions": [
@@ -1066,6 +1066,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 368,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "db41854e3c75063468bea997602ad4aa29e5b5bbd0cf335127c1b60e3a5c0f36",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/embedding": "any"
+          },
+          "commit": "580b423281fc54514228535180c91359a6e79d70",
+          "tokens": 403,
+          "date": "2026-12-19T08:02:54.708507974Z"
         }
       ]
     },
@@ -12451,8 +12463,8 @@
       ]
     },
     "tools/embedding": {
-      "latest": "1.0.0",
-      "description": "Run one embedding operation: index, search, upsert or delete in the local SQLite embedding database, vectorize or embed_query through an embedding backend, or rerank documents with Cohere. Call it through the embedding component. Requires: operation. Optional: text, collection, dbPath, limit, inputs, model, backend, baseURL, rerankQuery, rerankDocuments, rerankTopN.",
+      "latest": "1.1.0",
+      "description": "Run one embedding operation: index, search, upsert or delete in the local SQLite embedding database, vectorize or embed_query through an embedding backend, or rerank documents with Cohere. Call it through the embedding component. Requires: operation. Optional: text, source, collection, dbPath, limit, inputs, model, backend, baseURL, rerankQuery, rerankDocuments, rerankTopN.",
       "category": "tools",
       "versions": [
         {
@@ -12461,6 +12473,13 @@
           "commit": "960080c9b487e689cff1675403bb0af7fc630cc5",
           "tokens": 408,
           "date": "2026-10-21T17:24:18.21455353Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "dfa111e6d8b24fc612174439f7fc6c1b55a217f42c16aca29d9327c15400d8d9",
+          "commit": "580b423281fc54514228535180c91359a6e79d70",
+          "tokens": 445,
+          "date": "2026-12-19T08:02:54.708507974Z"
         }
       ]
     },
