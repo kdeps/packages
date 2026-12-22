@@ -11508,7 +11508,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.12.0",
+      "latest": "2.13.0",
       "category": "schemas",
       "versions": [
         {
@@ -11771,6 +11771,13 @@
           "kdeps": "\u003e=3.35.0",
           "commit": "9ae4d4c814a0c38ab3cac2e268e4f93bd78ef2ea",
           "date": "2026-12-22T08:12:17.041130786Z"
+        },
+        {
+          "version": "2.13.0",
+          "sha256": "bd404ad0a066b33afd813d34134ba27cfd5580cb7ddb045c0ec08b5862883183",
+          "kdeps": "\u003e=3.35.0",
+          "commit": "889f9593c26f844a15860980e41dcd55c0d12f7e",
+          "date": "2026-12-22T19:24:44.918318995Z"
         }
       ]
     },
@@ -14143,8 +14150,7 @@
       "code": [
         "kdeps (agent loop)",
         "executor.(*Engine).Execute",
-        "parallel.Run",
-        "agent.(*Loop).startSubagents",
+        "agent.(*Skill).Body",
         "agent.harnessText"
       ]
     },
