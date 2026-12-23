@@ -12761,7 +12761,7 @@
       ]
     },
     "tools/discord_post": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Write to the Discord API: POST a JSON body to https://discord.com/api/v10/PATH and return the JSON. Use it to send messages and add reactions. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
       "category": "tools",
       "versions": [
@@ -12771,6 +12771,14 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 136,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "03e89a5b359d671eaaef2a78aed15d6fe8272c9fadae32c78c850b6559e6ae37",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "b230e6620874855d127cdc41a0ef3a7455cfec4a",
+          "tokens": 136,
+          "date": "2026-12-23T21:17:03.386989229Z"
         }
       ]
     },
@@ -13951,7 +13959,7 @@
       ]
     },
     "tools/telegram_post": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Write to the Telegram Bot API: POST a JSON body to https://api.telegram.org/bot\u003cTOKEN\u003e/METHOD and return the JSON. Use it to send, edit and delete messages. Requires TELEGRAM_BOT_TOKEN, TELEGRAM_TOKEN or the vault secret telegram_bot_token.",
       "category": "tools",
       "versions": [
@@ -13961,6 +13969,14 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 133,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "3e9b50e17f33c513884a57f4650839ee95ba026195cc8508c2ea1eb3763925fb",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "b230e6620874855d127cdc41a0ef3a7455cfec4a",
+          "tokens": 133,
+          "date": "2026-12-23T21:17:03.386989229Z"
         }
       ]
     },
@@ -14124,7 +14140,7 @@
       ]
     },
     "tools/whatsapp_post": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Write to the WhatsApp Cloud API: POST a JSON body to https://graph.facebook.com/PATH and return the JSON. Use it to send messages and mark them read. Requires WHATSAPP_ACCESS_TOKEN or the vault secret whatsapp_access_token.",
       "category": "tools",
       "versions": [
@@ -14134,6 +14150,14 @@
           "commit": "202f9554d45c48ffc2667320eae3325d26373f1d",
           "tokens": 146,
           "date": "2026-11-27T05:45:58.877554761Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "bcff4c53c1f522d9ba395d22b8e330ea566a667b0650023a98891ff436accd8c",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "b230e6620874855d127cdc41a0ef3a7455cfec4a",
+          "tokens": 146,
+          "date": "2026-12-23T21:17:03.386989229Z"
         }
       ]
     },
