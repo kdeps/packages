@@ -12305,7 +12305,7 @@
       ]
     },
     "templates/whatsapp-bot": {
-      "latest": "4.1.0",
+      "latest": "4.1.1",
       "category": "templates",
       "versions": [
         {
@@ -12345,6 +12345,13 @@
           "kdeps": "\u003e=3.6.0",
           "commit": "be1f8a8220c06c0c5fd3e6fba15b9335af8f1109",
           "date": "2026-12-15T05:02:24.19808656Z"
+        },
+        {
+          "version": "4.1.1",
+          "sha256": "95da17553434c729e947351b1e66e711ba51daaacd420c663aa5a68ad594e82a",
+          "kdeps": "\u003e=3.6.0",
+          "commit": "dffd059c2b392b892307e94f1c2375064c576cd1",
+          "date": "2026-12-23T20:39:16.623754208Z"
         }
       ]
     },
