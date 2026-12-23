@@ -14131,8 +14131,8 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps run",
+        "kdeps validate",
         "kdeps new",
         "kdeps exec",
         "kdeps install",
@@ -14329,15 +14329,13 @@
         "kdeps run",
         "kdeps validate",
         "kdeps knowledge build",
+        "kdeps doctor",
         "kdeps install",
-        "kdeps list",
-        "kdeps uninstall"
+        "kdeps list"
       ],
       "code": [
         "kdeps (agent loop)",
-        "executor.(*Engine).Execute",
-        "parallel.Run",
-        "agent.(*Loop).startSubagents",
+        "agent.CheckChatSettings",
         "agent.harnessText"
       ]
     },
@@ -14550,19 +14548,14 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
+        "kdeps doctor",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall",
-        "kdeps update"
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
-        "executor.(*Engine).Execute",
-        "parallel.Run",
-        "executor.(*Engine).runResources",
-        "llm.(*Adapter).Execute",
-        "judge.PresetJudges",
-        "agent.configureJudges",
+        "agent.CheckChatSettings",
         "agent.PresetByName"
       ]
     },
@@ -14720,7 +14713,7 @@
       ],
       "code": [
         "kdeps (agent loop)",
-        "agent.CheckChatTools",
+        "agent.CheckChatSettings",
         "agent.definedAs"
       ]
     }
