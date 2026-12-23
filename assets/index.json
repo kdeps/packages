@@ -2943,7 +2943,7 @@
       ]
     },
     "components/sql": {
-      "latest": "1.0.5",
+      "latest": "1.1.0",
       "description": "Run SQL against PostgreSQL, MySQL/MariaDB, SQLite, SQL Server or Oracle - one query, or several in a transaction",
       "category": "components",
       "versions": [
@@ -3012,6 +3012,18 @@
           "commit": "0d4e0ebd2aa91fb735253419ae6053a14a8b5ca0",
           "tokens": 320,
           "date": "2026-12-11T00:27:52.860899893Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "dc4eb6c23de6b9c267b713bf8d9a5882681f81e0386b6b85e177cba5c979ce4e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "\u003e=1.0.4",
+            "tools/sql_ops": "any"
+          },
+          "commit": "fa5c3a36effb213f1a9833d498bd5ba5e59cdfec",
+          "tokens": 347,
+          "date": "2026-12-23T10:04:35.539565696Z"
         }
       ]
     },
@@ -13569,7 +13581,7 @@
       ]
     },
     "tools/sql_ops": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Run SQL against a named connection in config.yaml sql_connections and return the rows or a change summary. Databases: PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, Oracle. One statement (query + params), or several in one transaction (transaction + queries). Requires: connectionName.",
       "category": "tools",
       "versions": [
@@ -13579,6 +13591,13 @@
           "commit": "9111d0d06551ec6dd083d34e49df298f15bcee1f",
           "tokens": 287,
           "date": "2026-10-21T03:07:21.578392701Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "953122b73bb71fb5a1bdcc556ee9faba4f8dc64dcd5012589e5a50cf909e8f14",
+          "commit": "fa5c3a36effb213f1a9833d498bd5ba5e59cdfec",
+          "tokens": 328,
+          "date": "2026-12-23T10:04:35.539565696Z"
         }
       ]
     },
