@@ -8439,7 +8439,7 @@
       ]
     },
     "models/gguf": {
-      "latest": "1.0.73",
+      "latest": "1.0.74",
       "category": "model",
       "versions": [
         {
@@ -8885,11 +8885,17 @@
           "sha256": "44df749669b9dbfd0adfff9199348a7c52d216483be7b54e7eb090f00b8be8c7",
           "commit": "ed162ed31463d8367d3cb96e8e3be6b711c0c26d",
           "date": "2026-12-22T08:52:21.423316267Z"
+        },
+        {
+          "version": "1.0.74",
+          "sha256": "4183d2d793a567d1e95d564a5619880f627be98220cc80ff7456bb6099544726",
+          "commit": "af1171269f56dc9a9c482022f8949e60eb2cad01",
+          "date": "2026-12-23T08:46:44.889339515Z"
         }
       ]
     },
     "models/llamafile": {
-      "latest": "1.0.73",
+      "latest": "1.0.74",
       "category": "model",
       "versions": [
         {
@@ -9335,6 +9341,12 @@
           "sha256": "52a3edce7c79c1c4504d4d1006dcf64066f71938c5759f43d060838b1a5852fe",
           "commit": "ed162ed31463d8367d3cb96e8e3be6b711c0c26d",
           "date": "2026-12-22T08:52:21.423316267Z"
+        },
+        {
+          "version": "1.0.74",
+          "sha256": "7e4ee0ec6b3605be070ef1b8cfbe221fbec76672767adc34e69a49fe33845a8b",
+          "commit": "af1171269f56dc9a9c482022f8949e60eb2cad01",
+          "date": "2026-12-23T08:46:44.889339515Z"
         }
       ]
     },
