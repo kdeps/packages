@@ -1308,7 +1308,7 @@
       ]
     },
     "components/file": {
-      "latest": "1.0.4",
+      "latest": "1.0.5",
       "description": "Structured filesystem operations (read, write, patch, list, delete, exists, mkdir, copy, move, append)",
       "category": "components",
       "versions": [
@@ -1365,6 +1365,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 393,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "feb601ec8117085bac8a119f506485b9ef289ec3ce1eebe744f51df28e1aa278",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/file_ops": "any"
+          },
+          "commit": "42789efc08cd4a985f9f9136100ac31ec4b46890",
+          "tokens": 403,
+          "date": "2026-12-23T11:17:14.077515534Z"
         }
       ]
     },
@@ -2617,7 +2629,7 @@
       ]
     },
     "components/python": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Run a Python script through the kdeps API",
       "category": "components",
       "versions": [
@@ -2678,6 +2690,18 @@
           "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
           "tokens": 299,
           "date": "2026-12-23T10:27:14.021934252Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "211ef3b4f0220c04109e5e4f05041ddf9c259863d9d7f8c00e8d0fd64665fb36",
+          "kdeps": "\u003e=3.32.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.10.0",
+            "tools/python": "any"
+          },
+          "commit": "42789efc08cd4a985f9f9136100ac31ec4b46890",
+          "tokens": 303,
+          "date": "2026-12-23T11:17:14.077515534Z"
         }
       ]
     },
