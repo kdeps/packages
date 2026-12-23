@@ -1255,7 +1255,7 @@
       ]
     },
     "components/exec": {
-      "latest": "1.0.2",
+      "latest": "1.1.0",
       "description": "Run a shell command through the kdeps API",
       "category": "components",
       "versions": [
@@ -1292,6 +1292,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 181,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "8df72698d8ea142168d05f967a31c5fdfeab530ba06bda257e61e13ada49a19e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/exec": "any"
+          },
+          "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
+          "tokens": 239,
+          "date": "2026-12-23T10:27:14.021934252Z"
         }
       ]
     },
@@ -2605,7 +2617,7 @@
       ]
     },
     "components/python": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Run a Python script through the kdeps API",
       "category": "components",
       "versions": [
@@ -2654,6 +2666,18 @@
           "commit": "2f33a1e4b7ce8a8135d8823b1f8a5a0e89771807",
           "tokens": 276,
           "date": "2026-12-17T06:27:36.719840782Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "60aa6bbe6a83d0e0757e120be4a90999c403ab8b5f1a7ea23c3e89ad8f7a6c2c",
+          "kdeps": "\u003e=3.32.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.10.0",
+            "tools/python": "any"
+          },
+          "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
+          "tokens": 299,
+          "date": "2026-12-23T10:27:14.021934252Z"
         }
       ]
     },
@@ -12729,8 +12753,8 @@
       ]
     },
     "tools/exec": {
-      "latest": "1.0.0",
-      "description": "Run a shell command and return its structured result: success, exitCode, stdout, stderr, command, result and timedOut. Use through the exec component for pipeline steps that shell out. The command runs with sh -c (cmd /C on Windows) unless args are given. Optional: args, env, workingDir, timeout.",
+      "latest": "1.1.0",
+      "description": "Run a shell command and return its structured result: success, exitCode, stdout, stderr, command, result and timedOut. Use through the exec component for pipeline steps that shell out. The command runs with sh -c (cmd /C on Windows) unless args are given. Optional: args, env, workingDir, timeout, failOnError.",
       "category": "tools",
       "versions": [
         {
@@ -12739,6 +12763,13 @@
           "commit": "77cbc7e778ef629bfe4563d70b41f3e7f6c443d4",
           "tokens": 240,
           "date": "2026-10-21T16:38:43.868192177Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "6eecccda63c27f489b066b56ae4c0732b0511ac99b417f93445922e308b926bf",
+          "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
+          "tokens": 292,
+          "date": "2026-12-23T10:27:14.021934252Z"
         }
       ]
     },
@@ -13372,8 +13403,8 @@
       ]
     },
     "tools/python": {
-      "latest": "1.0.0",
-      "description": "Run a Python script and return its result: stdout parsed as JSON when possible, otherwise the raw text. Use through the python component for pipeline steps written in Python. Give either script (inline source) or scriptFile (a .py file). Optional: args, env, timeout, venvName, pythonVersion, packages.",
+      "latest": "1.1.0",
+      "description": "Run a Python script and return its result: stdout as an object or a list when it is JSON, otherwise the raw text. Use through the python component for pipeline steps written in Python. Give either script (inline source) or scriptFile (a .py file). Optional: args, env, timeout, venvName, pythonVersion, packages.",
       "category": "tools",
       "versions": [
         {
@@ -13382,6 +13413,13 @@
           "commit": "77cbc7e778ef629bfe4563d70b41f3e7f6c443d4",
           "tokens": 316,
           "date": "2026-10-21T16:38:43.868192177Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "7078462272cdaf8764d919109b292f6eecd7f14faa6ddf45b8feef15e19feae0",
+          "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
+          "tokens": 343,
+          "date": "2026-12-23T10:27:14.021934252Z"
         }
       ]
     },
