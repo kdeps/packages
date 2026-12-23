@@ -12359,8 +12359,21 @@
         }
       ]
     },
+    "templates/telegram-bot": {
+      "latest": "1.0.0",
+      "category": "templates",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "34d06deb7fac37486ef5eae71e6aa64f3b1b006fb868caddbe1a3382e37ddcc9",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "4081abda026af5fa2d53f711d855d4ce7f9dce43",
+          "date": "2026-12-23T22:27:07.199467138Z"
+        }
+      ]
+    },
     "templates/whatsapp-bot": {
-      "latest": "4.1.1",
+      "latest": "4.2.0",
       "category": "templates",
       "versions": [
         {
@@ -12407,6 +12420,13 @@
           "kdeps": "\u003e=3.6.0",
           "commit": "dffd059c2b392b892307e94f1c2375064c576cd1",
           "date": "2026-12-23T20:39:16.623754208Z"
+        },
+        {
+          "version": "4.2.0",
+          "sha256": "cd09b789dce19b5673fe681fd332cc1f7fcf17eb3d40217eda4c14ce3c50d023",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "4081abda026af5fa2d53f711d855d4ce7f9dce43",
+          "date": "2026-12-23T22:27:07.199467138Z"
         }
       ]
     },
