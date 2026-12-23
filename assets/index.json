@@ -8487,7 +8487,7 @@
       ]
     },
     "models/cloud": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "category": "model",
       "versions": [
         {
@@ -8507,6 +8507,12 @@
           "sha256": "f209585288039ae695a528511f0c92444b826be175c929348a509ca90e0f77d7",
           "commit": "72a1862a2834421f990dbe50ed865da01996deeb",
           "date": "2026-12-15T05:18:14.276384114Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "29a45abc5f3956afde22db4b18cfc41f6ba3249b2d03c0661e0446c1e9bb018b",
+          "commit": "0f4f5441c72284eb3418b4d6a7432639dbbde8d9",
+          "date": "2026-12-23T17:20:12.93424229Z"
         }
       ]
     },
@@ -11252,7 +11258,7 @@
       ]
     },
     "providers/cohere": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Cohere",
       "category": "model",
       "versions": [
@@ -11261,11 +11267,17 @@
           "sha256": "85938167e88240bbc33ec6a5ec71d009fff83f77143c03f873280ca854b17e2a",
           "commit": "a87cb36fc00bfd2d8a77bce77b05b0cf8e35c30c",
           "date": "2026-10-22T19:54:38.121601998Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "091c696d69247a83266db18783d1d7570a7b938ade8d50a39941d8efad118f60",
+          "commit": "0f4f5441c72284eb3418b4d6a7432639dbbde8d9",
+          "date": "2026-12-23T17:20:12.93424229Z"
         }
       ]
     },
     "providers/deepseek": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "DeepSeek",
       "category": "model",
       "versions": [
@@ -11274,6 +11286,12 @@
           "sha256": "01bd0dc9d82159b4b1a6a7d5ff41ce95f410f745dee7d3193b43f83e4b26b943",
           "commit": "b44cb57cf166d7dca09fa69bf4de5e485655f8de",
           "date": "2026-10-13T14:58:58.111185664Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "2d7e11f28f82672abf750da06d3cf57f470762d06b9513e254ebabe3f0bd83bb",
+          "commit": "0f4f5441c72284eb3418b4d6a7432639dbbde8d9",
+          "date": "2026-12-23T17:20:12.93424229Z"
         }
       ]
     },
@@ -11291,7 +11309,7 @@
       ]
     },
     "providers/groq": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Groq",
       "category": "model",
       "versions": [
@@ -11300,6 +11318,12 @@
           "sha256": "fd2ffc28b816d930ed104fa872e568e77f820737c89fc4c9001ca8904cbe8937",
           "commit": "b44cb57cf166d7dca09fa69bf4de5e485655f8de",
           "date": "2026-10-13T14:58:58.111185664Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "bdc9ad9c5df33959d0f4550c68bcb6bc27cb9071ff265d514b24f47159e36bfe",
+          "commit": "0f4f5441c72284eb3418b4d6a7432639dbbde8d9",
+          "date": "2026-12-23T17:20:12.93424229Z"
         }
       ]
     },
@@ -11343,7 +11367,7 @@
       ]
     },
     "providers/openai": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "OpenAI",
       "category": "model",
       "versions": [
@@ -11352,6 +11376,12 @@
           "sha256": "bfbe3399a212a78783d31b0a6eff18f6548a3c4775d689ec2240962ed4930f77",
           "commit": "b44cb57cf166d7dca09fa69bf4de5e485655f8de",
           "date": "2026-10-13T14:58:58.111185664Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "2633b2432c175149b0c83c12fefb419e5b8bbaa4b4de7d7d3cf13502c98d8945",
+          "commit": "0f4f5441c72284eb3418b4d6a7432639dbbde8d9",
+          "date": "2026-12-23T17:20:12.93424229Z"
         }
       ]
     },
@@ -11375,7 +11405,7 @@
       ]
     },
     "providers/perplexity": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Perplexity",
       "category": "model",
       "versions": [
@@ -11384,11 +11414,17 @@
           "sha256": "da84d3e598bad104c1e222413eac0c83c1321a8feaee75d434cbabd84c6b1fe8",
           "commit": "b44cb57cf166d7dca09fa69bf4de5e485655f8de",
           "date": "2026-10-13T14:58:58.111185664Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "69ee5f5ca2c1724ef970d7ec4a4636deea8084793d4482f749005acc81ff5c38",
+          "commit": "0f4f5441c72284eb3418b4d6a7432639dbbde8d9",
+          "date": "2026-12-23T17:20:12.93424229Z"
         }
       ]
     },
     "providers/together": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Together",
       "category": "model",
       "versions": [
@@ -11397,11 +11433,17 @@
           "sha256": "fd778b428f82f71d5d63c45747f01da9e03a7e515f9f8b6548b193bb0435a196",
           "commit": "b44cb57cf166d7dca09fa69bf4de5e485655f8de",
           "date": "2026-10-13T14:58:58.111185664Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "df7ed2b2479a93acb9eadc712eca4d0fbde05baf4e8a3c8ca7c7bcea90750c49",
+          "commit": "0f4f5441c72284eb3418b4d6a7432639dbbde8d9",
+          "date": "2026-12-23T17:20:12.93424229Z"
         }
       ]
     },
     "providers/xai": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "xAI",
       "category": "model",
       "versions": [
@@ -11410,6 +11452,12 @@
           "sha256": "1ec2d6c7c6cf6c07207bf70eab5be260c3bc77ecdf1c846bc5e04e7cfa519433",
           "commit": "b44cb57cf166d7dca09fa69bf4de5e485655f8de",
           "date": "2026-10-13T14:58:58.111185664Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "57c07f4006786455f164e048e61258d1680001bcbafc871063aea66361d860de",
+          "commit": "0f4f5441c72284eb3418b4d6a7432639dbbde8d9",
+          "date": "2026-12-23T17:20:12.93424229Z"
         }
       ]
     },
