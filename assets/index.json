@@ -14516,8 +14516,7 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps validate",
-        "kdeps run",
-        "kdeps exec"
+        "kdeps run"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -14585,8 +14584,7 @@
         "kdeps validate",
         "kdeps doctor",
         "kdeps config",
-        "kdeps env",
-        "kdeps exec"
+        "kdeps env"
       ],
       "code": [
         "kdeps (agent loop)",
