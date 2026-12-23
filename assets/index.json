@@ -1697,7 +1697,7 @@
       ]
     },
     "components/http_request": {
-      "latest": "1.2.2",
+      "latest": "1.3.0",
       "description": "Make an HTTP request through the kdeps API",
       "category": "components",
       "versions": [
@@ -1765,6 +1765,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 438,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "428a8dee4e0c976d6ad45d203d11f89d84f1a529ea4cd884d420f9a055d33450",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/http_request": "any"
+          },
+          "commit": "b01d8df3baf790cafeceff65368cecfef074b556",
+          "tokens": 503,
+          "date": "2026-12-23T09:48:19.939287742Z"
         }
       ]
     },
@@ -11526,7 +11538,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.17.0",
+      "latest": "2.18.0",
       "category": "schemas",
       "versions": [
         {
@@ -11824,6 +11836,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "698cbf983b5c990b0cca0a486febe0ea8630314f",
           "date": "2026-12-23T09:06:59.54282081Z"
+        },
+        {
+          "version": "2.18.0",
+          "sha256": "d9a3d483c3b64761ad77a126a7b4eba1913fe57f62339c7cf75765f5502c7dd8",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "b01d8df3baf790cafeceff65368cecfef074b556",
+          "date": "2026-12-23T09:48:19.939287742Z"
         }
       ]
     },
@@ -12887,8 +12906,8 @@
       ]
     },
     "tools/http_request": {
-      "latest": "1.2.0",
-      "description": "Make an HTTP request to a URL. Returns response status, headers, and body. Use for calling APIs, fetching web content, or interacting with external services. Requires: url. Optional: method (default GET), headers, data (JSON body), files (multipart uploads), timeout, failOnError, saveTo, retry, cache, connectionName, accountName, followRedirects, tls.",
+      "latest": "1.3.0",
+      "description": "Make an HTTP request to a URL. Returns response status, headers, and body. Use for calling APIs, fetching web content, or interacting with external services. Requires: url. Optional: query, method (default GET), headers, data (JSON body), files (multipart uploads), timeout, failOnError, saveTo, retry, cache, connectionName, accountName, followRedirects, tls.",
       "category": "tools",
       "versions": [
         {
@@ -12911,6 +12930,13 @@
           "commit": "eeacd82342b175d0d55e6bdb62dfcf85d75b3ca8",
           "tokens": 489,
           "date": "2026-10-21T19:11:40.811367087Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "1207c24b3f19f9fe12111774ee300d99a41bc1eb037124e965445df8b4eaa2eb",
+          "commit": "b01d8df3baf790cafeceff65368cecfef074b556",
+          "tokens": 523,
+          "date": "2026-12-23T09:48:19.939287742Z"
         }
       ]
     },
