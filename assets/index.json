@@ -8306,7 +8306,7 @@
       ]
     },
     "k8s/manifests": {
-      "latest": "1.3.0",
+      "latest": "1.4.0",
       "category": "deploy",
       "versions": [
         {
@@ -8335,6 +8335,13 @@
           "kdeps": "\u003e=3.38.1",
           "commit": "c12436976f6073ad1e641e72fa11dda99e6dc11c",
           "date": "2026-12-23T18:04:33.704301243Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "9037ee72f86bf9e84c0f85ca4bc0c446c24a5856f2a3f76771751adf5f25737c",
+          "kdeps": "\u003e=3.40.1",
+          "commit": "5d3717d765e8913f278c0ca8fa871ecf6ba17dca",
+          "date": "2026-12-24T19:07:38.364606667Z"
         }
       ]
     },
