@@ -11641,7 +11641,7 @@
       ]
     },
     "recipes/gguf": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Alias for llama-server — GGUF weights via llama.cpp OpenAI-compatible /v1",
       "category": "model",
       "versions": [
@@ -11656,11 +11656,18 @@
           "sha256": "d3571b7d56afbf06db349a177209535503d4b3b9126af25b877d8847de681e1e",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "78ae80993094ddaf5e6a52d12c339b7e50d477ed3379d6ea7e45777093cbc409",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
     "recipes/llama-server": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "llama.cpp llama-server serving GGUF weights over OpenAI-compatible /v1",
       "category": "model",
       "versions": [
@@ -11675,11 +11682,18 @@
           "sha256": "5f4b03f402adb704c9929cd6c72341cf085941be9872f601f561f7ad11bc875c",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "cd461d8d5c850cbe7d7f54d3d4b78aed0c902ee7e3934ac3d620a1c45a6b2aeb",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
     "recipes/llamacpp": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Official llama.cpp server image (OpenAI-compatible /v1) for GGUF",
       "category": "model",
       "versions": [
@@ -11694,11 +11708,18 @@
           "sha256": "33b0403ee650c00295ca750b8d4e0f1c5a3b72f01297f5ee33efd7b91e8f7fa6",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "91fa81f7e5baecf70e84e9e43ab348c7e7c1ea549d3971c32e108add4107498f",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
     "recipes/llamafile": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Self-contained .llamafile binary serving OpenAI-compatible /v1",
       "category": "model",
       "versions": [
@@ -11713,11 +11734,18 @@
           "sha256": "301b34450133e96a00a7fe781d831764554d70c76f862b97509c336c19cffe3e",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "80f40b670af24937511d0d12f9121ccedf5d61e691888c337ea0448852ffd396",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
     "recipes/localai": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "LocalAI drop-in OpenAI-compatible API (CPU/GPU images)",
       "category": "model",
       "versions": [
@@ -11732,11 +11760,18 @@
           "sha256": "22f601badaa91f94e72f840518b1462ff8726ca8efcc4fee05eeb745c3f158e1",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "b1d8cc2690201d283c319858668bdd877dc09b661364a9c7d9a06301d6116bd8",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
     "recipes/ollama": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Ollama inference server with OpenAI-compatible /v1 surface",
       "category": "model",
       "versions": [
@@ -11751,6 +11786,13 @@
           "sha256": "a52d8c3bf2cb8d71acd643c8a81723001528d2ca947801b9709121b7b48d15ef",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "b524d38ddec588ba282c18f39b8594d2a14e79c4f3d52710ff3b1a1dbfb27033",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
@@ -11774,7 +11816,7 @@
       ]
     },
     "recipes/sglang": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "SGLang OpenAI-compatible serving runtime (GPU)",
       "category": "model",
       "versions": [
@@ -11789,11 +11831,18 @@
           "sha256": "d0759a2d617ded54ceecf22e2053f2cd6517f6ca82a7c660c30e913d0cbc1ea8",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "e7f4e6e5eec502a532038a53a080d0e9670a5706b12dd4713ac5a9ca558fd18b",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
     "recipes/tgi": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Hugging Face TGI with OpenAI-compatible /v1 (GPU-oriented)",
       "category": "model",
       "versions": [
@@ -11808,11 +11857,18 @@
           "sha256": "5ee9796cb69860ba367374196524a964861b46815f935120b3c573ca4bed53db",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "1f9b57159e62b72f71eb851275c17ab812081a4a7215a8bef5fd0f8e187b2392",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
     "recipes/vllm": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "High-throughput OpenAI-compatible server (vLLM) for GPU inference",
       "category": "model",
       "versions": [
@@ -11827,6 +11883,13 @@
           "sha256": "20ed96670539e20b32a746f3085ffb9131d6f8c15dabc1ebd0cd713f55c46700",
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "4295fb00f2afc372be4dca48b8bb0465395fae172cf21f7960e8b745e628a2de",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "43255715a7737c09243a185e16898846a55d2407",
+          "date": "2026-12-24T03:35:27.915251091Z"
         }
       ]
     },
