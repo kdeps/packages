@@ -12681,7 +12681,7 @@
       ]
     },
     "templates/knowledge": {
-      "latest": "3.0.0",
+      "latest": "3.0.1",
       "category": "templates",
       "versions": [
         {
@@ -12719,6 +12719,12 @@
           "sha256": "24d28ccfebe27040c77ec400fe350f293bb0a94bc8d6e3924b2980038f0cc41b",
           "commit": "158d6245fb7b28ed71a80630b99826f69a94a975",
           "date": "2026-11-23T15:35:59.944349198Z"
+        },
+        {
+          "version": "3.0.1",
+          "sha256": "e2fc84d83fa61fa76a927d73bb09a832a672d3df2ada53e8bbbfd29a3ac4e71e",
+          "commit": "3e495cbd02da00cb7867e3008219d6afa05f92c6",
+          "date": "2026-12-24T11:28:08.937997273Z"
         }
       ]
     },
@@ -15373,7 +15379,8 @@
         "kdeps (agent loop)",
         "kdeps run",
         "kdeps knowledge build",
-        "kdeps test"
+        "kdeps knowledge add",
+        "kdeps doctor"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -15659,6 +15666,7 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps knowledge add",
         "kdeps knowledge build"
       ],
       "code": [
