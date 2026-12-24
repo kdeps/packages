@@ -7603,7 +7603,7 @@
       ]
     },
     "harness/internals": {
-      "latest": "1.1.1",
+      "latest": "1.2.0",
       "category": "context",
       "versions": [
         {
@@ -7626,6 +7626,14 @@
           "commit": "383c1d11552106fd1b7aeb6877a9ed0fc20740ef",
           "tokens": 400,
           "date": "2026-10-22T21:15:14.764194827Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "e96ccc9322eb77446d8d057e1ddaf0c75a9b88153855597d030cc224ddb4eb9c",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "0140dc47b3e316a0a7e8b5826801fa49fad956f1",
+          "tokens": 406,
+          "date": "2026-12-24T06:31:43.546287601Z"
         }
       ]
     },
@@ -11906,7 +11914,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.21.0",
+      "latest": "2.22.0",
       "category": "schemas",
       "versions": [
         {
@@ -12232,6 +12240,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "6a6dd023e15b2068f11e3f0547840ec646f81dde",
           "date": "2026-12-24T00:40:16.605866921Z"
+        },
+        {
+          "version": "2.22.0",
+          "sha256": "97885b0be56d136ea2d4697b17242f33d7dc8658164ad50b119c4718609dd3f4",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "0140dc47b3e316a0a7e8b5826801fa49fad956f1",
+          "date": "2026-12-24T06:31:43.546287601Z"
         }
       ]
     },
@@ -12380,7 +12395,7 @@
       ]
     },
     "templates/assistant": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "category": "templates",
       "versions": [
         {
@@ -12394,6 +12409,13 @@
           "sha256": "b465c8670552b0f5f4b2f4056e21fb2e3b006451c62a0964c5b6a6eafaf31ba7",
           "commit": "5980729d24a8a8eb0e91e5a4fca7e31278d9c3f8",
           "date": "2026-11-22T15:17:33.323230996Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "254c250da47f986af19d65799855f49f9b8fc37aed263c69990b532c63b27e82",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "0140dc47b3e316a0a7e8b5826801fa49fad956f1",
+          "date": "2026-12-24T06:31:43.546287601Z"
         }
       ]
     },
@@ -14885,7 +14907,8 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
-        "kdeps knowledge build"
+        "kdeps knowledge build",
+        "kdeps test"
       ],
       "code": [
         "kdeps (agent loop)",
