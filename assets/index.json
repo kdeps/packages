@@ -3014,6 +3014,44 @@
         }
       ]
     },
+    "components/speak_text": {
+      "latest": "1.0.0",
+      "description": "Turn text into a sound file with ElevenLabs, Groq or a server of your own",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "691304b1a27109be9ad5b8a2b7e366aa5f1d830e87235ab6faff2e1f255437c9",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/speak_text": "any"
+          },
+          "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
+          "tokens": 277,
+          "date": "2026-12-24T01:01:08.834120368Z"
+        }
+      ]
+    },
+    "components/speak_text_offline": {
+      "latest": "1.0.0",
+      "description": "Turn text into a WAV file with espeak-ng: no API key, no network",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "fc4ed145578a85ac067bd795b0439132726acacae3c8869d233cc02d6065c1d3",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/speak_text_offline": "any"
+          },
+          "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
+          "tokens": 151,
+          "date": "2026-12-24T01:01:08.834120368Z"
+        }
+      ]
+    },
     "components/sql": {
       "latest": "1.1.0",
       "description": "Run SQL against PostgreSQL, MySQL/MariaDB, SQLite, SQL Server or Oracle - one query, or several in a transaction",
@@ -3443,7 +3481,7 @@
       ]
     },
     "components/transcribe_audio": {
-      "latest": "1.1.3",
+      "latest": "1.2.0",
       "description": "Transcribe audio or video through a Whisper API with the kdeps API",
       "category": "components",
       "versions": [
@@ -3500,6 +3538,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 266,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "8702cd3c2324e3492b7f7b53bb7a96d100872a3e54646befed9cee760f511d95",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/transcribe_audio": "any"
+          },
+          "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
+          "tokens": 285,
+          "date": "2026-12-24T01:01:08.834120368Z"
         }
       ]
     },
@@ -9682,7 +9732,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.6.0",
+      "latest": "1.7.0",
       "category": "guardrails",
       "versions": [
         {
@@ -9792,6 +9842,12 @@
           "sha256": "4d06666d67d1bbfae40cb72a585e4be97cded8b1a26277a4a9987ecd6305a78e",
           "commit": "ef92e56611b7d0387ac8d2bd4984c1a4fdd91eca",
           "date": "2026-12-19T10:43:15.006794867Z"
+        },
+        {
+          "version": "1.7.0",
+          "sha256": "4d99f70b37e8e8aa11540b05a000295b733afec782b5b88e33f6a3e4f7b01b6a",
+          "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
+          "date": "2026-12-24T01:01:08.834120368Z"
         }
       ]
     },
@@ -13803,6 +13859,36 @@
         }
       ]
     },
+    "tools/speak_text": {
+      "latest": "1.0.0",
+      "description": "Turn text into speech and save it as a sound file. Backends: elevenlabs (default), groq, or local (a self-hosted OpenAI-compatible speech server). Returns the path of the file. With no API key and no network, use speak_text_offline.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "30b50fe84c28c9a5c4d72ba8c35c0a891b52c9d4a4eb2675ca2416e0baf25a32",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
+          "tokens": 315,
+          "date": "2026-12-24T01:01:08.834120368Z"
+        }
+      ]
+    },
+    "tools/speak_text_offline": {
+      "latest": "1.0.0",
+      "description": "Turn text into speech with espeak-ng and save it as a WAV file: no API key, no network. The voice sounds like a robot; for a natural voice, use speak_text. Returns the path of the file.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "888c2ecf61904c8b4778002233b04cb963c9ac43850d89b71aeace632b1301f7",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
+          "tokens": 167,
+          "date": "2026-12-24T01:01:08.834120368Z"
+        }
+      ]
+    },
     "tools/sql_describe_table": {
       "latest": "2.0.0",
       "description": "Return the schema (column names and types) for a table in a SQLite database. Use before writing queries to know the exact column names.",
@@ -14015,7 +14101,7 @@
       ]
     },
     "tools/transcribe_audio": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Transcribe an audio or video file to text through a Whisper API: openai (default), groq, or local (a self-hosted OpenAI-compatible Whisper server). Supports mp3, mp4, mpeg, mpga, m4a, wav, webm. Returns the transcribed text. For offline transcription with no API key use transcribe_audio_offline.",
       "category": "tools",
       "versions": [
@@ -14038,6 +14124,14 @@
           "commit": "9111d0d06551ec6dd083d34e49df298f15bcee1f",
           "tokens": 296,
           "date": "2026-10-21T03:07:21.578392701Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "02a5cd9df37299ad324a7fe3e6ce4a4ba21c713c5536682f207bb304584dd3f1",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
+          "tokens": 310,
+          "date": "2026-12-24T01:01:08.834120368Z"
         }
       ]
     },
