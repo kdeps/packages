@@ -15502,6 +15502,7 @@
         "kdeps run",
         "kdeps validate",
         "kdeps doctor",
+        "kdeps export k8s",
         "kdeps config",
         "kdeps env",
         "kdeps llm client-config"
@@ -15629,8 +15630,8 @@
         "kdeps validate",
         "kdeps add",
         "kdeps env",
-        "kdeps install",
-        "kdeps list"
+        "kdeps export k8s",
+        "kdeps install"
       ],
       "code": [
         "kdeps (agent loop)",
