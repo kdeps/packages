@@ -8684,7 +8684,7 @@
       ]
     },
     "models/gguf": {
-      "latest": "1.0.74",
+      "latest": "1.0.75",
       "category": "model",
       "versions": [
         {
@@ -9136,11 +9136,17 @@
           "sha256": "4183d2d793a567d1e95d564a5619880f627be98220cc80ff7456bb6099544726",
           "commit": "af1171269f56dc9a9c482022f8949e60eb2cad01",
           "date": "2026-12-23T08:46:44.889339515Z"
+        },
+        {
+          "version": "1.0.75",
+          "sha256": "a8a1c8ae1300f0b9565f5f5759f9e0c0e11b3f1d7560588d69c140a6d051634b",
+          "commit": "893bd3b8626b5935419c10897e4e52e8e5a2fae9",
+          "date": "2026-12-24T05:33:50.345473869Z"
         }
       ]
     },
     "models/llamafile": {
-      "latest": "1.0.74",
+      "latest": "1.0.75",
       "category": "model",
       "versions": [
         {
@@ -9592,6 +9598,12 @@
           "sha256": "7e4ee0ec6b3605be070ef1b8cfbe221fbec76672767adc34e69a49fe33845a8b",
           "commit": "af1171269f56dc9a9c482022f8949e60eb2cad01",
           "date": "2026-12-23T08:46:44.889339515Z"
+        },
+        {
+          "version": "1.0.75",
+          "sha256": "c5f4817b90e979330e990d301b37ef4e638063e7132d6b40d259b57f47bd5d35",
+          "commit": "893bd3b8626b5935419c10897e4e52e8e5a2fae9",
+          "date": "2026-12-24T05:33:50.345473869Z"
         }
       ]
     },
@@ -14971,9 +14983,9 @@
         "kdeps run",
         "kdeps validate",
         "kdeps llamafile list",
-        "kdeps model",
         "kdeps install",
-        "kdeps list"
+        "kdeps list",
+        "kdeps llm build"
       ],
       "code": [
         "kdeps (agent loop)",
