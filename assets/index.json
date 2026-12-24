@@ -9998,7 +9998,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.12.0",
+      "latest": "1.13.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10144,6 +10144,12 @@
           "sha256": "d43b807769aec8144fbe2c47b5f24c82f6fe297a46c03428022036280b0ff6d1",
           "commit": "9ac8e14b1b74d6cf2223e9f82c34bd458bf8ca16",
           "date": "2026-12-24T09:08:10.633362155Z"
+        },
+        {
+          "version": "1.13.0",
+          "sha256": "77410681879f8c5a1543ea8c530db3fc261fa527639ae8ec23ee609581472121",
+          "commit": "8e559dd47c222029b781a8a258e962ca80cc83cf",
+          "date": "2026-12-24T20:24:58.457887296Z"
         }
       ]
     },
@@ -15288,13 +15294,10 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps validate",
-        "kdeps install",
-        "kdeps list",
-        "kdeps uninstall",
-        "kdeps update"
+        "kdeps doctor"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -15525,11 +15528,13 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps validate",
-        "kdeps run"
+        "kdeps run",
+        "kdeps token grant",
+        "kdeps doctor"
       ],
       "code": [
         "kdeps (agent loop)",
-        "agent.PermissionRefusals",
+        "agent.OwnPolicyLine",
         "agent.loadPermissionPolicy"
       ]
     },
