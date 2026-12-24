@@ -4433,7 +4433,7 @@
       ]
     },
     "docker/image": {
-      "latest": "1.4.1",
+      "latest": "1.5.0",
       "category": "deploy",
       "versions": [
         {
@@ -4485,6 +4485,13 @@
           "kdeps": "\u003e=3.38.1",
           "commit": "11c568a5f3b493c790b30192d414e93a336fda97",
           "date": "2026-12-24T15:40:19.70996861Z"
+        },
+        {
+          "version": "1.5.0",
+          "sha256": "9ce1925d7350283a9e86c8047631bb51d97b8fb0d35a15df01dc98d30838c9e4",
+          "kdeps": "\u003e=3.40.1",
+          "commit": "823bd547f12a84ff4e78031f4d35ba5bacaaafe5",
+          "date": "2026-12-24T21:18:35.227261833Z"
         }
       ]
     },
@@ -8306,7 +8313,7 @@
       ]
     },
     "k8s/manifests": {
-      "latest": "1.4.0",
+      "latest": "1.5.0",
       "category": "deploy",
       "versions": [
         {
@@ -8342,6 +8349,13 @@
           "kdeps": "\u003e=3.40.1",
           "commit": "5d3717d765e8913f278c0ca8fa871ecf6ba17dca",
           "date": "2026-12-24T19:07:38.364606667Z"
+        },
+        {
+          "version": "1.5.0",
+          "sha256": "04c9ceddf1c62f838258d05bebad15deb0bb7039362be5b002e43c22244a5cc7",
+          "kdeps": "\u003e=3.40.1",
+          "commit": "823bd547f12a84ff4e78031f4d35ba5bacaaafe5",
+          "date": "2026-12-24T21:18:35.227261833Z"
         }
       ]
     },
@@ -12128,7 +12142,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.26.0",
+      "latest": "2.27.0",
       "category": "schemas",
       "versions": [
         {
@@ -12489,6 +12503,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "a7d5ff6eee3014003f1991f111fe471c1961c995",
           "date": "2026-12-24T11:09:01.753656104Z"
+        },
+        {
+          "version": "2.27.0",
+          "sha256": "eb4f32ab0b0256a47a0d7db40e23aae82d0899cbdb6fbb28dbceedff63e9c58e",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "823bd547f12a84ff4e78031f4d35ba5bacaaafe5",
+          "date": "2026-12-24T21:18:35.227261833Z"
         }
       ]
     },
