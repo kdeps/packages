@@ -8332,7 +8332,7 @@
       ]
     },
     "knowledge/check": {
-      "latest": "2.0.1",
+      "latest": "2.1.0",
       "category": "rag",
       "versions": [
         {
@@ -8354,6 +8354,13 @@
           "kdeps": "\u003e=3.5.0",
           "commit": "d6db41b988960c463196248c9343e7f6232e7198",
           "date": "2026-11-23T17:42:44.447414153Z"
+        },
+        {
+          "version": "2.1.0",
+          "sha256": "9a31de1eff19f342645dcf43eb38146f641d53049c5d9381e0ace4ea698cf9c8",
+          "kdeps": "\u003e=3.5.0",
+          "commit": "2982c5583e106208b187cfd2c323d0bea3f6850b",
+          "date": "2026-12-24T10:55:36.697274521Z"
         }
       ]
     },
@@ -8432,7 +8439,7 @@
       ]
     },
     "knowledge/policy": {
-      "latest": "2.0.0",
+      "latest": "2.1.0",
       "category": "rag",
       "versions": [
         {
@@ -8452,6 +8459,12 @@
           "sha256": "b38b18c5d80b8d3e13f87eeec0214f7ec4f1d63e2f88b2ec0bf8382ac1e13f9f",
           "commit": "7b8b3ebe95c5573a941b1575d486683a08b7ad01",
           "date": "2026-11-23T09:22:26.553667852Z"
+        },
+        {
+          "version": "2.1.0",
+          "sha256": "7c2d2908d856395cd02bde3f683db6578dd7685e745b5b31798834e37a7583a6",
+          "commit": "2982c5583e106208b187cfd2c323d0bea3f6850b",
+          "date": "2026-12-24T10:55:36.697274521Z"
         }
       ]
     },
@@ -8500,7 +8513,7 @@
       ]
     },
     "knowledge/recall": {
-      "latest": "2.0.0",
+      "latest": "2.1.0",
       "category": "rag",
       "versions": [
         {
@@ -8520,6 +8533,12 @@
           "sha256": "8f1a26e1216aff68f10b8bec322183936d1430d079dda06d109e122884d647d0",
           "commit": "7b8b3ebe95c5573a941b1575d486683a08b7ad01",
           "date": "2026-11-23T09:22:26.553667852Z"
+        },
+        {
+          "version": "2.1.0",
+          "sha256": "397be440042be28df9fe333445d0cba07fe59cf377a0094f67379a3b5e325ff2",
+          "commit": "2982c5583e106208b187cfd2c323d0bea3f6850b",
+          "date": "2026-12-24T10:55:36.697274521Z"
         }
       ]
     },
