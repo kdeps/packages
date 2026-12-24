@@ -631,7 +631,7 @@
       ]
     },
     "components/browser": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Drive a real browser with Playwright through the kdeps API",
       "category": "components",
       "versions": [
@@ -669,6 +669,18 @@
           "commit": "edcbc8179d95b82f20986da89b772985d525ab17",
           "tokens": 445,
           "date": "2026-12-03T19:27:43.995042463Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "c257644c8871556d1803652df6d3d8baac200f766aba73a213bb11c56a8200f2",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/browser": "any"
+          },
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 495,
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
@@ -1377,6 +1389,25 @@
           "commit": "42789efc08cd4a985f9f9136100ac31ec4b46890",
           "tokens": 403,
           "date": "2026-12-23T11:17:14.077515534Z"
+        }
+      ]
+    },
+    "components/generate_image": {
+      "latest": "1.0.0",
+      "description": "Make a picture from a text with OpenAI or a server of your own",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "5bbe973ed4d714a379c66eb6e644d5797408b0b73ab7fe2a487fab9f76f14054",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/generate_image": "any"
+          },
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 339,
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
@@ -2578,7 +2609,7 @@
       ]
     },
     "components/ocr_image": {
-      "latest": "1.0.4",
+      "latest": "1.1.0",
       "description": "Extract text from an image with tesseract through the kdeps API",
       "category": "components",
       "versions": [
@@ -2625,6 +2656,37 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 159,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "af5a42f21dc3ce6aefb0bdeb9312e5090a082ee3afa90c19c41b0303a9ccbfbb",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/ocr_image": "any"
+          },
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 166,
+          "date": "2026-12-24T02:49:21.654172535Z"
+        }
+      ]
+    },
+    "components/ocr_pdf": {
+      "latest": "1.0.0",
+      "description": "Extract text from a scanned PDF with tesseract, on your computer",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "73897d42fa8ea6a5e836f7704d8e40a1e45931b3a9f2ba4d2c4b5ba4ffbd2c9f",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/ocr_pdf": "any"
+          },
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 151,
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
@@ -9732,7 +9794,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.7.0",
+      "latest": "1.8.0",
       "category": "guardrails",
       "versions": [
         {
@@ -9848,6 +9910,12 @@
           "sha256": "4d99f70b37e8e8aa11540b05a000295b733afec782b5b88e33f6a3e4f7b01b6a",
           "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
           "date": "2026-12-24T01:01:08.834120368Z"
+        },
+        {
+          "version": "1.8.0",
+          "sha256": "fc7c0c051a82abfaf9a97e2ba95359f1be6132bfab93a7371a6d54623678477e",
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
@@ -12705,8 +12773,8 @@
       ]
     },
     "tools/browser": {
-      "latest": "1.2.0",
-      "description": "Drive a real browser with Playwright: open a page, run ordered steps (navigate, click, fill, type, upload, download, select, check, uncheck, hover, scroll, press, clear, evaluate, screenshot, wait), then return the page URL, title, text and each step's result. Use for pages that need JavaScript, a login or a form. Use web_scraper for a plain page.",
+      "latest": "1.3.0",
+      "description": "Drive a real browser with Playwright: open a page, run ordered steps (navigate, click, fill, type, upload, download, select, check, uncheck, hover, scroll, press, clear, evaluate, screenshot, wait, tab), then return the page URL, HTTP status, title, text and each step's result. Use for pages that need JavaScript, a login or a form. Use web_scraper for a plain page.",
       "category": "tools",
       "versions": [
         {
@@ -12729,6 +12797,13 @@
           "commit": "abd9d4c4526504c47af632c16b6bcb6570296c54",
           "tokens": 631,
           "date": "2026-12-03T21:04:11.05639601Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "f374bb63b45c0e32bcbf6ee150f131d9405d928790596dc1be2bb82b6232fcac",
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 753,
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
@@ -12747,7 +12822,7 @@
       ]
     },
     "tools/browser_session": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Open, list or close a long-lived Chromium session, or list its replays. open returns a CDP URL that Playwright, Puppeteer or the browser tool connects to, and a live view URL that shows the screen and takes mouse and keyboard input. The session stops after idleTimeout with no client. Cookies and storage stay in the session profile for the next open.",
       "category": "tools",
       "versions": [
@@ -12764,6 +12839,13 @@
           "commit": "ded6f8cfd33340a8e36fe46a52fc488230708b97",
           "tokens": 466,
           "date": "2026-12-04T19:54:18.948422806Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "cb93a195f8b223dd17e5f77941cafa21d346aadebfd80f9a4e9805c8f7a8c229",
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 466,
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
@@ -12823,7 +12905,7 @@
       ]
     },
     "tools/computer_use": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Do a task on this computer's screen with Agent S (gui-agents): it looks at a screenshot, picks the next click, type, scroll or hotkey with a vision model, grounds it to screen coordinates with a grounding model (UI-TARS-1.5), runs it, and repeats until the task is done. Works in any desktop or web app. Use browser for a page whose selectors you know.",
       "category": "tools",
       "versions": [
@@ -12833,6 +12915,13 @@
           "commit": "76153d03da6524292d51c53894ff72e5ddbd9616",
           "tokens": 700,
           "date": "2026-12-03T18:47:59.821388968Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "9880a774025772d95f52fd9ec055df0da78d7b525c12174f1ebcefc4f1697e52",
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 700,
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
@@ -13043,6 +13132,21 @@
           "commit": "fa525cfab817f89ab2b304134f122b9fd7850ebe",
           "tokens": 382,
           "date": "2026-12-23T11:33:26.932347811Z"
+        }
+      ]
+    },
+    "tools/generate_image": {
+      "latest": "1.0.0",
+      "description": "Make a picture from a text with an image model: openai (default) or local (a server of your own). Returns the path of the picture file. Each call costs money at the provider: make one picture, not several versions, unless asked.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "4dc9bc31e90cb907251a3c1b640deebf4e60220e040a5b7c3f024eccb789824c",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 365,
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
@@ -13635,8 +13739,8 @@
       ]
     },
     "tools/ocr_image": {
-      "latest": "1.2.0",
-      "description": "Extract text from an image via tesseract OCR. Runs entirely locally -- no API key required. Supports png, jpg/jpeg, tiff, bmp, gif. Requires: file (absolute path to the image). Optional: language (tesseract -l value, e.g. 'eng' or 'eng+fra'; default 'eng'), psm (page segmentation mode, default 3), oem (engine mode, default 3). Does not support PDF -- use load_document with type pdf for text-layer PDFs.",
+      "latest": "1.3.0",
+      "description": "Extract text from an image via tesseract OCR. Runs entirely locally -- no API key required. Turns a sideways or upside-down picture the right way up. Supports png, jpg/jpeg, tiff, bmp, gif, webp. Requires: file (absolute path to the image). Optional: language (tesseract -l value, e.g. 'eng' or 'eng+fra'; default 'eng'), psm (page segmentation mode, default 1), oem (engine mode, default 3). For a scanned PDF use ocr_pdf; for a PDF with a text layer use load_document.",
       "category": "tools",
       "versions": [
         {
@@ -13658,6 +13762,29 @@
           "commit": "9111d0d06551ec6dd083d34e49df298f15bcee1f",
           "tokens": 220,
           "date": "2026-10-21T03:07:21.578392701Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "dbcaedb01bfcb86de286f0a798a0894fab1207920212d3fc2ebf62f8572737d0",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 248,
+          "date": "2026-12-24T02:49:21.654172535Z"
+        }
+      ]
+    },
+    "tools/ocr_pdf": {
+      "latest": "1.0.0",
+      "description": "Extract text from a scanned PDF: makes a picture of each page and reads it with tesseract. Runs on this computer, no API key. Turns sideways pages the right way up. For a PDF with a text layer use load_document, which is faster and exact.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "5413f7d0aa82a0c61a1e076a4b338a7aabf61ccae6218b4790081c5b66fd70ef",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
+          "tokens": 187,
+          "date": "2026-12-24T02:49:21.654172535Z"
         }
       ]
     },
