@@ -15572,9 +15572,9 @@
         "kdeps (agent loop)",
         "kdeps validate",
         "kdeps run",
+        "kdeps config",
         "kdeps doctor",
         "kdeps export k8s",
-        "kdeps config",
         "kdeps env",
         "kdeps llm client-config"
       ],
