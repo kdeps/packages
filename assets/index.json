@@ -1071,6 +1071,44 @@
         }
       ]
     },
+    "components/email_read": {
+      "latest": "1.0.0",
+      "description": "Read emails of a mailbox over IMAP, as a list, through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "d26647c1a5a3f67e7eca38bfb4c3955333bcad69f5ab5e7c9441e84632add286",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/email_read": "any"
+          },
+          "commit": "1ff540e88bb0d79f99e4169384f10a16828c47a9",
+          "tokens": 313,
+          "date": "2026-12-24T08:50:21.935734908Z"
+        }
+      ]
+    },
+    "components/email_send": {
+      "latest": "1.0.0",
+      "description": "Send an email, with text or HTML and attachments, through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "db80947e2793ef22148eb77d3f6453affdf1e077b31e1dd51cafa460f2c4eaff",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/email_send": "any"
+          },
+          "commit": "1ff540e88bb0d79f99e4169384f10a16828c47a9",
+          "tokens": 298,
+          "date": "2026-12-24T08:50:21.935734908Z"
+        }
+      ]
+    },
     "components/embedding": {
       "latest": "1.0.3",
       "description": "Run one embedding operation through the kdeps API",
@@ -9998,7 +10036,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.10.0",
+      "latest": "1.11.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10132,6 +10170,12 @@
           "sha256": "574d3e2fce1daced5f4440809ecf7cc562c41c44173173ae8148080e67bc5fe1",
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.11.0",
+          "sha256": "4874919b647e7650fdc7d8ba240a2d11ae514d7615bd919c145fc43c745f9e98",
+          "commit": "1ff540e88bb0d79f99e4169384f10a16828c47a9",
+          "date": "2026-12-24T08:50:21.935734908Z"
         }
       ]
     },
@@ -13348,6 +13392,36 @@
           "commit": "4bbf0fd62042f3195df8c899fddc4508273b1073",
           "tokens": 331,
           "date": "2026-11-21T08:22:10.25133089Z"
+        }
+      ]
+    },
+    "tools/email_read": {
+      "latest": "1.0.0",
+      "description": "Read emails of the mailbox in EMAIL_ADDRESS over IMAP, the newest first. Filter by sender, subject, date and unread. Returns a JSON list. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "3298c87fc657572ce8fcaff7745f4436f63fd75b6dbb5431826d92ddd16e8cb0",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "1ff540e88bb0d79f99e4169384f10a16828c47a9",
+          "tokens": 367,
+          "date": "2026-12-24T08:50:21.935734908Z"
+        }
+      ]
+    },
+    "tools/email_send": {
+      "latest": "1.0.0",
+      "description": "Send an email from the address in EMAIL_ADDRESS, with text or HTML and attachments. Returns JSON with message_id and the addresses it went to. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "79055d6e129e6127ff7004f63ae61c961755e4ff978a0284026c8d5617af6389",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "1ff540e88bb0d79f99e4169384f10a16828c47a9",
+          "tokens": 347,
+          "date": "2026-12-24T08:50:21.935734908Z"
         }
       ]
     },
