@@ -171,8 +171,27 @@
         }
       ]
     },
+    "components/airtable_delete": {
+      "latest": "1.0.0",
+      "description": "Delete an Airtable record through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "c409c7ceaf2ec5e39ff107c80d8813a3b1b2ead02b134183ab1fb03bff719cf6",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_delete": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 50,
+          "date": "2026-12-24T07:58:29.131549052Z"
+        }
+      ]
+    },
     "components/airtable_get": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Read the Airtable API through the kdeps API",
       "category": "components",
       "versions": [
@@ -198,6 +217,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 67,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "a8d0d4735bb179c4400a53f826d6177c420efb2599dfbea03b7b7eabbbf8ea42",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_get": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 105,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -1490,8 +1521,27 @@
         }
       ]
     },
+    "components/github_delete": {
+      "latest": "1.0.0",
+      "description": "Delete a comment, a branch, a label or a file on GitHub through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "e973e73f2549b7ac54ba11db4bc723918b74476315e2ac9a09342f26e706898c",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/github_delete": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 96,
+          "date": "2026-12-24T07:58:29.131549052Z"
+        }
+      ]
+    },
     "components/github_get": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Read the GitHub REST API through the kdeps API",
       "category": "components",
       "versions": [
@@ -1517,6 +1567,37 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 56,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "87a5c7326915964a10b6bacf3f4ca9a99b3b8e3b071846c2203f8f955f9771bd",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/github_get": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 103,
+          "date": "2026-12-24T07:58:29.131549052Z"
+        }
+      ]
+    },
+    "components/github_patch": {
+      "latest": "1.0.0",
+      "description": "Change an issue, a pull request or a comment on GitHub through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "26bb47fa6a2bd0199d51c4df89094d355e7a3d48352dc69d5d36e00550dc2563",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/github_patch": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 89,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -1547,6 +1628,25 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 85,
           "date": "2026-11-30T11:07:04.047265851Z"
+        }
+      ]
+    },
+    "components/github_put": {
+      "latest": "1.0.0",
+      "description": "Write a file or merge a pull request on GitHub through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "232e350566f99623bb002ca7fbdf25939af716d94a8f5847100183f48437f02a",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/github_put": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 92,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -1981,7 +2081,7 @@
       ]
     },
     "components/jira_get": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Read the Jira API through the kdeps API",
       "category": "components",
       "versions": [
@@ -2007,6 +2107,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 57,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "4553e12ca365261a8fdd2943c73f828aa452d7ada6fcc85e06cc64db881cb41e",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jira_get": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 95,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -2531,7 +2643,7 @@
       ]
     },
     "components/notion_get": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Read the Notion API through the kdeps API",
       "category": "components",
       "versions": [
@@ -2557,6 +2669,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 50,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "b2cd700f93c1ce3502fb4b0d04c269cfe341ad0f562d128d75a8a5e64624f591",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/notion_get": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 87,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -2591,7 +2715,7 @@
       ]
     },
     "components/notion_post": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Search, query and create in Notion through the kdeps API",
       "category": "components",
       "versions": [
@@ -2617,6 +2741,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 88,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "11c08af5143da14520c7ad807dc384729e531808d7005354aa03f63186bcfb90",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/notion_post": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 126,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -2975,7 +3111,7 @@
       ]
     },
     "components/slack_get": {
-      "latest": "1.0.2",
+      "latest": "1.1.0",
       "description": "Read the Slack Web API through the kdeps API",
       "category": "components",
       "versions": [
@@ -3013,6 +3149,18 @@
           "commit": "8708a95148714b7cae1c10ced41b1c9c0448cc39",
           "tokens": 56,
           "date": "2026-12-23T20:55:12.144921964Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "7a6f4b6212b9f99c2a9dab2fe20de94a924a8c1787bf0d51c46c9778b590983d",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/slack_get": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 94,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -3384,7 +3532,7 @@
       ]
     },
     "components/stripe_get": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Read the Stripe API through the kdeps API",
       "category": "components",
       "versions": [
@@ -3410,6 +3558,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 62,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "7db835f2669af6bed2a55a51d6aa4d3055535006147203eaa5f90b9ebf27c157",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/stripe_get": "any"
+          },
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 100,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -9826,7 +9986,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.9.0",
+      "latest": "1.10.0",
       "category": "guardrails",
       "versions": [
         {
@@ -9954,6 +10114,12 @@
           "sha256": "4b9c565732d5324857335d21fdecd9dd29f0e6ddc090b1c4a66c2100fa437474",
           "commit": "4f5c0f136138883ad30bde788bd1ec31b451b071",
           "date": "2026-12-24T06:44:47.822907505Z"
+        },
+        {
+          "version": "1.10.0",
+          "sha256": "574d3e2fce1daced5f4440809ecf7cc562c41c44173173ae8148080e67bc5fe1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -12691,8 +12857,23 @@
         }
       ]
     },
-    "tools/airtable_get": {
+    "tools/airtable_delete": {
       "latest": "1.0.0",
+      "description": "Delete an Airtable record: DELETE https://api.airtable.com/v0/PATH and return the JSON. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "0ccc4fe7f873d80f1ce0698b9dfbc952f04e9c35da35933e66b23330a7664f5f",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 83,
+          "date": "2026-12-24T07:58:29.131549052Z"
+        }
+      ]
+    },
+    "tools/airtable_get": {
+      "latest": "1.1.0",
       "description": "Read the Airtable API: GET https://api.airtable.com/v0/PATH and return the JSON. Use it to list and read records and bases. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.",
       "category": "tools",
       "versions": [
@@ -12702,11 +12883,19 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 107,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "d51d489243a6d7924803aa9bce1a1ce522cf2302d2b4a6cac1b6a872a8fcf499",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 139,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/airtable_patch": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Change Airtable records: PATCH a JSON body to https://api.airtable.com/v0/PATH and return the JSON. Fields not in the body stay as they are. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.",
       "category": "tools",
       "versions": [
@@ -12716,11 +12905,19 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 131,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "4b85ad27eea7639b75bb34dab674d33337b918bc69b3150e35acfd2678824998",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 131,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/airtable_post": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Write to the Airtable API: POST a JSON body to https://api.airtable.com/v0/PATH and return the JSON. Use it to create records. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.",
       "category": "tools",
       "versions": [
@@ -12730,6 +12927,14 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 124,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "18d3cb94ef1b3773ff5335c525f84992c603ddc1c1abe9621803cc65fabc128c",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 124,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -13048,7 +13253,7 @@
       ]
     },
     "tools/discord_get": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read the Discord API: GET https://discord.com/api/v10/PATH and return the JSON. Use it for channels, messages, guilds and users. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
       "category": "tools",
       "versions": [
@@ -13058,11 +13263,19 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 101,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "c6a7b058dbb1f9f1b404d5c9f98ab8378befd37d888da0698624ce770a327926",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 101,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/discord_post": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Write to the Discord API: POST a JSON body to https://discord.com/api/v10/PATH and return the JSON. Use it to send messages and add reactions. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
       "category": "tools",
       "versions": [
@@ -13080,6 +13293,14 @@
           "commit": "b230e6620874855d127cdc41a0ef3a7455cfec4a",
           "tokens": 136,
           "date": "2026-12-23T21:17:03.386989229Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "cf96081531299b627d0c780a18a33006958b7a892ced54d5982c1b1a2260bb4d",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 136,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -13307,8 +13528,23 @@
         }
       ]
     },
-    "tools/github_get": {
+    "tools/github_delete": {
       "latest": "1.0.0",
+      "description": "DELETE https://api.github.com/PATH. Use it to delete a comment, a branch, a label or a file. It cannot be undone. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "0dca4d5386a2b640dcfceaec5d12ba640e7d429d31a7e0c6bfe425c861d3b3b3",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 140,
+          "date": "2026-12-24T07:58:29.131549052Z"
+        }
+      ]
+    },
+    "tools/github_get": {
+      "latest": "1.1.0",
       "description": "Read the GitHub REST API: GET https://api.github.com/PATH and return the JSON. Use it for repositories, issues, pull requests, commits, files and search. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
       "category": "tools",
       "versions": [
@@ -13318,11 +13554,34 @@
           "commit": "ef4f049084e9f0988751b15d27398e2c27e5f2ed",
           "tokens": 114,
           "date": "2026-11-26T14:35:15.045301Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "af2df3bf8840609ff2cf1a9412c5a35c3661a0d2b72d28159f3663bad3098316",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 156,
+          "date": "2026-12-24T07:58:29.131549052Z"
+        }
+      ]
+    },
+    "tools/github_patch": {
+      "latest": "1.0.0",
+      "description": "Change something on GitHub: PATCH a JSON body to https://api.github.com/PATH and return the JSON. Use it to close, reopen or edit an issue or a pull request, and to edit a comment. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "8b3ffec3033746758dc1c15f7d2c599545d00cdaae2b7e999051a108a49e0afa",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 153,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/github_post": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Write to the GitHub REST API: POST a JSON body to https://api.github.com/PATH and return the JSON. Use it to create issues, comments, pull requests and labels. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
       "category": "tools",
       "versions": [
@@ -13332,6 +13591,29 @@
           "commit": "ef4f049084e9f0988751b15d27398e2c27e5f2ed",
           "tokens": 141,
           "date": "2026-11-26T14:35:15.045301Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "22013fea0a8cda5e6bec539eeb9c73655ab236fe08b523446beb3e834d8c933f",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 141,
+          "date": "2026-12-24T07:58:29.131549052Z"
+        }
+      ]
+    },
+    "tools/github_put": {
+      "latest": "1.0.0",
+      "description": "PUT a JSON body to https://api.github.com/PATH and return the JSON. Use it to write a file (contents), to merge a pull request and to replace labels. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "fcb56c6cc047bf3624478d973c5ae11afafd82dcaa3dcb72ddd62f305ddf6651",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 143,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -13545,7 +13827,7 @@
       ]
     },
     "tools/jira_get": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read the Jira Cloud REST API: GET JIRA_URL/rest/api/3/PATH and return the JSON. Use it for issues, projects, transitions and JQL search. Requires JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN (or the vault secrets jira_url, jira_email and jira_api_token).",
       "category": "tools",
       "versions": [
@@ -13555,11 +13837,19 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 110,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "72df6761bc88833ae24be51552f936f3acafb849a2a9a7b3312a5c8a35e2a4b3",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 142,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/jira_post": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Write to the Jira Cloud REST API: POST a JSON body to JIRA_URL/rest/api/3/PATH and return the JSON. Use it to create issues, add comments and move issues to a new status. Requires JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN (or the vault secrets jira_url, jira_email and jira_api_token).",
       "category": "tools",
       "versions": [
@@ -13569,11 +13859,19 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 164,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "4f327a5a6ec4e11229d8891a038e952ec9afe408005a2254d60897e4b4e9be26",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 164,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/jira_put": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Change Jira issues: PUT a JSON body to JIRA_URL/rest/api/3/PATH. Use it to edit issue fields and assignees. Requires JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN (or the vault secrets jira_url, jira_email and jira_api_token).",
       "category": "tools",
       "versions": [
@@ -13583,6 +13881,14 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 125,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "ef2e23d0618c72a1651b1358b2e8af9baa54a6f16529d435f9f8f45f03d19846",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 125,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -13826,7 +14132,7 @@
       ]
     },
     "tools/notion_get": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read the Notion API: GET https://api.notion.com/v1/PATH and return the JSON. Use it for pages, page properties, blocks and users. Requires NOTION_TOKEN, NOTION_API_KEY or the vault secret notion_token.",
       "category": "tools",
       "versions": [
@@ -13836,11 +14142,19 @@
           "commit": "0a13021c756e566e2913a8826d77e4cb512c0af5",
           "tokens": 106,
           "date": "2026-11-26T15:21:22.363797175Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "c4797b51a62778b4c02c9e6bae72f59eb02705907ea2808b6d2a44eb4249b759",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 138,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/notion_patch": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Change Notion content: PATCH a JSON body to https://api.notion.com/v1/PATH and return the JSON. Use it to update page properties, append blocks and archive pages. Requires NOTION_TOKEN, NOTION_API_KEY or the vault secret notion_token.",
       "category": "tools",
       "versions": [
@@ -13850,11 +14164,19 @@
           "commit": "0a13021c756e566e2913a8826d77e4cb512c0af5",
           "tokens": 136,
           "date": "2026-11-26T15:21:22.363797175Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "cf2468947fc80b298a425e3310ac64a8e788de85a1abf2bd5e9581c56a072616",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 136,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/notion_post": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Call the Notion API: POST a JSON body to https://api.notion.com/v1/PATH and return the JSON. Use it to search, query databases and create pages. Requires NOTION_TOKEN, NOTION_API_KEY or the vault secret notion_token.",
       "category": "tools",
       "versions": [
@@ -13864,6 +14186,14 @@
           "commit": "0a13021c756e566e2913a8826d77e4cb512c0af5",
           "tokens": 131,
           "date": "2026-11-26T15:21:22.363797175Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "069bc0342f7042fc3aca7e7a7fe987d344037fc6173d8d86df44e398ea441d78",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 163,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -14050,7 +14380,7 @@
       ]
     },
     "tools/slack_get": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Read the Slack Web API: GET https://slack.com/api/METHOD and return the JSON. Use it for channels, messages, users and threads. A call that Slack refuses is an error with the reason. Requires SLACK_BOT_TOKEN, SLACK_TOKEN or the vault secret slack_token.",
       "category": "tools",
       "versions": [
@@ -14068,11 +14398,19 @@
           "commit": "8708a95148714b7cae1c10ced41b1c9c0448cc39",
           "tokens": 125,
           "date": "2026-12-23T20:55:12.144921964Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "7520b987fdeab6b182dbf5b43868f1153f3a734f14ff68b98f4108b484b5dedd",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 157,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/slack_post": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Write to the Slack Web API: POST a JSON body to https://slack.com/api/METHOD and return the JSON. Use it to send, update and delete messages and to add reactions. A call that Slack refuses is an error with the reason. Requires SLACK_BOT_TOKEN, SLACK_TOKEN or the vault secret slack_token.",
       "category": "tools",
       "versions": [
@@ -14090,6 +14428,14 @@
           "commit": "8708a95148714b7cae1c10ced41b1c9c0448cc39",
           "tokens": 154,
           "date": "2026-12-23T20:55:12.144921964Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "e5ab74c72307117fc40f62aa35e7e27455ef1005e7136915fbfb248839ee43fd",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 154,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -14244,7 +14590,7 @@
       ]
     },
     "tools/stripe_get": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read the Stripe API: GET https://api.stripe.com/v1/PATH and return the JSON. Use it for customers, payments, invoices, subscriptions and balance. Requires STRIPE_SECRET_KEY, STRIPE_API_KEY or the vault secret stripe_secret_key.",
       "category": "tools",
       "versions": [
@@ -14254,11 +14600,19 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 109,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "e0dd377d0d1e2e3c1a3bec1902104368d57a140c1ca8f12337736e79a05b79d7",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 141,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
     "tools/stripe_post": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Write to the Stripe API: POST form fields to https://api.stripe.com/v1/PATH and return the JSON. It creates and changes customers, payments, refunds and invoices, and can move money. Requires STRIPE_SECRET_KEY, STRIPE_API_KEY or the vault secret stripe_secret_key.",
       "category": "tools",
       "versions": [
@@ -14268,6 +14622,14 @@
           "commit": "774a5ee48e894405087bf6808d24c9a4e4b050af",
           "tokens": 159,
           "date": "2026-11-26T16:16:23.354218237Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "2cab817f88c8b0b2c1fe3cacb47924de327512059ce1520d5d0c4b22fa1febfa",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 159,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
@@ -14524,7 +14886,7 @@
       ]
     },
     "tools/whatsapp_post": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Write to the WhatsApp Cloud API: POST a JSON body to https://graph.facebook.com/PATH and return the JSON. Use it to send messages and mark them read. Requires WHATSAPP_ACCESS_TOKEN or the vault secret whatsapp_access_token.",
       "category": "tools",
       "versions": [
@@ -14542,6 +14904,14 @@
           "commit": "b230e6620874855d127cdc41a0ef3a7455cfec4a",
           "tokens": 146,
           "date": "2026-12-23T21:17:03.386989229Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "c6dc021e25b406caf24a9f08a3c710714d568fe2b7f18e614f49ec454c0b1bcf",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "25e33befca4736d6056286e124bf365655ef94a4",
+          "tokens": 146,
+          "date": "2026-12-24T07:58:29.131549052Z"
         }
       ]
     },
