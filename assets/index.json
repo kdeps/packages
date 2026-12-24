@@ -15529,7 +15529,7 @@
       ],
       "code": [
         "kdeps (agent loop)",
-        "agent.PermissionSettings",
+        "agent.PermissionRefusals",
         "agent.loadPermissionPolicy"
       ]
     },
