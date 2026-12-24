@@ -14971,9 +14971,9 @@
         "kdeps run",
         "kdeps validate",
         "kdeps llamafile list",
-        "kdeps llm models",
         "kdeps model",
-        "kdeps install"
+        "kdeps install",
+        "kdeps list"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -15066,7 +15066,8 @@
         "kdeps validate",
         "kdeps doctor",
         "kdeps config",
-        "kdeps env"
+        "kdeps env",
+        "kdeps llm client-config"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -15094,15 +15095,15 @@
       ],
       "usedBy": [
         "kdeps llm list",
+        "kdeps llm show",
         "kdeps llm build",
         "kdeps llm export iso",
         "kdeps llm export k8s",
-        "kdeps llm run",
-        "kdeps llm show"
+        "kdeps llm run"
       ],
       "code": [
         "kdeps llm list",
-        "catalog.LoadDefault",
+        "catalog.LoadDefaultWarn",
         "catalog.Load"
       ]
     },
