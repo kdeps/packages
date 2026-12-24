@@ -1,0 +1,98 @@
+version: 2.1.0
+category: web
+aliases: [websearch, search_web, internet_search]  # other names a model may call it by; the model is shown only this tool's name
+description: Search the web using DuckDuckGo. Free, no API key required. Use for current events, facts, research, or anything needing an internet lookup. Input is a plain search query string.
+constraints: limit searches to 3 per topic; never repeat the same query; US-only results
+outputFormat: up to 5 results, each as Title, Description and URL lines; with format json, a JSON list of {"title", "description", "url"}
+seeAlso: web_scraper, wikipedia
+parameters:
+  query:
+    type: string
+    description: The search query to look up
+    required: true
+  limit:
+    type: integer
+    description: How many results to return at most
+    default: 5
+  format:
+    type: string
+    enum: [text, json]
+    description: text, or json for a JSON list of the results
+    default: text
+python:
+  timeout: 30s
+  env:
+    SEARCH_URL: [KDEPS_WEB_SEARCH_URL, ""]  # optional: a DuckDuckGo-compatible HTML endpoint (default lite.duckduckgo.com)
+  script: |
+    import json, os, sys, urllib.error, urllib.parse, urllib.request
+    from html.parser import HTMLParser
+
+    args = json.loads(sys.argv[1])
+    query = args["query"]
+    try:
+        limit = max(1, int(args.get("limit") or 5))
+    except (TypeError, ValueError):
+        sys.exit("web_search: limit is not a number: %s" % args["limit"])
+    base = os.environ.get("SEARCH_URL") or "https://lite.duckduckgo.com/lite/"
+    url = base + "?q=" + urllib.parse.quote_plus(query)
+    req = urllib.request.Request(url, headers={"User-Agent": "kdeps/agent"})
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            page, status = resp.read().decode("utf-8", "replace"), resp.status
+    except urllib.error.HTTPError as e:
+        sys.exit("web_search: duckduckgo responded with %d" % e.code)
+    except urllib.error.URLError as e:
+        sys.exit("web_search: %s" % e.reason)
+
+    # DuckDuckGo asks a caller that it takes for a bot to solve a puzzle. The
+    # page has no results, and the status is still a success.
+    if status == 202 or "anomaly-modal" in page or "anomaly.js" in page:
+        sys.exit("web_search: DuckDuckGo blocked this search: it takes the caller for a bot. Try again in some "
+                 "minutes, use exa_search (needs EXA_API_KEY), or set KDEPS_WEB_SEARCH_URL to another endpoint")
+
+    class Results(HTMLParser):
+        # Collects the title link and the snippet of each search result, in
+        # the lite page's markup (result-link, result-snippet) or the html
+        # page's (result__a, result__snippet).
+        def __init__(self):
+            super().__init__()
+            self.results, self.field, self.depth = [], None, 0
+
+        def handle_starttag(self, tag, attrs):
+            if self.field:
+                self.depth += 1
+                return
+            a = dict(attrs)
+            classes = (a.get("class") or "").split()
+            if "result-link" in classes or "result__a" in classes:
+                href = a.get("href") or ""
+                # Result links go through a redirect that carries the target in uddg.
+                target = urllib.parse.parse_qs(urllib.parse.urlparse(href).query).get("uddg")
+                self.results.append({"title": "", "info": "", "url": target[0] if target else href})
+                self.field, self.depth = "title", 0
+            elif ("result-snippet" in classes or "result__snippet" in classes) and self.results:
+                self.field, self.depth = "info", 0
+
+        def handle_endtag(self, tag):
+            if not self.field:
+                return
+            if self.depth == 0:
+                self.field = None
+            else:
+                self.depth -= 1
+
+        def handle_data(self, data):
+            if self.field:
+                self.results[-1][self.field] += data
+
+    parser = Results()
+    parser.feed(page)
+    found = [{"title": " ".join(r["title"].split()), "description": " ".join(r["info"].split()), "url": r["url"]}
+             for r in parser.results[:limit]]
+    if args.get("format") == "json":
+        print(json.dumps(found, ensure_ascii=False))
+    elif not found:
+        print("No results for: " + query)
+    else:
+        for r in found:
+            print("Title: %s\nDescription: %s\nURL: %s\n" % (r["title"], r["description"], r["url"]))

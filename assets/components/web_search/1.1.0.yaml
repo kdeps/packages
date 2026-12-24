@@ -1,0 +1,44 @@
+version: 1.1.0
+kdeps: '>=3.10.0'
+requires:
+    schemas/v1: any
+    tools/web_search: '>=2.1.0'
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: web_search
+          description: Search the web through the kdeps API
+          version: "1.1.0"
+        interface:
+          inputs:
+            - name: query
+              type: string
+              required: true
+              description: Search query
+            - name: limit
+              type: integer
+              required: false
+              default: 5
+              description: How many results to return at most
+            - name: format
+              type: string
+              required: false
+              default: text
+              description: text, or json for a list of the results
+          output: "{{ get('web_search.format') == 'json' ? fromJSON(output('call').body) : output('call').body }}"
+        resources:
+          - actionId: call
+            name: Search
+            httpClient:
+              method: POST
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/web_search/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 60s
+              data:
+                query: "{{ get('web_search.query') }}"
+                limit: "{{ get('web_search.limit') }}"
+                format: "{{ get('web_search.format') }}"
