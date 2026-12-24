@@ -8469,7 +8469,7 @@
       ]
     },
     "knowledge/prompts": {
-      "latest": "2.0.1",
+      "latest": "2.1.0",
       "category": "rag",
       "versions": [
         {
@@ -8509,6 +8509,13 @@
           "kdeps": "\u003e=3.5.0",
           "commit": "d6db41b988960c463196248c9343e7f6232e7198",
           "date": "2026-11-23T17:42:44.447414153Z"
+        },
+        {
+          "version": "2.1.0",
+          "sha256": "357a99bfd4de407f50afa3d7060714b631881d21beebbc3c64893708ecd6aa11",
+          "kdeps": "\u003e=3.5.0",
+          "commit": "a7d5ff6eee3014003f1991f111fe471c1961c995",
+          "date": "2026-12-24T11:09:01.753656104Z"
         }
       ]
     },
@@ -12101,7 +12108,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.25.0",
+      "latest": "2.26.0",
       "category": "schemas",
       "versions": [
         {
@@ -12455,6 +12462,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "442e963f2b5bb58252a4c65ecc2d047a2c789376",
           "date": "2026-12-24T10:16:22.42248178Z"
+        },
+        {
+          "version": "2.26.0",
+          "sha256": "e9ac5ba465516f1333d197dec34da48c68baacc94150d2d0cf3484508b3eeec8",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "a7d5ff6eee3014003f1991f111fe471c1961c995",
+          "date": "2026-12-24T11:09:01.753656104Z"
         }
       ]
     },
@@ -15365,8 +15379,9 @@
         "kdeps (agent loop)",
         "executor.(*Engine).Execute",
         "parallel.Run",
-        "agent.(*Loop).startSubagents",
-        "knowledge.SharedIndex",
+        "judge.Panel",
+        "llm.(*Executor).reviewWithJudges",
+        "knowledge.FormatRecallPlain",
         "knowledge.recallRules"
       ]
     },
