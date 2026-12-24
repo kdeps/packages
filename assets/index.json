@@ -12082,7 +12082,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.24.0",
+      "latest": "2.25.0",
       "category": "schemas",
       "versions": [
         {
@@ -12429,6 +12429,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "68a7f60cc9b3f42c08d1dbcc97fe1d6cbb2c7470",
           "date": "2026-12-24T10:02:43.704400515Z"
+        },
+        {
+          "version": "2.25.0",
+          "sha256": "ba732b4739a8b8ec8cc5f4ba3aecd20ba225ab1b86cfad0e8e73ea35465a2103",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "442e963f2b5bb58252a4c65ecc2d047a2c789376",
+          "date": "2026-12-24T10:16:22.42248178Z"
         }
       ]
     },
@@ -12616,7 +12623,7 @@
       ]
     },
     "templates/component": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "category": "templates",
       "versions": [
         {
@@ -12630,6 +12637,13 @@
           "sha256": "50f0f646e29ba46b9e9a8e6fbe4ec6564c56abe52e4439e75a301abe25747d53",
           "commit": "7dfefa670c076ad664545093b534453244c4ad85",
           "date": "2026-12-17T00:20:28.54823517Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "3ecd241b7daf34e45b649957e9fd95c420d0da48b3f54a2f6103ce3c60af5062",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "442e963f2b5bb58252a4c65ecc2d047a2c789376",
+          "date": "2026-12-24T10:16:22.42248178Z"
         }
       ]
     },
