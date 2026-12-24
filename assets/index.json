@@ -1412,7 +1412,7 @@
       ]
     },
     "components/git": {
-      "latest": "1.0.5",
+      "latest": "1.1.0",
       "description": "Structured git operations (status, diff, log, show, branch, remote, add, commit, checkout, init, clone, push, pull)",
       "category": "components",
       "versions": [
@@ -1475,6 +1475,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 319,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "d87403c8c3d04d85610fbb463fa7c630a792b3285c25a645a548c7332b2eded5",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/git_ops": "\u003e=2.2.0"
+          },
+          "commit": "44919905e4ab58c04515259103e1bd8b72575aa3",
+          "tokens": 397,
+          "date": "2026-12-24T07:00:29.236630771Z"
         }
       ]
     },
@@ -13261,8 +13273,8 @@
       ]
     },
     "tools/git_ops": {
-      "latest": "2.1.0",
-      "description": "Run one structured git operation and return its JSON result. Operations: status, diff, log, show, branch, remote, add, commit, checkout, init, clone, push, pull. Requires: operation, and url for clone. Optional: workingDir, paths, message, branch, remote, args, maxCount, dryRun.",
+      "latest": "2.2.0",
+      "description": "Run one structured git operation and return its JSON result. Operations: status, diff, log, show, branch, remote, add, commit, checkout, init, clone, push, pull. Requires: operation, and url for clone. Optional: workingDir, paths, message, branch, create, remote, staged, args, maxCount, dryRun.",
       "category": "tools",
       "versions": [
         {
@@ -13285,6 +13297,13 @@
           "commit": "fa525cfab817f89ab2b304134f122b9fd7850ebe",
           "tokens": 322,
           "date": "2026-12-23T11:33:26.932347811Z"
+        },
+        {
+          "version": "2.2.0",
+          "sha256": "44a06a740e4ad92b5af5b1674f23e064da809dc4ee329e67619d8a6be5b2d4f6",
+          "commit": "44919905e4ab58c04515259103e1bd8b72575aa3",
+          "tokens": 395,
+          "date": "2026-12-24T07:00:29.236630771Z"
         }
       ]
     },
