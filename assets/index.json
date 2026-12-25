@@ -14444,8 +14444,8 @@
       ]
     },
     "tools/mcp_call": {
-      "latest": "1.0.0",
-      "description": "Call one tool of an MCP (Model Context Protocol) server, or list its tools. Give server (a command kdeps starts, stdio) or url (a remote server, Streamable HTTP). Returns the tool result as JSON: text, and structured when the server sends structuredContent.",
+      "latest": "1.1.0",
+      "description": "Call one tool of an MCP (Model Context Protocol) server, or list its tools. Give server (a command kdeps starts, stdio) or url (a remote server, Streamable HTTP). Returns the tool result as JSON: text, structured when the server sends structuredContent, and content for pictures, sounds and files.",
       "category": "tools",
       "versions": [
         {
@@ -14455,6 +14455,14 @@
           "commit": "5443fbae447272e507cdb955633721223b75a6c3",
           "tokens": 316,
           "date": "2026-11-30T15:31:50.194570135Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "f21078b5d299debf3ec073aa179fbc5d8d3995f760e6597bf4fc8a502fbfd4a0",
+          "kdeps": "\u003e=3.13.0",
+          "commit": "fff1cc600808af78e46042fd0fbfde1ec48fd458",
+          "tokens": 339,
+          "date": "2026-12-25T18:30:09.95478726Z"
         }
       ]
     },
@@ -15582,8 +15590,8 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps run",
         "kdeps new",
+        "kdeps run",
         "kdeps validate",
         "kdeps exec",
         "kdeps export k8s"
