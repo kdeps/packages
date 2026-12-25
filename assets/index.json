@@ -15594,7 +15594,8 @@
         "kdeps run",
         "kdeps validate",
         "kdeps exec",
-        "kdeps export k8s"
+        "kdeps export k8s",
+        "kdeps export mcp"
       ],
       "code": [
         "kdeps (agent loop)",
