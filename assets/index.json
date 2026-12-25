@@ -4512,7 +4512,7 @@
       ]
     },
     "docker/image": {
-      "latest": "1.6.0",
+      "latest": "1.7.0",
       "category": "deploy",
       "versions": [
         {
@@ -4578,6 +4578,13 @@
           "kdeps": "\u003e=3.40.1",
           "commit": "b6681721553fa778d8b4be1b080e505c8d6279fe",
           "date": "2026-12-25T03:38:19.400956674Z"
+        },
+        {
+          "version": "1.7.0",
+          "sha256": "a42756d661e9f01cc184546fed4268676e28f09ef585a6abab6d6ad86afea8b2",
+          "kdeps": "\u003e=3.41.1",
+          "commit": "9d899ae1202359dce681235b1a2c5fc0c4b23586",
+          "date": "2026-12-25T10:51:15.798913505Z"
         }
       ]
     },
