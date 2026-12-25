@@ -1,0 +1,212 @@
+version: 2.2.1
+kdeps: '>=3.39.1'
+files:
+    README.md.j2: |
+        # {{ name }}
+
+        {{ description }}
+
+        An agency is a group of agents. `example-agent` is the entry point: it serves
+        the API, and each request asks the `helper` agent (an `agent:` step). `helper`
+        answers with a chat step.
+
+        ## Structure
+
+        ```
+        {{ name }}/
+        ├── agency.yaml            # Agency configuration: its agents and the entry point
+        └── agents/
+            ├── example-agent/     # Entry agent: POST /api/v1/chat
+            │   ├── workflow.yaml  # Its first steps are inline, under resources:
+            │   └── resources/     # Steps kdeps add writes (one file each)
+            └── helper/            # Asked by example-agent; answers with a chat step
+                └── workflow.yaml
+        ```
+
+        ## Usage
+
+        ```bash
+        kdeps run agency.yaml
+        ```
+
+        The run prints a `Try it:` command. It looks like this:
+
+        ```bash
+        curl -X POST http://localhost:16395/api/v1/chat \
+          -H "Authorization: Bearer $(kdeps config --token)" \
+          -H "Content-Type: application/json" -d '{"q":"Hello!"}'
+        ```
+
+        The answer is `{"data":{"answer":"...","from":"helper"},"success":true,...}`.
+
+        The helper uses PyBot, a small rule-based chatbot. For a language model, run
+        `kdeps model llama3.2` in `agents/helper`.
+
+        ```bash
+        kdeps test .            # runs the evals of every agent
+        ```
+
+        ## Adding agents and steps
+
+        ```bash
+        kdeps add agent writer                           # agents/writer/workflow.yaml, listed in agency.yaml
+        kdeps add chat ask --dir agents/writer           # a model step in that agent
+        kdeps add http_request fetch --dir agents/example-agent
+        ```
+
+        `kdeps add agent` prints the `agent:` resource that calls the new agent from
+        another one. `kdeps validate` checks the whole agency.
+    agency.yaml.j2: |
+        apiVersion: kdeps.io/v1
+        kind: Agency
+
+        metadata:
+          name: {{ name }}
+          description: {{ description }}
+          version: {{ version }}
+          # targetAgentId is the entry agent: kdeps run serves its routes. It asks
+          # the helper agent with an agent: step, and the helper's chat answers.
+          targetAgentId: example-agent
+
+        # List of agent directories (relative to this file).
+        # Each entry must contain a workflow.yaml / workflow.yml file.
+        # If this list is empty, KDeps auto-discovers agents under the agents/ directory.
+        agents:
+          - agents/example-agent
+          - agents/helper
+    agents/example-agent/workflow.yaml.j2: |
+        apiVersion: kdeps.io/v1
+        kind: Workflow
+
+        metadata:
+          name: example-agent
+          description: Entry agent of {{ name }}. It asks the helper agent and returns its answer.
+          version: "{{ version }}"
+          targetActionId: response
+
+        deploy:
+          apiServer:
+            hostIp: "0.0.0.0"
+            portNum: 16395
+            routes:
+              - path: /api/v1/chat
+                methods: [POST]
+                description: Ask the agent a question   # a model reads this when the agent is its tool
+          runtime:
+            timezone: "UTC"
+
+        resources:
+          # An agent: step calls another agent of the agency by its metadata.name.
+          # Its params are what that agent reads with get('NAME').
+          - actionId: askHelper
+            name: Ask helper
+            validations:
+              required: [q]          # kdeps run prints a curl command that sends every required field
+              rules:
+                - {field: q, type: string}
+              check:
+                - get('q') != ''
+              error:
+                code: 400
+                message: "'q' is required"
+            agent:
+              name: helper
+              params:
+                q: "{% raw %}{{ get('q') }}{% endraw %}"
+
+          - actionId: response
+            name: Response
+            flow:
+              requires: [askHelper]
+            apiResponse:
+              success: true
+              response:
+                # get('askHelper') is the helper's response: its answer field.
+                answer: get('askHelper').answer
+                from: helper
+
+        # kdeps test . runs these cases for each agent, in-process, with no port bound.
+        evals:
+          - name: health
+            request:
+              path: /health
+            assert:
+              status: 200
+
+          - name: rejects an empty question
+            request:
+              method: POST
+              path: /api/v1/chat
+              body:
+                q: ""
+            assert:
+              status: 400
+
+          # The helper does not run here: mock: gives its answer.
+          - name: asks the helper
+            request:
+              method: POST
+              path: /api/v1/chat
+              body:
+                q: "Hello!"
+            mock:
+              askHelper:
+                answer: "Hi there!"
+            assert:
+              status: 200
+              steps:
+                askHelper:
+                  with:
+                    q: "Hello!"
+              body:
+                jsonPath:
+                  - path: $.data.answer
+                    equals: "Hi there!"
+    agents/helper/workflow.yaml.j2: |
+        apiVersion: kdeps.io/v1
+        kind: Workflow
+
+        metadata:
+          name: helper
+          description: "Helper agent of {{ name }}, asked by the entry agent"
+          version: "{{ version }}"
+          targetActionId: response
+
+        resources:
+          # get('q') is the q param of the agent: step that called this agent.
+          - actionId: llm
+            name: Answer
+            chat:
+              model:
+                # PyBot: a rule-based chatbot with no model weights (14 MB download, needs python3).
+                # For a language model, run in this folder: kdeps model llama3.2
+                name: pybot
+                timeout: 60s
+              context:
+                role: user
+                prompt: "{% raw %}{{ get('q') }}{% endraw %}"
+
+          - actionId: response
+            name: Response
+            flow:
+              requires: [llm]
+            apiResponse:
+              success: true
+              response:
+                answer: get('llm').message.content
+
+        # This agent has no route: input: gives it the params of the agent: step.
+        evals:
+          - name: answers a question
+            input:
+              q: "Hello!"
+            mock:
+              llm: "Hi there!"
+            assert:
+              steps:
+                llm:
+                  prompt: "Hello!"
+              body:
+                jsonPath:
+                  - path: $.answer
+                    equals: "Hi there!"
