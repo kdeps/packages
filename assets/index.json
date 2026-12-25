@@ -15322,8 +15322,8 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps run",
+        "kdeps validate",
         "kdeps add",
         "kdeps info",
         "kdeps bundle package",
@@ -15354,8 +15354,8 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
-        "kdeps validate",
         "kdeps new",
+        "kdeps validate",
         "kdeps exec",
         "kdeps export k8s"
       ],
@@ -15415,9 +15415,9 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps doctor"
       ],
       "code": [
@@ -15709,8 +15709,8 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps run",
+        "kdeps validate",
         "kdeps config",
         "kdeps doctor",
         "kdeps export k8s",
@@ -15773,8 +15773,8 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps new",
-        "kdeps validate",
         "kdeps run",
+        "kdeps validate",
         "kdeps bundle package",
         "kdeps doctor",
         "kdeps env",
