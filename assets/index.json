@@ -1401,7 +1401,7 @@
       ]
     },
     "components/file": {
-      "latest": "1.0.5",
+      "latest": "1.1.0",
       "description": "Structured filesystem operations (read, write, patch, list, delete, exists, mkdir, copy, move, append)",
       "category": "components",
       "versions": [
@@ -1470,6 +1470,18 @@
           "commit": "42789efc08cd4a985f9f9136100ac31ec4b46890",
           "tokens": 403,
           "date": "2026-12-23T11:17:14.077515534Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "63712acbada15058778608d1cead697ff79270784be27a8b5544e3218c628cd5",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/file_ops": "any"
+          },
+          "commit": "f24181de7600d20a80df949c40668d9157f5c233",
+          "tokens": 430,
+          "date": "2026-12-25T05:02:14.827565055Z"
         }
       ]
     },
@@ -13661,8 +13673,8 @@
       ]
     },
     "tools/file_ops": {
-      "latest": "2.1.0",
-      "description": "Run one structured filesystem operation and return its JSON result. Operations: read, write, patch, list, delete, exists, mkdir, copy, move, append. Requires: operation, and path (or source for copy and move). Optional: content, patch, encoding (text or base64), pattern, recursive, backup, dryRun, mode, appendNewline.",
+      "latest": "2.2.0",
+      "description": "Run one structured filesystem operation and return its JSON result. Operations: read, write, patch, list, delete, exists, mkdir, copy, move, append. Requires: operation, and path (or source for copy and move). Optional: content, patch, encoding (text, base64 or the name of an encoding), pattern, recursive, backup, dryRun, mode, appendNewline.",
       "category": "tools",
       "versions": [
         {
@@ -13685,6 +13697,13 @@
           "commit": "fa525cfab817f89ab2b304134f122b9fd7850ebe",
           "tokens": 382,
           "date": "2026-12-23T11:33:26.932347811Z"
+        },
+        {
+          "version": "2.2.0",
+          "sha256": "7ae42f7f1af1ee1f5a2ede8601f46a7f4c04416b9bdefe03b6e2ebf1397a7af9",
+          "commit": "f24181de7600d20a80df949c40668d9157f5c233",
+          "tokens": 427,
+          "date": "2026-12-25T05:02:14.827565055Z"
         }
       ]
     },
@@ -14479,7 +14498,7 @@
       ]
     },
     "tools/read_file": {
-      "latest": "2.0.1",
+      "latest": "2.1.0",
       "description": "Read a file from the local filesystem. Returns the contents with a 1-based line number on every line (`  42\\tcode$`) - use those numbers for edit_file insert/view. Tabs render as ^I, other control characters as ^X, and a $ marks the true end of each line, so indentation, trailing whitespace, and stray control characters are visible instead of hidden. IMPORTANT: ^I, ^X, and the trailing $ are a display convention this tool adds - the real file does NOT contain those literal characters. When quoting text back into edit_file's old_str, write the real tab/control character (or match a whole line via view_range/anchor instead), never the literal caret sequence - copying \"^I\" as text will not match a real tab byte. Plain text, source code, configuration files, and documentation are read directly. For PDF, DOCX, EPUB, RTF, and ODT documents, CSV/HTML structured parsing, or RAG chunking, use load_document. Pass match_id (from a search_local result) instead of file_path/offset to jump straight to that hit.",
       "category": "tools",
       "versions": [
@@ -14510,6 +14529,13 @@
           "commit": "8cc280ea2426ecc77513f079cbdc63600e69985f",
           "tokens": 592,
           "date": "2026-11-12T14:53:39.273788183Z"
+        },
+        {
+          "version": "2.1.0",
+          "sha256": "717924df11ebe42d1f221a8eb5e9b22e88ef695be5ffa037f32341bd4c97b161",
+          "commit": "f24181de7600d20a80df949c40668d9157f5c233",
+          "tokens": 592,
+          "date": "2026-12-25T05:02:14.827565055Z"
         }
       ]
     },
@@ -15033,7 +15059,7 @@
       ]
     },
     "tools/web_scraper": {
-      "latest": "2.1.0",
+      "latest": "2.2.0",
       "description": "Fetch and extract readable text content from any web URL. Returns page title, headers, body content, and links. Use when you need to read a specific web page, article, or documentation URL.",
       "category": "tools",
       "versions": [
@@ -15064,6 +15090,13 @@
           "commit": "fa525cfab817f89ab2b304134f122b9fd7850ebe",
           "tokens": 162,
           "date": "2026-12-23T11:33:26.932347811Z"
+        },
+        {
+          "version": "2.2.0",
+          "sha256": "b1b211194ffa247277746645d47965835fc7bf39e23150815c13b06a18363662",
+          "commit": "f24181de7600d20a80df949c40668d9157f5c233",
+          "tokens": 162,
+          "date": "2026-12-25T05:02:14.827565055Z"
         }
       ]
     },
