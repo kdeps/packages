@@ -12271,7 +12271,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.36.0",
+      "latest": "2.37.0",
       "category": "schemas",
       "versions": [
         {
@@ -12709,6 +12709,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "4c2ba42f454c782e3a7c6222ccd904efd8a64a7b",
           "date": "2026-12-25T15:37:25.886322428Z"
+        },
+        {
+          "version": "2.37.0",
+          "sha256": "cbf1e283ccd8f67c8faecf5f0d987cc1c75c220447d97074af91572daa8b4ab2",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "050444c5d0c7e2fae6d79a3ed27ebc14c032fca2",
+          "date": "2026-12-25T16:36:14.985006486Z"
         }
       ]
     },
