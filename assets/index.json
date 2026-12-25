@@ -509,7 +509,7 @@
       ]
     },
     "components/bash_exec": {
-      "latest": "1.0.3",
+      "latest": "1.1.0",
       "description": "Run a shell command through the kdeps API",
       "category": "components",
       "versions": [
@@ -556,6 +556,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 34,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "18cbffbc1dd4657a2c0b389aac77a32e78b0ca2ae024bb2c319252064b948a49",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_exec": "any"
+          },
+          "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
+          "tokens": 108,
+          "date": "2026-12-25T09:04:48.031076445Z"
         }
       ]
     },
@@ -610,8 +622,27 @@
         }
       ]
     },
+    "components/bash_job_stop": {
+      "latest": "1.0.0",
+      "description": "Stop a background shell job through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "40ad115af06b4ce2f0e6f14f466a9f031cf60a8f5d2f191cc340c9ece5d6df0c",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_job_stop": "any"
+          },
+          "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
+          "tokens": 40,
+          "date": "2026-12-25T09:04:48.031076445Z"
+        }
+      ]
+    },
     "components/bash_job_wait": {
-      "latest": "1.0.3",
+      "latest": "1.1.0",
       "description": "Wait for a background shell job through the kdeps API",
       "category": "components",
       "versions": [
@@ -658,6 +689,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 46,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "717fc73b4e66625c794a4fdb721e487f4fc04be5acbbb8e61982c36329f07961",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_job_wait": "any"
+          },
+          "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
+          "tokens": 80,
+          "date": "2026-12-25T09:04:48.031076445Z"
         }
       ]
     },
@@ -10061,7 +10104,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.13.0",
+      "latest": "1.14.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10213,6 +10256,12 @@
           "sha256": "77410681879f8c5a1543ea8c530db3fc261fa527639ae8ec23ee609581472121",
           "commit": "8e559dd47c222029b781a8a258e962ca80cc83cf",
           "date": "2026-12-24T20:24:58.457887296Z"
+        },
+        {
+          "version": "1.14.0",
+          "sha256": "7fe0a5856345e8b70b0f617513e8c0cb2dbb995415f243c333c77dff7fce8871",
+          "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
+          "date": "2026-12-25T09:04:48.031076445Z"
         }
       ]
     },
@@ -13248,8 +13297,8 @@
       ]
     },
     "tools/bash_exec": {
-      "latest": "1.1.0",
-      "description": "Execute a bash shell command and return its output. Use for running scripts, checking system state (git status, ls, etc.), or performing file operations. Press Ctrl+C to interrupt (partial output returned to LLM); press Ctrl+Z to background (use bash_job_wait to retrieve output).",
+      "latest": "1.2.0",
+      "description": "Execute a bash shell command and return its output. Use for running scripts, checking system state (git status, ls, etc.), or performing file operations. For a server, a watcher or a long job set background to true; bash_job_wait then shows its output and bash_job_stop stops it.",
       "category": "tools",
       "versions": [
         {
@@ -13265,12 +13314,19 @@
           "commit": "2d3938926ba2a6bb419e276717ee2375d5420c2c",
           "tokens": 159,
           "date": "2026-10-17T07:26:30.673619792Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "a617e59f276d4ac9edd93933badcc01e7e638e8950f77222a612ce9846f6b517",
+          "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
+          "tokens": 258,
+          "date": "2026-12-25T09:04:48.031076445Z"
         }
       ]
     },
     "tools/bash_job_list": {
-      "latest": "1.0.0",
-      "description": "List background bash jobs started with bash_exec and backgrounded via Ctrl+Z. Shows job ID, status (running/done/failed), command, and elapsed time.",
+      "latest": "1.1.0",
+      "description": "List the background jobs that bash_exec started. Shows job ID, status (running/done/failed), command, and elapsed time.",
       "category": "tools",
       "versions": [
         {
@@ -13279,12 +13335,33 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 43,
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "f35b47b5cc21afab261de36770fbdde6ac5783b6730cce81bdb61edf5732de8b",
+          "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
+          "tokens": 35,
+          "date": "2026-12-25T09:04:48.031076445Z"
+        }
+      ]
+    },
+    "tools/bash_job_stop": {
+      "latest": "1.0.0",
+      "description": "Stop a background job of bash_exec, such as a server, with the processes it started, and return the end of its output.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b18cb49283743717a2ae003c3b2b5af84ede89f7bc81924663e88f43d1a07df",
+          "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
+          "tokens": 65,
+          "date": "2026-12-25T09:04:48.031076445Z"
         }
       ]
     },
     "tools/bash_job_wait": {
-      "latest": "1.0.0",
-      "description": "Wait for a background bash job (from bash_exec backgrounded via Ctrl+Z) to complete and return its full output. Use the job_id from the bash_exec backgrounded result.",
+      "latest": "1.1.0",
+      "description": "Wait for a background job of bash_exec to end and return its output. A job that still runs after the timeout goes on, and the call returns its output so far; use a short timeout to look at the log of a server.",
       "category": "tools",
       "versions": [
         {
@@ -13293,6 +13370,13 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 73,
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "66d7ae1858b70dcb540e0e5aa234d850c19a7b7788750650f771db7fdf2aaf15",
+          "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
+          "tokens": 117,
+          "date": "2026-12-25T09:04:48.031076445Z"
         }
       ]
     },
