@@ -15324,11 +15324,9 @@
         "kdeps (agent loop)",
         "kdeps run",
         "kdeps validate",
+        "kdeps schema",
         "kdeps add",
-        "kdeps info",
-        "kdeps bundle package",
-        "kdeps doctor",
-        "kdeps env"
+        "kdeps info"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -15775,10 +15773,10 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
+        "kdeps schema",
         "kdeps bundle package",
         "kdeps doctor",
-        "kdeps env",
-        "kdeps export k8s"
+        "kdeps env"
       ],
       "code": [
         "kdeps (agent loop)",
