@@ -8555,7 +8555,7 @@
       ]
     },
     "knowledge/recall": {
-      "latest": "2.1.0",
+      "latest": "2.2.0",
       "category": "rag",
       "versions": [
         {
@@ -8581,11 +8581,17 @@
           "sha256": "397be440042be28df9fe333445d0cba07fe59cf377a0094f67379a3b5e325ff2",
           "commit": "2982c5583e106208b187cfd2c323d0bea3f6850b",
           "date": "2026-12-24T10:55:36.697274521Z"
+        },
+        {
+          "version": "2.2.0",
+          "sha256": "a66cedfee99f3fc3f66a893d40e6eb05137888dc0a344a7d5e400d241936ff2a",
+          "commit": "756a292a5d24c002db954cc2ba0ff124e89eef60",
+          "date": "2026-12-25T04:40:22.676168178Z"
         }
       ]
     },
     "knowledge/search": {
-      "latest": "1.4.0",
+      "latest": "1.5.0",
       "category": "rag",
       "versions": [
         {
@@ -8611,6 +8617,12 @@
           "sha256": "9efc0f154341623735f57fe22d0ee1d5e72d5a9d78916fdd9e78fe5e0ea4985d",
           "commit": "b17f93c02d169d4e368118db7f7dd3eec2f55636",
           "date": "2026-11-18T11:41:17.734029216Z"
+        },
+        {
+          "version": "1.5.0",
+          "sha256": "f0a0c6b5250893bde88a897c67ca6821bd90a39500fe3959adc76cb82b1cb009",
+          "commit": "756a292a5d24c002db954cc2ba0ff124e89eef60",
+          "date": "2026-12-25T04:40:22.676168178Z"
         }
       ]
     },
@@ -8807,7 +8819,7 @@
       ]
     },
     "memory/rules": {
-      "latest": "1.6.0",
+      "latest": "1.7.0",
       "category": "memory",
       "versions": [
         {
@@ -8851,6 +8863,12 @@
           "sha256": "4a90936ae8ad868c63642d176cff8caae5e25d4bfc219e90a1990011823db24e",
           "commit": "4d6edaa2b1b76722ffaf389156b0f2aca68529c3",
           "date": "2026-11-03T08:45:16.633216315Z"
+        },
+        {
+          "version": "1.7.0",
+          "sha256": "6a31e7c9c050b8e5225d3df150d9725cf6e4bbf7d2e19b7bc7bbed696425276a",
+          "commit": "756a292a5d24c002db954cc2ba0ff124e89eef60",
+          "date": "2026-12-25T04:40:22.676168178Z"
         }
       ]
     },
