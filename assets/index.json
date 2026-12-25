@@ -12240,7 +12240,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.31.0",
+      "latest": "2.32.0",
       "category": "schemas",
       "versions": [
         {
@@ -12643,6 +12643,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "74b6eaf15ff8713799451bb34d9790febad4851a",
           "date": "2026-12-25T02:20:23.772770951Z"
+        },
+        {
+          "version": "2.32.0",
+          "sha256": "a5c060a872722a5100d4622340fb4a1108059d44fe25a55ea7df4cafc705b86b",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "f07c5fafc652ff70d8cd31b2ec22f2a3496c9c43",
+          "date": "2026-12-25T09:20:38.064203522Z"
         }
       ]
     },
@@ -14966,7 +14973,7 @@
       ]
     },
     "tools/subagent": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Hand a task to a subagent, a fresh agent that has not seen this conversation. It reads files and searches with read-only tools, then returns a report. Use it for a second opinion with no shared assumptions, such as reviewing a design or a change. State everything it needs in task, and name every file it must read by absolute path: it does not know this skill's or project's folders. Several subagent calls in one reply run in parallel.",
       "category": "tools",
       "versions": [
@@ -14983,6 +14990,13 @@
           "commit": "c210649b04c93fa242c3852f729c8c406a83c295",
           "tokens": 247,
           "date": "2026-11-06T15:42:33.415202005Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "cabd57134fc64169fba7f3ad910276f27d51bfe411d9c0f17e1290e5e6d92356",
+          "commit": "f07c5fafc652ff70d8cd31b2ec22f2a3496c9c43",
+          "tokens": 247,
+          "date": "2026-12-25T09:20:38.064203522Z"
         }
       ]
     },
