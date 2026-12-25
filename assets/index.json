@@ -3380,7 +3380,7 @@
       ]
     },
     "components/sql": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Run SQL against PostgreSQL, MySQL/MariaDB, SQLite, SQL Server or Oracle - one query, or several in a transaction",
       "category": "components",
       "versions": [
@@ -3461,6 +3461,18 @@
           "commit": "fa5c3a36effb213f1a9833d498bd5ba5e59cdfec",
           "tokens": 347,
           "date": "2026-12-23T10:04:35.539565696Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "c2a6a456565fa66c5ec88b8fb7bbd48807329f291416337cad7b23f28ad57f43",
+          "kdeps": "\u003e=3.41.1",
+          "requires": {
+            "schemas/v1": "\u003e=1.0.4",
+            "tools/sql_ops": "\u003e=1.2.0"
+          },
+          "commit": "656298dab5f3a4517471e47055448b8b2b436d15",
+          "tokens": 355,
+          "date": "2026-12-25T10:13:27.71269695Z"
         }
       ]
     },
@@ -3618,7 +3630,7 @@
       ]
     },
     "components/sql_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Run one read-only SQL statement against a named connection through the kdeps API",
       "category": "components",
       "versions": [
@@ -3633,6 +3645,18 @@
           "commit": "ef92e56611b7d0387ac8d2bd4984c1a4fdd91eca",
           "tokens": 193,
           "date": "2026-12-19T10:43:15.006794867Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "98cb370c7616e5f4704f01bf2b5799fce5c7ef9c99768982d0e4c5f804edfd11",
+          "kdeps": "\u003e=3.41.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_read": "\u003e=1.1.0"
+          },
+          "commit": "656298dab5f3a4517471e47055448b8b2b436d15",
+          "tokens": 200,
+          "date": "2026-12-25T10:13:27.71269695Z"
         }
       ]
     },
@@ -14873,7 +14897,7 @@
       ]
     },
     "tools/sql_ops": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Run SQL against a named connection in config.yaml sql_connections and return the rows or a change summary. Databases: PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, Oracle. One statement (query + params), or several in one transaction (transaction + queries). Requires: connectionName.",
       "category": "tools",
       "versions": [
@@ -14890,6 +14914,13 @@
           "commit": "fa5c3a36effb213f1a9833d498bd5ba5e59cdfec",
           "tokens": 328,
           "date": "2026-12-23T10:04:35.539565696Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "4ef06bb55b678fdbd926625379a5d3aa2ebcebfa2f7b455ee1d9316f8aeef1a4",
+          "commit": "656298dab5f3a4517471e47055448b8b2b436d15",
+          "tokens": 343,
+          "date": "2026-12-25T10:13:27.71269695Z"
         }
       ]
     },
@@ -14915,7 +14946,7 @@
       ]
     },
     "tools/sql_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Answer from a database: run one read-only SQL statement (SELECT, WITH, VALUES, SHOW, EXPLAIN, DESCRIBE) against a named connection in config.yaml sql_connections and return the rows. Databases: PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, Oracle. It cannot change data: the statement runs in a read-only transaction that is always rolled back. connectionName may be left out when one connection is set. To list tables, query the database catalog (information_schema.tables, or sqlite_master for SQLite).",
       "category": "tools",
       "versions": [
@@ -14925,6 +14956,13 @@
           "commit": "ef92e56611b7d0387ac8d2bd4984c1a4fdd91eca",
           "tokens": 300,
           "date": "2026-12-19T10:43:15.006794867Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "f059452527cea8bff86f1297898c412cc6b43e03674538b1a707104a491b76a3",
+          "commit": "656298dab5f3a4517471e47055448b8b2b436d15",
+          "tokens": 315,
+          "date": "2026-12-25T10:13:27.71269695Z"
         }
       ]
     },
