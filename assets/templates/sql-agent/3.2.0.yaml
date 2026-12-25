@@ -1,0 +1,257 @@
+version: 3.2.0
+kdeps: '>=3.41.1'
+files:
+    README.md.j2: |
+        # {{ name }}
+
+        {{ description }}
+
+        ## Quick Start
+
+        1. Run in development mode:
+           ```bash
+           kdeps run --dev   # the first run makes an API token (print it: kdeps config --token)
+           ```
+
+        2. Test the API:
+           ```bash
+           curl -X POST http://localhost:{{ port }}/api/query \
+             -H "Authorization: Bearer $(kdeps config --token)" \
+             -H "Content-Type: application/json" \
+             -d '{"status": "active", "limit": 10}'
+           ```
+
+        There is no database to install. At the first start, kdeps makes the SQLite
+        file `data/main.db` and runs the SQL files in `db/`.
+
+        ## The database
+
+        - To change the tables, add a file such as `db/003-add-phone.sql`. kdeps runs
+          each file once, in the order of the names, and keeps the data. Do not change
+          a file that ran.
+        - To start again, stop kdeps and delete `data/main.db`.
+        - `db/002-examples.sql` adds two users to start with. Delete it before you
+          deploy.
+        - To use a database server, set its address. The steps stay as they are. Make
+          the tables there yourself, because kdeps does not run `db/` on a server:
+
+          ```bash
+          export KDEPS_SQL_CONNECTIONS_MAIN_CONNECTION="postgres://user:password@localhost/dbname?sslmode=disable"
+          ```
+
+        ## Evals
+
+        `kdeps test .` runs the evals in `workflow.yaml`, in-process and with no API
+        token. They use a new database, never `data/main.db`. Add a case for each
+        behavior you want to keep.
+
+        ## API Endpoints
+
+        ### POST /api/query
+
+        Find the users with a status.
+
+        **Request**:
+        ```json
+        {
+          "status": "active",
+          "limit": 10
+        }
+        ```
+
+        **Response**:
+        ```json
+        {
+          "success": true,
+          "data": {
+            "results": [{"id": 1, "name": "ada", "email": "ada@example.com", "status": "active", "created_at": "..."}],
+            "count": 1
+          }
+        }
+        ```
+
+        ### POST /api/users
+
+        Add a user, such as `{"name": "cy", "email": "cy@example.com"}`. The answer is
+        the new user. An email that is there already gives status 409.
+
+        ## Let a model answer questions about the database
+
+        This template runs one fixed query. To let a model answer questions in its
+        own words from the same `main` database, add a chat step with the
+        `sql_read` tool. It runs only statements that read, in a transaction that is
+        always rolled back, so the model cannot change the data:
+
+        ```yaml
+        # resources/ask.yaml
+        actionId: ask
+        name: Ask the database
+        validations:
+          routes: [/api/ask]       # add the route under deploy.apiServer.routes
+        chat:
+          context:
+            prompt: "{% raw %}{{ get('question') }}{% endraw %}"
+          loop:
+            tools: [sql_read]      # reads the database main; cannot change data
+        ```
+
+        ## License
+
+        MIT
+    db/001-users.sql: |
+        CREATE TABLE users (
+          id INTEGER PRIMARY KEY,
+          name TEXT NOT NULL,
+          email TEXT NOT NULL UNIQUE,
+          status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive', 'pending')),
+          created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+    db/002-examples.sql: |
+        -- Two users to start with. Delete this file before you deploy.
+        INSERT INTO users (name, email, status) VALUES
+          ('ada', 'ada@example.com', 'active'),
+          ('bob', 'bob@example.com', 'pending');
+    resources/add-user.yaml.j2: |
+        actionId: addUser
+        name: Add User
+
+        validations:
+          methods: [POST]
+          routes: [/api/users]
+          required: [name, email]
+
+        component:
+          name: sql
+          with:
+            connectionName: main
+            query: "INSERT INTO users (name, email) VALUES ($1, $2) RETURNING *"
+            params:
+              - "{% raw %}{{ get('name') }}{% endraw %}"
+              - "{% raw %}{{ get('email') }}{% endraw %}"
+            format: row                   # the new user as an object
+
+        # An email that is there already breaks the UNIQUE rule of the table.
+        flow:
+          onError:
+            action: continue
+            when: ["error.type == 'CONFLICT'"]
+            fallback: {conflict: true}
+    resources/query.yaml.j2: |
+        actionId: executeQuery
+        name: Execute SQL Query
+
+        validations:
+          methods: [POST]
+          routes: [/api/query]
+          required: [status]     # kdeps run prints a curl command that sends every required field
+          rules:
+            - field: status
+              type: string
+              enum: [active, inactive, pending]   # the printed command sends the first value
+              message: "status must be active, inactive, or pending"
+
+        component:
+          name: sql
+          with:
+            connectionName: main          # databases.main in workflow.yaml
+            query: |
+              SELECT *
+              FROM users
+              WHERE status = $1
+              ORDER BY id
+              LIMIT $2
+            params:
+              - "{% raw %}{{ get('status') }}{% endraw %}"
+              - "{% raw %}{{ get('limit', 10) }}{% endraw %}"
+            # The rows come back as {rowsAffected, data: [rows], columns}.
+    resources/response.yaml.j2: |
+        actionId: formatResponse
+        name: Format Response
+        flow:
+          requires:
+            - executeQuery
+            - addUser
+
+        # Only the step of the route that was called ran; the other one is null.
+        validations:
+          check:
+            - get('addUser')?.conflict != true
+          error:
+            code: 409
+            message: a user with this email is there already
+
+        apiResponse:
+          success: true
+          response: >-
+            {% raw %}{{ get('addUser') ?? {'results': get('executeQuery').data, 'count': len(get('executeQuery').data)} }}{% endraw %}
+    workflow.yaml.j2: |
+        apiVersion: kdeps.io/v1
+        kind: Workflow
+
+        metadata:
+          name: {{ name }}
+          description: {{ description }}
+          version: "{{ version }}"
+          targetActionId: formatResponse
+
+        deploy:
+          apiServer:
+            hostIp: "0.0.0.0"
+            portNum: {{ port }}
+            routes:
+              - path: /api/query
+                methods: [POST]
+              - path: /api/users
+                methods: [POST]
+
+        # kdeps makes this SQLite database at the first start (data/main.db) and runs
+        # each file of db/ once. To use a server in production, set
+        # KDEPS_SQL_CONNECTIONS_MAIN_CONNECTION="postgres://..."
+        databases:
+          main:
+            setup: db/
+
+        # kdeps test . runs these cases in-process, with no port bound, on a new
+        # database: they never write into data/main.db.
+        # Add a case for each behavior you want to keep.
+        evals:
+          - name: finds the users with a status
+            request:
+              method: POST
+              path: /api/query
+              body:
+                status: active
+            assert:
+              status: 200
+              body:
+                contains: ada
+
+          - name: adds a user, and the same email only once
+            request:
+              method: POST
+              path: /api/users
+              body:
+                name: cy
+                email: cy@example.com
+            assert:
+              status: 200
+            then:
+              - request:
+                  method: POST
+                  path: /api/users
+                  body:
+                    name: other
+                    email: cy@example.com
+                assert:
+                  status: 409
+
+          - name: rejects an unknown status
+            request:
+              method: POST
+              path: /api/query
+              body:
+                status: deleted
+            assert:
+              status: 400
+              body:
+                contains: status must be active, inactive, or pending
