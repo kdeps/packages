@@ -12142,7 +12142,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.28.0",
+      "latest": "2.29.0",
       "category": "schemas",
       "versions": [
         {
@@ -12517,6 +12517,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "741a883f634799d3e20bf0974df1bfd0a972231c",
           "date": "2026-12-25T00:23:29.580731277Z"
+        },
+        {
+          "version": "2.29.0",
+          "sha256": "a86f23b14c8dedeccaf3ff8997a9014fd648e9de2770c75c57e75b60aa2ba0ae",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "7262b692f1aabea61d00a6dd56f2e9785dce1605",
+          "date": "2026-12-25T00:46:04.288132018Z"
         }
       ]
     },
@@ -15438,8 +15445,7 @@
         "kdeps (agent loop)",
         "executor.(*Engine).Execute",
         "parallel.Run",
-        "judge.Panel",
-        "llm.(*Executor).reviewWithJudges",
+        "llm.(*partsJob).askAll",
         "knowledge.FormatRecallPlain",
         "knowledge.recallRules"
       ]
