@@ -12271,7 +12271,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.34.0",
+      "latest": "2.35.0",
       "category": "schemas",
       "versions": [
         {
@@ -12695,6 +12695,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "f8afdf4985fb4ebdbd6a8033ffede8195bd8f0a5",
           "date": "2026-12-25T12:43:28.692629002Z"
+        },
+        {
+          "version": "2.35.0",
+          "sha256": "02c92ade67c952a2cecbf2af88c5dd5dd51e3b1f0bb30df60ca88478b50e77cb",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "b73676220d99e76cb176a8129e16bc8176bcf0aa",
+          "date": "2026-12-25T15:00:58.994710159Z"
         }
       ]
     },
@@ -16014,9 +16021,9 @@
         "kdeps run",
         "kdeps validate",
         "kdeps add",
+        "kdeps doctor",
         "kdeps env",
-        "kdeps export k8s",
-        "kdeps install"
+        "kdeps export k8s"
       ],
       "code": [
         "kdeps (agent loop)",
