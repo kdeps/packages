@@ -1443,6 +1443,25 @@
         }
       ]
     },
+    "components/feed_read": {
+      "latest": "1.0.0",
+      "description": "Read a news feed (RSS, Atom or JSON Feed) through the kdeps API",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "6ea645c4a2e57b0556a6da347c09ea12e058dfaa0a0e5ca569414cd52ff7a3bf",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/feed_read": "any"
+          },
+          "commit": "25b61ab13e7e95c82b5a2002444ddc0870ae8090",
+          "tokens": 127,
+          "date": "2026-12-26T07:57:07.712618826Z"
+        }
+      ]
+    },
     "components/file": {
       "latest": "1.1.0",
       "description": "Structured filesystem operations (read, write, patch, list, delete, exists, mkdir, copy, move, append)",
@@ -10149,7 +10168,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.14.0",
+      "latest": "1.15.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10307,6 +10326,12 @@
           "sha256": "7fe0a5856345e8b70b0f617513e8c0cb2dbb995415f243c333c77dff7fce8871",
           "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
           "date": "2026-12-25T09:04:48.031076445Z"
+        },
+        {
+          "version": "1.15.0",
+          "sha256": "323a2161d607408e05149f46e5b61af21a3d3f191ab10faf14ccb2f7e15f25ac",
+          "commit": "25b61ab13e7e95c82b5a2002444ddc0870ae8090",
+          "date": "2026-12-26T07:57:07.712618826Z"
         }
       ]
     },
@@ -12285,7 +12310,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.42.0",
+      "latest": "2.43.0",
       "category": "schemas",
       "versions": [
         {
@@ -12765,6 +12790,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "93581ed5438d81ff393ae3fd0ec019e110f2a6cc",
           "date": "2026-12-26T07:36:38.314010167Z"
+        },
+        {
+          "version": "2.43.0",
+          "sha256": "daa8968beef4ee7e5b51c3465fb81b2fd54bbdca4e2ad91f95e03adde2d3c5fb",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "25b61ab13e7e95c82b5a2002444ddc0870ae8090",
+          "date": "2026-12-26T07:57:07.712618826Z"
         }
       ]
     },
@@ -13914,6 +13946,21 @@
           "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
           "tokens": 292,
           "date": "2026-12-23T10:27:14.021934252Z"
+        }
+      ]
+    },
+    "tools/feed_read": {
+      "latest": "1.0.0",
+      "description": "Read a news feed (RSS, Atom or JSON Feed) of a blog, a news site, a podcast or a list of releases. Returns its title and its items, the newest first. Give the address of the feed, or of a page that links to its feed.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "2a23f76aa2b2eb3edf3b122504d8dc3eb22b0a44e6d7804eaf3711a0681df2ed",
+          "kdeps": "\u003e=3.40.0",
+          "commit": "25b61ab13e7e95c82b5a2002444ddc0870ae8090",
+          "tokens": 229,
+          "date": "2026-12-26T07:57:07.712618826Z"
         }
       ]
     },
