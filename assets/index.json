@@ -919,6 +919,25 @@
         }
       ]
     },
+    "components/calendar_write": {
+      "latest": "1.0.0",
+      "description": "Add, change or cancel an event in a calendar file (.ics)",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "096ef3156eaa77e5a9cffbaceefb5e3e9d379c52eeb7653c4688b31f328b5108",
+          "kdeps": "\u003e=3.43.2",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/calendar_write": "any"
+          },
+          "commit": "c0097d7768f4bab3577d3f2fe1b5c15765077cea",
+          "tokens": 639,
+          "date": "2026-12-26T10:29:02.532656324Z"
+        }
+      ]
+    },
     "components/clipboard_copy": {
       "latest": "1.0.2",
       "description": "Copy text to the system clipboard through the kdeps API",
@@ -10287,7 +10306,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.18.0",
+      "latest": "1.19.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10469,6 +10488,12 @@
           "sha256": "d09c38557c94016513e3a1878f49e1a827653463c336c0471d8ad72577783eb5",
           "commit": "d0cfd81761af8e28bf12110a41f94a2282dfa8c7",
           "date": "2026-12-26T09:57:54.340493105Z"
+        },
+        {
+          "version": "1.19.0",
+          "sha256": "e7230a5583b63b550e05413a78755c298ca4cfad0721ee9f9a442cc32bb563f8",
+          "commit": "c0097d7768f4bab3577d3f2fe1b5c15765077cea",
+          "date": "2026-12-26T10:29:02.532656324Z"
         }
       ]
     },
@@ -13826,6 +13851,21 @@
         }
       ]
     },
+    "tools/calendar_write": {
+      "latest": "1.0.0",
+      "description": "Add an event to a calendar file (.ics), change one, or cancel one. A new event needs title and start. To change or cancel, give the id and only what changes. It can also make the invitation for the people who come.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "6acd7ef94720e54289108e795f8d7be8ee608f5e7f44c750ed592cf57094b1d5",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "c0097d7768f4bab3577d3f2fe1b5c15765077cea",
+          "tokens": 676,
+          "date": "2026-12-26T10:29:02.532656324Z"
+        }
+      ]
+    },
     "tools/clipboard_copy": {
       "latest": "1.0.0",
       "description": "Copy text to the user's system clipboard (pbcopy on macOS, xclip or xsel on Linux, clip on Windows). Use when the user asks to copy something. Returns {copied, tool}; copied is false when text is empty.",
@@ -13984,7 +14024,7 @@
       ]
     },
     "tools/email_send": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Send an email from the address in EMAIL_ADDRESS, with text or HTML and attachments. Returns JSON with message_id and the addresses it went to. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
       "category": "tools",
       "versions": [
@@ -13995,6 +14035,14 @@
           "commit": "1ff540e88bb0d79f99e4169384f10a16828c47a9",
           "tokens": 347,
           "date": "2026-12-24T08:50:21.935734908Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "539a3bfac8423a5c5efcc7a2963682488a63a046b137201a4a8fc96a77d8cd03",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "c0097d7768f4bab3577d3f2fe1b5c15765077cea",
+          "tokens": 363,
+          "date": "2026-12-26T10:29:02.532656324Z"
         }
       ]
     },
