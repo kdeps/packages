@@ -4385,6 +4385,25 @@
         }
       ]
     },
+    "components/word_write": {
+      "latest": "1.0.0",
+      "description": "Make a Word file from Markdown, or fill in a Word template",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "9aefa1f9c725e2361231b4dd46e8ee17754d0bf8f2fa0ce6783cd2515b35ebfe",
+          "kdeps": "\u003e=3.43.2",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/word_write": "any"
+          },
+          "commit": "c0a0e7bbe040d7b11550a7ad33ef37e017c55683",
+          "tokens": 135,
+          "date": "2026-12-26T09:19:14.276631014Z"
+        }
+      ]
+    },
     "components/write_file": {
       "latest": "1.0.3",
       "description": "Write or overwrite a text file through the kdeps API",
@@ -10230,7 +10249,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.16.0",
+      "latest": "1.17.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10400,6 +10419,12 @@
           "sha256": "1180ee049d1902b0d2c75ea32d4375d80e244b9a4e1d2fc746cfebb28e5227d0",
           "commit": "d16fa4217bc6fe1c9f00685f6a40a485282bc8e7",
           "date": "2026-12-26T08:58:35.830590978Z"
+        },
+        {
+          "version": "1.17.0",
+          "sha256": "ff7da2bfae846a8980a239b35a488eb2f275add7c7516864cd4809c7803d4ed2",
+          "commit": "c0a0e7bbe040d7b11550a7ad33ef37e017c55683",
+          "date": "2026-12-26T09:19:14.276631014Z"
         }
       ]
     },
@@ -15645,6 +15670,21 @@
           "commit": "62af3e9192810c3cbda7022e91eb59e6f3e76be9",
           "tokens": 86,
           "date": "2026-10-23T20:52:35.969098504Z"
+        }
+      ]
+    },
+    "tools/word_write": {
+      "latest": "1.0.0",
+      "description": "Make a Word (.docx) file. Give content as Markdown (headings, lists, tables, links, bold), or give template, a Word file with places such as {{name}}, and values to put in them. A file that is there is replaced.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "8ed4b98a852f34d262abadd5c0191ef4d075a1876276cead5d07b77a78da0d1e",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "c0a0e7bbe040d7b11550a7ad33ef37e017c55683",
+          "tokens": 274,
+          "date": "2026-12-26T09:19:14.276631014Z"
         }
       ]
     },
