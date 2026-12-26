@@ -1,0 +1,26 @@
+version: 1.2.0
+kdeps: ">=3.43.2"
+description: 'Load a document file and return its content as text. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a directory and a Notion export; EPUB and RTF need pandoc. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).'
+parameters:
+  chunkOverlap:
+    type: number
+    description: Characters of overlap between consecutive chunks. Only used with chunkSize.
+  chunkSize:
+    type: number
+    description: Split into chunks of this many characters (for RAG). 0 = no splitting.
+  chunkSplitter:
+    type: string
+    description: 'Splitting strategy when chunkSize is set: recursive (default), token, or markdown.'
+  columns:
+    type: array
+    description: CSV and Excel - optional column filter. Empty loads all columns.
+  password:
+    type: string
+    description: PDF only - decryption password for encrypted PDFs.
+  source:
+    type: string
+    description: Absolute path to the document file
+    required: true
+  type:
+    type: string
+    description: 'Document type: pdf, docx, xlsx, pptx, odt, ods, odp, html, csv, text, directory, notion, epub, rtf, pandoc, html_lynx, textutil. Auto-detected from the file extension if omitted. epub, rtf and pandoc need the pandoc program, html_lynx needs lynx, textutil is for macOS.'

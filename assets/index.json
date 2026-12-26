@@ -2399,7 +2399,7 @@
       ]
     },
     "components/load_document": {
-      "latest": "1.2.2",
+      "latest": "1.3.0",
       "description": "Load a document through the kdeps API",
       "category": "components",
       "versions": [
@@ -2467,6 +2467,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 233,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "5b635c5997075db6927c99afcffe8504099d4fb294f5240b627acdeac4ca244d",
+          "kdeps": "\u003e=3.43.2",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/load_document": "\u003e=1.2.0"
+          },
+          "commit": "89228bc46cb5ca87c735166e9d80fe3f095e99af",
+          "tokens": 244,
+          "date": "2026-12-26T08:39:46.444049475Z"
         }
       ]
     },
@@ -14470,8 +14482,8 @@
       ]
     },
     "tools/load_document": {
-      "latest": "1.1.1",
-      "description": "Load a document file and return its content as text. Supports PDF (langchaingo pdf loader), DOCX/EPUB/RTF/ODT (pandoc), HTML (goquery, lynx), CSV, text, directory, notion, markdown (textutil). Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV column filter), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
+      "latest": "1.2.0",
+      "description": "Load a document file and return its content as text. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a directory and a Notion export; EPUB and RTF need pandoc. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
       "category": "rag",
       "versions": [
         {
@@ -14494,6 +14506,14 @@
           "commit": "a796f5a4e7757c4241a21b31019835b42c5b1d03",
           "tokens": 395,
           "date": "2026-10-22T11:09:30.544951034Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "4d5daf32b48f8d5f286076be265805926620b9f9034b98684fdc8a2dfcac8475",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "89228bc46cb5ca87c735166e9d80fe3f095e99af",
+          "tokens": 432,
+          "date": "2026-12-26T08:39:46.444049475Z"
         }
       ]
     },
@@ -14798,8 +14818,8 @@
       ]
     },
     "tools/read_file": {
-      "latest": "2.1.0",
-      "description": "Read a file from the local filesystem. Returns the contents with a 1-based line number on every line (`  42\\tcode$`) - use those numbers for edit_file insert/view. Tabs render as ^I, other control characters as ^X, and a $ marks the true end of each line, so indentation, trailing whitespace, and stray control characters are visible instead of hidden. IMPORTANT: ^I, ^X, and the trailing $ are a display convention this tool adds - the real file does NOT contain those literal characters. When quoting text back into edit_file's old_str, write the real tab/control character (or match a whole line via view_range/anchor instead), never the literal caret sequence - copying \"^I\" as text will not match a real tab byte. Plain text, source code, configuration files, and documentation are read directly. For PDF, DOCX, EPUB, RTF, and ODT documents, CSV/HTML structured parsing, or RAG chunking, use load_document. Pass match_id (from a search_local result) instead of file_path/offset to jump straight to that hit.",
+      "latest": "2.2.0",
+      "description": "Read a file from the local filesystem. Returns the contents with a 1-based line number on every line (`  42\\tcode$`) - use those numbers for edit_file insert/view. Tabs render as ^I, other control characters as ^X, and a $ marks the true end of each line, so indentation, trailing whitespace, and stray control characters are visible instead of hidden. IMPORTANT: ^I, ^X, and the trailing $ are a display convention this tool adds - the real file does NOT contain those literal characters. When quoting text back into edit_file's old_str, write the real tab/control character (or match a whole line via view_range/anchor instead), never the literal caret sequence - copying \"^I\" as text will not match a real tab byte. Plain text, source code, configuration files, and documentation are read directly. For PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, and RTF documents, CSV/HTML structured parsing, or RAG chunking, use load_document. Pass match_id (from a search_local result) instead of file_path/offset to jump straight to that hit.",
       "category": "tools",
       "versions": [
         {
@@ -14836,6 +14856,14 @@
           "commit": "f24181de7600d20a80df949c40668d9157f5c233",
           "tokens": 592,
           "date": "2026-12-25T05:02:14.827565055Z"
+        },
+        {
+          "version": "2.2.0",
+          "sha256": "3ee79ecf2272d109aa472fc0188f2532f061cf4f51a070f36df7ef80bb2c4d55",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "89228bc46cb5ca87c735166e9d80fe3f095e99af",
+          "tokens": 603,
+          "date": "2026-12-26T08:39:46.444049475Z"
         }
       ]
     },
