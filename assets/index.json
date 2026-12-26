@@ -881,6 +881,44 @@
         }
       ]
     },
+    "components/calendar_free": {
+      "latest": "1.0.0",
+      "description": "Find free times for an appointment in a calendar",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "4206b404865b9209898a65435596f7bb585b0c05e06774140b98111c02e7a047",
+          "kdeps": "\u003e=3.43.2",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/calendar_free": "any"
+          },
+          "commit": "d0cfd81761af8e28bf12110a41f94a2282dfa8c7",
+          "tokens": 377,
+          "date": "2026-12-26T09:57:54.340493105Z"
+        }
+      ]
+    },
+    "components/calendar_read": {
+      "latest": "1.0.0",
+      "description": "Read the events of a calendar (.ics file or address) in a period",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "0aab5808de2e685f941beadb2328be13d46081a9b7d2a3e56cc7ab3535f5255b",
+          "kdeps": "\u003e=3.43.2",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/calendar_read": "any"
+          },
+          "commit": "d0cfd81761af8e28bf12110a41f94a2282dfa8c7",
+          "tokens": 258,
+          "date": "2026-12-26T09:57:54.340493105Z"
+        }
+      ]
+    },
     "components/clipboard_copy": {
       "latest": "1.0.2",
       "description": "Copy text to the system clipboard through the kdeps API",
@@ -10249,7 +10287,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.17.0",
+      "latest": "1.18.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10425,6 +10463,12 @@
           "sha256": "ff7da2bfae846a8980a239b35a488eb2f275add7c7516864cd4809c7803d4ed2",
           "commit": "c0a0e7bbe040d7b11550a7ad33ef37e017c55683",
           "date": "2026-12-26T09:19:14.276631014Z"
+        },
+        {
+          "version": "1.18.0",
+          "sha256": "d09c38557c94016513e3a1878f49e1a827653463c336c0471d8ad72577783eb5",
+          "commit": "d0cfd81761af8e28bf12110a41f94a2282dfa8c7",
+          "date": "2026-12-26T09:57:54.340493105Z"
         }
       ]
     },
@@ -13749,6 +13793,36 @@
           "commit": "5ff6d7ae5ceb5b151c439d8bdf258bb1dd7f6051",
           "tokens": 111,
           "date": "2026-10-24T03:30:15.343259609Z"
+        }
+      ]
+    },
+    "tools/calendar_free": {
+      "latest": "1.0.0",
+      "description": "Find the times when an appointment is possible: inside the working hours, and with no event in the calendar. With more than one calendar, a time is free when it is free in all of them. Without from and to, it is the next 7 days, from now.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "8b0ba104d948ccdf09812e6c3f1207124f4449398a178868d890f28baeeea1ac",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "d0cfd81761af8e28bf12110a41f94a2282dfa8c7",
+          "tokens": 434,
+          "date": "2026-12-26T09:57:54.340493105Z"
+        }
+      ]
+    },
+    "tools/calendar_read": {
+      "latest": "1.0.0",
+      "description": "Read the events of a calendar in a period: appointments, meetings, holidays. An event that repeats is in the list one time for each day that it takes place. Without from and to, it is the next 7 days, today included.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "786fcc7d10bc03bc71d7d47d41cc364395697607c92bd59a8408a06145d49a5f",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "d0cfd81761af8e28bf12110a41f94a2282dfa8c7",
+          "tokens": 401,
+          "date": "2026-12-26T09:57:54.340493105Z"
         }
       ]
     },
