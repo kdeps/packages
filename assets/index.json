@@ -3246,6 +3246,44 @@
         }
       ]
     },
+    "components/sheet_read": {
+      "latest": "1.0.0",
+      "description": "Read the rows of a sheet of an Excel or OpenDocument file",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "0c64d173928d48989e08f2f001bb69e0e16031c3d71462e933b012a95d605726",
+          "kdeps": "\u003e=3.43.2",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sheet_read": "any"
+          },
+          "commit": "d16fa4217bc6fe1c9f00685f6a40a485282bc8e7",
+          "tokens": 187,
+          "date": "2026-12-26T08:58:35.830590978Z"
+        }
+      ]
+    },
+    "components/sheet_write": {
+      "latest": "1.0.0",
+      "description": "Write rows to a sheet of an Excel file, or make the file",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "34a9c0c301985eddaf357d135664454ac07fc401eb6d870c43e0db9cb683f98b",
+          "kdeps": "\u003e=3.43.2",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sheet_write": "any"
+          },
+          "commit": "d16fa4217bc6fe1c9f00685f6a40a485282bc8e7",
+          "tokens": 259,
+          "date": "2026-12-26T08:58:35.830590978Z"
+        }
+      ]
+    },
     "components/slack_get": {
       "latest": "1.1.0",
       "description": "Read the Slack Web API through the kdeps API",
@@ -10192,7 +10230,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.15.0",
+      "latest": "1.16.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10356,6 +10394,12 @@
           "sha256": "323a2161d607408e05149f46e5b61af21a3d3f191ab10faf14ccb2f7e15f25ac",
           "commit": "25b61ab13e7e95c82b5a2002444ddc0870ae8090",
           "date": "2026-12-26T07:57:07.712618826Z"
+        },
+        {
+          "version": "1.16.0",
+          "sha256": "1180ee049d1902b0d2c75ea32d4375d80e244b9a4e1d2fc746cfebb28e5227d0",
+          "commit": "d16fa4217bc6fe1c9f00685f6a40a485282bc8e7",
+          "date": "2026-12-26T08:58:35.830590978Z"
         }
       ]
     },
@@ -14952,6 +14996,36 @@
           "commit": "b17f93c02d169d4e368118db7f7dd3eec2f55636",
           "tokens": 391,
           "date": "2026-11-18T11:41:17.734029216Z"
+        }
+      ]
+    },
+    "tools/sheet_read": {
+      "latest": "1.0.0",
+      "description": "Read the rows of a sheet of an Excel (.xlsx) or OpenDocument (.ods) file. Returns the names of the columns and each row as an object. Use this for a question about the data in a spreadsheet, and set maxRows for a first look at a large one.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "d2ca7cf6da5610b54e2daaaaa3db0ff06b6c6e0362bab6aa690c16ca7e1a6848",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "d16fa4217bc6fe1c9f00685f6a40a485282bc8e7",
+          "tokens": 290,
+          "date": "2026-12-26T08:58:35.830590978Z"
+        }
+      ]
+    },
+    "tools/sheet_write": {
+      "latest": "1.0.0",
+      "description": "Write rows to a sheet of an Excel (.xlsx) file, and make the file when it is not there. The rows replace the ones in the sheet; with append they go below them; with key, a row changes the row that has the same value in that column, or is added. The other sheets, the styles and the charts stay.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "1d939d85616c17b137f67ab0e7ddcfa57c49ca4ff9fa0dcfb7d7c3194ce8be6b",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "d16fa4217bc6fe1c9f00685f6a40a485282bc8e7",
+          "tokens": 432,
+          "date": "2026-12-26T08:58:35.830590978Z"
         }
       ]
     },
