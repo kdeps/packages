@@ -16581,10 +16581,10 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
-        "kdeps llamafile list",
         "kdeps install",
         "kdeps list",
-        "kdeps llm build"
+        "kdeps llamafile list",
+        "kdeps model"
       ],
       "code": [
         "kdeps (agent loop)",
