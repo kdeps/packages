@@ -8,7 +8,7 @@ metadata:
     Entry agent. It screens the message for emergency words, asks the triage and
     lead agents at the same time, asks the reply agent, saves the inquiry and
     alerts the team about an emergency.
-  version: "1.1.0"
+  version: "1.2.0"
   targetActionId: answer
 
 deploy:
@@ -166,6 +166,42 @@ resources:
           text: "EMERGENCY inquiry #{{ get('save').id }} ({{ get('category') }}): {{ get('summary') }} | {{ default(get('leadName'), 'no name') }} {{ default(get('leadPhone'), 'no phone') }}"
         timeout: 10s
 
+  # Step 5: score the inquiry as a lead. FRONTDESK_LEADSCORE_URL is the address
+  # of a running leadscore-agency (kdeps install leadscore-agency). Without it,
+  # the step is skipped. A failed call does not stop the answer.
+  - actionId: leadScore
+    name: Score the lead
+    validations:
+      methods: [POST]
+      routes: [/api/v1/inquiry]
+      skip:
+        - env('FRONTDESK_LEADSCORE_URL', '') == ''
+    flow:
+      requires: [save]
+      onError:
+        action: continue
+        fallback: {failed: true}
+    component:
+      name: http_request
+      with:
+        method: POST
+        url: "{{ env('FRONTDESK_LEADSCORE_URL', '') }}"
+        headers:
+          Content-Type: application/json
+          Authorization: "Bearer {{ env('FRONTDESK_LEADSCORE_TOKEN', '') }}"
+        data:
+          ref: "frontdesk-{{ get('save').id }}"
+          name: "{{ get('leadName') }}"
+          phone: "{{ get('leadPhone') }}"
+          email: "{{ get('leadEmail') }}"
+          source: "{{ default(input('channel'), 'web') }}"
+          segment: "{{ get('category') }}"
+          urgency: "{{ get('urgency') }}"
+          note: "{{ get('message') }}"
+          explain: false
+        failOnError: true
+        timeout: 3m
+
   # The log for the team: GET /api/v1/inquiries?status=open
   - actionId: list
     name: List the inquiries
@@ -241,10 +277,10 @@ resources:
   - actionId: answer
     name: Answer
     flow:
-      requires: [alert, list, ask]
+      requires: [alert, leadScore, list, ask]
     apiResponse:
       success: true
-      response: "{{ get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('list') != nil ? {inquiries: get('list').data, count: len(get('list').data)} : {id: get('save').id, urgency: get('urgency'), category: get('category'), summary: get('summary'), escalated: get('urgency') == 'emergency', alerted: get('alert') != nil && get('alert')?.failed != true, lead: {name: get('leadName'), phone: get('leadPhone'), email: get('leadEmail'), address: get('leadAddress'), preferred_time: default(get('callLead').preferred_time, '')}, reply: get('replyText')} }}"
+      response: "{{ get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('list') != nil ? {inquiries: get('list').data, count: len(get('list').data)} : {id: get('save').id, urgency: get('urgency'), category: get('category'), summary: get('summary'), escalated: get('urgency') == 'emergency', alerted: get('alert') != nil && get('alert')?.failed != true, lead: {name: get('leadName'), phone: get('leadPhone'), email: get('leadEmail'), address: get('leadAddress'), preferred_time: default(get('callLead').preferred_time, '')}, reply: get('replyText'), lead_score: get('leadScore') == nil ? nil : (get('leadScore')?.failed == true ? {failed: true} : {id: get('leadScore').data.data.id, score: get('leadScore').data.data.score, grade: get('leadScore').data.data.grade, reasons: get('leadScore').data.data.reasons})} }}"
 
 evals:
   - name: health
@@ -358,6 +394,52 @@ evals:
           - {path: $.data.reply, contains: "A member of the team will contact you soon"}
           - {path: $.data.id, exists: true}
 
+  # FRONTDESK_LEADSCORE_URL is set: the inquiry goes to the leadscore-agency.
+  - name: an inquiry is scored as a lead
+    env:
+      FRONTDESK_LEADSCORE_URL: "http://127.0.0.1:17220/api/v1/leads"
+    request:
+      method: POST
+      path: /api/v1/inquiry
+      body: {message: "Please send a quote for a new boiler, we want it in two weeks.", name: "Dana", phone: "555-0188"}
+    mock:
+      callTriage: {urgency: routine, category: quote, summary: "Quote for a new boiler"}
+      callLead: {name: "", phone: "", email: "", address: "", preferred_time: ""}
+      callReply: {reply: "Thanks Dana, we will send a quote."}
+      leadScore: {statusCode: 200, data: {success: true, data: {id: 9, score: 34, grade: warm, reasons: "Raised by: Asked for a demo or a quote (+18)."}}}
+    assert:
+      status: 200
+      steps:
+        leadScore:
+          ran: true
+          with:
+            url: "http://127.0.0.1:17220/api/v1/leads"
+      body:
+        jsonPath:
+          - {path: $.data.lead_score.score, equals: 34}
+          - {path: $.data.lead_score.grade, equals: warm}
+
+  # The scorer is down: the inquiry is still answered.
+  - name: an inquiry is kept when the scorer fails
+    env:
+      FRONTDESK_LEADSCORE_URL: "http://127.0.0.1:17220/api/v1/leads"
+    request:
+      method: POST
+      path: /api/v1/inquiry
+      body: {message: "Can someone look at my radiator?", name: "Eli", phone: "555-0189"}
+    mock:
+      callTriage: {urgency: routine, category: heating, summary: "Radiator check"}
+      callLead: {name: "", phone: "", email: "", address: "", preferred_time: ""}
+      callReply: {reply: "Thanks Eli."}
+    fail:
+      leadScore: "connection refused"
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.lead_score.failed, equals: true}
+          - {path: $.data.reply, equals: "Thanks Eli."}
+
   - name: ask needs a question
     request:
       method: POST
@@ -393,6 +475,6 @@ evals:
       status: 200
       body:
         jsonPath:
-          - {path: $.data.count, equals: 4}
+          - {path: $.data.count, equals: 6}
           - {path: "$.data.inquiries[0].urgency", equals: emergency}
-          - {path: "$.data.inquiries[3].urgency", equals: routine}
+          - {path: "$.data.inquiries[5].urgency", equals: routine}
