@@ -44,7 +44,7 @@ Or run it from the source folder:
 
 ```bash
 kdeps validate .
-kdeps test .                          # 12 evals, no model and no network
+kdeps test .                          # 14 evals, no model and no network
 export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
@@ -148,6 +148,8 @@ Set these in the shell or in a `.env` file next to `agency.yaml` (after an insta
 | `FRONTDESK_MODEL` | `llama3.2:3b` | The model of the triage, lead and reply agents |
 | `FRONTDESK_ASK_MODEL` | `ministral3` | The model of `/api/v1/ask`. It must call tools |
 | `FRONTDESK_ALERT_WEBHOOK` | not set | An incoming webhook (Slack, Discord, Teams, ntfy). Without it, no alert is sent |
+| `FRONTDESK_LEADSCORE_URL` | not set | The address of a running [leadscore-agency](../leadscore-agency), such as `http://127.0.0.1:17220/api/v1/leads`. Without it, no inquiry is scored |
+| `FRONTDESK_LEADSCORE_TOKEN` | not set | The bearer token of that agency |
 
 For a dental practice:
 
@@ -180,6 +182,37 @@ The limits of a small model:
   cannot do the opposite: the emergency screen uses no model.
 - `/api/v1/ask` took 1 to 2 minutes for each question, and one answer of four
   left out one of five emergencies.
+
+## Score the leads
+
+From version 1.2.0 the front desk can send each inquiry to the
+[leadscore-agency](../leadscore-agency), which scores it with rules that you
+can read and change:
+
+```bash
+kdeps install leadscore-agency
+kdeps exec leadscore-agency &
+FRONTDESK_LEADSCORE_URL=http://127.0.0.1:17220/api/v1/leads \
+FRONTDESK_LEADSCORE_TOKEN=$KDEPS_API_AUTH_TOKEN \
+kdeps exec frontdesk-agency
+```
+
+The answer of `/api/v1/inquiry` then has the score and its reasons. In a real
+run, a customer who asked for a quote for a new boiler within two weeks got:
+
+```json
+"lead_score": {
+  "id": 28,
+  "score": 34,
+  "grade": "warm",
+  "reasons": "Raised by: Asked for a demo or a quote (+18), Wants to buy within 30 days (+12), Came through the website (+4)."
+}
+```
+
+The scorer adds about 15 seconds, because its reader agent reads the message.
+When it does not answer, the inquiry is saved and answered as before, with
+`"lead_score": {"failed": true}`. The starting rules of the scorer are for a
+B2B sale: change them for your trade with its `/api/v1/rules`.
 
 ## Connect it
 
