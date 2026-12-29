@@ -2606,7 +2606,7 @@
       ]
     },
     "components/load_document": {
-      "latest": "1.6.0",
+      "latest": "1.7.0",
       "description": "Load a document through the kdeps API",
       "category": "components",
       "versions": [
@@ -2722,6 +2722,18 @@
           "commit": "cd2d2b9439f3f4771e1af5272f7f8215cd9a9465",
           "tokens": 309,
           "date": "2026-12-29T15:41:59.637755839Z"
+        },
+        {
+          "version": "1.7.0",
+          "sha256": "9d2cf3e08724e643a031a03b8ab3fbbd28c407dfb175a847cc8deb52d31761af",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/load_document": "\u003e=1.6.0"
+          },
+          "commit": "f26441c47911a049c8ba08b82380718bfb3e8b87",
+          "tokens": 351,
+          "date": "2026-12-29T18:11:58.076086022Z"
         }
       ]
     },
@@ -15274,8 +15286,8 @@
       ]
     },
     "tools/load_document": {
-      "latest": "1.5.0",
-      "description": "Load a document file and return its content as text. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a zip or tar archive (the documents of each file in it, with its name in metadata.filename, and notRead for the files without text), a saved email (.eml, Outlook .msg, .mbox: a document for each email and the documents of its attachments), a data file (JSON lines: a document for each line; JSON, XML, YAML and TOML: a document for each record when records says where they are), a directory and a Notion export; EPUB and RTF need pandoc. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter, and the fields of a record), records (the path to the records of a data file, such as orders), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
+      "latest": "1.6.0",
+      "description": "Load a document file and return its content as text. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a zip or tar archive (the documents of each file in it, with its name in metadata.filename, and notRead for the files without text), a saved email (.eml, Outlook .msg, .mbox: a document for each email and the documents of its attachments), a data file (JSON lines: a document for each line; JSON, XML, YAML and TOML: a document for each record when records says where they are), a directory and a Notion export; EPUB and RTF need pandoc. A web page (.html) comes back as Markdown, with its headings, lists, tables and links, and its title in metadata.title. The front matter of a Markdown file (.md) is in the metadata and not in the text; sections: true gives a document for each heading of a Markdown or HTML file. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter, and the fields of a record), records (the path to the records of a data file, such as orders), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
       "category": "rag",
       "versions": [
         {
@@ -15330,6 +15342,14 @@
           "commit": "cd2d2b9439f3f4771e1af5272f7f8215cd9a9465",
           "tokens": 625,
           "date": "2026-12-29T15:41:59.637755839Z"
+        },
+        {
+          "version": "1.6.0",
+          "sha256": "a9c4204c72a64ee7191ad060bd3a4e9716a2e03c1e5c5ab784f934193e732136",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "f26441c47911a049c8ba08b82380718bfb3e8b87",
+          "tokens": 757,
+          "date": "2026-12-29T18:11:58.076086022Z"
         }
       ]
     },
