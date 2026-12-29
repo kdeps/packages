@@ -1,0 +1,10 @@
+{
+  "target": "wordcount.py",
+  "measure": "python3 bench.py",
+  "check": "python3 check.py",
+  "direction": "lower",
+  "goal": "Make top_words faster. It must return the same result as before.",
+  "repeats": 3,
+  "min_gain": 5,
+  "timeout": 60
+}

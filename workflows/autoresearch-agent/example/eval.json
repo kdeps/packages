@@ -1,0 +1,8 @@
+{
+  "target": "example/eval/slow_sum.py",
+  "measure": "cd example/eval && python3 measure.py",
+  "check": "cd example/eval && python3 check.py",
+  "direction": "lower",
+  "goal": "Make slow_sum faster.",
+  "min_gain": 20
+}
