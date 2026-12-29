@@ -1240,6 +1240,25 @@
         }
       ]
     },
+    "components/discord_send_file": {
+      "latest": "1.0.0",
+      "description": "Send a picture or another file to a Discord channel",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "492192b0b55575da81b48ee5a9002466d559c8b039a2deaf2246a29eb8eca9d9",
+          "kdeps": "\u003e=3.44.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/discord_send_file": "any"
+          },
+          "commit": "9f9a57c1653e3b592a031c2707db79a67d27cceb",
+          "tokens": 155,
+          "date": "2026-12-29T20:49:19.287776589Z"
+        }
+      ]
+    },
     "components/edit_file": {
       "latest": "2.0.2",
       "description": "Edit a file through the kdeps API and return the changed snippet",
@@ -3806,6 +3825,25 @@
           "commit": "8708a95148714b7cae1c10ced41b1c9c0448cc39",
           "tokens": 84,
           "date": "2026-12-23T20:55:12.144921964Z"
+        }
+      ]
+    },
+    "components/slack_send_file": {
+      "latest": "1.0.0",
+      "description": "Send a picture or another file to a Slack channel or thread",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "4c932b397aa44b0ba9e9e50af3252e62c63aa6df96ce8cb37290ef9060b6c1c4",
+          "kdeps": "\u003e=3.44.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/slack_send_file": "any"
+          },
+          "commit": "9f9a57c1653e3b592a031c2707db79a67d27cceb",
+          "tokens": 187,
+          "date": "2026-12-29T20:49:19.287776589Z"
         }
       ]
     },
@@ -10789,7 +10827,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.29.0",
+      "latest": "1.30.0",
       "category": "guardrails",
       "versions": [
         {
@@ -11037,6 +11075,12 @@
           "sha256": "df42d716df6bb5e1666b2aac94e28e9770afc3a8e433df7731f95ca9a5a1efda",
           "commit": "7ecff9a1c5e0265eaeb4fa68cf6ca1e839b5d637",
           "date": "2026-12-29T20:12:09.676529567Z"
+        },
+        {
+          "version": "1.30.0",
+          "sha256": "df2860a7d78457cdd8f035240f616615227c6a398322193c6d88e9327e57c976",
+          "commit": "9f9a57c1653e3b592a031c2707db79a67d27cceb",
+          "date": "2026-12-29T20:49:19.287776589Z"
         }
       ]
     },
@@ -14688,6 +14732,21 @@
         }
       ]
     },
+    "tools/discord_send_file": {
+      "latest": "1.0.0",
+      "description": "Send a file to a Discord channel. Discord shows a picture in the channel, and the users can open or save another file. Use it to answer with a chart of chart_write, a PDF of pdf_write, a sheet or a photo. Returns the JSON of the new message, with id and attachments[0].url. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "83ece8a6d58b47c72faaa76c04618820f4e7603e56ffb774f82b40a85c61f610",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "9f9a57c1653e3b592a031c2707db79a67d27cceb",
+          "tokens": 255,
+          "date": "2026-12-29T20:49:19.287776589Z"
+        }
+      ]
+    },
     "tools/edit_file": {
       "latest": "2.1.0",
       "description": "Edit one line of an existing file. Give file_path, the line to change (line, 1-based) or words that are on it (match), and either:",
@@ -16157,6 +16216,21 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 154,
           "date": "2026-12-24T07:58:29.131549052Z"
+        }
+      ]
+    },
+    "tools/slack_send_file": {
+      "latest": "1.0.0",
+      "description": "Send a file to a Slack channel or thread. Slack shows a picture in the channel, and the users can open or save another file. Use it to answer with a chart of chart_write, a PDF of pdf_write, a sheet or a photo. Returns the JSON of Slack, with files[0].id and files[0].permalink. Requires SLACK_BOT_TOKEN, SLACK_TOKEN or the vault secret slack_token, and the scope files:write.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "63e942778aab86ae8d1ead1002ea5f9a76fdec20b8577233b237a05560de6119",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "9f9a57c1653e3b592a031c2707db79a67d27cceb",
+          "tokens": 299,
+          "date": "2026-12-29T20:49:19.287776589Z"
         }
       ]
     },
