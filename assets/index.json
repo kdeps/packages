@@ -3487,6 +3487,44 @@
         }
       ]
     },
+    "components/qr_read": {
+      "latest": "1.0.0",
+      "description": "Read the QR codes and the barcode in a picture file",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "91d8259932e660ddc64c735e6f7083bb6e23c30452cff7d208ee43c377b9017a",
+          "kdeps": "\u003e=3.44.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/qr_read": "any"
+          },
+          "commit": "d62cefb03f1b98b18804d80cb2a1eeaf60b8d817",
+          "tokens": 50,
+          "date": "2026-12-29T21:33:12.128681702Z"
+        }
+      ]
+    },
+    "components/qr_write": {
+      "latest": "1.0.0",
+      "description": "Make a QR code or a barcode, as a PNG or SVG file",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "d4419c0b07f0fb59afcf7904401c81d5271e5947942127f140ec64edc70c65ab",
+          "kdeps": "\u003e=3.44.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/qr_write": "any"
+          },
+          "commit": "d62cefb03f1b98b18804d80cb2a1eeaf60b8d817",
+          "tokens": 663,
+          "date": "2026-12-29T21:33:12.128681702Z"
+        }
+      ]
+    },
     "components/read_file": {
       "latest": "1.1.3",
       "description": "Read a file through the kdeps API and return its text",
@@ -10827,7 +10865,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.30.0",
+      "latest": "1.31.0",
       "category": "guardrails",
       "versions": [
         {
@@ -11081,6 +11119,12 @@
           "sha256": "df2860a7d78457cdd8f035240f616615227c6a398322193c6d88e9327e57c976",
           "commit": "9f9a57c1653e3b592a031c2707db79a67d27cceb",
           "date": "2026-12-29T20:49:19.287776589Z"
+        },
+        {
+          "version": "1.31.0",
+          "sha256": "ce5ec59cceb3f29fcffe1f967955b58b19c12d01cf4ce038fc9f7d9db69cbdef",
+          "commit": "d62cefb03f1b98b18804d80cb2a1eeaf60b8d817",
+          "date": "2026-12-29T21:33:12.128681702Z"
         }
       ]
     },
@@ -15968,6 +16012,36 @@
           "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
           "tokens": 343,
           "date": "2026-12-23T10:27:14.021934252Z"
+        }
+      ]
+    },
+    "tools/qr_read": {
+      "latest": "1.0.0",
+      "description": "Read the QR codes and the barcode in a picture file - a photo of a ticket, a product, a label or a screen. It gives the text of each code and says what the text is for, such as a link, a Wi-Fi network, a contact or a product number. Reads QR, Data Matrix, Aztec, EAN, UPC, Code 128, Code 39, Code 93, ITF and Codabar codes in JPEG, PNG, GIF, WebP, BMP and TIFF pictures. It needs no Python and no service.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "d0031adab86c995b718c714ff6ef3cfdbc3c59138347c99b92e50cc42b4719d0",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "d62cefb03f1b98b18804d80cb2a1eeaf60b8d817",
+          "tokens": 334,
+          "date": "2026-12-29T21:33:12.128681702Z"
+        }
+      ]
+    },
+    "tools/qr_write": {
+      "latest": "1.0.0",
+      "description": "Make a QR code or a barcode and save it as a picture file (.png or .svg). A phone that scans the QR code opens the link, joins the Wi-Fi network, saves the contact or starts the email. Use it when a person asks for a QR code, for a ticket or a label, or to give a long link to a person who stands in front of a screen or a sheet of paper. It needs no Python. Give text, or one of url, wifi, contact, email, phone, sms and geo.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "0d77189c171e5993be27724e7d5488dcc8812390024cde635c892ca32f9910df",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "d62cefb03f1b98b18804d80cb2a1eeaf60b8d817",
+          "tokens": 901,
+          "date": "2026-12-29T21:33:12.128681702Z"
         }
       ]
     },
