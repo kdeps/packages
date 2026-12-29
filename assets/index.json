@@ -16984,7 +16984,10 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
-        "kdeps doctor"
+        "kdeps doctor",
+        "kdeps install",
+        "kdeps list",
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -17215,8 +17218,8 @@
         "kdeps (agent loop)",
         "kdeps run",
         "kdeps validate",
-        "kdeps token grant",
-        "kdeps doctor"
+        "kdeps doctor",
+        "kdeps token grant"
       ],
       "code": [
         "kdeps (agent loop)",
