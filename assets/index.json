@@ -1012,6 +1012,25 @@
         }
       ]
     },
+    "components/chart_write": {
+      "latest": "1.0.0",
+      "description": "Draw a bar, line, area, pie or scatter chart from numbers, as a PNG or SVG file",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "5b2e04d95a5d74d3d4593ede43657329f0ddb06d211ff5d60e6403a660ea6134",
+          "kdeps": "\u003e=3.44.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/chart_write": "any"
+          },
+          "commit": "a600db26515241c388b176c6a9810ef9b97ca513",
+          "tokens": 582,
+          "date": "2026-12-29T19:41:42.436497705Z"
+        }
+      ]
+    },
     "components/clipboard_copy": {
       "latest": "1.0.2",
       "description": "Copy text to the system clipboard through the kdeps API",
@@ -10739,7 +10758,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.27.0",
+      "latest": "1.28.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10975,6 +10994,12 @@
           "sha256": "bef0331f7ab351d446ad1e04531ae8ca758d3991d4653666f27fb51e8c4539dc",
           "commit": "9aff02051accf7fe07f371a733e4628785ccf590",
           "date": "2026-12-29T18:21:05.649128521Z"
+        },
+        {
+          "version": "1.28.0",
+          "sha256": "28a94019d88f1e00cf769ce47a65fd13a0da304dff3020b73c42bbb8242e8448",
+          "commit": "a600db26515241c388b176c6a9810ef9b97ca513",
+          "date": "2026-12-29T19:41:42.436497705Z"
         }
       ]
     },
@@ -14471,6 +14496,21 @@
           "commit": "334330b8e1aab042e8265230b1f63a2c7a4037dd",
           "tokens": 712,
           "date": "2026-12-26T10:57:34.425580532Z"
+        }
+      ]
+    },
+    "tools/chart_write": {
+      "latest": "1.0.0",
+      "description": "Draw a chart from numbers and save it as a picture file (.png or .svg) - a bar, line, area, pie or scatter chart with a title, a legend and axes. Use it when a person asks for a chart, a graph or a plot, or when numbers are easier to see than to read, such as sales for each month or a share of a total. It needs no Python. Give the numbers as labels with series, or give the rows of a query or of a file with the names of the columns in x and y.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "e26075cc0d38fe81f8f351cbd831482a4812438cd296e8a4f2d87302ae7948af",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "a600db26515241c388b176c6a9810ef9b97ca513",
+          "tokens": 826,
+          "date": "2026-12-29T19:41:42.436497705Z"
         }
       ]
     },
