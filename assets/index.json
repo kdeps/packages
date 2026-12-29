@@ -3068,7 +3068,7 @@
       ]
     },
     "components/pdf_form_fill": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Fill in a PDF form",
       "category": "components",
       "versions": [
@@ -3083,6 +3083,18 @@
           "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
           "tokens": 163,
           "date": "2026-12-29T12:01:43.686775385Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "fada934c82ab97beb5e15b99563119eaa6b3dd517b57ef72a131b944f3061f1f",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/pdf_form_fill": "any"
+          },
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 168,
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
@@ -3105,8 +3117,27 @@
         }
       ]
     },
-    "components/pdf_write": {
+    "components/pdf_pages": {
       "latest": "1.0.0",
+      "description": "Join, split, turn and protect PDF files",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "1b1ac719d687a02b03ba4b8a46cbd6fea5a416e68a604c0291bda0a1657b1e63",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/pdf_pages": "any"
+          },
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 270,
+          "date": "2026-12-29T12:40:43.100080663Z"
+        }
+      ]
+    },
+    "components/pdf_write": {
+      "latest": "1.0.1",
       "description": "Make a PDF from Markdown",
       "category": "components",
       "versions": [
@@ -3121,6 +3152,18 @@
           "commit": "d3eb0ba9e55a5b2bbc1493d7d8dd339d8472d9f5",
           "tokens": 261,
           "date": "2026-12-29T07:42:36.353828775Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "be77cc4f84d73368bac0f22e0e9ef7610e5322a904870b478bc032aab703903f",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/pdf_write": "any"
+          },
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 267,
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
@@ -3416,7 +3459,7 @@
       ]
     },
     "components/sheet_write": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write rows to a sheet of an Excel file, or make the file",
       "category": "components",
       "versions": [
@@ -3431,6 +3474,18 @@
           "commit": "d16fa4217bc6fe1c9f00685f6a40a485282bc8e7",
           "tokens": 259,
           "date": "2026-12-26T08:58:35.830590978Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "e5c8c24475fc10d780d3d501c1b532e44895809537799e6c23144d3383bd6f49",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sheet_write": "any"
+          },
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 264,
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
@@ -4536,7 +4591,7 @@
       ]
     },
     "components/word_write": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Make a Word file from Markdown, or fill in a Word template",
       "category": "components",
       "versions": [
@@ -4551,6 +4606,18 @@
           "commit": "c0a0e7bbe040d7b11550a7ad33ef37e017c55683",
           "tokens": 135,
           "date": "2026-12-26T09:19:14.276631014Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "aa07d34daa605eb3433500e98f0738a3789d97e3a81ecb5cdeca058bdd98ea73",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/word_write": "any"
+          },
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 141,
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
@@ -10435,7 +10502,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.21.0",
+      "latest": "1.22.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10635,6 +10702,12 @@
           "sha256": "d48707f39e2d1d6c67f103b3e1f47f9cc6bf1ac1667a017a080a6111007ad2f3",
           "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
           "date": "2026-12-29T12:01:43.686775385Z"
+        },
+        {
+          "version": "1.22.0",
+          "sha256": "41bee7e7997615153c71e32a77b51d24f51f6ca4a89648ea1697fcf24eeb9c60",
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
@@ -15165,7 +15238,7 @@
       ]
     },
     "tools/pdf_form_fill": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Fill in a PDF form. Give the values by the names of the fields that pdf_form_read lists. The other fields stay as they are.",
       "category": "tools",
       "versions": [
@@ -15176,6 +15249,14 @@
           "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
           "tokens": 259,
           "date": "2026-12-29T12:01:43.686775385Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "26404e9cf0695825582b84ab54e7b068277e28a73c01f2fa23c3cc7d28ec973c",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 264,
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
@@ -15194,8 +15275,23 @@
         }
       ]
     },
-    "tools/pdf_write": {
+    "tools/pdf_pages": {
       "latest": "1.0.0",
+      "description": "Make a PDF from pages of other files. Use it to join PDF files and pictures (scans, photos) to one PDF, to take pages out, to turn pages, to split a PDF, and to add a stamp, page numbers or a password.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "f010adccaf0cb25c8476858f18c1e84f7cd09c72967e9a4aaa371c34f93e9420",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 366,
+          "date": "2026-12-29T12:40:43.100080663Z"
+        }
+      ]
+    },
+    "tools/pdf_write": {
+      "latest": "1.0.1",
       "description": "Make a PDF from Markdown (headings, lists, tables, links, bold, code, quotes, pictures). Use it for a report, a letter or an invoice. A file that is there is replaced.",
       "category": "tools",
       "versions": [
@@ -15206,6 +15302,14 @@
           "commit": "d3eb0ba9e55a5b2bbc1493d7d8dd339d8472d9f5",
           "tokens": 331,
           "date": "2026-12-29T07:42:36.353828775Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "5abdb6db5a3cbad9400aa4233592a6af0a8b7509384e3cc488dabae54d6c6361",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 337,
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
@@ -15372,7 +15476,7 @@
       ]
     },
     "tools/sheet_write": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Write rows to a sheet of an Excel (.xlsx) file, and make the file when it is not there. The rows replace the ones in the sheet; with append they go below them; with key, a row changes the row that has the same value in that column, or is added. The other sheets, the styles and the charts stay.",
       "category": "tools",
       "versions": [
@@ -15383,6 +15487,14 @@
           "commit": "d16fa4217bc6fe1c9f00685f6a40a485282bc8e7",
           "tokens": 432,
           "date": "2026-12-26T08:58:35.830590978Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "80096fc81ca4918b6a0e481a2c508c1d542213db8355959b3b98e1264e996911",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 437,
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
@@ -16006,7 +16118,7 @@
       ]
     },
     "tools/word_write": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Make a Word (.docx) file. Give content as Markdown (headings, lists, tables, links, bold), or give template, a Word file with places such as {{name}}, and values to put in them. A file that is there is replaced.",
       "category": "tools",
       "versions": [
@@ -16017,6 +16129,14 @@
           "commit": "c0a0e7bbe040d7b11550a7ad33ef37e017c55683",
           "tokens": 274,
           "date": "2026-12-26T09:19:14.276631014Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "144d6a3d9af8ce310696e33674200bbf9ea9a1cfa1b744ac526d76d64b7f980e",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
+          "tokens": 280,
+          "date": "2026-12-29T12:40:43.100080663Z"
         }
       ]
     },
