@@ -4361,6 +4361,25 @@
         }
       ]
     },
+    "components/telegram_send_file": {
+      "latest": "1.0.0",
+      "description": "Send a picture or another file to a Telegram chat",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "b0cf666ec4fb5a56d63a29bce701e98f8d27dc4bcd4ed7d5478670e2e889f67e",
+          "kdeps": "\u003e=3.44.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/telegram_send_file": "any"
+          },
+          "commit": "7ecff9a1c5e0265eaeb4fa68cf6ca1e839b5d637",
+          "tokens": 179,
+          "date": "2026-12-29T20:12:09.676529567Z"
+        }
+      ]
+    },
     "components/transcribe_audio": {
       "latest": "1.2.0",
       "description": "Transcribe audio or video through a Whisper API with the kdeps API",
@@ -10770,7 +10789,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.28.0",
+      "latest": "1.29.0",
       "category": "guardrails",
       "versions": [
         {
@@ -11012,6 +11031,12 @@
           "sha256": "28a94019d88f1e00cf769ce47a65fd13a0da304dff3020b73c42bbb8242e8448",
           "commit": "a600db26515241c388b176c6a9810ef9b97ca513",
           "date": "2026-12-29T19:41:42.436497705Z"
+        },
+        {
+          "version": "1.29.0",
+          "sha256": "df42d716df6bb5e1666b2aac94e28e9770afc3a8e433df7731f95ca9a5a1efda",
+          "commit": "7ecff9a1c5e0265eaeb4fa68cf6ca1e839b5d637",
+          "date": "2026-12-29T20:12:09.676529567Z"
         }
       ]
     },
@@ -16447,6 +16472,21 @@
           "commit": "b230e6620874855d127cdc41a0ef3a7455cfec4a",
           "tokens": 133,
           "date": "2026-12-23T21:17:03.386989229Z"
+        }
+      ]
+    },
+    "tools/telegram_send_file": {
+      "latest": "1.0.0",
+      "description": "Send a file to a Telegram chat. A picture (.png, .jpg, .jpeg, .webp) goes as a photo that the chat shows, and another file as a document that the user can open or save. Use it to answer with a chart of chart_write, a PDF of pdf_write, a sheet or a photo. Returns the JSON of Telegram, with result.message_id. Requires TELEGRAM_BOT_TOKEN, TELEGRAM_TOKEN or the vault secret telegram_bot_token.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "109b7fcf7194e495aba8a035fb12dad3f101490a634b401464deff35bf3d631f",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "7ecff9a1c5e0265eaeb4fa68cf6ca1e839b5d637",
+          "tokens": 327,
+          "date": "2026-12-29T20:12:09.676529567Z"
         }
       ]
     },
