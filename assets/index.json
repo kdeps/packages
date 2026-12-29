@@ -12732,7 +12732,7 @@
       ]
     },
     "recipes/sglang": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "SGLang OpenAI-compatible serving runtime (GPU)",
       "category": "model",
       "versions": [
@@ -12754,6 +12754,13 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "43255715a7737c09243a185e16898846a55d2407",
           "date": "2026-12-24T03:35:27.915251091Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "d83a750bcafac09518c866b5689b62d7019579bce225ed7b4838c8aae96211b2",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "b969f38b6866b41524f06c37ff05d287d25503b9",
+          "date": "2026-12-29T16:04:05.516919136Z"
         }
       ]
     },
@@ -12784,7 +12791,7 @@
       ]
     },
     "recipes/vllm": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "High-throughput OpenAI-compatible server (vLLM) for GPU inference",
       "category": "model",
       "versions": [
@@ -12806,6 +12813,13 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "43255715a7737c09243a185e16898846a55d2407",
           "date": "2026-12-24T03:35:27.915251091Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "a2aac13a5334e009c34e27b17e651f2f4f5e496d8053af45d2b3bee942644a0e",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "b969f38b6866b41524f06c37ff05d287d25503b9",
+          "date": "2026-12-29T16:04:05.516919136Z"
         }
       ]
     },
