@@ -4835,7 +4835,7 @@
       ]
     },
     "components/word_write": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Make a Word file from Markdown, or fill in a Word template",
       "category": "components",
       "versions": [
@@ -4862,6 +4862,18 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 141,
           "date": "2026-12-29T12:40:43.100080663Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "adaf50954c801a299432dbee050000a69e42f6a32f4711a522e23b46b1af7db5",
+          "kdeps": "\u003e=3.44.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/word_write": "any"
+          },
+          "commit": "6d989362cb693eb9d389aa384bc6b3597c4838ad",
+          "tokens": 141,
+          "date": "2026-12-29T20:02:22.612080812Z"
         }
       ]
     },
@@ -15824,7 +15836,7 @@
       ]
     },
     "tools/pdf_write": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Make a PDF from Markdown (headings, lists, tables, links, bold, code, quotes, pictures). Use it for a report, a letter or an invoice. A file that is there is replaced.",
       "category": "tools",
       "versions": [
@@ -15843,6 +15855,14 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 337,
           "date": "2026-12-29T12:40:43.100080663Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "329479c4172f80f199c095c6190aabf475a986f340dd7153312344567b164b7b",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "6d989362cb693eb9d389aa384bc6b3597c4838ad",
+          "tokens": 354,
+          "date": "2026-12-29T20:02:22.612080812Z"
         }
       ]
     },
@@ -16690,8 +16710,8 @@
       ]
     },
     "tools/word_write": {
-      "latest": "1.0.1",
-      "description": "Make a Word (.docx) file. Give content as Markdown (headings, lists, tables, links, bold), or give template, a Word file with places such as {{name}}, and values to put in them. A file that is there is replaced.",
+      "latest": "1.1.0",
+      "description": "Make a Word (.docx) file. Give content as Markdown (headings, lists, tables, links, bold, pictures), or give template, a Word file with places such as {{name}}, and values to put in them. A file that is there is replaced.",
       "category": "tools",
       "versions": [
         {
@@ -16709,6 +16729,14 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 280,
           "date": "2026-12-29T12:40:43.100080663Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "9d0a3f73883b62855ff663145fc817dc668055e169bc8778e53638d526517a22",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "6d989362cb693eb9d389aa384bc6b3597c4838ad",
+          "tokens": 350,
+          "date": "2026-12-29T20:02:22.612080812Z"
         }
       ]
     },
