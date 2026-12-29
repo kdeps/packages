@@ -2240,6 +2240,44 @@
         }
       ]
     },
+    "components/image_read": {
+      "latest": "1.0.0",
+      "description": "Read the format, the size, and the date, camera and place of a picture file",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "2b9aa4da0ae303b016161166c0c3251879a13cdc920c78d00277e1cd838386d8",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/image_read": "any"
+          },
+          "commit": "77b51c9b634f7b367b7b58fff251197ed7e774ee",
+          "tokens": 56,
+          "date": "2026-12-29T16:41:43.617799324Z"
+        }
+      ]
+    },
+    "components/image_write": {
+      "latest": "1.0.0",
+      "description": "Make a smaller, cut, turned or converted copy of a picture file",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "2f91f89b04af0a0adc58d41a5cd50605b758256dfcaa1fd047dd4aa726e1918a",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/image_write": "any"
+          },
+          "commit": "77b51c9b634f7b367b7b58fff251197ed7e774ee",
+          "tokens": 364,
+          "date": "2026-12-29T16:41:43.617799324Z"
+        }
+      ]
+    },
     "components/instruct": {
       "latest": "1.0.3",
       "description": "Read one harness section or briefing through the kdeps API",
@@ -10614,7 +10652,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.24.0",
+      "latest": "1.25.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10832,6 +10870,12 @@
           "sha256": "da95423eb0897b689b68cc14fb13b7811931ac493d9ce9dc56b33ae7040c72ba",
           "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
           "date": "2026-12-29T16:01:44.227841724Z"
+        },
+        {
+          "version": "1.25.0",
+          "sha256": "33ae0e2c9f86a35b349273899bc3ab3da6880049c9365218f31516b967ebb156",
+          "commit": "77b51c9b634f7b367b7b58fff251197ed7e774ee",
+          "date": "2026-12-29T16:41:43.617799324Z"
         }
       ]
     },
@@ -14950,6 +14994,36 @@
         }
       ]
     },
+    "tools/image_read": {
+      "latest": "1.0.0",
+      "description": "Read what a picture file says about itself, without looking at the picture - its format, its width and height in pixels, its size in bytes, and for a photo the date, the camera and the place where it was taken. Reads JPEG, PNG, GIF, WebP, BMP and TIFF. Use it before a picture goes to a user or a program that has a limit, or to sort photos by date or place.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "7986646e3854c9159650f0d5fa36297b9df480a77d04d90dd5805bbbc7229ec9",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "77b51c9b634f7b367b7b58fff251197ed7e774ee",
+          "tokens": 298,
+          "date": "2026-12-29T16:41:43.617799324Z"
+        }
+      ]
+    },
+    "tools/image_write": {
+      "latest": "1.0.0",
+      "description": "Make a new picture file of a picture - smaller, cut to a part, turned, mirrored, without colour, or in another format (JPEG, PNG, GIF, BMP, TIFF). Use it to make a thumbnail, to make a photo fit a limit of pixels or bytes, to turn a scan the right way, or to change a WebP, BMP or TIFF picture into a JPEG or PNG. A photo that a phone took on its side comes out upright in every program.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "3f4c6d5407ec2fc98c0723e97bbe34ee27d0f2b3215e9a07c4b5ab19e1c95575",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "77b51c9b634f7b367b7b58fff251197ed7e774ee",
+          "tokens": 674,
+          "date": "2026-12-29T16:41:43.617799324Z"
+        }
+      ]
+    },
     "tools/instruct": {
       "latest": "1.0.1",
       "description": "Return the full text of one harness section or one instruct briefing. Use it when the system prompt shows a one-line summary and you need that section's full instructions. topic is a harness section name (memory, tools, narration, autonomy, safety, errors, scope, accuracy, honesty, code, output, internals, use-kdeps-tools, edit-workflow, or any other harness section) or an instruct topic (overview, modes, tools, available, memory, feedback, files). A name that is both a section and a topic returns the harness section. Prefix instruct: (instruct:tools, instruct:memory) to force the briefing.",
@@ -15564,8 +15638,8 @@
       ]
     },
     "tools/read_file": {
-      "latest": "2.3.1",
-      "description": "Read a file from the local filesystem. Returns the contents with a 1-based line number on every line (`  42\\tcode$`) - use those numbers for edit_file insert/view. Tabs render as ^I, other control characters as ^X, and a $ marks the true end of each line, so indentation, trailing whitespace, and stray control characters are visible instead of hidden. IMPORTANT: ^I, ^X, and the trailing $ are a display convention this tool adds - the real file does NOT contain those literal characters. When quoting text back into edit_file's old_str, write the real tab/control character (or match a whole line via view_range/anchor instead), never the literal caret sequence - copying \"^I\" as text will not match a real tab byte. Plain text, source code, configuration files, and documentation are read directly. For PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, and RTF documents, zip and tar archives, saved emails (.eml, .msg, .mbox), CSV/HTML structured parsing, or RAG chunking, use load_document. Pass match_id (from a search_local result) instead of file_path/offset to jump straight to that hit.",
+      "latest": "2.3.2",
+      "description": "Read a file from the local filesystem. Returns the contents with a 1-based line number on every line (`  42\\tcode$`) - use those numbers for edit_file insert/view. Tabs render as ^I, other control characters as ^X, and a $ marks the true end of each line, so indentation, trailing whitespace, and stray control characters are visible instead of hidden. IMPORTANT: ^I, ^X, and the trailing $ are a display convention this tool adds - the real file does NOT contain those literal characters. When quoting text back into edit_file's old_str, write the real tab/control character (or match a whole line via view_range/anchor instead), never the literal caret sequence - copying \"^I\" as text will not match a real tab byte. Plain text, source code, configuration files, and documentation are read directly. For PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, and RTF documents, zip and tar archives, saved emails (.eml, .msg, .mbox), CSV/HTML structured parsing, or RAG chunking, use load_document. For a picture, use image_read (size, date, place) or ocr_image (the text in it). Pass match_id (from a search_local result) instead of file_path/offset to jump straight to that hit.",
       "category": "tools",
       "versions": [
         {
@@ -15626,6 +15700,14 @@
           "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
           "tokens": 627,
           "date": "2026-12-29T16:01:44.227841724Z"
+        },
+        {
+          "version": "2.3.2",
+          "sha256": "66af4d6853263d8473dd0de1a602d153e54a8ffe98883b62dffd141b1fedced3",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "77b51c9b634f7b367b7b58fff251197ed7e774ee",
+          "tokens": 663,
+          "date": "2026-12-29T16:41:43.617799324Z"
         }
       ]
     },
