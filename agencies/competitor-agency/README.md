@@ -165,7 +165,8 @@ Set them in the shell or in `.env`.
 - `kdeps test .`: 19 evals with mocked models and no network.
 - Real run: three competitors from live web pages with `web_scraper`, one from
   notes, the map, the brief, and the agent loop, with local models.
-- The web search step ran against a local search endpoint
-  (`KDEPS_WEB_SEARCH_URL`) and then read the first result from the live web.
-  A search against DuckDuckGo itself was not possible on the test computer,
-  whose network did not allow that site.
+- The web search step ran against DuckDuckGo with a name only. On the test
+  computer the network did not allow the page of the first result, so that
+  profile came from the search results alone (`evidence`: `search`). The step
+  from a search result to its page ran with a local search endpoint
+  (`KDEPS_WEB_SEARCH_URL`) that pointed at a page the network allowed.
