@@ -508,6 +508,44 @@
         }
       ]
     },
+    "components/archive_read": {
+      "latest": "1.0.0",
+      "description": "List and unpack the files of an archive or the attachments of a saved email",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "2d981fb9867c063a96fff3c089f822b58fa787db12c86ef65877b6ba92a5a954",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/archive_read": "any"
+          },
+          "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
+          "tokens": 143,
+          "date": "2026-12-29T14:34:22.008428849Z"
+        }
+      ]
+    },
+    "components/archive_write": {
+      "latest": "1.0.0",
+      "description": "Make a zip or tar.gz archive of files and folders",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "abf3ea3d967e71308fa4cf362a3046f764f575a7837996cb825b849dbb29832a",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/archive_write": "any"
+          },
+          "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
+          "tokens": 101,
+          "date": "2026-12-29T14:34:22.008428849Z"
+        }
+      ]
+    },
     "components/bash_exec": {
       "latest": "1.1.0",
       "description": "Run a shell command through the kdeps API",
@@ -10526,7 +10564,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.22.0",
+      "latest": "1.23.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10732,6 +10770,12 @@
           "sha256": "41bee7e7997615153c71e32a77b51d24f51f6ca4a89648ea1697fcf24eeb9c60",
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "date": "2026-12-29T12:40:43.100080663Z"
+        },
+        {
+          "version": "1.23.0",
+          "sha256": "38ff6caf8377524c24b43ab301a031b759032dad0dd32242e84856259532edee",
+          "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
+          "date": "2026-12-29T14:34:22.008428849Z"
         }
       ]
     },
@@ -13856,6 +13900,36 @@
         }
       ]
     },
+    "tools/archive_read": {
+      "latest": "1.0.0",
+      "description": "List the files of a zip or tar archive, or the attachments of a saved email (.eml, .msg, .mbox), and unpack them in a folder. Use it when a person sends many files as one and the next step needs the files themselves, such as a picture for ocr_image.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "d9b1132ef5daaef330eba6f3837fbeb56053cb012450c48a0a6ad4da2aa0e211",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
+          "tokens": 279,
+          "date": "2026-12-29T14:34:22.008428849Z"
+        }
+      ]
+    },
+    "tools/archive_write": {
+      "latest": "1.0.0",
+      "description": "Make a zip or tar.gz archive of files and folders. Use it to give a person many files as one download or one attachment.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "12ae5c0b705a8f634eb6b888e895a4d012c4c119dd45a57aa1458d0d3260b482",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
+          "tokens": 199,
+          "date": "2026-12-29T14:34:22.008428849Z"
+        }
+      ]
+    },
     "tools/ask_question": {
       "latest": "1.0.0",
       "description": "Ask the user a question and wait for the answer. The question, with its options numbered, is shown and your turn ends; the user's next message is the answer. Use it for a choice only the user can make, such as which mode to run; ask in plain text otherwise.",
@@ -15375,8 +15449,8 @@
       ]
     },
     "tools/read_file": {
-      "latest": "2.2.0",
-      "description": "Read a file from the local filesystem. Returns the contents with a 1-based line number on every line (`  42\\tcode$`) - use those numbers for edit_file insert/view. Tabs render as ^I, other control characters as ^X, and a $ marks the true end of each line, so indentation, trailing whitespace, and stray control characters are visible instead of hidden. IMPORTANT: ^I, ^X, and the trailing $ are a display convention this tool adds - the real file does NOT contain those literal characters. When quoting text back into edit_file's old_str, write the real tab/control character (or match a whole line via view_range/anchor instead), never the literal caret sequence - copying \"^I\" as text will not match a real tab byte. Plain text, source code, configuration files, and documentation are read directly. For PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, and RTF documents, CSV/HTML structured parsing, or RAG chunking, use load_document. Pass match_id (from a search_local result) instead of file_path/offset to jump straight to that hit.",
+      "latest": "2.3.0",
+      "description": "Read a file from the local filesystem. Returns the contents with a 1-based line number on every line (`  42\\tcode$`) - use those numbers for edit_file insert/view. Tabs render as ^I, other control characters as ^X, and a $ marks the true end of each line, so indentation, trailing whitespace, and stray control characters are visible instead of hidden. IMPORTANT: ^I, ^X, and the trailing $ are a display convention this tool adds - the real file does NOT contain those literal characters. When quoting text back into edit_file's old_str, write the real tab/control character (or match a whole line via view_range/anchor instead), never the literal caret sequence - copying \"^I\" as text will not match a real tab byte. Plain text, source code, configuration files, and documentation are read directly. For PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, and RTF documents, zip and tar archives, saved emails (.eml, .msg, .mbox), CSV/HTML structured parsing, or RAG chunking, use load_document. Pass match_id (from a search_local result) instead of file_path/offset to jump straight to that hit.",
       "category": "tools",
       "versions": [
         {
@@ -15421,6 +15495,14 @@
           "commit": "89228bc46cb5ca87c735166e9d80fe3f095e99af",
           "tokens": 603,
           "date": "2026-12-26T08:39:46.444049475Z"
+        },
+        {
+          "version": "2.3.0",
+          "sha256": "9364f77cda6e66b87f1bf790d6c34f8301af18a50318198917785d93658a210f",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
+          "tokens": 624,
+          "date": "2026-12-29T14:34:22.008428849Z"
         }
       ]
     },
