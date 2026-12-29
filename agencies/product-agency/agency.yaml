@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=https://kdeps.com/schemas/v1/agency.json
+apiVersion: kdeps.io/v1
+kind: Agency
+
+metadata:
+  name: product-agency
+  description: |
+    AI product desk for a software team. It reads each piece of user feedback
+    and files it under a theme, ranks the candidate features by RICE score with
+    the feedback behind each one, and writes the scope of a release for the
+    capacity that the team has.
+
+    Entry point: POST /api/v1/feedback  { "text": "...", "source": "...", "segment": "..." }
+  version: "1.0.0"
+  targetAgentId: product-desk
+
+agents:
+  - agents/desk
+  - agents/analyst
+  - agents/planner

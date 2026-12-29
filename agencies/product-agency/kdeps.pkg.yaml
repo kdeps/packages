@@ -1,0 +1,13 @@
+name: product-agency
+version: "1.0.0"
+type: agency
+description: "AI product desk: user feedback into themes, a RICE-ranked backlog, a release scope plan, and an agent loop that answers questions about them"
+license: Apache-2.0
+tags:
+  - product-management
+  - feedback
+  - prioritization
+  - rice
+  - release-planning
+  - agent-loop
+  - agency
