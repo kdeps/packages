@@ -3067,6 +3067,44 @@
         }
       ]
     },
+    "components/pdf_form_fill": {
+      "latest": "1.0.0",
+      "description": "Fill in a PDF form",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "7b9d3b3f36ac9cbc9adab500efe7f7da4ac589bb274226313f9fb45bd38e49b5",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/pdf_form_fill": "any"
+          },
+          "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
+          "tokens": 163,
+          "date": "2026-12-29T12:01:43.686775385Z"
+        }
+      ]
+    },
+    "components/pdf_form_read": {
+      "latest": "1.0.0",
+      "description": "List the fields of a PDF form",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "599e08d5ad4597aba7c17d442cce709cca172e2bb988eb725cf25b4904afd576",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/pdf_form_read": "any"
+          },
+          "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
+          "tokens": 60,
+          "date": "2026-12-29T12:01:43.686775385Z"
+        }
+      ]
+    },
     "components/pdf_write": {
       "latest": "1.0.0",
       "description": "Make a PDF from Markdown",
@@ -10397,7 +10435,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.20.0",
+      "latest": "1.21.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10591,6 +10629,12 @@
           "sha256": "5528cbc764192b43173f373a14f0995c2a0c3af2ada4abcb8bb38a54fa592388",
           "commit": "d3eb0ba9e55a5b2bbc1493d7d8dd339d8472d9f5",
           "date": "2026-12-29T07:42:36.353828775Z"
+        },
+        {
+          "version": "1.21.0",
+          "sha256": "d48707f39e2d1d6c67f103b3e1f47f9cc6bf1ac1667a017a080a6111007ad2f3",
+          "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
+          "date": "2026-12-29T12:01:43.686775385Z"
         }
       ]
     },
@@ -15117,6 +15161,36 @@
           "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
           "tokens": 187,
           "date": "2026-12-24T02:49:21.654172535Z"
+        }
+      ]
+    },
+    "tools/pdf_form_fill": {
+      "latest": "1.0.0",
+      "description": "Fill in a PDF form. Give the values by the names of the fields that pdf_form_read lists. The other fields stay as they are.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "ab818a9c8b6fd7d2e9cb9d0a1df45fb868bf8e9348ad630e34e4fd274dd05644",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
+          "tokens": 259,
+          "date": "2026-12-29T12:01:43.686775385Z"
+        }
+      ]
+    },
+    "tools/pdf_form_read": {
+      "latest": "1.0.0",
+      "description": "List the fields of a PDF form, with the name, the label, the type, the value and the options of each field. Use it before pdf_form_fill.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "c96efffc253e921f1a502436f4a372dac0d59dda9b3674829b30c247c053d095",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
+          "tokens": 149,
+          "date": "2026-12-29T12:01:43.686775385Z"
         }
       ]
     },
