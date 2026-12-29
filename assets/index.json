@@ -2492,7 +2492,7 @@
       ]
     },
     "components/load_document": {
-      "latest": "1.3.0",
+      "latest": "1.4.0",
       "description": "Load a document through the kdeps API",
       "category": "components",
       "versions": [
@@ -2572,6 +2572,18 @@
           "commit": "89228bc46cb5ca87c735166e9d80fe3f095e99af",
           "tokens": 244,
           "date": "2026-12-26T08:39:46.444049475Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "c5ac9f4dbfdfbbd13ee7a50e970e1365e872e02b1709956a92c1991d84014342",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/load_document": "\u003e=1.2.0"
+          },
+          "commit": "313a13800444eaab2533200ccb42c8b7374cec2a",
+          "tokens": 249,
+          "date": "2026-12-29T13:26:14.493104581Z"
         }
       ]
     },
@@ -14923,8 +14935,8 @@
       ]
     },
     "tools/load_document": {
-      "latest": "1.2.0",
-      "description": "Load a document file and return its content as text. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a directory and a Notion export; EPUB and RTF need pandoc. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
+      "latest": "1.3.0",
+      "description": "Load a document file and return its content as text. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a zip or tar archive (the documents of each file in it, with its name in metadata.filename, and notRead for the files without text), a directory and a Notion export; EPUB and RTF need pandoc. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
       "category": "rag",
       "versions": [
         {
@@ -14955,6 +14967,14 @@
           "commit": "89228bc46cb5ca87c735166e9d80fe3f095e99af",
           "tokens": 432,
           "date": "2026-12-26T08:39:46.444049475Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "df4f3f468cf0ec0d84172278c7f6c1b067f7bd7936a2c39f5630b9430a15b2e4",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "313a13800444eaab2533200ccb42c8b7374cec2a",
+          "tokens": 467,
+          "date": "2026-12-29T13:26:14.493104581Z"
         }
       ]
     },
