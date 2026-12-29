@@ -1123,6 +1123,44 @@
         }
       ]
     },
+    "components/data_read": {
+      "latest": "1.0.0",
+      "description": "Read a JSON, JSON lines, XML, YAML or TOML file and give the value at a path in it",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "54357ada3368c4a437b03b246c18557e36104be7cb0aa4d81a1ab178fcad0efc",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/data_read": "any"
+          },
+          "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
+          "tokens": 186,
+          "date": "2026-12-29T16:01:44.227841724Z"
+        }
+      ]
+    },
+    "components/data_write": {
+      "latest": "1.0.0",
+      "description": "Write a value as a JSON, JSON lines, XML, YAML or TOML file",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "de60c3e8f18913d9cdf9656df4046969fcd125e70d2320da416d9f7747458d3a",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/data_write": "any"
+          },
+          "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
+          "tokens": 239,
+          "date": "2026-12-29T16:01:44.227841724Z"
+        }
+      ]
+    },
     "components/discord_get": {
       "latest": "1.0.1",
       "description": "Read the Discord API through the kdeps API",
@@ -10576,7 +10614,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.23.0",
+      "latest": "1.24.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10788,6 +10826,12 @@
           "sha256": "38ff6caf8377524c24b43ab301a031b759032dad0dd32242e84856259532edee",
           "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
           "date": "2026-12-29T14:34:22.008428849Z"
+        },
+        {
+          "version": "1.24.0",
+          "sha256": "da95423eb0897b689b68cc14fb13b7811931ac493d9ce9dc56b33ae7040c72ba",
+          "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
+          "date": "2026-12-29T16:01:44.227841724Z"
         }
       ]
     },
@@ -14269,6 +14313,36 @@
         }
       ]
     },
+    "tools/data_read": {
+      "latest": "1.0.0",
+      "description": "Read a JSON, JSON lines (.jsonl), XML, YAML or TOML file as data, and give the value at a path in it. Use it for a data file that is too large to read as text, or to take one part of it, such as the customer of the third order. Without a path it gives the whole file, or an outline of a large one that shows its fields.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "17edb8bfec7b2b604e646ea207b7e9a3771d33ca15989c8e7e65ea7a82b0a3b5",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
+          "tokens": 418,
+          "date": "2026-12-29T16:01:44.227841724Z"
+        }
+      ]
+    },
+    "tools/data_write": {
+      "latest": "1.0.0",
+      "description": "Write a value as a JSON, JSON lines (.jsonl), XML, YAML or TOML file. The file is always valid in its format, with the right quotes and escapes. Use it to save data for another program, or to change the format of a data file after data_read.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "2c6d4e88a5fa1558e50fef5f2356ad00ba99623a5b44f10a3e0253fde1c0067a",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
+          "tokens": 434,
+          "date": "2026-12-29T16:01:44.227841724Z"
+        }
+      ]
+    },
     "tools/discord_get": {
       "latest": "1.1.0",
       "description": "Read the Discord API: GET https://discord.com/api/v10/PATH and return the JSON. Use it for channels, messages, guilds and users. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
@@ -15469,7 +15543,7 @@
       ]
     },
     "tools/read_file": {
-      "latest": "2.3.0",
+      "latest": "2.3.1",
       "description": "Read a file from the local filesystem. Returns the contents with a 1-based line number on every line (`  42\\tcode$`) - use those numbers for edit_file insert/view. Tabs render as ^I, other control characters as ^X, and a $ marks the true end of each line, so indentation, trailing whitespace, and stray control characters are visible instead of hidden. IMPORTANT: ^I, ^X, and the trailing $ are a display convention this tool adds - the real file does NOT contain those literal characters. When quoting text back into edit_file's old_str, write the real tab/control character (or match a whole line via view_range/anchor instead), never the literal caret sequence - copying \"^I\" as text will not match a real tab byte. Plain text, source code, configuration files, and documentation are read directly. For PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, and RTF documents, zip and tar archives, saved emails (.eml, .msg, .mbox), CSV/HTML structured parsing, or RAG chunking, use load_document. Pass match_id (from a search_local result) instead of file_path/offset to jump straight to that hit.",
       "category": "tools",
       "versions": [
@@ -15523,6 +15597,14 @@
           "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
           "tokens": 624,
           "date": "2026-12-29T14:34:22.008428849Z"
+        },
+        {
+          "version": "2.3.1",
+          "sha256": "7856e074afdd5972e24cb39eb4cc8660520e7cd59823c52f5f739b45e3a1b636",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
+          "tokens": 627,
+          "date": "2026-12-29T16:01:44.227841724Z"
         }
       ]
     },
