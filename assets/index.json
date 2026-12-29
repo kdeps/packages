@@ -13410,7 +13410,7 @@
       ]
     },
     "templates/api-service": {
-      "latest": "3.0.16",
+      "latest": "3.0.17",
       "category": "templates",
       "versions": [
         {
@@ -13526,6 +13526,12 @@
           "sha256": "0863385632b1263304a5ddf19c90f7607a2df60dd48f9fde9b4b75018c8da40a",
           "commit": "55419f189fcfcfeff16dda37db78bdad2f80a75b",
           "date": "2026-12-25T18:10:43.056744328Z"
+        },
+        {
+          "version": "3.0.17",
+          "sha256": "84cc7ea261ad688a44d300edb2328bf6fd348f658704ca90608a8993de9ee28c",
+          "commit": "c38eb574a63334adc02915f59d4082129024b507",
+          "date": "2026-12-29T16:44:25.965800845Z"
         }
       ]
     },
