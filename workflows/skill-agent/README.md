@@ -73,13 +73,28 @@ step checks each call of `git_read`.
 | Variable | Default | Use |
 |---|---|---|
 | `SKILL` | `mattpocock/skills/skills/engineering/code-review` | The skill |
+| `SKILL_MODEL` | `ministral3` | The model. It must call tools |
 
 ## Model
 
-The workflow names no model: it uses the model of your `~/.kdeps/config.yaml`.
-An agent loop with a skill needs a model that calls tools well. A small local
-model such as `llama3.2:1b` is not sufficient. To set one for this project, run
-`kdeps model <name>` in this folder.
+The default model is `ministral3`, a local llamafile of 3.2 GB that calls
+tools. kdeps downloads it on the first run. `SKILL_MODEL` names another local
+model of `kdeps llm models` or a cloud model:
+
+```bash
+SKILL_MODEL=claude-sonnet-5-5 kdeps exec skill-agent
+```
+
+What a test with the real model showed (4 CPU cores, no GPU): the agent
+downloaded the skill from GitHub, loaded it, read the changes with `git_read`
+and wrote the review below in 14 minutes.
+
+![A review by the skill agent](https://raw.githubusercontent.com/kdeps/packages/main/workflows/skill-agent/screenshots/review.png)
+
+The review has the form that the skill asks for, but it is not deep: the
+change has a shell command that is made from an argument, and the review calls
+that "straightforward". A model of 3B parameters proves that the agent works.
+For a review that you can trust, use a larger model.
 
 ## Test it
 
@@ -87,7 +102,7 @@ In the source folder (`~/.kdeps/agents/skill-agent` after an install):
 
 ```bash
 kdeps validate .
-kdeps test .        # 5 evals: a mock model calls the real tools
+kdeps test .        # 6 evals: a mock model calls the real tools
 ```
 
 A mock model gets no skill, so the evals do not download one.
