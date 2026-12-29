@@ -1,0 +1,4 @@
+.env
+.autoresearch/
+__pycache__/
+llama.log
