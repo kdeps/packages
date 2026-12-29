@@ -3067,6 +3067,25 @@
         }
       ]
     },
+    "components/pdf_write": {
+      "latest": "1.0.0",
+      "description": "Make a PDF from Markdown",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "c905f3debca075841c4f781ff67019a32c2946f64d9bcfc95ced4331b311d6e5",
+          "kdeps": "\u003e=3.43.2",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/pdf_write": "any"
+          },
+          "commit": "d3eb0ba9e55a5b2bbc1493d7d8dd339d8472d9f5",
+          "tokens": 261,
+          "date": "2026-12-29T07:42:36.353828775Z"
+        }
+      ]
+    },
     "components/python": {
       "latest": "1.2.1",
       "description": "Run a Python script through the kdeps API",
@@ -10366,7 +10385,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.19.0",
+      "latest": "1.20.0",
       "category": "guardrails",
       "versions": [
         {
@@ -10554,6 +10573,12 @@
           "sha256": "e7230a5583b63b550e05413a78755c298ca4cfad0721ee9f9a442cc32bb563f8",
           "commit": "c0097d7768f4bab3577d3f2fe1b5c15765077cea",
           "date": "2026-12-26T10:29:02.532656324Z"
+        },
+        {
+          "version": "1.20.0",
+          "sha256": "5528cbc764192b43173f373a14f0995c2a0c3af2ada4abcb8bb38a54fa592388",
+          "commit": "d3eb0ba9e55a5b2bbc1493d7d8dd339d8472d9f5",
+          "date": "2026-12-29T07:42:36.353828775Z"
         }
       ]
     },
@@ -15080,6 +15105,21 @@
           "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
           "tokens": 187,
           "date": "2026-12-24T02:49:21.654172535Z"
+        }
+      ]
+    },
+    "tools/pdf_write": {
+      "latest": "1.0.0",
+      "description": "Make a PDF from Markdown (headings, lists, tables, links, bold, code, quotes, pictures). Use it for a report, a letter or an invoice. A file that is there is replaced.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "989c0e28ea9d6a17ffcd743650dd868abf7271b1ea9db33c15efe617af4ad746",
+          "kdeps": "\u003e=3.43.2",
+          "commit": "d3eb0ba9e55a5b2bbc1493d7d8dd339d8472d9f5",
+          "tokens": 331,
+          "date": "2026-12-29T07:42:36.353828775Z"
         }
       ]
     },
