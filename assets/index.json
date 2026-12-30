@@ -3466,7 +3466,7 @@
       ]
     },
     "components/python": {
-      "latest": "1.2.1",
+      "latest": "1.3.0",
       "description": "Run a Python script through the kdeps API",
       "category": "components",
       "versions": [
@@ -3539,6 +3539,18 @@
           "commit": "42789efc08cd4a985f9f9136100ac31ec4b46890",
           "tokens": 303,
           "date": "2026-12-23T11:17:14.077515534Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "827a7995c6c7b96600e1227ba0c33d532f129691171a9f534dc252b614ee786d",
+          "kdeps": "\u003e=3.32.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.10.0",
+            "tools/python": "\u003e=1.2.0"
+          },
+          "commit": "197e89368fc51b0a2b72ae2ee87fe827d900d70d",
+          "tokens": 348,
+          "date": "2026-12-30T08:30:21.458118775Z"
         }
       ]
     },
@@ -16131,8 +16143,8 @@
       ]
     },
     "tools/python": {
-      "latest": "1.1.0",
-      "description": "Run a Python script and return its result: stdout as an object or a list when it is JSON, otherwise the raw text. Use through the python component for pipeline steps written in Python. Give either script (inline source) or scriptFile (a .py file). Optional: args, env, timeout, venvName, pythonVersion, packages.",
+      "latest": "1.2.0",
+      "description": "Run a Python script and return its result: stdout as an object or a list when it is JSON, otherwise the raw text. Use through the python component for pipeline steps written in Python. Give either script (inline source) or scriptFile (a .py file). Optional: args, env, stdin, timeout, venvName, pythonVersion, packages.",
       "category": "tools",
       "versions": [
         {
@@ -16148,6 +16160,13 @@
           "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
           "tokens": 343,
           "date": "2026-12-23T10:27:14.021934252Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "ce021cb6f57496cbb3261460b913986db8b1889684d349bc0fa4ee405a9a5d7f",
+          "commit": "197e89368fc51b0a2b72ae2ee87fe827d900d70d",
+          "tokens": 378,
+          "date": "2026-12-30T08:30:21.458118775Z"
         }
       ]
     },
