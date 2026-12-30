@@ -10,13 +10,13 @@ metadata:
     the folder where kdeps runs. No person is in the loop.
 
     Entry point: POST /api/v1/run  { "task": "Review the changes since main" }
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:
   apiServer:
     hostIp: "127.0.0.1"
-    portNum: 17210
+    portNum: 17310
     routes:
       - path: /api/v1/run
         methods: [POST]
