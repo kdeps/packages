@@ -29,6 +29,11 @@ kdeps install prioritize            # into components/prioritize
 kdeps info prioritize               # its inputs
 ```
 
+Each agent and agency has its own web interface on the port of its API. `kdeps exec`
+prints the address, such as `http://127.0.0.1:17200/`: open it for a form for each route,
+examples that you load in one click, and next to each result the API request and
+response. It asks once for the API token (`KDEPS_API_AUTH_TOKEN`).
+
 If kdeps finds no package with that name, run `kdeps update`, then install again. The README in the folder of a package tells you what it does and what it needs.
 
 To read or change one, open its folder: the YAML files there are the source of the newest release.
@@ -43,6 +48,17 @@ kdeps test agencies/frontdesk-agency
 1. Change the source in its folder, and raise `metadata.version` (and `version` in `kdeps.pkg.yaml`).
 2. Run `kdeps validate`, `kdeps test` and `kdeps verify` on the folder.
 3. Run `kdeps bundle package <folder>`, and save the archive in the folder as `<version>.kagency`, `<version>.kdeps` or `<version>.komponent`. Keep the older archives: an install can name an older version.
+   A package with an API also has `public/index.html` (the web interface, the same file in
+   every package: copy it from another package) and `public/app.json` (the routes, the fields
+   and the examples of this package), and this in `deploy:` of the workflow that has `apiServer`:
+
+   ```yaml
+   webServer:
+     routes:
+       - path: /
+         serverType: static
+         publicPath: ./public
+   ```
 4. After the merge here, run `kdeps create` with the raw URL of the archive on `main`. Save its output as `formulas/<name>.yaml` in kdeps/registry, with `github: kdeps/packages` and `readme: <folder>/README.md`.
 
 The [registry guide](https://kdeps.com/registry/) and the [formula specification](https://kdeps.com/reference/registry/formula-spec) on kdeps.com have the details.

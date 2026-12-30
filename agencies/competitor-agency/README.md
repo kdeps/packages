@@ -46,6 +46,26 @@ export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
 
+## Use it in the browser
+
+The package has its own web interface. Start it, and open <http://127.0.0.1:17230/> (kdeps prints
+this address when it starts). The page has a form for each route, with examples
+that you load in one click. Next to each result it shows the API request that it
+sent, as HTTP or as a `curl` command that you can copy, and the API response that
+came back. So you see at once how to call the same route from your own code.
+
+![A competitor researched from notes, with the API request and response](screenshots/web-research.png)
+
+![The competitor map](screenshots/web-map.png)
+
+![The brief for a product](screenshots/web-brief.png)
+
+The page asks once for the API token, the value of `KDEPS_API_AUTH_TOKEN`, and keeps
+it in your browser. `http://127.0.0.1:17230/#token=dev-token` sets it from the link. The page is
+[`agents/desk/public/index.html`](agents/desk/public/index.html), the same file in every package; what it offers
+for this one is in [`agents/desk/public/app.json`](agents/desk/public/app.json). It calls only the API of the
+package, on the same port: no other server and no build step.
+
 ## 1. Research a competitor
 
 ```bash

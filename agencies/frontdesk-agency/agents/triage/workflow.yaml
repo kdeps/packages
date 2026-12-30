@@ -7,7 +7,7 @@ metadata:
   description: |
     Triage agent. It gives an inquiry an urgency, a category and a one-line
     summary. The intake agent calls it; it has no route.
-  version: "1.2.0"
+  version: "1.3.0"
   targetActionId: response
 
 resources:

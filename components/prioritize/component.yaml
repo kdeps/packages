@@ -9,7 +9,7 @@ metadata:
     item a score, a rank and a quadrant (quick win, big bet, fill-in, time
     sink), and with a capacity also a place in the scope (must, should, could,
     wont). Only arithmetic: no model, no database, no network, no script.
-  version: "1.0.0"
+  version: "1.1.0"
   targetActionId: prioritizeResult
 
 interface:

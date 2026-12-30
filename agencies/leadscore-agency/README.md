@@ -49,6 +49,28 @@ export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
 
+## Use it in the browser
+
+The package has its own web interface. Start it, and open <http://127.0.0.1:17220/> (kdeps prints
+this address when it starts). The page has a form for each route, with examples
+that you load in one click. Next to each result it shows the API request that it
+sent, as HTTP or as a `curl` command that you can copy, and the API response that
+came back. So you see at once how to call the same route from your own code.
+
+The example "Load 24 demo leads with outcomes" does what `demo/seed.py` does, with no model, and then opens the list of leads.
+
+![A scored lead with its factors, and the API request and response](screenshots/web-score.png)
+
+![The leads, best first, after the demo data was loaded in one click](screenshots/web-leads.png)
+
+![The fairness check](screenshots/web-fairness.png)
+
+The page asks once for the API token, the value of `KDEPS_API_AUTH_TOKEN`, and keeps
+it in your browser. `http://127.0.0.1:17220/#token=dev-token` sets it from the link. The page is
+[`agents/desk/public/index.html`](agents/desk/public/index.html), the same file in every package; what it offers
+for this one is in [`agents/desk/public/app.json`](agents/desk/public/app.json). It calls only the API of the
+package, on the same port: no other server and no build step.
+
 ## 1. Score a lead
 
 ```bash

@@ -1,0 +1,355 @@
+{
+ "name": "prioritize",
+ "version": "1.1.0",
+ "docs": "https://github.com/kdeps/packages/tree/main/components/prioritize#readme",
+ "title": "Prioritize",
+ "accent": "#6d28d9",
+ "tagline": "Ranks any list by RICE score or by value versus effort, with arithmetic only: no model, the same input always gives the same answer.",
+ "actions": [
+  {
+   "id": "prioritize",
+   "title": "Rank a list",
+   "method": "POST",
+   "path": "/api/v1/prioritize",
+   "prefill": true,
+   "hint": "Give items with numbers. You get each item with its score, rank, quadrant and, with a capacity, its priority.",
+   "button": "Rank",
+   "fields": [
+    {
+     "name": "items",
+     "label": "Items (JSON list)",
+     "type": "json",
+     "required": true,
+     "rows": 11,
+     "help": "Each has a name and reach, impact, confidence, effort (RICE) or value, effort. Optional: id, required"
+    },
+    {
+     "name": "method",
+     "label": "Method",
+     "type": "select",
+     "options": [
+      "rice",
+      "value_effort"
+     ],
+     "placeholder": "auto"
+    },
+    {
+     "name": "capacity",
+     "label": "Capacity",
+     "type": "number",
+     "help": "The effort that is available. With it each item gets a priority"
+    },
+    {
+     "name": "valueThreshold",
+     "label": "High value from",
+     "type": "number",
+     "placeholder": "the median"
+    },
+    {
+     "name": "effortThreshold",
+     "label": "Low effort up to",
+     "type": "number",
+     "placeholder": "the median"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Q1 backlog (RICE)",
+     "values": {
+      "items": [
+       {
+        "id": "F1",
+        "name": "Score reasons",
+        "reach": 800,
+        "impact": 2,
+        "confidence": 80,
+        "effort": 4
+       },
+       {
+        "id": "F2",
+        "name": "Saved filters",
+        "reach": 600,
+        "impact": 1,
+        "confidence": 90,
+        "effort": 2
+       },
+       {
+        "id": "F3",
+        "name": "Single sign-on",
+        "reach": 150,
+        "impact": 3,
+        "confidence": 70,
+        "effort": 3,
+        "required": true
+       },
+       {
+        "id": "F4",
+        "name": "Dark mode",
+        "reach": 400,
+        "impact": 0.5,
+        "confidence": 80,
+        "effort": 3
+       },
+       {
+        "id": "F5",
+        "name": "Bulk export",
+        "reach": 200,
+        "impact": 1,
+        "confidence": 50,
+        "effort": 8
+       },
+       {
+        "id": "F6",
+        "name": "Mobile app",
+        "reach": 900,
+        "impact": 2,
+        "confidence": 60,
+        "effort": 14
+       },
+       {
+        "id": "F7",
+        "name": "Audit log",
+        "reach": 150,
+        "impact": 3,
+        "confidence": 70,
+        "effort": 6
+       },
+       {
+        "id": "F8",
+        "name": "Custom themes",
+        "reach": "some",
+        "impact": 1,
+        "confidence": 50,
+        "effort": 3
+       }
+      ],
+      "capacity": 12,
+      "title": "Q1 backlog"
+     }
+    },
+    {
+     "label": "Value versus effort",
+     "values": {
+      "items": [
+       {
+        "name": "Fix the login timeout",
+        "value": 8,
+        "effort": 2
+       },
+       {
+        "name": "Rewrite the billing service",
+        "value": 9,
+        "effort": 13
+       },
+       {
+        "name": "Update the help pages",
+        "value": 3,
+        "effort": 1
+       },
+       {
+        "name": "Custom report builder",
+        "value": 4,
+        "effort": 10
+       },
+       {
+        "name": "Slack alerts",
+        "value": 6,
+        "effort": 3
+       }
+      ],
+      "capacity": 8,
+      "title": "Tech debt"
+     }
+    }
+   ],
+   "view": {
+    "hide": [
+     "table"
+    ],
+    "order": [
+     "top",
+     "method",
+     "count",
+     "ranked",
+     "scope",
+     "quadrants",
+     "thresholds",
+     "skipped"
+    ],
+    "columns": {
+     "ranked": [
+      "rank",
+      "name",
+      "score",
+      "value",
+      "effort",
+      "quadrant",
+      "priority",
+      "required"
+     ]
+    }
+   }
+  },
+  {
+   "id": "report",
+   "title": "Report with a chart",
+   "method": "POST",
+   "path": "/api/v1/report",
+   "prefill": true,
+   "hint": "The same ranking as a page with a value versus effort chart.",
+   "button": "Make the report",
+   "fields": [
+    {
+     "name": "title",
+     "label": "Title"
+    },
+    {
+     "name": "items",
+     "label": "Items (JSON list)",
+     "type": "json",
+     "required": true,
+     "rows": 11,
+     "help": "Each has a name and reach, impact, confidence, effort (RICE) or value, effort. Optional: id, required"
+    },
+    {
+     "name": "method",
+     "label": "Method",
+     "type": "select",
+     "options": [
+      "rice",
+      "value_effort"
+     ],
+     "placeholder": "auto"
+    },
+    {
+     "name": "capacity",
+     "label": "Capacity",
+     "type": "number",
+     "help": "The effort that is available. With it each item gets a priority"
+    },
+    {
+     "name": "valueThreshold",
+     "label": "High value from",
+     "type": "number",
+     "placeholder": "the median"
+    },
+    {
+     "name": "effortThreshold",
+     "label": "Low effort up to",
+     "type": "number",
+     "placeholder": "the median"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Q1 backlog (RICE)",
+     "values": {
+      "items": [
+       {
+        "id": "F1",
+        "name": "Score reasons",
+        "reach": 800,
+        "impact": 2,
+        "confidence": 80,
+        "effort": 4
+       },
+       {
+        "id": "F2",
+        "name": "Saved filters",
+        "reach": 600,
+        "impact": 1,
+        "confidence": 90,
+        "effort": 2
+       },
+       {
+        "id": "F3",
+        "name": "Single sign-on",
+        "reach": 150,
+        "impact": 3,
+        "confidence": 70,
+        "effort": 3,
+        "required": true
+       },
+       {
+        "id": "F4",
+        "name": "Dark mode",
+        "reach": 400,
+        "impact": 0.5,
+        "confidence": 80,
+        "effort": 3
+       },
+       {
+        "id": "F5",
+        "name": "Bulk export",
+        "reach": 200,
+        "impact": 1,
+        "confidence": 50,
+        "effort": 8
+       },
+       {
+        "id": "F6",
+        "name": "Mobile app",
+        "reach": 900,
+        "impact": 2,
+        "confidence": 60,
+        "effort": 14
+       },
+       {
+        "id": "F7",
+        "name": "Audit log",
+        "reach": 150,
+        "impact": 3,
+        "confidence": 70,
+        "effort": 6
+       },
+       {
+        "id": "F8",
+        "name": "Custom themes",
+        "reach": "some",
+        "impact": 1,
+        "confidence": 50,
+        "effort": 3
+       }
+      ],
+      "capacity": 12,
+      "title": "Q1 backlog"
+     }
+    },
+    {
+     "label": "Value versus effort",
+     "values": {
+      "items": [
+       {
+        "name": "Fix the login timeout",
+        "value": 8,
+        "effort": 2
+       },
+       {
+        "name": "Rewrite the billing service",
+        "value": 9,
+        "effort": 13
+       },
+       {
+        "name": "Update the help pages",
+        "value": 3,
+        "effort": 1
+       },
+       {
+        "name": "Custom report builder",
+        "value": 4,
+        "effort": 10
+       },
+       {
+        "name": "Slack alerts",
+        "value": 6,
+        "effort": 3
+       }
+      ],
+      "capacity": 8,
+      "title": "Tech debt"
+     }
+    }
+   ]
+  }
+ ]
+}

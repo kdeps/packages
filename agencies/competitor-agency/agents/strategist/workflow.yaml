@@ -8,7 +8,7 @@ metadata:
     Strategist. The desk agent has already counted the competitors for each
     segment and pricing model; this agent writes in two sentences where a
     product can stand in that market. The desk agent calls it; it has no route.
-  version: "1.0.0"
+  version: "1.1.0"
   targetActionId: response
 
 resources:

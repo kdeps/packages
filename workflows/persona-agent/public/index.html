@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kdeps</title>
+<!--
+  kdeps package console. One page for every package: this file is the same in
+  each of them. What a package can do is in app.json, next to this file.
+  The page calls the API of the package on the same port and shows, next to
+  each result, the request that it sent and the response that came back.
+  No build step, no dependency, no network other than the API of the package.
+-->
+<style>
+:root{
+  --accent:#4f46e5; --bg:#f6f7f9; --panel:#fff; --ink:#15181e; --mute:#667085; --line:#e3e6eb;
+  --soft:#f0f2f5; --code:#0f1420; --codeink:#d7dce5; --ok:#0f8a4f; --okbg:#e3f6ec; --warn:#a15c00; --warnbg:#fdf0d5;
+  --bad:#c0282d; --badbg:#fde5e5; --info:#2456c7; --infobg:#e4ecfd; --radius:10px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1116; --panel:#161a21; --ink:#e7eaf0; --mute:#98a2b3; --line:#272d38; --soft:#1e232c;
+  --code:#0a0d12; --okbg:#10321f; --ok:#5fd397; --warnbg:#3a2a08; --warn:#f2b84b; --badbg:#3d1517; --bad:#ff8a8a;
+  --infobg:#16264a; --info:#8fb1ff;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.brand{min-width:0;flex:1}
+.brand h1{font-size:16px;margin:0;line-height:1.2}
+.brand p{margin:0;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.pill.ok{background:var(--okbg);color:var(--ok)} .pill.ok i{background:var(--ok)}
+.pill.bad{background:var(--badbg);color:var(--bad)} .pill.bad i{background:var(--bad)}
+.pill.warn{background:var(--warnbg);color:var(--warn)} .pill.warn i{background:var(--warn)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:9px 18px}
+.btn.primary:disabled{opacity:.6;cursor:progress}
+.btn.small{padding:3px 9px;font-size:12px}
+a{color:var(--accent)}
+main{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,460px);gap:16px;padding:16px 20px;max-width:1560px;margin:0 auto;align-items:start}
+nav{position:sticky;top:72px;display:flex;flex-direction:column;gap:4px}
+nav .group{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:12px 8px 2px}
+nav button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;width:100%}
+nav button:hover{background:var(--soft)}
+nav button.on{background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+nav button.on .num{background:var(--accent);color:#fff}
+.num{width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--mute);font-size:11px;display:grid;place-items:center;flex:none;font-weight:600}
+nav .foot{margin:14px 8px 0;font-size:12px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card + .card{margin-top:16px}
+.card h2{margin:0 0 2px;font-size:18px}
+.card h3{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:flex;align-items:center;gap:8px}
+.card h3 .sp{flex:1}
+.hint{color:var(--mute);margin:0 0 14px}
+.method{font:600 10.5px var(--mono);padding:2px 6px;border-radius:5px;background:var(--infobg);color:var(--info);flex:none}
+.method.POST{background:var(--okbg);color:var(--ok)}
+.route{font:12.5px var(--mono);color:var(--mute)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.wide{grid-column:1/-1}
+.field label{font-weight:600;font-size:12.5px}
+.field label em{font-style:normal;color:var(--bad)}
+.field small{color:var(--mute);font-size:12px}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+textarea{min-height:96px;resize:vertical}
+textarea.code{font:12.5px/1.45 var(--mono);min-height:140px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.examples{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.examples span{color:var(--mute);font-size:12.5px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.slow{color:var(--mute);font-size:12.5px}
+.timer{font:12.5px var(--mono);color:var(--mute)}
+.spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite;display:inline-block;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+.empty{color:var(--mute);text-align:center;padding:26px 10px}
+.lead{font-size:15.5px;line-height:1.6;background:var(--soft);border-left:3px solid var(--accent);border-radius:6px;padding:12px 14px;margin:0 0 14px}
+p.lead{white-space:pre-wrap}
+.lead .cap{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:2px}
+.lead .md p:last-child{margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.fact{background:var(--soft);border-radius:8px;padding:8px 10px;min-width:0}
+.fact b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
+.fact span{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.block{margin:0 0 14px}
+.block > b,.sect > b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin-bottom:4px}
+.block p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-block;background:var(--soft);border-radius:6px;padding:2px 8px;font-size:12.5px}
+.tag.ok{background:var(--okbg);color:var(--ok)} .tag.warn{background:var(--warnbg);color:var(--warn)}
+.tag.bad{background:var(--badbg);color:var(--bad)} .tag.info{background:var(--infobg);color:var(--info)}
+.sect{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.sect .sect{border:0;border-left:2px solid var(--line);padding:0 0 0 12px;margin-top:10px}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:460px}
+table{border-collapse:collapse;width:max-content;min-width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td{max-width:340px;overflow-wrap:break-word}
+td .kv{display:block} td .kv b{font-weight:600;color:var(--mute)}
+.md h1,.md h2,.md h3,.md h4{margin:14px 0 6px;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);display:block}
+.md h1{font-size:18px} .md p{margin:0 0 8px} .md ul,.md ol{margin:0 0 8px;padding-left:20px}
+.md blockquote{margin:0 0 8px;padding:4px 12px;border-left:3px solid var(--line);color:var(--mute)}
+.md code{font:12.5px var(--mono);background:var(--soft);padding:1px 4px;border-radius:4px}
+.md hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+iframe.page{width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.err{background:var(--badbg);color:var(--bad);border-radius:8px;padding:10px 12px;margin:0 0 14px;white-space:pre-wrap}
+aside{position:sticky;top:72px;max-height:calc(100vh - 88px);overflow:auto}
+pre{margin:0;font:12px/1.5 var(--mono);background:var(--code);color:var(--codeink);border-radius:8px;padding:12px;overflow:auto;max-height:380px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre .k{color:#8ab4ff} pre .s{color:#a6d99c} pre .n{color:#f2b56b} pre .b{color:#d79bf2} pre .h{color:#7f8a9d}
+.tabs{display:flex;gap:2px;background:var(--soft);border-radius:7px;padding:2px}
+.tabs button{border:0;background:none;border-radius:5px;padding:2px 9px;font-size:11.5px;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--mute)}
+.tabs button.on{background:var(--panel);color:var(--ink);font-weight:600}
+.status{font:600 12px var(--mono);padding:2px 8px;border-radius:6px;background:var(--soft);text-transform:none;letter-spacing:0}
+.status.ok{background:var(--okbg);color:var(--ok)} .status.bad{background:var(--badbg);color:var(--bad)}
+.meta{font:12px var(--mono);color:var(--mute);text-transform:none;letter-spacing:0}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:20px;width:min(440px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin:0 0 6px;font-size:17px} dialog p{color:var(--mute);margin:0 0 12px}
+dialog code{font:12.5px var(--mono);background:var(--soft);padding:1px 5px;border-radius:4px}
+@media (max-width:1180px){main{grid-template-columns:200px minmax(0,1fr)} aside{grid-column:2;position:static;max-height:none}}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:12px} nav{position:static;flex-direction:row;flex-wrap:wrap} nav .group,nav .foot{display:none} nav button{width:auto} aside{grid-column:1} .fields{grid-template-columns:minmax(0,1fr)} .brand p{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo">k</div>
+  <div class="brand"><h1 id="title">kdeps</h1><p id="tagline"></p></div>
+  <span class="pill warn" id="batch" hidden><i></i><span></span></span>
+  <span class="pill" id="health"><i></i><span>checking</span></span>
+  <button class="btn" id="tokenBtn" type="button">API token</button>
+</header>
+<main>
+  <nav id="nav" aria-label="Actions"></nav>
+  <section>
+    <div class="card" id="formCard"></div>
+    <div class="card" id="resultCard"><h3>Result</h3><div id="result"><div class="empty">Fill in the form and run it. The result shows here, and the API call shows next to it.</div></div></div>
+  </section>
+  <aside>
+    <div class="card">
+      <h3>API request <span class="sp"></span>
+        <span class="tabs" id="reqTabs"><button type="button" data-v="http" class="on">HTTP</button><button type="button" data-v="curl">curl</button></span>
+        <button class="btn small" id="copyReq" type="button">Copy</button></h3>
+      <pre id="req"></pre>
+    </div>
+    <div class="card">
+      <h3>API response <span class="sp"></span><span class="meta" id="resMeta"></span><span class="status" id="resStatus" hidden></span>
+        <button class="btn small" id="copyRes" type="button" hidden>Copy</button></h3>
+      <pre id="res"><span class="h">The response of the last call shows here.</span></pre>
+    </div>
+  </aside>
+</main>
+<dialog id="tokenDlg">
+  <form method="dialog">
+    <h2>API token</h2>
+    <p>The API of this package needs the token that kdeps was started with: the value of <code>KDEPS_API_AUTH_TOKEN</code>. On the machine that runs it, <code>kdeps config --token</code> prints it. The token stays in this browser.</p>
+    <input type="password" id="tokenInput" placeholder="dev-token" autocomplete="off">
+    <div class="row"><button class="btn primary" value="save">Save</button><button class="btn" value="cancel">Cancel</button></div>
+  </form>
+</dialog>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid);
+  return n;
+};
+const TOKEN_KEY = 'kdeps-api-token';
+let app = null, action = null, reqView = 'http', lastRes = '', busy = false, lastData = null, batching = false;
+const token = () => localStorage.getItem(TOKEN_KEY) || '';
+const label = k => { const s = String(k).replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim().toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); };
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const blank = v => v == null || v === '' || (Array.isArray(v) && !v.length) || (isObj(v) && !Object.keys(v).length);
+const pick = (o, path) => path ? String(path).split('.').reduce((a, k) => (a == null ? a : a[k]), o) : o;
+
+/* ---- colour of a word that says how good or bad something is ---- */
+const TONE = {
+  bad: ['emergency','hot','negative','blocked','blocker','failed','check_failed','crash','lost','overdue','high','error','overcommitted'],
+  warn: ['urgent','warm','assumption','reverted','at risk','stale','medium','problem','mixed','stretch','could','should','unknown'],
+  ok: ['kept','evidence','positive','won','done','ok','true','in scope','must','decision maker','ready','low','praise','current'],
+  info: ['routine','cold','neutral','influencer','user','open','request','question','idea','wont','false']
+};
+const tone = v => { const s = String(v).toLowerCase(); for (const [t, words] of Object.entries(TONE)) if (words.includes(s)) return t; return ''; };
+const when = v => { const m = /^(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d)(:\d\d(\.\d+)?)?(Z|[+-]\d\d:?\d\d)?$/.exec(String(v)); return m ? m[1] + ' ' + m[2] : String(v); };
+const tag = v => el('span', { class: 'tag ' + tone(v), text: String(v) });
+
+/* ---- a small Markdown reader: headings, lists, tables, quotes, bold, code ---- */
+function inline(text, into) {
+  const re = /(\*\*([^*]+)\*\*|`([^`]+)`|\*([^*\s][^*]*)\*|_([^_\s][^_]*)_|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\))/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    if (m.index > last) into.append(text.slice(last, m.index));
+    if (m[2]) into.append(el('strong', { text: m[2] }));
+    else if (m[3]) into.append(el('code', { text: m[3] }));
+    else if (m[4] || m[5]) into.append(el('em', { text: m[4] || m[5] }));
+    else into.append(el('a', { href: m[7], target: '_blank', rel: 'noopener noreferrer', text: m[6] }));
+    last = re.lastIndex;
+  }
+  if (last < text.length) into.append(text.slice(last));
+  return into;
+}
+function markdown(src) {
+  const root = el('div', { class: 'md' }), lines = String(src).replace(/\r/g, '').split('\n');
+  const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  for (let i = 0; i < lines.length;) {
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = /^(#{1,4})\s+(.*)$/.exec(l))) { root.append(inline(m[2], el('h' + m[1].length))); i++; }
+    else if (/^\s*(---+|\*\*\*+)\s*$/.test(l)) { root.append(el('hr')); i++; }
+    else if (l.trim().startsWith('|') && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1] || '') && (lines[i + 1] || '').includes('-')) {
+      const t = el('table'), head = el('tr');
+      cells(l).forEach(c => head.append(inline(c, el('th'))));
+      t.append(el('thead', null, head));
+      const body = el('tbody'); i += 2;
+      while (i < lines.length && lines[i].trim().startsWith('|')) { const r = el('tr'); cells(lines[i]).forEach(c => r.append(inline(c, el('td')))); body.append(r); i++; }
+      t.append(body); root.append(el('div', { class: 'scroll', style: 'margin-bottom:10px' }, t));
+    }
+    else if (/^\s*>\s?/.test(l)) { const q = el('blockquote'); while (i < lines.length && /^\s*>\s?/.test(lines[i])) { q.append(inline(lines[i].replace(/^\s*>\s?/, ''), el('div'))); i++; } root.append(q); }
+    else if (/^\s*([-*•]|\d+[.)])\s+/.test(l)) {
+      const list = el(/^\s*\d/.test(l) ? 'ol' : 'ul');
+      while (i < lines.length && /^\s*([-*•]|\d+[.)])\s+/.test(lines[i])) { list.append(inline(lines[i].replace(/^\s*([-*•]|\d+[.)])\s+/, ''), el('li'))); i++; }
+      root.append(list);
+    }
+    else { const p = el('p'); while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|\s*([-*•]|\d+[.)])\s+|\s*>|\s*\|)/.test(lines[i])) { if (p.childNodes.length) p.append(el('br')); inline(lines[i], p); i++; } root.append(p); }
+  }
+  return root;
+}
+
+/* ---- any JSON value as something a person can read ---- */
+function cell(v) {
+  if (blank(v)) return el('span', { class: 'h', text: '' });
+  if (Array.isArray(v)) {
+    if (v.every(x => !isObj(x) && !Array.isArray(x))) return v.length > 6 || v.some(x => String(x).length > 40) ? el('span', { text: v.join('; ') }) : el('span', { class: 'chips' }, v.map(tag));
+    return el('span', null, v.map(x => el('span', { class: 'kv' }, cell(x))));
+  }
+  if (isObj(v)) return el('span', null, Object.entries(v).filter(([, x]) => !blank(x)).map(([k, x]) => el('span', { class: 'kv' }, el('b', { text: label(k) + ': ' }), cell(x))));
+  if (typeof v === 'boolean') return tag(v);
+  const s = when(v);
+  return tone(s) ? tag(s) : el('span', { text: s });
+}
+function table(rows, first) {
+  const cols = (first || []).concat(['rank', 'id', 'key', 'name', 'customer', 'theme', 'segment', 'title']).filter((k, i, all) => all.indexOf(k) === i && rows.some(x => !blank(x[k])));
+  rows.forEach(r => Object.keys(r).forEach(k => { if (!cols.includes(k) && rows.some(x => !blank(x[k]))) cols.push(k); }));
+  const t = el('table', null, el('thead', null, el('tr', null, cols.map(c => el('th', { text: label(c) })))));
+  t.append(el('tbody', null, rows.map(r => el('tr', null, cols.map(c => el('td', null, cell(r[c])))))));
+  return el('div', { class: 'scroll' }, t);
+}
+function render(data, view, depth) {
+  view = view || {}; depth = depth || 0;
+  const out = el('div');
+  if (!isObj(data)) {
+    if (Array.isArray(data) && data.length && data.every(isObj)) out.append(table(data, (view.columns || {})['']));
+    else if (Array.isArray(data)) out.append(el('div', { class: 'chips' }, data.map(tag)));
+    else out.append(view.text === 'markdown' || /^#{1,4} |\n[-*] |\*\*/m.test(String(data)) ? markdown(String(data)) : el('p', { class: 'lead', text: String(data) }));
+    return out;
+  }
+  const skip = new Set(view.hide || []), md = new Set(view.markdown || []), code = new Set(view.code || []), leads = [].concat(view.lead || []);
+  leads.forEach(k => { const v = pick(data, k); if (!blank(v)) { out.append(el('div', { class: 'lead' }, leads.length > 1 ? el('b', { class: 'cap', text: label(k) }) : null, markdown(String(v)))); skip.add(k); } });
+  const keys = Object.keys(data).filter(k => !skip.has(k) && !blank(data[k]));
+  const order = view.order || [];
+  keys.sort((a, b) => (order.includes(a) ? order.indexOf(a) : 99) - (order.includes(b) ? order.indexOf(b) : 99));
+  const facts = el('div', { class: 'facts' }), later = [];
+  for (const k of keys) {
+    const v = data[k];
+    if (code.has(k) && typeof v === 'string') later.push(el('div', { class: 'sect' }, el('b', { text: label(k) }), el('pre', { text: v })));
+    else if (md.has(k) && typeof v === 'string') later.push(el('div', { class: 'sect' }, el('b', { text: label(k) }), markdown(v)));
+    else if (Array.isArray(v)) {
+      const body = v.every(isObj) ? table(v, (view.columns || {})[k]) : v.every(x => !isObj(x) && !Array.isArray(x)) ? (v.some(x => String(x).length > 60) ? el('ul', { style: 'margin:0;padding-left:18px' }, v.map(x => el('li', { text: String(x) }))) : el('div', { class: 'chips' }, v.map(tag))) : el('div', null, v.map(x => render(x, null, depth + 1)));
+      later.push(el('div', { class: 'sect' }, el('b', { text: label(k) + ' (' + v.length + ')' }), body));
+    }
+    else if (isObj(v)) later.push(el('div', { class: 'sect' }, el('b', { text: label(k) }), render(v, null, depth + 1)));
+    else if (typeof v === 'string' && (v.length > 60 || v.includes('\n'))) later.unshift(el('div', { class: 'block' }, el('b', { text: label(k) }), el('p', { text: v })));
+    else facts.append(el('div', { class: 'fact' }, el('b', { text: label(k) }), typeof v === 'boolean' || tone(v) ? tag(v) : el('span', { text: when(v) })));
+  }
+  if (facts.childNodes.length) out.append(facts);
+  out.append(...later);
+  if (!out.childNodes.length) out.append(el('div', { class: 'empty', text: 'Nothing here yet.' }));
+  return out;
+}
+
+/* ---- JSON with colours, built from text only ---- */
+function paint(json, into) {
+  const re = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g;
+  let last = 0, m;
+  while ((m = re.exec(json))) {
+    if (m.index > last) into.append(json.slice(last, m.index));
+    if (m[1]) { into.append(el('span', { class: m[2] ? 'k' : 's', text: m[1] })); if (m[2]) into.append(m[2]); }
+    else if (m[3]) into.append(el('span', { class: 'b', text: m[3] }));
+    else into.append(el('span', { class: 'n', text: m[4] }));
+    last = re.lastIndex;
+  }
+  if (last < json.length) into.append(json.slice(last));
+}
+
+/* ---- the form of one action, and the request it makes ---- */
+function inputFor(f) {
+  const id = 'f-' + f.name, common = { id, name: f.name, placeholder: f.placeholder || '' };
+  if (f.type === 'textarea' || f.type === 'json') return el('textarea', { ...common, class: f.type === 'json' ? 'code' : '', rows: f.rows || (f.type === 'json' ? 8 : 4), spellcheck: f.type === 'json' ? 'false' : null });
+  if (f.type === 'select' || f.type === 'bool') {
+    const opts = f.type === 'bool' ? ['', 'true', 'false'] : (f.required ? [] : ['']).concat(f.options || []);
+    return el('select', common, opts.map(o => el('option', { value: o, text: o === '' ? (f.placeholder || 'not set') : o })));
+  }
+  if (f.type === 'file') return el('input', { ...common, type: 'file', accept: f.accept });
+  return el('input', { ...common, type: f.type === 'number' ? 'number' : 'text', step: f.type === 'number' ? 'any' : null });
+}
+/* An example can hold {{now-22h}}, {{now+2d|date}} and {{last.id}} (a field of the answer before it). */
+function fill(v) {
+  if (Array.isArray(v)) return v.map(fill);
+  if (isObj(v)) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]));
+  if (typeof v !== 'string') return v;
+  let m = /^\{\{last\.([\w.]+)\}\}$/.exec(v);
+  if (m) return pick(lastData, m[1]) ?? '';
+  return v.replace(/\{\{now([+-]\d+)([hd])(\|date)?\}\}/g, (_, n, unit, date) => { const t = new Date(Date.now() + Number(n) * (unit === 'h' ? 3600e3 : 86400e3)).toISOString(); return date ? t.slice(0, 10) : t.slice(0, 19) + 'Z'; });
+}
+async function batch(x) {
+  if (busy || batching) return;
+  if (!token()) { askToken(); return; }
+  batching = true;
+  const home = action, pill = $('batch'); let i = 0, ok = true;
+  for (const step of x.runs) {
+    i++; pill.hidden = false; pill.lastChild.textContent = x.label + ': ' + i + ' of ' + x.runs.length;
+    showAction(app.actions.find(a => a.id === step.action) || home, step.values, true);
+    ok = await run(); if (!ok) break;
+  }
+  batching = false; pill.hidden = true;
+  if (ok && x.then) showAction(app.actions.find(a => a.id === x.then) || home);
+}
+function setValues(values) {
+  values = fill(values);
+  for (const f of action.fields || []) {
+    const n = $('f-' + f.name);
+    if (!n || f.type === 'file') continue;
+    const v = values && f.name in values ? values[f.name] : (f.default ?? '');
+    n.value = v !== null && typeof v === 'object' ? JSON.stringify(v, null, 2) : String(v);
+  }
+  preview();
+}
+function collect() {
+  const body = {}, query = new URLSearchParams(), files = [], errors = [];
+  for (const f of action.fields || []) {
+    const n = $('f-' + f.name); if (!n) continue;
+    if (f.type === 'file') { if (n.files[0]) files.push([f.name, n.files[0]]); continue; }
+    const raw = n.value.trim();
+    if (raw === '') continue;
+    let v = raw;
+    if (f.type === 'number') { v = Number(raw); if (Number.isNaN(v)) errors.push(f.label + ' is not a number.'); }
+    else if (f.type === 'bool') v = raw === 'true';
+    else if (f.type === 'json') { try { v = JSON.parse(raw); } catch (e) { errors.push(f.label + ' is not valid JSON: ' + e.message); } }
+    if ((f.in || (action.method === 'GET' ? 'query' : 'body')) === 'query') query.set(f.name, String(v)); else body[f.name] = v;
+  }
+  for (const f of action.fields || []) {
+    if (!f.required) continue;
+    const alt = [f.name].concat(f.or || []);
+    if (!alt.some(a => a in body || query.has(a) || files.some(([k]) => k === a))) errors.push((f.or ? alt.map(label).join(' or ') : f.label) + ' is required.');
+  }
+  const qs = query.toString(), url = action.path + (qs ? '?' + qs : '');
+  const headers = {}; if (token()) headers.Authorization = 'Bearer ' + token();
+  let payload = null, shown = '';
+  if (action.method !== 'GET') {
+    if (files.length) {
+      payload = new FormData();
+      files.forEach(([k, file]) => payload.append(k, file));
+      Object.entries(body).forEach(([k, v]) => payload.append(k, typeof v === 'object' ? JSON.stringify(v) : String(v)));
+      headers['Content-Type'] = 'multipart/form-data';
+      shown = files.map(([k, file]) => k + '=@' + file.name).concat(Object.entries(body).map(([k, v]) => k + '=' + (typeof v === 'object' ? JSON.stringify(v) : v))).join('\n');
+    } else { headers['Content-Type'] = 'application/json'; shown = JSON.stringify(body, null, 2); payload = JSON.stringify(body); }
+  }
+  return { url, headers, payload, shown, files, body, errors };
+}
+const mask = h => h.replace(/^Bearer .+$/, 'Bearer ' + (reqView === 'curl' ? '$KDEPS_API_AUTH_TOKEN' : '••••••'));
+const quote = s => "'" + String(s).replace(/'/g, "'\\''") + "'";
+function requestText(r) {
+  if (reqView === 'curl') {
+    const parts = ['curl' + (action.method === 'GET' ? '' : ' -X ' + action.method) + ' ' + quote(location.origin + r.url)];
+    for (const [k, v] of Object.entries(r.headers)) if (!(k === 'Content-Type' && r.files.length)) parts.push('-H "' + k + ': ' + mask(v) + '"');
+    if (r.files.length) { r.files.forEach(([k, f]) => parts.push('-F ' + k + '=@' + quote(f.name))); Object.entries(r.body).forEach(([k, v]) => parts.push('-F ' + quote(k + '=' + (typeof v === 'object' ? JSON.stringify(v) : v)))); }
+    else if (r.payload != null) parts.push('-d ' + quote(r.payload));
+    return parts.join(' \\\n  ');
+  }
+  return action.method + ' ' + r.url + '\nHost: ' + location.host + '\n' + Object.entries(r.headers).map(([k, v]) => k + ': ' + mask(v)).join('\n') + (r.shown ? '\n\n' + r.shown : '');
+}
+function preview() {
+  if (!action) return;
+  const r = collect(), pre = $('req'), text = requestText(r);
+  pre.replaceChildren();
+  if (reqView === 'http' && r.shown && !r.files.length) { const cut = text.indexOf('\n\n'); pre.append(el('span', { class: 'h', text: text.slice(0, cut + 2) })); paint(text.slice(cut + 2), pre); }
+  else pre.textContent = text;
+  pre.dataset.copy = text;
+}
+
+function showAction(a, values, quiet) {
+  action = a;
+  [...$('nav').querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.dataset.id === a.id));
+  const card = $('formCard'); card.replaceChildren();
+  card.append(el('h2', { text: a.title }), el('p', { class: 'route' }, el('span', { class: 'method ' + a.method, text: a.method }), ' ' + a.path));
+  if (a.hint) card.append(el('p', { class: 'hint', text: a.hint }));
+  const form = el('form', { onsubmit: e => { e.preventDefault(); run(); }, oninput: preview, onchange: preview });
+  if ((a.examples || []).length) form.append(el('div', { class: 'examples' }, el('span', { text: 'Try an example:' }), a.examples.map(x => el('button', { type: 'button', class: 'chip', text: x.label, onclick: () => (x.runs ? batch(x) : setValues(x.values)) }))));
+  if ((a.fields || []).length) form.append(el('div', { class: 'fields' }, a.fields.map(f => el('div', { class: 'field' + (f.wide || f.type === 'textarea' || f.type === 'json' ? ' wide' : '') },
+    el('label', { for: 'f-' + f.name }, f.label || label(f.name), f.required ? el('em', { text: ' *' }) : null), inputFor(f), f.help ? el('small', { text: f.help }) : null))));
+  form.append(el('div', { class: 'row' }, el('button', { class: 'btn primary', id: 'runBtn', text: a.button || (a.method === 'GET' ? 'Load' : 'Run') }),
+    el('span', { class: 'timer', id: 'timer' }), a.slow ? el('span', { class: 'slow', text: a.slow }) : null));
+  card.append(form);
+  setValues(values || (a.prefill && a.examples && a.examples[0] ? a.examples[0].values : null));
+  history.replaceState(null, '', '#' + a.id);
+  if (a.auto && token() && !quiet) run();
+}
+
+async function run() {
+  if (busy) return false;
+  const r = collect(), box = $('result');
+  if (r.errors.length) { box.replaceChildren(el('div', { class: 'err', text: r.errors.join('\n') })); return false; }
+  if (!token()) { askToken(); return false; }
+  busy = true;
+  const ran = action, btn = $('runBtn'), t0 = performance.now(); btn.disabled = true;
+  const tick = setInterval(() => { const t = $('timer'); if (t) t.textContent = ((performance.now() - t0) / 1000).toFixed(0) + ' s'; }, 500);
+  box.replaceChildren(el('div', { class: 'empty' }, el('span', { class: 'spin' }), ' Working' + (ran.slow ? '. ' + ran.slow : '') ));
+  $('res').replaceChildren(el('span', { class: 'h', text: 'Waiting for the response.' })); $('resStatus').hidden = true; $('resMeta').textContent = '';
+  let status = 0, text = '', type = '', failed = null;
+  try {
+    const headers = { ...r.headers }; if (r.files.length) delete headers['Content-Type'];
+    const resp = await fetch(r.url, { method: ran.method, headers, body: r.payload });
+    status = resp.status; type = resp.headers.get('content-type') || ''; text = await resp.text();
+    var head = 'HTTP ' + resp.status + ' ' + resp.statusText + '\ncontent-type: ' + type + (resp.headers.get('x-request-id') ? '\nx-request-id: ' + resp.headers.get('x-request-id') : '') + '\n\n';
+  } catch (e) { failed = e; }
+  clearInterval(tick); busy = false; btn.disabled = false;
+  const secs = ((performance.now() - t0) / 1000).toFixed(secsDigits(t0)) + ' s';
+  if ($('timer')) $('timer').textContent = secs;
+  const pre = $('res'); pre.replaceChildren();
+  if (failed) { pre.textContent = String(failed); box.replaceChildren(el('div', { class: 'err', text: 'The package did not answer. Is kdeps still running? ' + failed.message })); health(); return false; }
+  let json = null; if (type.includes('json')) { try { json = JSON.parse(text); } catch (e) { /* shown as text */ } }
+  lastRes = json ? JSON.stringify(json, null, 2) : text;
+  pre.append(el('span', { class: 'h', text: head }));
+  const shown = lastRes.length > 200000 ? lastRes.slice(0, 200000) + '\n… (' + (lastRes.length - 200000) + ' more characters)' : lastRes;
+  if (json) paint(shown, pre); else pre.append(shown);
+  const st = $('resStatus'); st.hidden = false; st.textContent = status; st.className = 'status ' + (status < 400 ? 'ok' : 'bad');
+  $('resMeta').textContent = secs; $('copyRes').hidden = false;
+  if (status === 401 || status === 403) { box.replaceChildren(el('div', { class: 'err', text: 'The API refused the token. Set the token that kdeps was started with.' })); askToken(); return false; }
+  box.replaceChildren();
+  if (type.includes('html')) { box.append(el('iframe', { class: 'page', sandbox: '', srcdoc: text, title: 'Page' })); return status < 400; }
+  if (!json) { box.append(type.includes('markdown') || ran.view && ran.view.text === 'markdown' ? markdown(text) : el('p', { class: 'lead', text })); return status < 400; }
+  if (json.success === false || status >= 400) {
+    const e = json.error || {}; box.append(el('div', { class: 'err', text: (e.message || (typeof json.error === 'string' ? json.error : '') || 'The request failed with status ' + status + '.') + (e.code ? '  (' + e.code + ')' : '') + ((e.details && e.details.errors) || []).map(x => '\n' + (x.field ? x.field + ': ' : '') + x.message).join('') }));
+    if (isObj(json.data)) box.append(render(json.data, ran.view)); return false;
+  }
+  const data = 'data' in json ? json.data : json; lastData = data;
+  box.append(render(ran.view && ran.view.root ? pick(data, ran.view.root) ?? data : data, ran.view));
+  return true;
+}
+const secsDigits = t0 => (performance.now() - t0 < 10000 ? 2 : 1);
+
+function askToken() { $('tokenInput').value = token(); $('tokenDlg').showModal(); }
+function tokenState() { $('tokenBtn').textContent = token() ? 'API token ✓' : 'Set API token'; }
+async function health() {
+  const p = $('health'); let cls = 'bad', text = 'not reachable';
+  try { const r = await fetch('/health'); cls = r.ok ? 'ok' : 'warn'; text = r.ok ? 'running' : 'status ' + r.status; } catch (e) { /* not reachable */ }
+  p.className = 'pill ' + cls; p.lastChild.textContent = text;
+}
+async function copy(text, btn) { try { await navigator.clipboard.writeText(text); } catch (e) { const t = el('textarea', { style: 'position:fixed;opacity:0' }); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } const old = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => (btn.textContent = old), 1200); }
+
+async function start() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.get('token')) { localStorage.setItem(TOKEN_KEY, hash.get('token')); history.replaceState(null, '', location.pathname); }
+  try { app = await (await fetch('app.json', { cache: 'no-store' })).json(); }
+  catch (e) { $('formCard').replaceChildren(el('div', { class: 'err', text: 'This page could not read app.json: ' + e.message })); return; }
+  document.title = app.title + ' · kdeps';
+  $('title').textContent = app.title; $('tagline').textContent = app.tagline || ''; $('logo').textContent = (app.title || 'k').charAt(0);
+  if (app.accent) document.documentElement.style.setProperty('--accent', app.accent);
+  const nav = $('nav'); let group = null, n = 0;
+  for (const a of app.actions) {
+    if (a.group && a.group !== group) { group = a.group; nav.append(el('div', { class: 'group', text: group })); }
+    nav.append(el('button', { type: 'button', 'data-id': a.id, onclick: () => showAction(a) }, el('span', { class: 'num', text: String(++n) }), el('span', { text: a.nav || a.title })));
+  }
+  const foot = el('div', { class: 'foot' }, el('div', { text: app.name + (app.version ? ' ' + app.version : '') }));
+  if (app.docs) foot.append(el('a', { href: app.docs, target: '_blank', rel: 'noopener noreferrer', text: 'Guide and settings' }));
+  nav.append(foot);
+  $('reqTabs').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; reqView = v; [...$('reqTabs').children].forEach(b => b.classList.toggle('on', b.dataset.v === v)); preview(); });
+  $('copyReq').addEventListener('click', e => copy(reqView === 'curl' ? $('req').dataset.copy.replace('$KDEPS_API_AUTH_TOKEN', token() || '$KDEPS_API_AUTH_TOKEN') : $('req').dataset.copy, e.currentTarget));
+  $('copyRes').addEventListener('click', e => copy(lastRes, e.currentTarget));
+  $('tokenBtn').addEventListener('click', askToken);
+  $('tokenDlg').addEventListener('close', () => { if ($('tokenDlg').returnValue === 'save') { const v = $('tokenInput').value.trim(); if (v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); tokenState(); preview(); } });
+  tokenState(); health(); setInterval(health, 15000);
+  const wanted = location.hash.slice(1);
+  showAction(app.actions.find(a => a.id === wanted) || app.actions[0]);
+  if (!token()) askToken();
+}
+start();
+})();
+</script>
+</body>
+</html>

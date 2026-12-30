@@ -8,7 +8,7 @@ metadata:
     Entry agent. It screens the message for emergency words, asks the triage and
     lead agents at the same time, asks the reply agent, saves the inquiry and
     alerts the team about an emergency.
-  version: "1.2.0"
+  version: "1.3.0"
   targetActionId: answer
 
 deploy:
@@ -25,6 +25,11 @@ deploy:
       - path: /api/v1/ask
         methods: [POST]
         description: Ask a question about the log in plain words; an agent loop reads the database
+  webServer:
+    routes:
+      - path: /            # the web interface: public/index.html, on the port of the API
+        serverType: static
+        publicPath: ./public
   runtime:
     timezone: "UTC"
     env:
