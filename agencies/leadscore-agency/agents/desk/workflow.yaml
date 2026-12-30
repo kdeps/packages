@@ -8,7 +8,7 @@ metadata:
     Entry agent. It saves each lead, scores it with the rules in SQLite, keeps
     the rules that counted, and answers the checks: the score against what was
     won, and the score of one group of leads against the others.
-  version: "1.0.0"
+  version: "1.0.1"
   targetActionId: answer
 
 deploy:
@@ -228,7 +228,7 @@ resources:
       methods: [POST]
       routes: [/api/v1/leads]
     flow:
-      requires: [score]
+      requires: [score, scored, factors]   # its after: lines read the two
     component:
       name: sql
       with:
