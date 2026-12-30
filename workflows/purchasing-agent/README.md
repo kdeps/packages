@@ -44,6 +44,7 @@ Install it from [kdeps.io](https://kdeps.io):
 
 ```bash
 kdeps install purchasing-agent
+export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps exec purchasing-agent
 ```
 
@@ -52,10 +53,14 @@ Or run it from the source folder:
 ```bash
 kdeps validate .
 kdeps test .                          # 25 evals, no model and no network
+export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
 
 Then open **http://127.0.0.1:17290/** and press **Load the example**.
+
+kdeps asks for `KDEPS_API_AUTH_TOKEN` at each start. The page does not need
+it while the routes are `public: true`.
 
 The first start downloads two local models (`llama3.2:3b`, about 2 GB, and
 `ministral3`, about 3 GB). No API key is needed, and your data stays on your
