@@ -1,0 +1,11 @@
+item,category,unit,on_hand,par
+Tomatoes,produce,kg,4,20
+Onions,produce,kg,18,15
+Lemons,produce,kg,1,6
+Basil,produce,bunch,2,12
+Olive oil,dry goods,l,3,10
+Flour,dry goods,kg,30,25
+Arborio rice,dry goods,kg,2,8
+Mozzarella,dairy,kg,1.5,9
+Butter,dairy,kg,6,5
+Parmesan,dairy,kg,0.5,4

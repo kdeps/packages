@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchasing agent</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f1e; --muted: #6a706c; --line: #e2e0d8;
+    --accent: #1f6f54; --accent-ink: #ffffff; --warn: #a25b00; --warn-bg: #fdf1dc;
+    --bad: #a3271f; --bad-bg: #fbe6e3; --good-bg: #e2f2ea; --code-bg: #16201c; --code-ink: #d7e4dd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141816; --panel: #1c211e; --ink: #e8ebe8; --muted: #98a19b; --line: #2d3430;
+      --accent: #4fb08c; --accent-ink: #0d1512; --warn: #f0b45a; --warn-bg: #3a2c12;
+      --bad: #f08a80; --bad-bg: #3d1c19; --good-bg: #173327; --code-bg: #0d1210; --code-ink: #cfe0d7;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 22px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; flex: 1; min-width: 200px; }
+  .flow { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+  .flow span { border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+  .flow span.on { background: var(--good-bg); color: var(--ink); border-color: transparent; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; padding: 18px 22px; align-items: start; }
+  @media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } }
+  nav { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+  nav button { background: none; border: 1px solid transparent; color: var(--muted); padding: 7px 14px; border-radius: 8px; font: inherit; cursor: pointer; }
+  nav button.on { background: var(--panel); border-color: var(--line); color: var(--ink); font-weight: 600; }
+  nav .badge { background: var(--warn-bg); color: var(--warn); border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 5px; }
+  section { display: none; }
+  section.on { display: block; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .card h2 { font-size: 15px; margin: 0 0 4px; }
+  .card h2 small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.low td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
+  .pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; background: var(--line); }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.good { background: var(--good-bg); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  button.act, label.act { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; display: inline-block; }
+  button.ghost, label.ghost { background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; font: inherit; cursor: pointer; display: inline-block; }
+  button.danger { color: var(--bad); }
+  button:disabled { opacity: .5; cursor: wait; }
+  input[type=text], input[type=password], textarea, select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  textarea { width: 100%; min-height: 64px; resize: vertical; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .row .grow { flex: 1; min-width: 160px; }
+  .checks { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: 13.5px; }
+  .checks ul { margin: 4px 0 0; padding-left: 18px; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 12px; margin: 10px 0; font-size: 14px; }
+  .note b { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); display: block; }
+  .msg { white-space: pre-wrap; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .empty { color: var(--muted); padding: 18px 4px; }
+  .error { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; display: none; }
+  .error.on { display: block; }
+  /* The API panel */
+  aside { position: sticky; top: 14px; }
+  .api { background: var(--code-bg); color: var(--code-ink); border-radius: 12px; overflow: hidden; }
+  .api header { background: none; border-bottom: 1px solid #ffffff1f; padding: 10px 14px; gap: 8px; }
+  .api header h2 { font-size: 13px; margin: 0; flex: 1; color: #fff; }
+  .api header button { background: #ffffff14; border: 0; color: inherit; border-radius: 6px; padding: 3px 9px; font: 12px system-ui, sans-serif; cursor: pointer; }
+  .api header button.on { background: #ffffff33; color: #fff; }
+  .api .calls { display: flex; gap: 6px; padding: 8px 14px; overflow-x: auto; border-bottom: 1px solid #ffffff1f; }
+  .api .calls button { white-space: nowrap; background: #ffffff10; color: inherit; border: 0; border-radius: 6px; padding: 3px 8px; font: 11.5px ui-monospace, Menlo, monospace; cursor: pointer; }
+  .api .calls button.on { background: #ffffff30; color: #fff; }
+  .api .calls .s2 { color: #7fd6ac; } .api .calls .s4 { color: #f0a59c; }
+  .api h3 { font: 600 11px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #8fa79b; margin: 12px 14px 4px; display: flex; gap: 8px; }
+  .api h3 span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .api pre { margin: 0 14px 12px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; max-height: 44vh; overflow: auto; }
+  .api pre#req { max-height: 22vh; }
+  .api .k { color: #8fc7ff; } .api .s { color: #c9e59a; } .api .n { color: #f5c479; } .api .b { color: #e59ad3; }
+  footer { color: var(--muted); font-size: 12.5px; padding: 0 22px 22px; }
+  footer input { font-size: 12px; padding: 3px 7px; width: 150px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Purchasing agent</h1>
+  <p>The agent checks the stock, compares the offers and writes draft orders. A person approves before an order is placed.</p>
+  <div class="flow" id="flow"><span>Check stock</span>→<span>Compare offers</span>→<span>Ask for approval</span>→<span>Place the order</span></div>
+  <button class="ghost" id="example">Load the example</button>
+</header>
+
+<div class="layout">
+<main>
+  <div class="error" id="error"></div>
+  <nav id="nav">
+    <button data-tab="stock" class="on">Stock</button>
+    <button data-tab="offers">Offers</button>
+    <button data-tab="orders">Orders<span class="badge" id="waiting" hidden></span></button>
+    <button data-tab="audit">Policy and audit log</button>
+    <button data-tab="ask">Ask</button>
+  </nav>
+
+  <section id="stock" class="on">
+    <div class="card">
+      <h2>Stock <small id="stockSummary"></small></h2>
+      <div id="stockTable"></div>
+    </div>
+    <div class="card">
+      <h2>Count in plain words</h2>
+      <p class="hint">Write what is left, as you would say it. The model reads it; a quantity that is not next to the item in your note is never saved.</p>
+      <textarea id="note" placeholder="We are down to 2 kg of tomatoes and out of basil. Olive oil: 6 l."></textarea>
+      <div class="row">
+        <input type="text" id="countedBy" placeholder="Counted by">
+        <button class="act" id="sendNote">Save the count</button>
+        <span class="hint" id="noteResult" style="margin:0"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Stock list from a file</h2>
+      <p class="hint">A CSV file with the columns item, category, unit, on_hand, par.</p>
+      <label class="ghost">Choose a CSV file<input type="file" id="stockFile" accept=".csv,text/csv" hidden></label>
+    </div>
+  </section>
+
+  <section id="offers">
+    <div class="card">
+      <h2>Offers for each item <small id="offerSummary"></small></h2>
+      <p class="hint">The cheapest price for one unit is first. A permitted substitute is used only when the item itself has no offer.</p>
+      <div id="offerTable"></div>
+    </div>
+    <div class="card">
+      <h2>Price list from a file</h2>
+      <p class="hint">A CSV file with the columns supplier, item, product, pack_qty, price, lead_days, min_order, substitute_for.</p>
+      <label class="ghost">Choose a CSV file<input type="file" id="offerFile" accept=".csv,text/csv" hidden></label>
+    </div>
+  </section>
+
+  <section id="orders">
+    <div class="card">
+      <h2>Draft orders</h2>
+      <p class="hint">The agent orders what is below par from the cheapest offer that arrives in time. Nothing is placed until you approve it.</p>
+      <div class="row">
+        <button class="act" id="draft">Write the draft orders</button>
+        <select id="category"><option value="">All categories</option></select>
+      </div>
+      <div id="draftNote"></div>
+    </div>
+    <div class="row" style="margin: 0 0 12px">
+      <label for="approver">Your name, to approve:</label>
+      <input type="text" id="approver" placeholder="Approver" class="grow">
+      <input type="password" id="pin" placeholder="PIN (if set)" style="width:120px">
+    </div>
+    <div id="orderList"></div>
+  </section>
+
+  <section id="audit">
+    <div class="card">
+      <h2>Policy <small>what the agent can do by itself</small></h2>
+      <div id="policyTable"></div>
+    </div>
+    <div class="card">
+      <h2>Audit log <small id="auditSummary"></small></h2>
+      <div id="auditTable"></div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="card">
+      <h2>Ask about stock, prices and orders</h2>
+      <p class="hint">An agent loop reads the database to answer. On a computer without a GPU, an answer takes about a minute.</p>
+      <div class="row">
+        <input type="text" id="question" class="grow" placeholder="Which supplier is cheapest for mozzarella?">
+        <button class="act" id="askBtn">Ask</button>
+      </div>
+      <div id="answer"></div>
+    </div>
+  </section>
+</main>
+
+<aside>
+  <div class="api">
+    <header>
+      <h2>API request and response</h2>
+      <button id="asCurl" class="on">curl</button>
+      <button id="asHttp">HTTP</button>
+    </header>
+    <div class="calls" id="calls"></div>
+    <h3>Request</h3>
+    <pre id="req">Every button on this page calls the API of the agent. The request and the response show here.</pre>
+    <h3>Response <span id="resMeta"></span></h3>
+    <pre id="res"></pre>
+  </div>
+</aside>
+</div>
+
+<footer>
+  API token (only when the routes are not public): <input type="password" id="token" placeholder="none">
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var calls = [], shown = -1, curl = true;
+  var EXAMPLE_STOCK = "item,category,unit,on_hand,par\nTomatoes,produce,kg,4,20\nOnions,produce,kg,18,15\nLemons,produce,kg,1,6\nBasil,produce,bunch,2,12\nOlive oil,dry goods,l,3,10\nFlour,dry goods,kg,30,25\nArborio rice,dry goods,kg,2,8\nMozzarella,dairy,kg,1.5,9\nButter,dairy,kg,6,5\nParmesan,dairy,kg,0.5,4\n";
+  var EXAMPLE_OFFERS = "supplier,item,product,pack_qty,price,lead_days,min_order,substitute_for\nGreen Valley Produce,Tomatoes,Plum tomatoes 6 kg case,6,13.80,1,60,\nGreen Valley Produce,Lemons,Lemons 5 kg box,5,11.50,1,60,\nGreen Valley Produce,Basil,Fresh basil 6 bunches,6,7.20,1,60,\nGreen Valley Produce,Onions,Yellow onions 10 kg sack,10,8.90,1,60,\nHarbor Wholesale,Tomatoes,Tomatoes 10 kg crate,10,26.00,2,150,\nHarbor Wholesale,Olive oil,Extra virgin olive oil 5 l tin,5,41.00,2,150,\nHarbor Wholesale,Flour,Flour type 00 25 kg sack,25,24.50,2,150,\nHarbor Wholesale,Carnaroli rice,Carnaroli rice 5 kg bag,5,17.50,2,150,Arborio rice\nHarbor Wholesale,Mozzarella,Mozzarella 3 kg tub,3,25.80,2,150,\nHarbor Wholesale,Parmesan,Parmesan wedge 2 kg,2,39.00,2,150,\nCasa Latte Dairy,Mozzarella,Fior di latte 1 kg,1,7.90,1,80,\nCasa Latte Dairy,Parmesan,Parmigiano 24 months 1 kg,1,21.50,1,80,\nCasa Latte Dairy,Butter,Butter 5 kg block,5,36.00,1,80,\nCasa Latte Dairy,Olive oil,Olive oil 1 l bottle,1,9.40,5,80,\n";
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'class') e.className = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); return e; }
+  function money(n) { return (Number(n) || 0).toFixed(2); }
+  function num(n) { return String(Math.round((Number(n) || 0) * 1000) / 1000); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function table(heads, rows) {
+    var t = el('table');
+    t.appendChild(el('tr', null, heads.map(function (h) { return el('th', { text: h.replace(/^#/, ''), class: h[0] === '#' ? 'num' : '' }); })));
+    rows.forEach(function (r) {
+      var tr = el('tr', { class: r.cls || '' });
+      r.cells.forEach(function (c, i) {
+        var td = el('td', { class: heads[i][0] === '#' ? 'num' : '' });
+        if (c instanceof Node) td.appendChild(c); else td.textContent = c == null ? '' : c;
+        tr.appendChild(td);
+      });
+      t.appendChild(tr);
+    });
+    return t;
+  }
+  function pill(text, cls) { return el('span', { class: 'pill ' + (cls || ''), text: text }); }
+
+  // --- The API panel: every call is kept and shown as it was sent. ---------
+  function highlight(json) {
+    return esc(json).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g, function (m, str, colon, bool, n) {
+      if (str) return colon ? '<span class="k">' + str + '</span>' + colon : '<span class="s">' + str + '</span>';
+      if (bool) return '<span class="b">' + bool + '</span>';
+      return '<span class="n">' + n + '</span>';
+    });
+  }
+  function showCall(i) {
+    shown = i;
+    var c = calls[i];
+    if (!c) return;
+    var body = c.body == null ? '' : JSON.stringify(c.body, null, 2);
+    var auth = c.token ? true : false;
+    var text;
+    if (curl) {
+      text = 'curl ' + (c.method === 'GET' ? '' : '-X ' + c.method + ' ') + location.origin + c.path +
+        (auth ? ' \\\n  -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN"' : '') +
+        (body ? " \\\n  -H 'Content-Type: application/json' \\\n  -d '" + body.replace(/'/g, "'\\''") + "'" : '');
+    } else {
+      text = c.method + ' ' + c.path + ' HTTP/1.1\nHost: ' + location.host +
+        (auth ? '\nAuthorization: Bearer ••••' : '') + (body ? '\nContent-Type: application/json\n\n' + body : '');
+    }
+    $('req').textContent = text;
+    $('resMeta').textContent = c.status == null ? 'waiting…' : c.status + ' ' + (c.statusText || '') + ' · ' + c.ms + ' ms';
+    if (c.status == null) $('res').textContent = '';
+    else if (typeof c.response === 'string') $('res').textContent = c.response;
+    else $('res').innerHTML = highlight(JSON.stringify(c.response, null, 2));
+    var bar = clear($('calls'));
+    calls.forEach(function (k, j) {
+      var b = el('button', { class: j === shown ? 'on' : '' }, [
+        el('span', { class: k.status == null ? '' : k.status < 400 ? 's2' : 's4', text: k.status == null ? '…' : String(k.status) }),
+        ' ' + k.method + ' ' + k.path.replace('/api/v1', '')
+      ]);
+      b.addEventListener('click', function () { showCall(j); });
+      bar.appendChild(b);
+    });
+    if (bar.lastChild && shown === calls.length - 1) bar.lastChild.scrollIntoView({ block: 'nearest', inline: 'end' });
+  }
+  function api(method, path, body, quiet) {
+    var token = $('token').value.trim();
+    var c = { method: method, path: path, body: body, token: token, status: null };
+    var at = calls.push(c) - 1;
+    if (!quiet || shown < 0) showCall(at); else showCall(shown);
+    var t0 = performance.now();
+    var headers = {};
+    if (body != null) headers['Content-Type'] = 'application/json';
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    return fetch(path, { method: method, headers: headers, body: body == null ? undefined : JSON.stringify(body) }).then(function (r) {
+      c.status = r.status; c.statusText = r.statusText; c.ms = Math.round(performance.now() - t0);
+      return r.text().then(function (text) {
+        try { c.response = JSON.parse(text); } catch (e) { c.response = text; }
+        if (!quiet || shown === at) showCall(at); else showCall(shown);
+        var data = c.response && c.response.data !== undefined ? c.response.data : c.response;
+        if (!r.ok) {
+          var m = (data && data.message) || (c.response && c.response.error && (c.response.error.message || c.response.error)) || r.statusText;
+          throw new Error(typeof m === 'string' ? m : JSON.stringify(m));
+        }
+        return data;
+      });
+    }, function (e) {
+      c.status = 0; c.statusText = 'no answer'; c.ms = Math.round(performance.now() - t0); c.response = String(e);
+      showCall(at);
+      throw new Error('The agent did not answer. Is it running?');
+    });
+  }
+  function fail(e) { var b = $('error'); b.textContent = e.message || String(e); b.className = 'error on'; }
+  function ok() { $('error').className = 'error'; }
+  function busy(btn, promise) {
+    btn.disabled = true; ok();
+    return promise.catch(fail).then(function (v) { btn.disabled = false; return v; });
+  }
+
+  // --- Stock -----------------------------------------------------------------
+  function loadStock(quiet) {
+    return api('GET', '/api/v1/stock', null, quiet).then(function (d) {
+      $('stockSummary').textContent = d.items + ' items, ' + d.below_par + ' below par';
+      var box = clear($('stockTable'));
+      if (!d.stock.length) { box.appendChild(el('div', { class: 'empty', text: 'No stock list yet. Press "Load the example", or choose a CSV file below.' })); }
+      else box.appendChild(table(['Item', 'Category', '#On hand', '#Par', '#Need', '#On order', 'Counted'], d.stock.map(function (s) {
+        return { cls: s.need > 0 ? 'low' : '', cells: [s.item, s.category, num(s.on_hand) + ' ' + s.unit, num(s.par), s.need > 0 ? pill(num(s.need) + ' ' + s.unit, 'warn') : '', s.on_order > 0 ? num(s.on_order) : '', (s.counted_at || '').replace('T', ' ').replace('Z', '') + (s.counted_by ? ' · ' + s.counted_by : '')] };
+      })));
+      var cats = {}; d.stock.forEach(function (s) { if (s.category) cats[s.category] = 1; });
+      var sel = $('category'), keep = sel.value; clear(sel).appendChild(el('option', { value: '', text: 'All categories' }));
+      Object.keys(cats).sort().forEach(function (c) { sel.appendChild(el('option', { value: c, text: 'Only ' + c })); });
+      sel.value = keep;
+      step(d.items > 0 ? 1 : 0);
+      return d;
+    });
+  }
+  function readFile(input, send) {
+    input.addEventListener('change', function () {
+      var f = input.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { ok(); send(String(r.result)).catch(fail); input.value = ''; };
+      r.readAsText(f);
+    });
+  }
+  readFile($('stockFile'), function (csv) { return api('POST', '/api/v1/stock', { csv: csv }).then(function () { return loadStock(true); }); });
+  readFile($('offerFile'), function (csv) { return api('POST', '/api/v1/offers', { csv: csv }).then(function () { return loadOffers(true); }); });
+  $('sendNote').addEventListener('click', function () {
+    var body = { note: $('note').value };
+    if ($('countedBy').value.trim()) body.counted_by = $('countedBy').value.trim();
+    $('noteResult').textContent = 'The model reads the note…';
+    busy(this, api('POST', '/api/v1/stock', body).then(function (d) {
+      $('noteResult').textContent = 'Saved: ' + d.understood.map(function (u) { return u.item + ' = ' + num(u.on_hand); }).join(', ') +
+        (d.ignored.length ? '. Not saved: ' + d.ignored.map(function (u) { return u.item + ' (' + u.problem + ')'; }).join(', ') : '');
+      return loadStock(true);
+    }, function (e) { $('noteResult').textContent = ''; throw e; }));
+  });
+
+  // --- Offers ----------------------------------------------------------------
+  function loadOffers(quiet) {
+    return api('GET', '/api/v1/offers', null, quiet).then(function (d) {
+      $('offerSummary').textContent = d.offers + ' offers from ' + d.suppliers.length + ' suppliers';
+      var box = clear($('offerTable'));
+      var rows = [];
+      d.items.forEach(function (it) {
+        if (!it.offers.length) { rows.push({ cls: it.need > 0 ? 'low' : '', cells: [it.item, it.need > 0 ? pill('need ' + num(it.need), 'warn') : '', pill('no offer', it.need > 0 ? 'bad' : ''), '', '', '', ''] }); return; }
+        it.offers.forEach(function (o, i) {
+          var tags = el('span');
+          if (i === 0) tags.appendChild(pill('cheapest', 'good'));
+          if (o.substitute) tags.appendChild(pill('substitute'));
+          if (o.price_change >= 10) tags.appendChild(pill('up ' + Math.round(o.price_change) + '%', 'warn'));
+          rows.push({ cls: i === 0 && it.need > 0 ? 'low' : '', cells: [i === 0 ? it.item : '', i === 0 && it.need > 0 ? pill('need ' + num(it.need) + ' ' + it.unit, 'warn') : '', o.supplier, o.item, money(o.pack_price), money(o.unit_price) + (it.unit ? ' / ' + it.unit : ''), o.lead_days + ' d', tags] });
+        });
+      });
+      if (!d.offers) box.appendChild(el('div', { class: 'empty', text: 'No price list yet. Press "Load the example", or choose a CSV file below.' }));
+      else box.appendChild(table(['Item', '', 'Supplier', 'Product', '#Pack price', '#For one unit', '#Delivery', ''], rows));
+      return d;
+    });
+  }
+
+  // --- Orders ----------------------------------------------------------------
+  function orderCard(o) {
+    var status = { draft: ['waits for approval', 'warn'], placed: ['placed', 'good'], rejected: ['rejected', 'bad'], received: ['received', ''] }[o.status] || [o.status, ''];
+    var card = el('div', { class: 'card' }, [
+      el('h2', null, ['Order ' + o.id + ' · ' + o.supplier + ' ', pill(status[0], status[1]),
+        el('small', { text: 'total ' + money(o.total) + (o.saving > 0 ? ' · ' + money(o.saving) + ' less than the dearest offer' : '') })])
+    ]);
+    if (o.checks.length && o.status === 'draft') {
+      card.appendChild(el('div', { class: 'checks' }, ['Check before you approve:', el('ul', null, o.checks.map(function (c) { return el('li', { text: c }); }))]));
+    }
+    card.appendChild(table(['Product', '#Need', '#Packs', '#Pack price', '#Line total', '#Offers compared'], o.lines.map(function (l) {
+      return { cells: [l.item + (l.flags ? ' — ' + l.flags : ''), num(l.need) + ' ' + l.unit, l.packs + ' × ' + num(l.pack_qty), money(l.pack_price), money(l.line_total), String(l.offers_compared)] };
+    })));
+    if (o.decided_by) card.appendChild(el('p', { class: 'hint', style: 'margin-top:10px', text: (o.status === 'rejected' ? 'Rejected by ' : 'Approved by ') + o.decided_by + ' at ' + o.decided_at.replace('T', ' ').replace('Z', ' UTC') + (o.reason ? ' — ' + o.reason : '') }));
+    var row = el('div', { class: 'row' });
+    function decide(decision, btn) {
+      var body = { order: o.id, decision: decision };
+      if (decision !== 'receive') {
+        if ($('approver').value.trim()) body.approver = $('approver').value.trim();
+        if ($('pin').value) body.pin = $('pin').value;
+        localStorage.setItem('purchasing.approver', $('approver').value.trim());
+      }
+      busy(btn, api('POST', '/api/v1/decisions', body).then(function () { step(decision === 'approve' ? 4 : 3); }).catch(function (e) { fail(e); }).then(function () { return loadOrders(true); }));
+    }
+    if (o.status === 'draft') {
+      var a = el('button', { class: 'act', text: 'Approve and place' }), r = el('button', { class: 'ghost danger', text: 'Reject' });
+      a.addEventListener('click', function () { decide('approve', a); });
+      r.addEventListener('click', function () { decide('reject', r); });
+      row.appendChild(a); row.appendChild(r);
+    }
+    if (o.status === 'placed') {
+      var g = el('button', { class: 'ghost', text: 'Mark as received' }), c = el('button', { class: 'ghost', text: 'Copy the order text' });
+      g.addEventListener('click', function () { decide('receive', g); });
+      c.addEventListener('click', function () { navigator.clipboard && navigator.clipboard.writeText(o.message); c.textContent = 'Copied'; });
+      row.appendChild(g); row.appendChild(c);
+    }
+    if (row.firstChild) card.appendChild(row);
+    if (o.status === 'placed') card.appendChild(el('div', { class: 'msg', text: o.message }));
+    return card;
+  }
+  function loadOrders(quiet) {
+    return api('GET', '/api/v1/orders', null, quiet).then(function (d) {
+      var box = clear($('orderList'));
+      if (!d.orders.length) box.appendChild(el('div', { class: 'empty', text: 'No order yet.' }));
+      d.orders.forEach(function (o) { box.appendChild(orderCard(o)); });
+      var w = $('waiting'); w.hidden = !d.waiting_for_approval; w.textContent = d.waiting_for_approval;
+      if (d.waiting_for_approval) step(3);
+      return d;
+    });
+  }
+  $('draft').addEventListener('click', function () {
+    var body = {};
+    if ($('category').value) body.category = $('category').value;
+    var box = clear($('draftNote'));
+    busy(this, api('POST', '/api/v1/orders', body).then(function (d) {
+      clear(box);
+      box.appendChild(el('p', { class: 'hint', style: 'margin-top:10px', text: d.drafts + ' draft orders, total ' + money(d.total) + (d.saving > 0 ? ', ' + money(d.saving) + ' less than with the dearest offers' : '') + '. ' + (d.drafts ? 'Nothing is placed yet.' : d.next) }));
+      if (d.summary) box.appendChild(el('div', { class: 'note' }, [el('b', { text: 'Summary' }), d.summary]));
+      if (d.no_offer.length) box.appendChild(el('div', { class: 'checks', text: 'Needed, but no supplier offers it in time: ' + d.no_offer.join(', ') }));
+      return loadOrders(true);
+    }));
+  });
+
+  // --- Policy and audit log --------------------------------------------------
+  function loadAudit(quiet) {
+    return api('GET', '/api/v1/audit', null, quiet).then(function (d) {
+      var ruleCls = { allow: 'good', log: '', approve: 'warn', deny: 'bad' };
+      var ruleText = { allow: 'allowed', log: 'allowed and logged', approve: 'needs a person', deny: 'denied' };
+      clear($('policyTable')).appendChild(table(['Action', 'Rule', ''], d.policy.map(function (p) { return { cells: [p.description, pill(ruleText[p.rule] || p.rule, ruleCls[p.rule]), p.action] }; })));
+      $('auditSummary').textContent = d.entries.length + ' entries, ' + d.refused + ' refused';
+      var box = clear($('auditTable'));
+      if (!d.entries.length) box.appendChild(el('div', { class: 'empty', text: 'Nothing yet.' }));
+      else box.appendChild(table(['When (UTC)', 'Who', 'Action', 'Outcome', 'Detail'], d.entries.map(function (a) {
+        return { cells: [a.at.replace('T', ' ').replace('Z', ''), a.actor, a.action, pill(a.outcome, a.outcome.indexOf('refused') === 0 ? 'bad' : 'good'), a.detail] };
+      })));
+    });
+  }
+
+  // --- Ask -------------------------------------------------------------------
+  function ask() {
+    var q = $('question').value.trim(); if (!q) return;
+    var box = clear($('answer'));
+    box.appendChild(el('p', { class: 'hint', style: 'margin-top:12px', text: 'The agent reads the database…' }));
+    busy($('askBtn'), api('POST', '/api/v1/ask', { question: q }).then(function (d) {
+      clear(box).appendChild(el('div', { class: 'note', style: 'white-space:pre-wrap' }, [el('b', { text: 'Answer' }), String(d.answer).replace(/\*\*/g, '')]));
+    }, function (e) { clear(box); throw e; }));
+  }
+  $('askBtn').addEventListener('click', ask);
+  $('question').addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
+
+  // --- The page --------------------------------------------------------------
+  var loaders = { stock: loadStock, offers: loadOffers, orders: loadOrders, audit: loadAudit, ask: function () { return Promise.resolve(); } };
+  function open(tab) {
+    Array.prototype.forEach.call($('nav').children, function (b) { b.className = b.getAttribute('data-tab') === tab ? 'on' : ''; });
+    Array.prototype.forEach.call(document.querySelectorAll('section'), function (s) { s.className = s.id === tab ? 'on' : ''; });
+    ok(); loaders[tab]().catch(fail);
+  }
+  $('nav').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) open(b.getAttribute('data-tab')); });
+  var stepAt = 0;
+  function step(n) {
+    stepAt = n = Math.max(stepAt, n);
+    Array.prototype.forEach.call($('flow').querySelectorAll('span'), function (s, i) { s.className = i < n ? 'on' : ''; });
+  }
+  $('example').addEventListener('click', function () {
+    busy(this, api('POST', '/api/v1/stock', { csv: EXAMPLE_STOCK, counted_by: 'example' })
+      .then(function () { return api('POST', '/api/v1/offers', { csv: EXAMPLE_OFFERS }); })
+      .then(function () { step(2); return loadStock(true); }));
+  });
+  $('asCurl').addEventListener('click', function () { curl = true; this.className = 'on'; $('asHttp').className = ''; showCall(shown); });
+  $('asHttp').addEventListener('click', function () { curl = false; this.className = 'on'; $('asCurl').className = ''; showCall(shown); });
+  $('approver').value = localStorage.getItem('purchasing.approver') || '';
+  $('token').value = sessionStorage.getItem('purchasing.token') || '';
+  $('token').addEventListener('change', function () { sessionStorage.setItem('purchasing.token', this.value.trim()); });
+  loadStock().then(function () { return loadOrders(true); }).catch(fail);
+})();
+</script>
+</body>
+</html>
