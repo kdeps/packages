@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://kdeps.com/schemas/v1/agency.json
+apiVersion: kdeps.io/v1
+kind: Agency
+
+metadata:
+  name: bookkeeping-agency
+  description: |
+    Monthly books for the clients of a small bookkeeping firm. The agents
+    book each bank line that a rule knows, and a person reviews only the
+    exceptions: a vendor with no rule, a possible duplicate, a large or an
+    unusual amount. A decision can become a rule, so the review is shorter
+    each month. The agency keeps the review time for each client, and only a
+    person can close a month.
+
+    Web interface: http://127.0.0.1:17300/
+    Entry point: POST /api/v1/transactions  { "client": "...", "csv": "date,description,amount\n..." }
+  version: "1.0.0"
+  targetAgentId: books-desk
+
+agents:
+  - agents/desk
+  - agents/coder
+  - agents/writer

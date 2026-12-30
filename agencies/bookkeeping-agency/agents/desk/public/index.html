@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookkeeping agency</title>
+<style>
+  :root {
+    --bg: #f5f5f2; --panel: #ffffff; --ink: #1c1e21; --muted: #676d75; --line: #e1e0da;
+    --accent: #2a5db0; --accent-ink: #ffffff; --warn: #9a5a00; --warn-bg: #fcf0d9;
+    --bad: #a3271f; --bad-bg: #fbe6e3; --good: #1d6b4a; --good-bg: #e1f1e8; --code-bg: #141a24; --code-ink: #d5dde9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a; --panel: #1c1f25; --ink: #e7e9ec; --muted: #979da6; --line: #2d3138;
+      --accent: #7aa7ee; --accent-ink: #0d1320; --warn: #f0b45a; --warn-bg: #3a2c12;
+      --bad: #f08a80; --bad-bg: #3d1c19; --good: #7fd6ac; --good-bg: #173327; --code-bg: #0d1118; --code-ink: #cfd8e6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header.top { display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+  header.top h1 { font-size: 18px; margin: 0; }
+  header.top p { margin: 0; color: var(--muted); font-size: 13px; flex: 1; min-width: 220px; }
+  .flow { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .flow span { border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; }
+  .flow span.on { background: var(--good-bg); color: var(--ink); border-color: transparent; }
+  .scope { display: flex; gap: 8px; align-items: center; padding: 12px 22px 0; flex-wrap: wrap; }
+  .scope label { color: var(--muted); font-size: 13px; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 18px; padding: 14px 22px 18px; align-items: start; }
+  @media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } }
+  nav { display: flex; gap: 4px; margin-bottom: 14px; flex-wrap: wrap; }
+  nav button { background: none; border: 1px solid transparent; color: var(--muted); padding: 7px 14px; border-radius: 8px; font: inherit; cursor: pointer; }
+  nav button.on { background: var(--panel); border-color: var(--line); color: var(--ink); font-weight: 600; }
+  nav .badge { background: var(--warn-bg); color: var(--warn); border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 5px; }
+  section { display: none; }
+  section.on { display: block; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+  .card h2 { font-size: 15px; margin: 0 0 4px; }
+  .card h2 small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.total td { font-weight: 600; border-top: 2px solid var(--line); }
+  .pill { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; background: var(--line); margin: 0 4px 3px 0; }
+  .pill.warn { background: var(--warn-bg); color: var(--warn); }
+  .pill.good { background: var(--good-bg); color: var(--good); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  button.act, label.act { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; cursor: pointer; display: inline-block; }
+  button.ghost, label.ghost { background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; font: inherit; cursor: pointer; display: inline-block; }
+  button.small { padding: 4px 10px; font-size: 13px; }
+  button.danger { color: var(--bad); }
+  button:disabled { opacity: .5; cursor: wait; }
+  input[type=text], input[type=password], input[type=number], textarea, select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .row .grow { flex: 1; min-width: 160px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 10px 0 2px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; }
+  .stat b { display: block; font-size: 21px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12.5px; }
+  .stat.warn b { color: var(--warn); } .stat.good b { color: var(--good); }
+  .ex { border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin-top: 10px; }
+  .ex .head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .ex .head b { flex: 1; min-width: 180px; }
+  .ex .head .amt { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .ex .head .date { color: var(--muted); font-size: 13px; }
+  .ex .why { margin: 6px 0 2px; }
+  .ex .from { color: var(--muted); font-size: 12.5px; }
+  .out { color: var(--bad); } .in { color: var(--good); }
+  .checks { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: 13.5px; }
+  .checks ul { margin: 4px 0 0; padding-left: 18px; }
+  .okbox { background: var(--good-bg); color: var(--good); border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: 13.5px; }
+  .note { border-left: 3px solid var(--accent); padding: 4px 12px; margin: 10px 0; font-size: 14px; }
+  .note b { font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); display: block; }
+  .msg { white-space: pre-wrap; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .bar { height: 8px; border-radius: 4px; background: var(--line); min-width: 90px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  .empty { color: var(--muted); padding: 14px 4px; }
+  .error { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 8px 12px; margin-bottom: 12px; display: none; }
+  .error.on { display: block; }
+  aside { position: sticky; top: 14px; }
+  .api { background: var(--code-bg); color: var(--code-ink); border-radius: 12px; overflow: hidden; }
+  .api header { display: flex; align-items: center; border-bottom: 1px solid #ffffff1f; padding: 10px 14px; gap: 8px; }
+  .api header h2 { font-size: 13px; margin: 0; flex: 1; color: #fff; }
+  .api header button { background: #ffffff14; border: 0; color: inherit; border-radius: 6px; padding: 3px 9px; font: 12px system-ui, sans-serif; cursor: pointer; }
+  .api header button.on { background: #ffffff33; color: #fff; }
+  .api .calls { display: flex; gap: 6px; padding: 8px 14px; overflow-x: auto; border-bottom: 1px solid #ffffff1f; }
+  .api .calls button { white-space: nowrap; background: #ffffff10; color: inherit; border: 0; border-radius: 6px; padding: 3px 8px; font: 11.5px ui-monospace, Menlo, monospace; cursor: pointer; }
+  .api .calls button.on { background: #ffffff30; color: #fff; }
+  .api .calls .s2 { color: #7fd6ac; } .api .calls .s4 { color: #f0a59c; }
+  .api h3 { font: 600 11px system-ui, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: #8f9db3; margin: 12px 14px 4px; display: flex; gap: 8px; }
+  .api h3 span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .api pre { margin: 0 14px 12px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; max-height: 44vh; overflow: auto; }
+  .api pre#req { max-height: 24vh; }
+  .api .k { color: #8fc7ff; } .api .s { color: #c9e59a; } .api .n { color: #f5c479; } .api .b { color: #e59ad3; }
+  footer { color: var(--muted); font-size: 12.5px; padding: 0 22px 22px; }
+  footer input { font-size: 12px; padding: 3px 7px; width: 150px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Bookkeeping agency</h1>
+  <p>The agents book the bank lines that a rule knows. You review only the exceptions, and you close the month.</p>
+  <div class="flow" id="flow"><span>Import the bank lines</span>→<span>Rules book them</span>→<span>You review the exceptions</span>→<span>You close the month</span></div>
+  <button class="ghost" id="example">Load the example</button>
+</header>
+
+<div class="scope">
+  <label for="client">Client</label>
+  <select id="client"><option value="">No client yet</option></select>
+  <label for="month">Month</label>
+  <select id="month"><option value="">—</option></select>
+  <label for="reviewer" style="margin-left:14px">Your name</label>
+  <input type="text" id="reviewer" placeholder="Who reviews and closes" style="width:200px">
+</div>
+
+<div class="layout">
+<main>
+  <div class="error" id="error"></div>
+  <nav id="nav">
+    <button data-tab="review" class="on">Review<span class="badge" id="waiting" hidden></span></button>
+    <button data-tab="import">Import</button>
+    <button data-tab="books">Books</button>
+    <button data-tab="clients">Clients and review time</button>
+    <button data-tab="rules">Rules and audit log</button>
+    <button data-tab="ask">Ask</button>
+  </nav>
+
+  <section id="review" class="on">
+    <div class="card">
+      <h2>Exceptions <small id="reviewSummary"></small></h2>
+      <p class="hint">Only the lines that a rule could not book by itself are here. Accept the account, or choose another one. "Remember" makes a rule, so the next line of this vendor needs no review.</p>
+      <div class="stats" id="reviewStats"></div>
+      <div id="queue"></div>
+    </div>
+    <div class="card" id="waitCard" hidden>
+      <h2>Waiting for an answer of the client <small id="waitSummary"></small></h2>
+      <p class="hint">The writer agent writes the first sentences of the message. The list of the lines is from the database. Nothing is sent.</p>
+      <div id="waitList"></div>
+      <div class="row"><button class="ghost" id="writeMsg">Write the message for the client</button><button class="ghost" id="copyMsg" hidden>Copy the message</button></div>
+      <div id="message"></div>
+    </div>
+  </section>
+
+  <section id="import">
+    <div class="card">
+      <h2>Bank lines from a file</h2>
+      <p class="hint">A CSV file of one month with the columns date, description, amount (money out is below 0), or date, description, debit, credit. With the two balances of the bank statement, the agency checks that no line is missing and none is there twice.</p>
+      <div class="row">
+        <input type="text" id="newClient" placeholder="Client" class="grow" list="clientNames"><datalist id="clientNames"></datalist>
+        <input type="number" step="0.01" id="opening" placeholder="Opening balance" style="width:160px">
+        <input type="number" step="0.01" id="closing" placeholder="Closing balance" style="width:160px">
+      </div>
+      <div class="row">
+        <label class="act">Choose a CSV file<input type="file" id="file" accept=".csv,text/csv" hidden></label>
+        <label><input type="checkbox" id="suggest" checked> The coder agent suggests an account for a vendor with no rule (a local model, about a minute)</label>
+      </div>
+      <div id="importResult"></div>
+    </div>
+    <div class="card">
+      <h2>Example files <small>invented businesses</small></h2>
+      <p class="hint">Import October, review it, then import November: the rules that you made in October book most of it.</p>
+      <div class="row">
+        <button class="ghost" data-example="oct">Harbor Bakery, October</button>
+        <button class="ghost" data-example="nov">Harbor Bakery, November</button>
+        <button class="ghost" data-example="pine">Pine Dental Studio, October</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="books">
+    <div class="card">
+      <h2>Books of the month <small id="booksTitle"></small></h2>
+      <div id="booksBody"><div class="empty">No month yet. Import the bank lines of a client.</div></div>
+    </div>
+  </section>
+
+  <section id="clients">
+    <div class="card">
+      <h2>Clients and review time</h2>
+      <p class="hint">How much of each month the rules booked, and how long a person needed for the rest. The time is counted in this page, from one decision to the next.</p>
+      <div id="clientTable"></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="card">
+      <h2>Rules <small id="ruleSummary"></small></h2>
+      <p class="hint">A rule books a line when its words are in the text of the bank line. A rule of the client wins over a rule for every client.</p>
+      <div class="row" style="margin:0 0 10px">
+        <input type="text" id="rulePattern" placeholder="Words of the bank line, such as city water" class="grow">
+        <select id="ruleAccount"></select>
+        <label><input type="checkbox" id="ruleClient" checked> this client only</label>
+        <button class="ghost" id="addRule">Add the rule</button>
+      </div>
+      <div id="ruleTable"></div>
+    </div>
+    <div class="card">
+      <h2>Audit log <small id="auditSummary"></small></h2>
+      <div id="auditTable"></div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="card">
+      <h2>Ask about the books</h2>
+      <p class="hint">An agent loop reads the database to answer. On a computer without a GPU, an answer takes one or two minutes. Ask one thing in each question.</p>
+      <div class="row">
+        <input type="text" id="question" class="grow" placeholder="What were the largest expenses of Harbor Bakery in 2026-10?">
+        <button class="act" id="askBtn">Ask</button>
+      </div>
+      <div id="answer"></div>
+    </div>
+  </section>
+</main>
+
+<aside>
+  <div class="api">
+    <header>
+      <h2>API request and response</h2>
+      <button id="asCurl" class="on">curl</button>
+      <button id="asHttp">HTTP</button>
+    </header>
+    <div class="calls" id="calls"></div>
+    <h3>Request</h3>
+    <pre id="req">Every button on this page calls the API of the agency. The request and the response show here.</pre>
+    <h3>Response <span id="resMeta"></span></h3>
+    <pre id="res"></pre>
+  </div>
+</aside>
+</div>
+
+<footer>
+  API token (only when the routes are not public): <input type="password" id="token" placeholder="none">
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var calls = [], shown = -1, curl = true;
+  var EXAMPLES = {
+    oct: { client: 'Harbor Bakery', opening: 8400.00, closing: 9339.90, csv: "date,description,amount\n2026-10-01,RENT 118 HARBOR ST,-2400.00\n2026-10-01,STRIPE PAYOUT 1001,1840.50\n2026-10-02,MILLSTONE FLOUR CO INV 2210,-612.40\n2026-10-03,SQUARE DEPOSIT,2215.75\n2026-10-05,CITY ELECTRIC AUTOPAY,-182.30\n2026-10-06,DAIRY FRESH FARMS,-318.00\n2026-10-07,STRIPE PAYOUT 1007,1675.20\n2026-10-08,ADOBE CREATIVE CLOUD,-54.99\n2026-10-09,MILLSTONE FLOUR CO INV 2251,-598.10\n2026-10-10,SQUARE DEPOSIT,2390.10\n2026-10-12,SHELL OIL 5521,-64.18\n2026-10-13,DAIRY FRESH FARMS,-305.50\n2026-10-14,AMZN MKTP US 2K4,-412.00\n2026-10-15,GUSTO PAYROLL,-3850.00\n2026-10-15,MONTHLY SERVICE FEE,-15.00\n2026-10-16,STRIPE PAYOUT 1016,1920.00\n2026-10-17,MILLSTONE FLOUR CO INV 2290,-640.00\n2026-10-19,PACKRIGHT BOXES & BAGS,-226.75\n2026-10-20,SQUARE DEPOSIT,2104.60\n2026-10-21,DAIRY FRESH FARMS,-322.25\n2026-10-21,DAIRY FRESH FARMS,-322.25\n2026-10-22,COMCAST BUSINESS,-129.00\n2026-10-23,HARBOR INSURANCE GROUP,-210.00\n2026-10-24,STRIPE PAYOUT 1024,1788.40\n2026-10-26,ATM WITHDRAWAL 0931,-300.00\n2026-10-27,SQUARE DEPOSIT,2250.00\n2026-10-28,GOOGLE ADS,-150.00\n2026-10-29,MILLSTONE FLOUR CO INV 2334,-605.30\n2026-10-30,GUSTO PAYROLL,-3850.00\n2026-10-30,INTEREST PAID,1.12\n" },
+    nov: { client: 'Harbor Bakery', opening: 9339.90, closing: 11186.97, csv: "date,description,amount\n2026-11-01,RENT 118 HARBOR ST,-2400.00\n2026-11-02,STRIPE PAYOUT 1102,1910.25\n2026-11-03,MILLSTONE FLOUR CO INV 2371,-620.00\n2026-11-04,SQUARE DEPOSIT,2301.40\n2026-11-05,CITY ELECTRIC AUTOPAY,-940.00\n2026-11-06,DAIRY FRESH FARMS,-311.75\n2026-11-08,ADOBE CREATIVE CLOUD,-54.99\n2026-11-09,STRIPE PAYOUT 1109,1722.10\n2026-11-10,MILLSTONE FLOUR CO INV 2408,-634.20\n2026-11-11,SQUARE DEPOSIT,2188.00\n2026-11-12,SHELL OIL 5521,-58.40\n2026-11-13,DAIRY FRESH FARMS,-298.00\n2026-11-13,GUSTO PAYROLL,-3850.00\n2026-11-16,MONTHLY SERVICE FEE,-15.00\n2026-11-16,STRIPE PAYOUT 1116,2004.80\n2026-11-17,BRIGHTSIDE CLEANING SVC,-180.00\n2026-11-18,PACKRIGHT BOXES & BAGS,-241.10\n2026-11-19,SQUARE DEPOSIT,2412.35\n2026-11-20,DAIRY FRESH FARMS,-325.00\n2026-11-23,COMCAST BUSINESS,-129.00\n2026-11-23,HARBOR INSURANCE GROUP,-210.00\n2026-11-24,STRIPE PAYOUT 1124,1856.00\n2026-11-25,ATM WITHDRAWAL 0931,-200.00\n2026-11-26,MILLSTONE FLOUR CO INV 2466,-611.90\n2026-11-27,SQUARE DEPOSIT,2530.20\n2026-11-27,GUSTO PAYROLL,-3850.00\n2026-11-28,GOOGLE ADS,-150.00\n2026-11-30,INTEREST PAID,1.31\n" },
+    pine: { client: 'Pine Dental Studio', opening: 12150.00, closing: 14424.00, csv: "Posting Date,Description,Debit,Credit\n10/01/2026,PATIENT PAYMENTS CARD SETTLEMENT,,6240.00\n10/02/2026,MEDLINE DENTAL SUPPLY,1185.40,\n10/05/2026,RENT SUITE 4 PINE ST,3100.00,\n10/08/2026,PATIENT PAYMENTS CARD SETTLEMENT,,5810.50\n10/09/2026,VERIZON WIRELESS,96.20,\n10/13/2026,BRIGHT SMILE LAB,740.00,\n10/15/2026,ADP PAYROLL,7420.00,\n10/16/2026,PATIENT PAYMENTS CARD SETTLEMENT,,6102.25\n10/20/2026,STATE DENTAL BOARD LICENSE,350.00,\n10/22/2026,MEDLINE DENTAL SUPPLY,962.15,\n10/27/2026,MONTHLY SERVICE FEE,25.00,\n10/29/2026,TRANSFER TO SAVINGS,2000.00,\n" }
+  };
+  var accounts = [], lastAt = performance.now(), lastMessage = '';
+
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'class') e.className = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return e;
+  }
+  function clear(e) { while (e.firstChild) e.removeChild(e.firstChild); return e; }
+  function money(n) { return (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function table(heads, rows) {
+    var t = el('table');
+    t.appendChild(el('tr', null, heads.map(function (h) { return el('th', { text: h.replace(/^#/, ''), class: h[0] === '#' ? 'num' : '' }); })));
+    rows.forEach(function (r) {
+      var tr = el('tr', { class: r.cls || '' });
+      r.cells.forEach(function (c, i) {
+        var td = el('td', { class: heads[i][0] === '#' ? 'num' : '' });
+        if (c instanceof Node) td.appendChild(c); else td.textContent = c == null ? '' : c;
+        tr.appendChild(td);
+      });
+      t.appendChild(tr);
+    });
+    return t;
+  }
+  function pill(text, cls) { return el('span', { class: 'pill ' + (cls || ''), text: text }); }
+  function stat(value, label, cls) { return el('div', { class: 'stat ' + (cls || '') }, [el('b', { text: String(value) }), el('span', { text: label })]); }
+  function who() { var w = $('reviewer').value.trim(); localStorage.setItem('books.reviewer', w); return w; }
+  function scope() { var q = []; if ($('client').value) q.push('client=' + encodeURIComponent($('client').value)); if ($('month').value) q.push('month=' + $('month').value); return q.length ? '?' + q.join('&') : ''; }
+
+  // --- The API panel: every call is kept and shown as it was sent. ---------
+  function highlight(json) {
+    return esc(json).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g, function (m, str, colon, bool, n) {
+      if (str) return colon ? '<span class="k">' + str + '</span>' + colon : '<span class="s">' + str + '</span>';
+      if (bool) return '<span class="b">' + bool + '</span>';
+      return '<span class="n">' + n + '</span>';
+    });
+  }
+  function showCall(i) {
+    shown = i;
+    var c = calls[i];
+    if (!c) return;
+    var body = c.body == null ? '' : JSON.stringify(c.body, null, 2);
+    if (body.length > 2600) body = body.slice(0, 2600) + '…';
+    var auth = c.token ? true : false;
+    var text;
+    if (curl) {
+      text = 'curl ' + (c.method === 'GET' ? '' : '-X ' + c.method + ' ') + "'" + location.origin + c.path + "'" +
+        (auth ? ' \\\n  -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN"' : '') +
+        (body ? " \\\n  -H 'Content-Type: application/json' \\\n  -d '" + body.replace(/'/g, "'\\''") + "'" : '');
+    } else {
+      text = c.method + ' ' + c.path + ' HTTP/1.1\nHost: ' + location.host +
+        (auth ? '\nAuthorization: Bearer ••••' : '') + (body ? '\nContent-Type: application/json\n\n' + body : '');
+    }
+    $('req').textContent = text;
+    $('resMeta').textContent = c.status == null ? 'waiting…' : c.status + ' ' + (c.statusText || '') + ' · ' + c.ms + ' ms';
+    if (c.status == null) $('res').textContent = '';
+    else if (typeof c.response === 'string') $('res').textContent = c.response;
+    else $('res').innerHTML = highlight(JSON.stringify(c.response, null, 2));
+    var bar = clear($('calls'));
+    calls.forEach(function (k, j) {
+      var b = el('button', { class: j === shown ? 'on' : '' }, [
+        el('span', { class: k.status == null ? '' : k.status < 400 ? 's2' : 's4', text: k.status == null ? '…' : String(k.status) }),
+        ' ' + k.method + ' ' + k.path.replace('/api/v1', '').replace(/\?.*/, '')
+      ]);
+      b.addEventListener('click', function () { showCall(j); });
+      bar.appendChild(b);
+    });
+    if (bar.children[shown]) bar.scrollLeft = bar.children[shown].offsetLeft - 60;
+  }
+  function api(method, path, body, quiet) {
+    var token = $('token').value.trim();
+    var c = { method: method, path: path, body: body, token: token, status: null };
+    var at = calls.push(c) - 1;
+    if (!quiet || shown < 0) showCall(at); else showCall(shown);
+    var t0 = performance.now();
+    var headers = {};
+    if (body != null) headers['Content-Type'] = 'application/json';
+    if (token) headers['Authorization'] = 'Bearer ' + token;
+    return fetch(path, { method: method, headers: headers, body: body == null ? undefined : JSON.stringify(body) }).then(function (r) {
+      c.status = r.status; c.statusText = r.statusText; c.ms = Math.round(performance.now() - t0);
+      return r.text().then(function (text) {
+        try { c.response = JSON.parse(text); } catch (e) { c.response = text; }
+        if (!quiet || shown === at) showCall(at); else showCall(shown);
+        var data = c.response && c.response.data !== undefined ? c.response.data : c.response;
+        if (!r.ok) {
+          var m = (data && data.message) || (c.response && c.response.error && (c.response.error.message || c.response.error)) || r.statusText;
+          throw new Error(typeof m === 'string' ? m : JSON.stringify(m));
+        }
+        return data;
+      });
+    }, function (e) {
+      c.status = 0; c.statusText = 'no answer'; c.ms = Math.round(performance.now() - t0); c.response = String(e);
+      showCall(at);
+      throw new Error('The agency did not answer. Is it running?');
+    });
+  }
+  function fail(e) { var b = $('error'); b.textContent = e.message || String(e); b.className = 'error on'; }
+  function ok() { $('error').className = 'error'; }
+  function busy(btn, promise) {
+    btn.disabled = true; ok();
+    return promise.catch(fail).then(function (v) { btn.disabled = false; return v; });
+  }
+
+  // --- Clients and months ----------------------------------------------------
+  var clientData = [];
+  function fillScope(d, wantClient, wantMonth) {
+    clientData = d.clients;
+    var c = $('client'), keepC = wantClient || c.value;
+    clear(c);
+    if (!clientData.length) c.appendChild(el('option', { value: '', text: 'No client yet' }));
+    clientData.forEach(function (x) { c.appendChild(el('option', { value: x.client, text: x.client })); });
+    if (clientData.some(function (x) { return x.client.toLowerCase() === String(keepC).toLowerCase(); })) {
+      c.value = clientData.filter(function (x) { return x.client.toLowerCase() === String(keepC).toLowerCase(); })[0].client;
+    }
+    fillMonths(wantMonth);
+    var names = clear($('clientNames'));
+    clientData.forEach(function (x) { names.appendChild(el('option', { value: x.client })); });
+    if (clientData.length) step(2);
+  }
+  function fillMonths(want) {
+    var m = $('month'), keep = want || m.value;
+    var cur = clientData.filter(function (x) { return x.client === $('client').value; })[0];
+    clear(m);
+    if (!cur) { m.appendChild(el('option', { value: '', text: '—' })); return; }
+    cur.by_month.slice().reverse().forEach(function (x) { m.appendChild(el('option', { value: x.month, text: x.month + (x.status === 'closed' ? ' (closed)' : x.open_exceptions ? ' (' + x.open_exceptions + ' open)' : '') })); });
+    if (cur.by_month.some(function (x) { return x.month === keep; })) m.value = keep;
+    else {
+      var open = cur.by_month.filter(function (x) { return x.status !== 'closed'; });
+      m.value = (open[0] || cur.by_month[cur.by_month.length - 1]).month;
+    }
+  }
+  function loadScope(quiet, wantClient, wantMonth) {
+    return api('GET', '/api/v1/clients', null, quiet).then(function (d) { fillScope(d, wantClient, wantMonth); return d; });
+  }
+
+  // --- Review ----------------------------------------------------------------
+  function decide(t, body, btn) {
+    body.transaction = t.id;
+    if (who()) body.reviewer = who();
+    body.seconds = Math.min(300, Math.round((performance.now() - lastAt) / 100) / 10);
+    return busy(btn, api('POST', '/api/v1/decisions', body).then(function (d) {
+      lastAt = performance.now();
+      return loadScope(true).then(function () { return loadReview(true); });
+    }));
+  }
+  function exception(t) {
+    var out = t.amount < 0;
+    var box = el('div', { class: 'ex' });
+    box.appendChild(el('div', { class: 'head' }, [
+      el('span', { class: 'date', text: t.date }), el('b', { text: t.description }),
+      el('span', { class: 'amt ' + (out ? 'out' : 'in'), text: (out ? '−' : '+') + money(Math.abs(t.amount)) })
+    ]));
+    var why = el('div', { class: 'why' }, t.reasons.map(function (r) { return pill(r, r.indexOf('duplicate') >= 0 ? 'bad' : 'warn'); }));
+    if (t.more && t.more.length) {
+      why.appendChild(el('span', { class: 'from', text: 'and ' + t.more.length + (t.more.length === 1 ? ' more line' : ' more lines') + ' of this vendor: ' +
+        t.more.map(function (m) { return m.date.slice(5) + ' ' + (m.amount < 0 ? '−' : '+') + money(Math.abs(m.amount)); }).join(', ') + '. With "Remember", one decision books them all.' }));
+    }
+    if (t.note) why.appendChild(el('span', { class: 'from', text: t.note }));
+    box.appendChild(why);
+    var sel = el('select');
+    sel.appendChild(el('option', { value: '', text: 'Choose an account' }));
+    accounts.forEach(function (a) { sel.appendChild(el('option', { value: a, text: a })); });
+    sel.value = t.suggested || '';
+    var remember = el('input', { type: 'checkbox' });
+    remember.checked = t.reasons.join(' ').indexOf('no rule') >= 0;
+    var accept = el('button', { class: 'act small', text: 'Accept' });
+    var askBtn = el('button', { class: 'ghost small', text: 'Ask the client' });
+    var exclude = el('button', { class: 'ghost small danger', text: 'Not a real line' });
+    accept.addEventListener('click', function () {
+      var b = { decision: 'accept' };
+      if (sel.value && sel.value !== t.suggested) b.account = sel.value;
+      if (!sel.value && !t.suggested) { fail(new Error('Choose an account for this line first.')); return; }
+      if (remember.checked) b.remember = true;
+      decide(t, b, accept);
+    });
+    askBtn.addEventListener('click', function () { decide(t, { decision: 'ask', note: 'What was this for?' }, askBtn); });
+    exclude.addEventListener('click', function () { decide(t, { decision: 'exclude' }, exclude); });
+    var row = el('div', { class: 'row' }, [sel,
+      el('span', { class: 'from', text: t.suggested ? (t.suggested_by === 'model' ? 'suggested by the coder agent' : 'the account of a rule') : 'no suggestion' }),
+      el('label', null, [remember, ' Remember']), accept]);
+    if (t.status !== 'waiting') row.appendChild(askBtn);
+    row.appendChild(exclude);
+    box.appendChild(row);
+    return box;
+  }
+  function loadReview(quiet) {
+    return api('GET', '/api/v1/exceptions' + scope(), null, quiet).then(function (d) {
+      accounts = d.accounts;
+      var pct = d.transactions ? Math.round(d.booked_by_rule * 100 / d.transactions) : 0;
+      $('reviewSummary').textContent = $('client').value ? $('client').value + ' ' + $('month').value : '';
+      var s = clear($('reviewStats'));
+      s.appendChild(stat(d.transactions, 'bank lines'));
+      s.appendChild(stat(d.booked_by_rule + ' (' + pct + '%)', 'booked by a rule', 'good'));
+      s.appendChild(stat(d.to_review, 'wait for you', d.to_review ? 'warn' : ''));
+      s.appendChild(stat(d.waiting_for_client, 'wait for the client', d.waiting_for_client ? 'warn' : ''));
+      var q = clear($('queue')), w = clear($('waitList'));
+      var open = d.exceptions.filter(function (t) { return t.status === 'review'; });
+      var wait = d.exceptions.filter(function (t) { return t.status === 'waiting'; });
+      if (!d.transactions) q.appendChild(el('div', { class: 'empty', text: 'No bank lines yet. Press "Load the example", or import a file in the Import tab.' }));
+      else if (!open.length) q.appendChild(el('div', { class: 'okbox', text: wait.length ? 'Nothing more to review. The lines below wait for the client.' : 'Nothing to review. Open the Books tab to close the month.' }));
+      // Lines of one vendor that wait only for a rule show as one card.
+      var first = {}, cards = [];
+      open.forEach(function (t) {
+        var only = t.reasons.length === 1 && t.reasons[0].indexOf('no rule') === 0 && t.vendor;
+        if (only && first[t.vendor]) { first[t.vendor].more.push(t); return; }
+        t.more = [];
+        if (only) first[t.vendor] = t;
+        cards.push(t);
+      });
+      cards.forEach(function (t) { q.appendChild(exception(t)); });
+      wait.forEach(function (t) { w.appendChild(exception(t)); });
+      $('waitCard').hidden = !wait.length;
+      $('waitSummary').textContent = wait.length + (wait.length === 1 ? ' line' : ' lines');
+      var badge = $('waiting'); badge.hidden = !d.to_review; badge.textContent = d.to_review;
+      if (d.transactions && !d.to_review) step(3);
+      lastAt = performance.now();
+      return d;
+    });
+  }
+  $('writeMsg').addEventListener('click', function () {
+    var body = { client: $('client').value };
+    if ($('month').value) body.month = $('month').value;
+    var box = clear($('message'));
+    box.appendChild(el('p', { class: 'hint', style: 'margin-top:10px', text: 'The writer agent writes…' }));
+    busy(this, api('POST', '/api/v1/questions', body).then(function (d) {
+      clear(box);
+      lastMessage = d.subject + '\n\n' + d.message;
+      box.appendChild(el('div', { class: 'msg', text: 'Subject: ' + d.subject + '\n\n' + d.message }));
+      $('copyMsg').hidden = false;
+    }, function (e) { clear(box); throw e; }));
+  });
+  $('copyMsg').addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(lastMessage); this.textContent = 'Copied'; });
+
+  // --- Import ----------------------------------------------------------------
+  function importLines(body, btn) {
+    var box = clear($('importResult'));
+    box.appendChild(el('p', { class: 'hint', style: 'margin-top:10px', text: body.suggest === false ? 'The rules book the lines…' : 'The rules book the lines, then the coder agent suggests accounts for the vendors with no rule…' }));
+    return busy(btn, api('POST', '/api/v1/transactions', body).then(function (d) {
+      clear(box);
+      box.appendChild(el('div', { class: 'note' }, [el('b', { text: d.client + ' ' + d.month }),
+        d.saved + ' lines saved' + (d.already_there ? ' (' + d.already_there + ' were there already)' : '') + '. The rules booked ' + d.booked_by_rule + '. ' + d.to_review + ' wait for you' +
+        (d.suggested_by_model ? ', ' + d.suggested_by_model + ' of them with an account that the coder agent suggests.' : '.')]));
+      if (d.ignored_rows) box.appendChild(el('div', { class: 'checks', text: d.ignored_rows + ' rows were not saved: ' + d.ignored.map(function (i) { return 'row ' + i.row + ' (' + i.problem + ')'; }).join(', ') }));
+      if (d.bank && d.bank.reconciled === false) box.appendChild(el('div', { class: 'checks', text: 'The bank balance differs by ' + money(d.bank.difference) + ': a line is missing, or one is there twice.' }));
+      step(2);
+      return loadScope(true, d.client, d.month).then(function () { open('review'); });
+    }, function (e) { clear(box); throw e; }));
+  }
+  $('file').addEventListener('change', function () {
+    var input = this, f = input.files[0]; if (!f) return;
+    var name = $('newClient').value.trim();
+    if (!name) { fail(new Error('Write the name of the client first.')); input.value = ''; return; }
+    var r = new FileReader();
+    r.onload = function () {
+      var body = { client: name, csv: String(r.result) };
+      if ($('opening').value !== '') body.opening_balance = Number($('opening').value);
+      if ($('closing').value !== '') body.closing_balance = Number($('closing').value);
+      if (!$('suggest').checked) body.suggest = false;
+      if (who()) body.imported_by = who();
+      importLines(body, input.parentNode); input.value = '';
+    };
+    r.readAsText(f);
+  });
+  function example(key, btn) {
+    var x = EXAMPLES[key];
+    var body = { client: x.client, csv: x.csv, opening_balance: x.opening, closing_balance: x.closing };
+    if (!$('suggest').checked) body.suggest = false;
+    return importLines(body, btn);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-example]'), function (b) {
+    b.addEventListener('click', function () { example(b.getAttribute('data-example'), b); });
+  });
+  $('example').addEventListener('click', function () { open('import'); example('oct', this); });
+
+  // --- Books -----------------------------------------------------------------
+  function loadBooks(quiet) {
+    var box = $('booksBody');
+    if (!$('client').value) { clear(box).appendChild(el('div', { class: 'empty', text: 'No month yet. Import the bank lines of a client.' })); return Promise.resolve(); }
+    return api('GET', '/api/v1/books' + scope(), null, quiet).then(function (d) { showBooks(d); return d; });
+  }
+  function showBooks(d) {
+    var box = clear($('booksBody'));
+    $('booksTitle').textContent = d.client + ' ' + d.month;
+    box.appendChild(el('p', { style: 'margin:6px 0' }, [pill(d.status === 'closed' ? 'closed' : 'open', d.status === 'closed' ? 'good' : 'warn'),
+      d.status === 'closed' ? 'Closed by ' + d.closed_by + ' at ' + String(d.closed_at).replace('T', ' ').replace('Z', ' UTC') : 'Not closed yet']));
+    var s = el('div', { class: 'stats' });
+    s.appendChild(stat(money(d.total_income), 'income'));
+    s.appendChild(stat(money(d.total_expenses), 'expenses'));
+    s.appendChild(stat(money(d.net_profit), 'net profit', d.net_profit >= 0 ? 'good' : 'warn'));
+    s.appendChild(stat(d.automatic_percent + '%', 'of ' + d.transactions + ' lines booked by a rule'));
+    s.appendChild(stat(d.review_minutes + ' min', 'review time'));
+    box.appendChild(s);
+    if (d.blockers.length && d.status !== 'closed') box.appendChild(el('div', { class: 'checks' }, ['Before the month can be closed:', el('ul', null, d.blockers.map(function (b) { return el('li', { text: b }); }))]));
+    else if (d.status !== 'closed') box.appendChild(el('div', { class: 'okbox', text: 'Every line is booked' + (d.bank.reconciled === true ? ' and the bank balance agrees' : '') + '. You can close the month.' }));
+    var rows = [];
+    d.income.forEach(function (r) { rows.push({ cells: ['Income', r.account, String(r.lines), money(r.total)] }); });
+    rows.push({ cls: 'total', cells: ['', 'Total income', '', money(d.total_income)] });
+    d.expenses.forEach(function (r) { rows.push({ cells: ['Expense', r.account, String(r.lines), money(r.total)] }); });
+    rows.push({ cls: 'total', cells: ['', 'Total expenses', '', money(d.total_expenses)] });
+    rows.push({ cls: 'total', cells: ['', 'Net profit', '', money(d.net_profit)] });
+    d.not_in_profit_and_loss.forEach(function (r) { rows.push({ cells: ['Not in profit and loss', r.account, String(r.lines), money(r.total)] }); });
+    box.appendChild(table(['', 'Account', '#Lines', '#Total'], rows));
+    var b = d.bank;
+    box.appendChild(el('div', { class: 'note' }, [el('b', { text: 'Bank balance' }),
+      b.opening == null || b.closing == null ? 'No balances were given: send opening_balance and closing_balance with the import to check the bank balance.'
+        : 'Opening ' + money(b.opening) + ' + lines ' + money(b.movement) + ' = ' + money(b.expected_closing) + '. The statement says ' + money(b.closing) + ': ' + (b.reconciled ? 'it agrees.' : 'a difference of ' + money(b.difference) + '.')]));
+    var row = el('div', { class: 'row' });
+    var btn = el('button', { class: d.status === 'closed' ? 'ghost' : 'act', text: d.status === 'closed' ? 'Open the month again' : 'Close the month' });
+    btn.addEventListener('click', function () {
+      var body = { client: d.client, month: d.month };
+      if (who()) body.closed_by = who();
+      if (d.status === 'closed') body.reopen = true;
+      busy(btn, api('POST', '/api/v1/close', body).then(function (x) { if (x.status === 'closed') step(4); showBooks(x); return loadScope(true); }));
+    });
+    row.appendChild(btn);
+    box.appendChild(row);
+  }
+
+  // --- Clients ---------------------------------------------------------------
+  function loadClients(quiet) {
+    return loadScope(quiet).then(function (d) {
+      var box = clear($('clientTable'));
+      if (!d.clients.length) { box.appendChild(el('div', { class: 'empty', text: 'No client yet.' })); return; }
+      var rows = [];
+      d.clients.forEach(function (c) {
+        rows.push({ cls: 'total', cells: [c.client, c.months + (c.months === 1 ? ' month' : ' months'), String(c.transactions), barCell(c.automatic_percent), String(c.open_exceptions || ''), '', c.review_minutes + ' min', c.rules_learned + (c.rules_learned === 1 ? ' rule learned' : ' rules learned')] });
+        c.by_month.forEach(function (m) {
+          rows.push({ cells: ['', m.month, String(m.transactions), barCell(m.automatic_percent), m.open_exceptions ? pill(m.open_exceptions + ' open', 'warn') : '', String(m.decisions), m.review_minutes + ' min', pill(m.status, m.status === 'closed' ? 'good' : '')] });
+        });
+      });
+      box.appendChild(table(['Client', 'Month', '#Lines', 'Booked by a rule', 'Exceptions', '#Decisions', '#Review time', ''], rows));
+    });
+  }
+  function barCell(pct) {
+    return el('div', { style: 'display:flex;gap:8px;align-items:center' }, [el('div', { class: 'bar' }, [el('i', { style: 'width:' + pct + '%' })]), pct + '%']);
+  }
+
+  // --- Rules and audit log ---------------------------------------------------
+  function loadRules(quiet) {
+    var q = $('client').value ? '?client=' + encodeURIComponent($('client').value) : '';
+    return api('GET', '/api/v1/rules' + q, null, quiet).then(function (d) {
+      var sel = clear($('ruleAccount'));
+      d.accounts.forEach(function (a) { sel.appendChild(el('option', { value: a.account, text: a.account })); });
+      $('ruleSummary').textContent = d.rules.length + ' rules, ' + d.learned_in_review + ' learned in a review';
+      clear($('ruleTable')).appendChild(table(['Words of the bank line', 'Account', 'Money', 'For', 'From'], d.rules.map(function (r) {
+        return { cells: [r.pattern, r.account, r.direction === 'any' ? 'in or out' : r.direction, r.client || 'every client', r.source === 'learned' ? pill('review' + (r.created_by ? ' · ' + r.created_by : ''), 'good') : r.source === 'added' ? pill('added') : 'default'] };
+      })));
+      return api('GET', '/api/v1/audit', null, true);
+    }).then(function (d) {
+      $('auditSummary').textContent = d.entries.length + ' entries, ' + d.refused + ' refused';
+      var box = clear($('auditTable'));
+      if (!d.entries.length) box.appendChild(el('div', { class: 'empty', text: 'Nothing yet.' }));
+      else box.appendChild(table(['When (UTC)', 'Who', 'Action', 'Outcome', 'Detail'], d.entries.map(function (a) {
+        return { cells: [a.at.replace('T', ' ').replace('Z', ''), a.actor, a.action, pill(a.outcome, a.outcome.indexOf('refused') === 0 ? 'bad' : 'good'), a.detail] };
+      })));
+    });
+  }
+  $('addRule').addEventListener('click', function () {
+    var body = { pattern: $('rulePattern').value.trim(), account: $('ruleAccount').value };
+    if ($('ruleClient').checked && $('client').value) body.client = $('client').value;
+    if (who()) body.created_by = who();
+    busy(this, api('POST', '/api/v1/rules', body).then(function () { $('rulePattern').value = ''; return loadRules(true); }));
+  });
+
+  // --- Ask -------------------------------------------------------------------
+  function ask() {
+    var q = $('question').value.trim(); if (!q) return;
+    var box = clear($('answer'));
+    box.appendChild(el('p', { class: 'hint', style: 'margin-top:12px', text: 'The agent reads the database…' }));
+    busy($('askBtn'), api('POST', '/api/v1/ask', { question: q }).then(function (d) {
+      clear(box).appendChild(el('div', { class: 'note', style: 'white-space:pre-wrap' }, [el('b', { text: 'Answer' }), String(d.answer).replace(/\*\*/g, '')]));
+    }, function (e) { clear(box); throw e; }));
+  }
+  $('askBtn').addEventListener('click', ask);
+  $('question').addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
+
+  // --- The page --------------------------------------------------------------
+  var loaders = { review: loadReview, import: function () { return Promise.resolve(); }, books: loadBooks, clients: loadClients, rules: loadRules, ask: function () { return Promise.resolve(); } };
+  var tabNow = 'review';
+  function open(tab) {
+    tabNow = tab;
+    Array.prototype.forEach.call($('nav').children, function (b) { b.className = b.getAttribute('data-tab') === tab ? 'on' : ''; });
+    Array.prototype.forEach.call(document.querySelectorAll('section'), function (s) { s.className = s.id === tab ? 'on' : ''; });
+    return loaders[tab]().catch(fail);
+  }
+  $('nav').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { ok(); open(b.getAttribute('data-tab')); } });
+  $('client').addEventListener('change', function () { fillMonths(); ok(); open(tabNow); });
+  $('month').addEventListener('change', function () { ok(); open(tabNow); });
+  var stepAt = 0;
+  function step(n) {
+    stepAt = n = Math.max(stepAt, n);
+    Array.prototype.forEach.call($('flow').querySelectorAll('span'), function (s, i) { s.className = i < n ? 'on' : ''; });
+  }
+  $('asCurl').addEventListener('click', function () { curl = true; this.className = 'on'; $('asHttp').className = ''; showCall(shown); });
+  $('asHttp').addEventListener('click', function () { curl = false; this.className = 'on'; $('asCurl').className = ''; showCall(shown); });
+  $('reviewer').value = localStorage.getItem('books.reviewer') || '';
+  $('token').value = sessionStorage.getItem('books.token') || '';
+  $('token').addEventListener('change', function () { sessionStorage.setItem('books.token', this.value.trim()); });
+  loadScope(true).then(function () { return loadReview(); }).catch(fail);
+})();
+</script>
+</body>
+</html>
