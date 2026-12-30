@@ -13767,7 +13767,7 @@
       ]
     },
     "templates/agency": {
-      "latest": "2.2.1",
+      "latest": "2.2.2",
       "category": "templates",
       "versions": [
         {
@@ -13807,11 +13807,18 @@
           "kdeps": "\u003e=3.39.1",
           "commit": "55419f189fcfcfeff16dda37db78bdad2f80a75b",
           "date": "2026-12-25T18:10:43.056744328Z"
+        },
+        {
+          "version": "2.2.2",
+          "sha256": "24ab8c66dedcf1a14a11aa0908b3479d175201ba1790a09ea6d1005591ffffda",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
+          "date": "2026-12-30T13:45:45.255493445Z"
         }
       ]
     },
     "templates/api-service": {
-      "latest": "3.0.21",
+      "latest": "3.0.22",
       "category": "templates",
       "versions": [
         {
@@ -13957,11 +13964,17 @@
           "sha256": "930ecaa79c2ae8e029bc4042594053da7cf142817fe7b45ef55dc9e80a517c04",
           "commit": "5e590aa7f749fc59abfd7d3d44c0b70b23c91c64",
           "date": "2026-12-30T12:13:28.011941078Z"
+        },
+        {
+          "version": "3.0.22",
+          "sha256": "08dc4e1221dac1a6fb4267f53a5464ffcb2f628cff208613d61a96f639794ce5",
+          "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
+          "date": "2026-12-30T13:45:45.255493445Z"
         }
       ]
     },
     "templates/assistant": {
-      "latest": "1.4.0",
+      "latest": "1.4.1",
       "category": "templates",
       "versions": [
         {
@@ -13996,6 +14009,13 @@
           "kdeps": "\u003e=3.40.1",
           "commit": "755510f79afd022bcec8ecafbdf74dc38c4208c5",
           "date": "2026-12-24T22:43:39.315197237Z"
+        },
+        {
+          "version": "1.4.1",
+          "sha256": "bdd16f6ccb0f9af8e3f4e7478bb31049eb882975e3fe26d94585be5b281d559f",
+          "kdeps": "\u003e=3.40.1",
+          "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
+          "date": "2026-12-30T13:45:45.255493445Z"
         }
       ]
     },
@@ -14109,7 +14129,7 @@
       ]
     },
     "templates/sql-agent": {
-      "latest": "3.2.0",
+      "latest": "3.2.1",
       "category": "templates",
       "versions": [
         {
@@ -14184,11 +14204,18 @@
           "kdeps": "\u003e=3.41.1",
           "commit": "732c8288c8d73e651571ec6eb72bf0f2d2a3efe6",
           "date": "2026-12-25T11:06:05.438429623Z"
+        },
+        {
+          "version": "3.2.1",
+          "sha256": "a8b400efad6855e8ee921e6c8f48534716bcc59528e4550a2deca3b6d0e7c95e",
+          "kdeps": "\u003e=3.41.1",
+          "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
+          "date": "2026-12-30T13:45:45.255493445Z"
         }
       ]
     },
     "templates/telegram-bot": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "category": "templates",
       "versions": [
         {
@@ -14204,11 +14231,18 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "a88a807993d81b0695e4a967c01e71cce03cfe78",
           "date": "2026-12-30T01:32:30.113459294Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "5a7f0650e65a5b87886e2f98ea193f7956fc976ee919d48d30e00dc007a793c6",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
+          "date": "2026-12-30T13:45:45.255493445Z"
         }
       ]
     },
     "templates/whatsapp-bot": {
-      "latest": "4.2.1",
+      "latest": "4.2.2",
       "category": "templates",
       "versions": [
         {
@@ -14269,6 +14303,13 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "a88a807993d81b0695e4a967c01e71cce03cfe78",
           "date": "2026-12-30T01:32:30.113459294Z"
+        },
+        {
+          "version": "4.2.2",
+          "sha256": "e8acbcae894c91799f72712cbbaddf39431d55aa923602c3763b566672d676a6",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
+          "date": "2026-12-30T13:45:45.255493445Z"
         }
       ]
     },
