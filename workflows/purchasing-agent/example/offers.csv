@@ -1,0 +1,15 @@
+supplier,item,product,pack_qty,price,lead_days,min_order,substitute_for
+Green Valley Produce,Tomatoes,Plum tomatoes 6 kg case,6,13.80,1,60,
+Green Valley Produce,Lemons,Lemons 5 kg box,5,11.50,1,60,
+Green Valley Produce,Basil,Fresh basil 6 bunches,6,7.20,1,60,
+Green Valley Produce,Onions,Yellow onions 10 kg sack,10,8.90,1,60,
+Harbor Wholesale,Tomatoes,Tomatoes 10 kg crate,10,26.00,2,150,
+Harbor Wholesale,Olive oil,Extra virgin olive oil 5 l tin,5,41.00,2,150,
+Harbor Wholesale,Flour,Flour type 00 25 kg sack,25,24.50,2,150,
+Harbor Wholesale,Carnaroli rice,Carnaroli rice 5 kg bag,5,17.50,2,150,Arborio rice
+Harbor Wholesale,Mozzarella,Mozzarella 3 kg tub,3,25.80,2,150,
+Harbor Wholesale,Parmesan,Parmesan wedge 2 kg,2,39.00,2,150,
+Casa Latte Dairy,Mozzarella,Fior di latte 1 kg,1,7.90,1,80,
+Casa Latte Dairy,Parmesan,Parmigiano 24 months 1 kg,1,21.50,1,80,
+Casa Latte Dairy,Butter,Butter 5 kg block,5,36.00,1,80,
+Casa Latte Dairy,Olive oil,Olive oil 1 l bottle,1,9.40,5,80,
