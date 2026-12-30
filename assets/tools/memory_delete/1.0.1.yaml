@@ -1,0 +1,8 @@
+version: 1.0.1
+description: Delete a memory entry by key. Use to remove outdated or incorrect facts from persistent memory.
+outputFormat: 'a confirmation with the key'
+parameters:
+  key:
+    type: string
+    description: Key of the memory entry to delete
+    required: true

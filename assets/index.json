@@ -14288,7 +14288,7 @@
       ]
     },
     "tools/airtable_delete": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Delete an Airtable record: DELETE https://api.airtable.com/v0/PATH and return the JSON. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.",
       "category": "tools",
       "versions": [
@@ -14299,11 +14299,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 83,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f2693b270631d9669f47a8fcbb3902c9a8a2afd4d6495b299e09e7c197c8f4b0",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 109,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/airtable_get": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Read the Airtable API: GET https://api.airtable.com/v0/PATH and return the JSON. Use it to list and read records and bases. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.",
       "category": "tools",
       "versions": [
@@ -14321,11 +14329,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 139,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "e9eb6cae19c68f1becdc2dca1d23096ed034cad3b5f6b503262685fca7e43131",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 183,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/airtable_patch": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Change Airtable records: PATCH a JSON body to https://api.airtable.com/v0/PATH and return the JSON. Fields not in the body stay as they are. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.",
       "category": "tools",
       "versions": [
@@ -14343,11 +14359,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 131,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "8aef1e617d1e75c08665567ab9e95548acc38cb3579b29154d161a62e357e4dc",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 162,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/airtable_post": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Write to the Airtable API: POST a JSON body to https://api.airtable.com/v0/PATH and return the JSON. Use it to create records. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.",
       "category": "tools",
       "versions": [
@@ -14365,11 +14389,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 124,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "008eb8a59dc74ccc624bbf7845b94b6c7990c23e991dc152ed25fff0682242d4",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 153,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/approval_grant": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Grant a pending approval token. Only the user grants one, on the kdeps API; the agent loop does not offer this tool to the model.",
       "category": "guardrails",
       "versions": [
@@ -14393,11 +14425,18 @@
           "commit": "c9a6f7b2f80ec4d20d4294742ddb22a52c3087a5",
           "tokens": 65,
           "date": "2026-11-21T14:28:28.615259723Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "e5f1208e942f2c3bfe4f5984f824ec02d5e237ecdb10b06e563d9b3cdc840eb4",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 73,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/approval_list": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "List all approval tokens, their statuses, and scopes.",
       "category": "guardrails",
       "versions": [
@@ -14414,11 +14453,18 @@
           "commit": "c87fddf5a8b2e91d66f81a78f384996d6e7fa967",
           "tokens": 59,
           "date": "2026-12-17T11:42:16.265928377Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "eae6c59b976a800a733f95a00370d6d54e70d43330f73dc651f33cbd84566a75",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 95,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/approval_request": {
-      "latest": "1.3.0",
+      "latest": "1.3.1",
       "description": "Request a one-time permission exception from the user. Use when a tool call is blocked by permission mode and you need user approval. Returns a token ID. Then stop, and tell the user to run kdeps approve with that ID. After that, make exactly the same call again: the token covers one call. You cannot grant it yourself.",
       "category": "guardrails",
       "versions": [
@@ -14449,11 +14495,18 @@
           "commit": "4f5c0f136138883ad30bde788bd1ec31b451b071",
           "tokens": 157,
           "date": "2026-12-24T06:44:47.822907505Z"
+        },
+        {
+          "version": "1.3.1",
+          "sha256": "516354d929ed96bcadef1c763ea63b8fb079e75a27f6bc68d64a7f6e2a2e2305",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 176,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/approval_revoke": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Revoke a previously granted approval token.",
       "category": "guardrails",
       "versions": [
@@ -14463,6 +14516,13 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 37,
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "176fe0de7ef68911ebb3da6f2be3bf624b554f84dcbcd72dcdd33f5a981434d8",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 45,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -14539,7 +14599,7 @@
       ]
     },
     "tools/bash_job_list": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "List the background jobs that bash_exec started. Shows job ID, status (running/done/failed), command, and elapsed time.",
       "category": "tools",
       "versions": [
@@ -14556,11 +14616,18 @@
           "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
           "tokens": 35,
           "date": "2026-12-25T09:04:48.031076445Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "5e790ac25994e89ddc5e1f1662f60079d4b14e6c037648cb10a9a286c194c7b7",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 62,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/bash_job_stop": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Stop a background job of bash_exec, such as a server, with the processes it started, and return the end of its output.",
       "category": "tools",
       "versions": [
@@ -14570,11 +14637,18 @@
           "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
           "tokens": 65,
           "date": "2026-12-25T09:04:48.031076445Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f7c962ffad95ac521a37c0212eb9e057278e20cc43d79ff34c445057a28d4b0b",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 85,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/bash_job_wait": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Wait for a background job of bash_exec to end and return its output. A job that still runs after the timeout goes on, and the call returns its output so far; use a short timeout to look at the log of a server.",
       "category": "tools",
       "versions": [
@@ -14591,6 +14665,13 @@
           "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
           "tokens": 117,
           "date": "2026-12-25T09:04:48.031076445Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "69cd69192d5a6fc419cc31dd61cf98e31c513458b72c9fd91c67fa42db1a3573",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 152,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -14637,7 +14718,7 @@
       ]
     },
     "tools/browser_cdp_open": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Find the DevTools websocket of a running Chrome: GET \u003cbase\u003e/json/version and return its JSON with webSocketDebuggerUrl. The browser_cdp listener calls it before each connect. Base: KDEPS_BROWSER_CDP_URL, default http://127.0.0.1:9222 (Chrome started with --remote-debugging-port=9222).",
       "category": "tools",
       "versions": [
@@ -14647,6 +14728,13 @@
           "commit": "07f06d707ac74c618ccfadb32d5899bb0ddb811a",
           "tokens": 78,
           "date": "2026-11-28T21:22:57.17452413Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8b6d18086d5bfddfb6e64706df8b9e1f41ba5011a62537fde09321da8769f394",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 103,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -14798,7 +14886,7 @@
       ]
     },
     "tools/cohere_rerank": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Rerank a list of documents by relevance to a query using Cohere's reranking API. Returns documents sorted by relevance score. Requires COHERE_API_KEY.",
       "category": "rag",
       "versions": [
@@ -14814,6 +14902,13 @@
           "commit": "eb2225e3bb536184501ac840c1ed3be966bad6fe",
           "tokens": 153,
           "date": "2026-10-13T10:21:23.350067888Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "73fc513755acaacdbf06e83f5fc045090b7eeea2391b3e8079d1419d01c0f845",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 178,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -14884,7 +14979,7 @@
       ]
     },
     "tools/discord_get": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Read the Discord API: GET https://discord.com/api/v10/PATH and return the JSON. Use it for channels, messages, guilds and users. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
       "category": "tools",
       "versions": [
@@ -14902,11 +14997,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 101,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "505226fb532cf1e603e462dfa4d3e97b8e274ccef7274ef78a92e8a05945e13b",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 143,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/discord_post": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Write to the Discord API: POST a JSON body to https://discord.com/api/v10/PATH and return the JSON. Use it to send messages and add reactions. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
       "category": "tools",
       "versions": [
@@ -14932,11 +15035,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 136,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "3bd1c702e727b25eaedc9adc64292d31003fc6453621f1d53e6730d70c1b4c5a",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 168,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/discord_send_file": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Send a file to a Discord channel. Discord shows a picture in the channel, and the users can open or save another file. Use it to answer with a chart of chart_write, a PDF of pdf_write, a sheet or a photo. Returns the JSON of the new message, with id and attachments[0].url. Requires DISCORD_BOT_TOKEN or the vault secret discord_bot_token.",
       "category": "tools",
       "versions": [
@@ -14947,6 +15058,14 @@
           "commit": "9f9a57c1653e3b592a031c2707db79a67d27cceb",
           "tokens": 255,
           "date": "2026-12-29T20:49:19.287776589Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2ef738857a01786ed7e6f139657aeba9ba6598caaccf826278896fc546e6137f",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 283,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -15024,7 +15143,7 @@
       ]
     },
     "tools/embedding": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Run one embedding operation: index, search, upsert or delete in the local SQLite embedding database, vectorize or embed_query through an embedding backend, or rerank documents with Cohere. Call it through the embedding component. Requires: operation. Optional: text, source, collection, dbPath, limit, inputs, model, backend, baseURL, rerankQuery, rerankDocuments, rerankTopN.",
       "category": "tools",
       "versions": [
@@ -15041,11 +15160,18 @@
           "commit": "580b423281fc54514228535180c91359a6e79d70",
           "tokens": 445,
           "date": "2026-12-19T08:02:54.708507974Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "7caecb0bfb74be674866df5efa33bf05a4c26a6282ae65093524c32c4b2367d1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 560,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/embedding_search": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Search the texts indexed in the local embedding database by keyword. A text matches when it holds any word of the query (by stem); rare words count most. Returns the texts best first, each with a score from 0 to 1. Put the words the answer would contain in the query (\"refund days\"), not only the question. Requires: query, collection (name of the document collection). Optional: limit (max results, default 5).",
       "category": "rag",
       "versions": [
@@ -15069,11 +15195,18 @@
           "commit": "b962a4ec2e0120a9fd597265a1d3df07157aa8ee",
           "tokens": 186,
           "date": "2026-12-19T07:31:54.941799087Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "0d80ab931ecb4931f774794de50350cd63742cd7fc994236fe799250213b4ca3",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 229,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/embedding_vectorize": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Convert text into vector embeddings using an embedding model. Returns the embedding vectors. Use for indexing documents into the local embedding database or computing semantic similarity. Requires: texts (list of strings to embed). Optional: model, backend.",
       "category": "rag",
       "versions": [
@@ -15083,11 +15216,18 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 138,
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "1a28a006b87ef02b083ccea6f20e0476005f22a91e456fd9ed5c9f3200455498",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 160,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/exa_search": {
-      "latest": "1.3.0",
+      "latest": "1.3.1",
       "description": "Search the web using Exa (formerly Metaphor) neural search. Finds highly relevant pages, each with the passages that match. Best for research, finding authoritative sources, and content discovery. Requires EXA_API_KEY.",
       "category": "tools",
       "versions": [
@@ -15117,11 +15257,18 @@
           "commit": "9ac8e14b1b74d6cf2223e9f82c34bd458bf8ca16",
           "tokens": 146,
           "date": "2026-12-24T09:08:10.633362155Z"
+        },
+        {
+          "version": "1.3.1",
+          "sha256": "f6736a3d2daaa361a6e5b595fcf3beefccf3bd700f761233627df61dbf344975",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 185,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/exec": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Run a shell command and return its structured result: success, exitCode, stdout, stderr, command, result and timedOut. Use through the exec component for pipeline steps that shell out. The command runs with sh -c (cmd /C on Windows) unless args are given. Optional: args, env, workingDir, timeout, failOnError.",
       "category": "tools",
       "versions": [
@@ -15138,6 +15285,13 @@
           "commit": "14477805574818b1194a507e4ced6e29cc78f30e",
           "tokens": 292,
           "date": "2026-12-23T10:27:14.021934252Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "3246c55f85ff09c33e8ff4ca3f72ad7046a2c96028c5a39bf1f24745cdfc3e50",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 330,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -15157,7 +15311,7 @@
       ]
     },
     "tools/file_ops": {
-      "latest": "2.2.0",
+      "latest": "2.2.1",
       "description": "Run one structured filesystem operation and return its JSON result. Operations: read, write, patch, list, delete, exists, mkdir, copy, move, append. Requires: operation, and path (or source for copy and move). Optional: content, patch, encoding (text, base64 or the name of an encoding), pattern, recursive, backup, dryRun, mode, appendNewline.",
       "category": "tools",
       "versions": [
@@ -15188,11 +15342,18 @@
           "commit": "f24181de7600d20a80df949c40668d9157f5c233",
           "tokens": 427,
           "date": "2026-12-25T05:02:14.827565055Z"
+        },
+        {
+          "version": "2.2.1",
+          "sha256": "2b58d3fe9beeec80040858ece94945f3f9700e6d1aa4155c885b647c820c8121",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 607,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/generate_image": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Make a picture from a text with an image model: openai (default) or local (a server of your own). Returns the path of the picture file. Each call costs money at the provider: make one picture, not several versions, unless asked.",
       "category": "tools",
       "versions": [
@@ -15203,11 +15364,19 @@
           "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
           "tokens": 365,
           "date": "2026-12-24T02:49:21.654172535Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "6aa287c613c248ea50163d7c498b7bc19e8d3b4c8750e22896fa5be76dcbca0c",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 375,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/git_ops": {
-      "latest": "2.2.0",
+      "latest": "2.2.1",
       "description": "Run one structured git operation and return its JSON result. Operations: status, diff, log, show, branch, remote, add, commit, checkout, init, clone, push, pull. Requires: operation, and url for clone. Optional: workingDir, paths, message, branch, create, remote, staged, args, maxCount, dryRun.",
       "category": "tools",
       "versions": [
@@ -15238,11 +15407,18 @@
           "commit": "44919905e4ab58c04515259103e1bd8b72575aa3",
           "tokens": 395,
           "date": "2026-12-24T07:00:29.236630771Z"
+        },
+        {
+          "version": "2.2.1",
+          "sha256": "8f1dbeaa1e3fb37971c79490491e08cd7240a4d8f3083548f52867308dbded29",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 564,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/github_delete": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "DELETE https://api.github.com/PATH. Use it to delete a comment, a branch, a label or a file. It cannot be undone. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
       "category": "tools",
       "versions": [
@@ -15253,11 +15429,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 140,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "8ead2834ff5b18ec2f379af0660c778cbf744ab477c7c94a81aaed90821b13ed",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 169,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/github_get": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Read the GitHub REST API: GET https://api.github.com/PATH and return the JSON. Use it for repositories, issues, pull requests, commits, files and search. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
       "category": "tools",
       "versions": [
@@ -15275,11 +15459,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 156,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "76bce1af030992462946e3e388a108236cd7fa6d2ec31537a5e69bde5bd3a5bd",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 213,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/github_patch": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Change something on GitHub: PATCH a JSON body to https://api.github.com/PATH and return the JSON. Use it to close, reopen or edit an issue or a pull request, and to edit a comment. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
       "category": "tools",
       "versions": [
@@ -15290,11 +15482,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 153,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "775a367aa28eadff913d2ae8e88aeff8988d738b6fbf96cc1c79a1bdd79f8479",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 177,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/github_post": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Write to the GitHub REST API: POST a JSON body to https://api.github.com/PATH and return the JSON. Use it to create issues, comments, pull requests and labels. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
       "category": "tools",
       "versions": [
@@ -15312,11 +15512,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 141,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "1e990346b0f11210bbd1f7a526527d39b43fdfbf82a2d315c5876ad7d7e53910",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 173,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/github_put": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "PUT a JSON body to https://api.github.com/PATH and return the JSON. Use it to write a file (contents), to merge a pull request and to replace labels. Requires GITHUB_TOKEN, GH_TOKEN or the vault secret github_token.",
       "category": "tools",
       "versions": [
@@ -15327,11 +15535,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 143,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "53e8e5fae049799449e969fe859681832dd23afbf61cab8736790b2ab4057121",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 191,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/google_cache_create": {
-      "latest": "2.0.0",
+      "latest": "2.0.1",
       "description": "Create a Google AI server-side cached content entry from a text system prompt. Returns the cache name (e.g. 'cachedContents/xyz123') for use in chat: googleCachedContent. Only available when GOOGLE_API_KEY is set.",
       "category": "tools",
       "versions": [
@@ -15348,11 +15564,18 @@
           "commit": "5ff6d7ae5ceb5b151c439d8bdf258bb1dd7f6051",
           "tokens": 158,
           "date": "2026-10-24T03:30:15.343259609Z"
+        },
+        {
+          "version": "2.0.1",
+          "sha256": "e0cf698fc0f19e5200b1898909cd26c0571fa9d22efd207d59e4c9f08b5d1f5a",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 175,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/google_cache_delete": {
-      "latest": "2.0.0",
+      "latest": "2.0.1",
       "description": "Delete a Google AI cached content entry by name. Only available when GOOGLE_API_KEY is set.",
       "category": "tools",
       "versions": [
@@ -15369,11 +15592,18 @@
           "commit": "5ff6d7ae5ceb5b151c439d8bdf258bb1dd7f6051",
           "tokens": 66,
           "date": "2026-10-24T03:30:15.343259609Z"
+        },
+        {
+          "version": "2.0.1",
+          "sha256": "c936d9e0ee37ba1529005a9c9d360444671733a2cc28f516218fc0e7d47a7862",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 70,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/google_cache_list": {
-      "latest": "2.0.0",
+      "latest": "2.0.1",
       "description": "List all Google AI cached content entries. Returns a JSON array of cache names. Only available when GOOGLE_API_KEY is set.",
       "category": "tools",
       "versions": [
@@ -15390,6 +15620,13 @@
           "commit": "5ff6d7ae5ceb5b151c439d8bdf258bb1dd7f6051",
           "tokens": 37,
           "date": "2026-10-24T03:30:15.343259609Z"
+        },
+        {
+          "version": "2.0.1",
+          "sha256": "d1c9448e19f35953c8861ac2fc973fa68bad270f52438272b5062a6880def30a",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 57,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -15459,7 +15696,7 @@
       ]
     },
     "tools/http_request": {
-      "latest": "1.4.0",
+      "latest": "1.4.1",
       "description": "Make an HTTP request to a URL. Returns response status, headers, and body. Use for calling APIs, fetching web content, or interacting with external services. Requires: url. Optional: query, method (default GET), headers, data (JSON body), files (multipart uploads), timeout, failOnError, saveTo, retry, cache, pages, connectionName, accountName, followRedirects, tls.",
       "category": "tools",
       "versions": [
@@ -15497,6 +15734,13 @@
           "commit": "35b73c59211df23005c9c90377645429b6236ad5",
           "tokens": 627,
           "date": "2026-12-30T01:59:36.26973513Z"
+        },
+        {
+          "version": "1.4.1",
+          "sha256": "44b66b758ec5cda66453e7197eaf270b98fe661065a287436941b960ec54f9bd",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 710,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -15566,7 +15810,7 @@
       ]
     },
     "tools/jev_decide": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Make one typed decision with TypeSafe's JEV model: give it the whole context (the request, earlier step outputs, the conversation, the action about to run) and a question with fixed choices, and get back the chosen label, the probability of every choice and a confidence from 0 to 1. JEV writes no text, so it cannot invent an answer outside the choices. Use it to route, triage, or decide whether a person must approve a step. Requires TYPESAFE_API_KEY.",
       "category": "guardrails",
       "versions": [
@@ -15576,11 +15820,18 @@
           "commit": "2504d2f79a3f3d4a2c0031c0d29759db9e1c5434",
           "tokens": 338,
           "date": "2026-12-17T10:17:48.215620188Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c68566d68e5e85c40e69e14885bbb4aca717146424a211221deeddf71ab0ee08",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 361,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/jina_rerank": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Rerank a list of documents by relevance to a query using Jina AI's reranking API. Requires JINA_API_KEY.",
       "category": "rag",
       "versions": [
@@ -15596,11 +15847,18 @@
           "commit": "eb2225e3bb536184501ac840c1ed3be966bad6fe",
           "tokens": 146,
           "date": "2026-10-13T10:21:23.350067888Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "4fca1f0fcbcf05401fb50d7d6cc8cc91626bbd7f8b02ec3990a896b237ed242b",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 171,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/jira_get": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Read the Jira Cloud REST API: GET JIRA_URL/rest/api/3/PATH and return the JSON. Use it for issues, projects, transitions and JQL search. Requires JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN (or the vault secrets jira_url, jira_email and jira_api_token).",
       "category": "tools",
       "versions": [
@@ -15618,11 +15876,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 142,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "df868727cce6c2bbee0e05500342e5af81d30d47e197c3e39047553b1f634364",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 185,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/jira_post": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Write to the Jira Cloud REST API: POST a JSON body to JIRA_URL/rest/api/3/PATH and return the JSON. Use it to create issues, add comments and move issues to a new status. Requires JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN (or the vault secrets jira_url, jira_email and jira_api_token).",
       "category": "tools",
       "versions": [
@@ -15640,11 +15906,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 164,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "244a83663b9de6b31a62a45a21ef917421efcf120df7748fb28bcdd122ecf3fe",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 201,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/jira_put": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Change Jira issues: PUT a JSON body to JIRA_URL/rest/api/3/PATH. Use it to edit issue fields and assignees. Requires JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN (or the vault secrets jira_url, jira_email and jira_api_token).",
       "category": "tools",
       "versions": [
@@ -15662,11 +15936,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 125,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "b991fd0b16f331371eb0d0b068b9274f17dfec41904960334d343a1ef7b31cb7",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 146,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/judge_verdict": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Settle your review of the candidate output. Must be called exactly once, when your review is complete.",
       "category": "evals",
       "versions": [
@@ -15676,11 +15958,18 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 82,
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "c6b813c82285b5693d71f25865c92ba4c4d6991598aaaa8eade36da9a19f9117",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 89,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/knowledge_recall": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Find the notes in the knowledge vault related to a query, by walking the vault's link graph from the words of the query (no model involved). Returns note paths with their one-line summaries, best first, within a small token budget. Each turn already carries a recall for the user's request; call this to look up something else (a project, a decision, an error). Then read only the notes you need with read_file.",
       "category": "memory",
       "versions": [
@@ -15690,11 +15979,18 @@
           "commit": "77ee76425278b503aa255fdcf00621546c4a92e3",
           "tokens": 143,
           "date": "2026-10-15T17:26:07.241510474Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "00af95007196c0e74f3d485c54538ae17a9f94267a7399056ae164f572f21961",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 175,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/list_files": {
-      "latest": "2.0.0",
+      "latest": "2.0.1",
       "description": "List files and directories in a given directory path. Returns names and types (file/dir). Use to discover project structure before reading or editing files. Omit path to list the current working directory.",
       "category": "tools",
       "versions": [
@@ -15718,11 +16014,18 @@
           "commit": "5ff6d7ae5ceb5b151c439d8bdf258bb1dd7f6051",
           "tokens": 96,
           "date": "2026-10-24T03:30:15.343259609Z"
+        },
+        {
+          "version": "2.0.1",
+          "sha256": "9a9494e64afd45ecb9a7d2b620ff996f4f1d739f307be51029d49302f80a774f",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 128,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/load_document": {
-      "latest": "1.6.1",
+      "latest": "1.6.2",
       "description": "Load a document file and return its content as text. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a zip or tar archive (the documents of each file in it, with its name in metadata.filename, and notRead for the files without text), a saved email (.eml, Outlook .msg, .mbox: a document for each email and the documents of its attachments), a data file (JSON lines: a document for each line; JSON, XML, YAML and TOML: a document for each record when records says where they are), a directory and a Notion export; EPUB and RTF need pandoc. A web page (.html) comes back as Markdown, with its headings, lists, tables and links, and its title in metadata.title. The front matter of a Markdown file (.md) is in the metadata and not in the text; sections: true gives a document for each heading of a Markdown or HTML file. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter, and the fields of a record), records (the path to the records of a data file, such as orders), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
       "category": "rag",
       "versions": [
@@ -15794,6 +16097,14 @@
           "commit": "2494a65dec864192636e750428f30ff75f8aac7c",
           "tokens": 757,
           "date": "2026-12-29T18:41:44.143762318Z"
+        },
+        {
+          "version": "1.6.2",
+          "sha256": "c20871b65edf9c4cc8f4401ca0261f2159aa0c450c413503bc801d8e36f045ca",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 820,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -15877,7 +16188,7 @@
       ]
     },
     "tools/memory_delete": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Delete a memory entry by key. Use to remove outdated or incorrect facts from persistent memory.",
       "category": "memory",
       "versions": [
@@ -15887,11 +16198,18 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 52,
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "20d43cd17829c1fe88fd0d9b5377c632b24d70d41d73a3596948fdeab5ac01ff",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 58,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/memory_query": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Run a relational query over agent state. Relations: `memory` (persistent memory entries: key, value, namespace, type, references, createdAt, updatedAt), `tool_calls` (recent tool call history: name, args (the arguments as an object, e.g. .args.command), args_json (the raw text), result, timestamp), `tasks` (active goal's task list: id, desc, status, rounds, note). Query language is expr-lang: filter(relation, predicate) selects rows (e.g. filter(memory, .type == \"error\")), map(relation, expr) projects fields, join(left, right, leftField, rightField) equi-joins two relations into rows with left_/right_ prefixed fields, union(a, b) combines two relations with set semantics. String operators are infix: .value contains \"x\", .value startsWith \"x\", .value endsWith \"x\", .value matches \"regex\"; lower()/upper() are functions (lower(.value)); membership is .key in [\"a\", \"b\"]. A list field such as references is tested with in: \"fact:x\" in .references (contains works on text only).",
       "category": "memory",
       "versions": [
@@ -15922,11 +16240,18 @@
           "commit": "d8efc3a7c25368074687440aea617c8c4dacc5a2",
           "tokens": 320,
           "date": "2026-11-03T17:29:23.089042667Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "86a403166d44627c730f139bac2b6625da9f738320c8324d8cf2dfedfc655586",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 358,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/memory_save": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Save a fact to persistent memory. The memory is injected into every LLM call automatically. Use for project conventions, user preferences, key decisions, or any information that should persist across sessions. Keys should be short and descriptive.",
       "category": "memory",
       "versions": [
@@ -15943,11 +16268,18 @@
           "commit": "2d3938926ba2a6bb419e276717ee2375d5420c2c",
           "tokens": 116,
           "date": "2026-10-17T07:26:30.673619792Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "5247c1fd7c35dbb6cce1c98672ef138d3c98bf1faa1d1c2d32599b4d42cf3e3a",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 128,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/memory_search": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Search persistent memory for entries matching a query. Returns up to 20 matching key-value pairs (each value capped), best match first: a key hit outranks a value-only hit, more query words outrank fewer, and a newer update breaks a tie. Use to recall previously saved facts, preferences, or decisions. There is no memory_list tool; the memory graph is already in the system prompt.",
       "category": "memory",
       "versions": [
@@ -15957,11 +16289,18 @@
           "commit": "5c7640ea414fa530ceffff7adc18302482ee9ea1",
           "tokens": 137,
           "date": "2026-10-10T03:09:18.488367863Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "0f743b8824070c9941e87f59b43b49f986c3569897351208891c9b59466cbdcc",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 161,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/notion_get": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Read the Notion API: GET https://api.notion.com/v1/PATH and return the JSON. Use it for pages, page properties, blocks and users. Requires NOTION_TOKEN, NOTION_API_KEY or the vault secret notion_token.",
       "category": "tools",
       "versions": [
@@ -15979,11 +16318,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 138,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "032ae2704835ac4872e98c81442a5c502328cf6bd3c27550334ec3eac7fc727f",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 178,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/notion_patch": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Change Notion content: PATCH a JSON body to https://api.notion.com/v1/PATH and return the JSON. Use it to update page properties, append blocks and archive pages. Requires NOTION_TOKEN, NOTION_API_KEY or the vault secret notion_token.",
       "category": "tools",
       "versions": [
@@ -16001,11 +16348,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 136,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "80620cb68dd1c65165f006c10319100aeaf313787ae0fbceea4340337c60f1b7",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 167,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/notion_post": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Call the Notion API: POST a JSON body to https://api.notion.com/v1/PATH and return the JSON. Use it to search, query databases and create pages. Requires NOTION_TOKEN, NOTION_API_KEY or the vault secret notion_token.",
       "category": "tools",
       "versions": [
@@ -16023,11 +16378,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 163,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "e5cc9eeed21fba813ee04c607bbb0840035766400b5d838a423fa1ac05f5d599",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 202,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/ocr_image": {
-      "latest": "1.3.0",
+      "latest": "1.3.1",
       "description": "Extract text from an image via tesseract OCR. Runs entirely locally -- no API key required. Turns a sideways or upside-down picture the right way up. Supports png, jpg/jpeg, tiff, bmp, gif, webp. Requires: file (absolute path to the image). Optional: language (tesseract -l value, e.g. 'eng' or 'eng+fra'; default 'eng'), psm (page segmentation mode, default 1), oem (engine mode, default 3). For a scanned PDF use ocr_pdf; for a PDF with a text layer use load_document.",
       "category": "tools",
       "versions": [
@@ -16058,11 +16421,19 @@
           "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
           "tokens": 248,
           "date": "2026-12-24T02:49:21.654172535Z"
+        },
+        {
+          "version": "1.3.1",
+          "sha256": "739ebbf566af2923b8b68d3d47aca986506043074a8110be204f1c6358269463",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 258,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/ocr_pdf": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Extract text from a scanned PDF: makes a picture of each page and reads it with tesseract. Runs on this computer, no API key. Turns sideways pages the right way up. For a PDF with a text layer use load_document, which is faster and exact.",
       "category": "tools",
       "versions": [
@@ -16073,6 +16444,14 @@
           "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
           "tokens": 187,
           "date": "2026-12-24T02:49:21.654172535Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "53cdcaaf703a2a179a69be2e3869b3f1b32d63e3d7fcb5f43c776439d2718c56",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 205,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -16161,7 +16540,7 @@
       ]
     },
     "tools/python": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Run a Python script and return its result: stdout as an object or a list when it is JSON, otherwise the raw text. Use through the python component for pipeline steps written in Python. Give either script (inline source) or scriptFile (a .py file). Optional: args, env, stdin, timeout, venvName, pythonVersion, packages.",
       "category": "tools",
       "versions": [
@@ -16185,6 +16564,13 @@
           "commit": "197e89368fc51b0a2b72ae2ee87fe827d900d70d",
           "tokens": 378,
           "date": "2026-12-30T08:30:21.458118775Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "f63d29509f3f3756c878831d40002e1b0348e13496400a963163857a7ce25808",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 399,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -16293,7 +16679,7 @@
       ]
     },
     "tools/retrieve_context": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Retrieve semantically relevant text chunks from the configured RAG index. Use for finding code, documentation, or notes related to a query before implementing or answering. Requires KDEPS_RAG_BASE_URL pointing to a compatible RAG service.",
       "category": "rag",
       "versions": [
@@ -16309,11 +16695,18 @@
           "commit": "eb2225e3bb536184501ac840c1ed3be966bad6fe",
           "tokens": 119,
           "date": "2026-10-13T10:21:23.350067888Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "ce57be4d98cddb86c2b256313f610bcdb648599df31a9acee5e92ed92fabdfec",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 148,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/search_local": {
-      "latest": "1.5.0",
+      "latest": "1.5.1",
       "description": "Search for text patterns in local files using ripgrep. Returns matching files with a snippet, and (when the query is found) a match_id/line/revision - pass match_id to read_file to jump straight to that hit. Use for finding usages, patterns, or strings across the codebase. Requires: query (search term). path is the directory to search; leave it out to search every folder of the working project (its own and the search folders its card lists). Optional: glob (file pattern), limit (max results, default 3), index (rank results with the folder index); index also accepts fuzzy, maxDistance, indexDBPath and graphBoost.",
       "category": "rag",
       "versions": [
@@ -16365,6 +16758,13 @@
           "commit": "b17f93c02d169d4e368118db7f7dd3eec2f55636",
           "tokens": 391,
           "date": "2026-11-18T11:41:17.734029216Z"
+        },
+        {
+          "version": "1.5.1",
+          "sha256": "fa81fe6afb8595aaa86c573f594e0e4860b63bd92bd14705d089de223dc8f7b9",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 435,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -16407,7 +16807,7 @@
       ]
     },
     "tools/slack_get": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Read the Slack Web API: GET https://slack.com/api/METHOD and return the JSON. Use it for channels, messages, users and threads. A call that Slack refuses is an error with the reason. Requires SLACK_BOT_TOKEN, SLACK_TOKEN or the vault secret slack_token.",
       "category": "tools",
       "versions": [
@@ -16433,11 +16833,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 157,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "4e5e2070b171365f29e04024531c8038d5f264623f3910d42f8519b96b464080",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 204,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/slack_post": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Write to the Slack Web API: POST a JSON body to https://slack.com/api/METHOD and return the JSON. Use it to send, update and delete messages and to add reactions. A call that Slack refuses is an error with the reason. Requires SLACK_BOT_TOKEN, SLACK_TOKEN or the vault secret slack_token.",
       "category": "tools",
       "versions": [
@@ -16463,11 +16871,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 154,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "998df6a1fe6d941a56d54bf3abe56b280f461bdc3510fe330f6823b1fb952173",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 195,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/slack_send_file": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Send a file to a Slack channel or thread. Slack shows a picture in the channel, and the users can open or save another file. Use it to answer with a chart of chart_write, a PDF of pdf_write, a sheet or a photo. Returns the JSON of Slack, with files[0].id and files[0].permalink. Requires SLACK_BOT_TOKEN, SLACK_TOKEN or the vault secret slack_token, and the scope files:write.",
       "category": "tools",
       "versions": [
@@ -16478,11 +16894,19 @@
           "commit": "9f9a57c1653e3b592a031c2707db79a67d27cceb",
           "tokens": 299,
           "date": "2026-12-29T20:49:19.287776589Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "381fe4b4250c8e4b17052b3ca9bb18ae9dc35bb0a3a1da2834330af50d594f55",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 317,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/slack_socket_open": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Open a Slack Socket Mode connection: POST https://slack.com/api/apps.connections.open with the app-level token and return the JSON with the websocket url. The slack_events listener calls it before each connect. Requires SLACK_APP_TOKEN or the vault secret slack_app_token.",
       "category": "tools",
       "versions": [
@@ -16500,11 +16924,19 @@
           "commit": "8708a95148714b7cae1c10ced41b1c9c0448cc39",
           "tokens": 75,
           "date": "2026-12-23T20:55:12.144921964Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "79f3984a16ad28319516b5d67f9c18a6c408f5413e5e7208a3c77e8d33fef36b",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 83,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/speak_text": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Turn text into speech and save it as a sound file. Backends: elevenlabs (default), groq, or local (a self-hosted OpenAI-compatible speech server). Returns the path of the file. With no API key and no network, use speak_text_offline.",
       "category": "tools",
       "versions": [
@@ -16515,11 +16947,19 @@
           "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
           "tokens": 315,
           "date": "2026-12-24T01:01:08.834120368Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "376ccf70f2ab8adbca6a926db85653158995df940ed150a4924a49a8fc48a14c",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 325,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/speak_text_offline": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Turn text into speech with espeak-ng and save it as a WAV file: no API key, no network. The voice sounds like a robot; for a natural voice, use speak_text. Returns the path of the file.",
       "category": "tools",
       "versions": [
@@ -16530,6 +16970,14 @@
           "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
           "tokens": 167,
           "date": "2026-12-24T01:01:08.834120368Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f20e2a9956c66f910ed9b3fac4e3613050c8c50af72d14d2b87ffd1e58f03b20",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 177,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -16555,7 +17003,7 @@
       ]
     },
     "tools/sql_list_tables": {
-      "latest": "2.0.0",
+      "latest": "2.0.1",
       "description": "List all tables in a SQLite database. Use this to discover available data before querying. Returns a newline-separated list of table names.",
       "category": "tools",
       "versions": [
@@ -16572,11 +17020,18 @@
           "commit": "99376ff2da9c31bc7d2a302ff3bdabe7269305a5",
           "tokens": 72,
           "date": "2026-10-24T04:09:46.565061934Z"
+        },
+        {
+          "version": "2.0.1",
+          "sha256": "4398e277dd118a7e241c6026ae18c3692a2ea1d2f276b5c82767615a75c56446",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 81,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/sql_ops": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Run SQL against a named connection in config.yaml sql_connections and return the rows or a change summary. Databases: PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, Oracle. One statement (query + params), or several in one transaction (transaction + queries). Requires: connectionName.",
       "category": "tools",
       "versions": [
@@ -16600,6 +17055,13 @@
           "commit": "656298dab5f3a4517471e47055448b8b2b436d15",
           "tokens": 343,
           "date": "2026-12-25T10:13:27.71269695Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "4fb20002082eb1b1903aae28468f0a4e0367b26070099e8d0af2258004c9900c",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 444,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -16625,7 +17087,7 @@
       ]
     },
     "tools/sql_read": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Answer from a database: run one read-only SQL statement (SELECT, WITH, VALUES, SHOW, EXPLAIN, DESCRIBE) against a named connection in config.yaml sql_connections and return the rows. Databases: PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, Oracle. It cannot change data: the statement runs in a read-only transaction that is always rolled back. connectionName may be left out when one connection is set. To list tables, query the database catalog (information_schema.tables, or sqlite_master for SQLite).",
       "category": "tools",
       "versions": [
@@ -16642,11 +17104,18 @@
           "commit": "656298dab5f3a4517471e47055448b8b2b436d15",
           "tokens": 315,
           "date": "2026-12-25T10:13:27.71269695Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "231d741ab62bdd132fde853414c71f592cb1790daa402f1feb81206d2f480c5e",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 380,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/stripe_get": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Read the Stripe API: GET https://api.stripe.com/v1/PATH and return the JSON. Use it for customers, payments, invoices, subscriptions and balance. Requires STRIPE_SECRET_KEY, STRIPE_API_KEY or the vault secret stripe_secret_key.",
       "category": "tools",
       "versions": [
@@ -16664,11 +17133,19 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 141,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "b4a6ad7b28257d13e8229267062b5da0f33056646eff349731959f2768919e35",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 171,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/stripe_post": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Write to the Stripe API: POST form fields to https://api.stripe.com/v1/PATH and return the JSON. It creates and changes customers, payments, refunds and invoices, and can move money. Requires STRIPE_SECRET_KEY, STRIPE_API_KEY or the vault secret stripe_secret_key.",
       "category": "tools",
       "versions": [
@@ -16686,6 +17163,14 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 159,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "47a3ef5d18b2101c6e4b707628eeec92f28a55bbe32e15a989b6577fc46e8213",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 190,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -16746,7 +17231,7 @@
       ]
     },
     "tools/telegram_file": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Download a file that a user sent to a Telegram bot (a photo, a document, a voice message) and save it. Returns the path of the saved file. First ask telegram_get for getFile?file_id=ID: its result.file_path is the path to give here. For a photo, the file_id is the one of the last item of message.photo, which is the largest size. Requires TELEGRAM_BOT_TOKEN, TELEGRAM_TOKEN or the vault secret telegram_bot_token.",
       "category": "tools",
       "versions": [
@@ -16757,11 +17242,19 @@
           "commit": "0bff1354b8603477b17dfdf2b9cd40fdbe91b2ea",
           "tokens": 170,
           "date": "2026-12-29T17:04:01.110088361Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "d3477b2962fe97ae9991095ecd3d9ba387e7499637ef1b6f25b12b678492fb17",
+          "kdeps": "\u003e=3.43.3",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 180,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/telegram_get": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Read the Telegram Bot API: GET https://api.telegram.org/bot\u003cTOKEN\u003e/METHOD and return the JSON. Use it for getMe, getUpdates, getChat and getFile. Requires TELEGRAM_BOT_TOKEN, TELEGRAM_TOKEN or the vault secret telegram_bot_token.",
       "category": "tools",
       "versions": [
@@ -16771,11 +17264,18 @@
           "commit": "b72f23a753cb9e1eb77051cd3d900ed7c6351651",
           "tokens": 105,
           "date": "2026-11-26T19:51:02.454773411Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "2f942a91e2887aee8daba9cea01e51650a0c8948c43092f17a5ee3492c5c1170",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 153,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/telegram_post": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Write to the Telegram Bot API: POST a JSON body to https://api.telegram.org/bot\u003cTOKEN\u003e/METHOD and return the JSON. Use it to send, edit and delete messages. Requires TELEGRAM_BOT_TOKEN, TELEGRAM_TOKEN or the vault secret telegram_bot_token.",
       "category": "tools",
       "versions": [
@@ -16793,11 +17293,19 @@
           "commit": "b230e6620874855d127cdc41a0ef3a7455cfec4a",
           "tokens": 133,
           "date": "2026-12-23T21:17:03.386989229Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "df544908edf882bcae250645c3dc819a853f5c3ea8d0cbf4870060021366e966",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 176,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/telegram_send_file": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Send a file to a Telegram chat. A picture (.png, .jpg, .jpeg, .webp) goes as a photo that the chat shows, and another file as a document that the user can open or save. Use it to answer with a chart of chart_write, a PDF of pdf_write, a sheet or a photo. Returns the JSON of Telegram, with result.message_id. Requires TELEGRAM_BOT_TOKEN, TELEGRAM_TOKEN or the vault secret telegram_bot_token.",
       "category": "tools",
       "versions": [
@@ -16808,11 +17316,19 @@
           "commit": "7ecff9a1c5e0265eaeb4fa68cf6ca1e839b5d637",
           "tokens": 327,
           "date": "2026-12-29T20:12:09.676529567Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "f1f219ef9e2044ef34c865200b01bb3987f71b7c7a87954fb5c5cd357dccfdca",
+          "kdeps": "\u003e=3.44.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 360,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/transcribe_audio": {
-      "latest": "1.3.0",
+      "latest": "1.3.1",
       "description": "Transcribe an audio or video file to text through a Whisper API: openai (default), groq, or local (a self-hosted OpenAI-compatible Whisper server). Supports mp3, mp4, mpeg, mpga, m4a, wav, webm. Returns the transcribed text. For offline transcription with no API key use transcribe_audio_offline.",
       "category": "tools",
       "versions": [
@@ -16843,11 +17359,19 @@
           "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
           "tokens": 310,
           "date": "2026-12-24T01:01:08.834120368Z"
+        },
+        {
+          "version": "1.3.1",
+          "sha256": "6c8fae12c62778cdebe9535aa12b9ebdcca02598fbb5e93eea2e56df573248b4",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 339,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/transcribe_audio_offline": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Transcribe an audio file to text offline with whisper.cpp (whisper-cli): no API key, no network. Supports flac, mp3, ogg, wav. Uses the GGML model at modelPath, or ggml-base.en.bin in the kdeps models dir. The model is not downloaded: place the GGML file there first. Returns the transcribed text.",
       "category": "tools",
       "versions": [
@@ -16864,11 +17388,18 @@
           "commit": "cb5e15212fe0fd81d03e8d7da7765cd14b7ee554",
           "tokens": 161,
           "date": "2026-10-23T01:48:55.728279454Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "04214139f09ab4029dde875b48dce6632cb4d66442a148107f9a7cb95f2c6747",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 171,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/vector_store": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Run one vector store operation against an external vector database: add_documents to upsert documents, or similarity_search to query them. Call it through the vector_store component. Requires: collection, operation, embedModel (except bedrock). Optional: provider, url, apiKey, documents, query, topK, embedBackend, embedBaseURL.",
       "category": "tools",
       "versions": [
@@ -16892,11 +17423,18 @@
           "commit": "53592584e119221185e17f7533b24d9e1c136111",
           "tokens": 430,
           "date": "2026-11-03T12:32:29.438782042Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "f5baa36dc6505110ebf84e3309e05730e7e88bffe5d820ee57e4bbc2e98f649f",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 467,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
     "tools/voyageai_rerank": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Rerank a list of documents by relevance to a query using VoyageAI's reranking API. Requires VOYAGEAI_API_KEY.",
       "category": "rag",
       "versions": [
@@ -16912,6 +17450,13 @@
           "commit": "eb2225e3bb536184501ac840c1ed3be966bad6fe",
           "tokens": 137,
           "date": "2026-10-13T10:21:23.350067888Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "43f63f416366941f3bc1ee1885185738b8ac5c67482cc3494948654374f1a89e",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 161,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -16993,7 +17538,7 @@
       ]
     },
     "tools/whatsapp_post": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Write to the WhatsApp Cloud API: POST a JSON body to https://graph.facebook.com/PATH and return the JSON. Use it to send messages and mark them read. Requires WHATSAPP_ACCESS_TOKEN or the vault secret whatsapp_access_token.",
       "category": "tools",
       "versions": [
@@ -17019,6 +17564,14 @@
           "commit": "25e33befca4736d6056286e124bf365655ef94a4",
           "tokens": 146,
           "date": "2026-12-24T07:58:29.131549052Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "72f5ec3427c00dce743df65e771c9b1dd93be3ff75801fd8abead7865766312d",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 189,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },
@@ -17044,7 +17597,7 @@
       ]
     },
     "tools/wolfram_alpha": {
-      "latest": "1.2.0",
+      "latest": "1.2.1",
       "description": "Query Wolfram Alpha for factual computations, math, science, unit conversions, and data lookups. Returns a concise plain-text answer. Requires WOLFRAM_APP_ID.",
       "category": "tools",
       "versions": [
@@ -17067,6 +17620,13 @@
           "commit": "62af3e9192810c3cbda7022e91eb59e6f3e76be9",
           "tokens": 86,
           "date": "2026-10-23T20:52:35.969098504Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "c52f6abcaf4c95d3453f745c154c3d3925c0402bda6525d86a650cb5ea159907",
+          "commit": "7d24399585ed59df82ca836d287720d4628f2735",
+          "tokens": 94,
+          "date": "2026-12-30T13:20:57.419219946Z"
         }
       ]
     },

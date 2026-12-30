@@ -1,0 +1,24 @@
+version: 1.1.1
+kdeps: ">=3.39.1"
+description: 'Read the Airtable API: GET https://api.airtable.com/v0/PATH and return the JSON. Use it to list and read records and bases. Requires AIRTABLE_TOKEN, AIRTABLE_API_KEY or the vault secret airtable_token.'
+outputFormat: 'the JSON of Airtable. A list: {"records": [{"id", "createdTime", "fields": {name: value}}]}, with "offset" when more pages follow. One record: {"id", "createdTime", "fields"}'
+parameters:
+  path:
+    type: string
+    description: 'The API path after https://api.airtable.com/v0/, with its query string. Examples: BASE_ID/TABLE?maxRecords=20, BASE_ID/TABLE/RECORD_ID, meta/bases.'
+    required: true
+  pages:
+    type: integer
+    description: 'Pages of the list to read, up to 100; the items are joined into one list. Default: 1'
+http:
+  env:
+    TOKEN: [AIRTABLE_TOKEN, AIRTABLE_API_KEY, "secret:airtable_token"]
+  method: GET
+  # The host is fixed; path only adds to it.
+  url: 'https://api.airtable.com/v0/{{apiPath .args.path "https://api.airtable.com/v0"}}'
+  headers:
+    Authorization: 'Bearer {{.env.TOKEN}}'
+    User-Agent: kdeps
+  pages:
+    count: '{{.args.pages}}'
+    query: {offset: '{{.response.offset}}'}
