@@ -23,7 +23,7 @@ kdeps exec skill-agent
 ```
 
 ```bash
-curl -X POST http://127.0.0.1:17210/api/v1/run \
+curl -X POST http://127.0.0.1:17310/api/v1/run \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"task": "Review the changes since main"}'
@@ -33,7 +33,7 @@ The answer has the result of the skill as Markdown, in `data.result`.
 
 ## Use it in the browser
 
-The package has its own web interface. Start it, and open <http://127.0.0.1:17210/> (kdeps prints
+The package has its own web interface. Start it, and open <http://127.0.0.1:17310/> (kdeps prints
 this address when it starts). The page has a form for each route, with examples
 that you load in one click. Next to each result it shows the API request that it
 sent, as HTTP or as a `curl` command that you can copy, and the API response that
@@ -44,7 +44,7 @@ Start kdeps in the repository that you want to review, as above: the page gives 
 ![A review by the skill, with the API request and response](screenshots/web-run.png)
 
 The page asks once for the API token, the value of `KDEPS_API_AUTH_TOKEN`, and keeps
-it in your browser. `http://127.0.0.1:17210/#token=dev-token` sets it from the link. The page is
+it in your browser. `http://127.0.0.1:17310/#token=dev-token` sets it from the link. The page is
 [`public/index.html`](public/index.html), the same file in every package; what it offers
 for this one is in [`public/app.json`](public/app.json). It calls only the API of the
 package, on the same port: no other server and no build step.
