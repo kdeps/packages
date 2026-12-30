@@ -17213,6 +17213,7 @@
         "kdeps run",
         "kdeps validate",
         "kdeps schema",
+        "kdeps explain",
         "kdeps add",
         "kdeps info"
       ],
