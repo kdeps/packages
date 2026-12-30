@@ -1,0 +1,13 @@
+name: persona-agent
+version: "1.0.0"
+type: workflow
+description: "Survey or CRM rows into buyer personas: segments counted in SQL, goals, pains with the buyers' own words, objection, pitch and first-call questions"
+license: Apache-2.0
+tags:
+  - buyer-persona
+  - market-research
+  - b2b
+  - sales
+  - marketing
+  - product-management
+  - agent-loop
