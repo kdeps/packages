@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://kdeps.com/schemas/v1/workflow.json
+apiVersion: kdeps.io/v1
+kind: Workflow
+
+metadata:
+  name: books-writer
+  description: |
+    Writer. It writes the first lines of the message that asks a client about
+    bank lines. It gets no bank line and no amount: the desk agent adds the
+    list from the database, and drops a text that has a number in it. The
+    desk agent calls it; it has no route.
+  version: "1.0.0"
+  targetActionId: response
+
+resources:
+  - actionId: write
+    name: Write the first lines of the message
+    chat:
+      model:
+        name: "{{ env.BOOKS_MODEL | default('ministral3') }}"
+        temperature: 0.2
+        maxTokens: 120
+        timeout: 2m
+      context:
+        role: user
+        prompt: |
+          The client: {{ get('business') }}
+          Write the two sentences now.
+        scenario:
+          - role: system
+            prompt: |
+              You work at a bookkeeping firm. The firm is closing the books of a client for last month, and it cannot tell what some lines of the bank statement were for. A list of these lines follows your text.
+              Write two short, friendly sentences to the client. The first says that the firm is closing the books for last month and needs help with the bank lines below. The second asks the client to say what each one was for, and to send the receipt when there is one.
+              Write in English. Use no number, no date and no amount. Write no greeting, no name and no closing words. Plain text only.
+
+  # A text with a digit, or a text that is too short or too long, is dropped:
+  # the desk agent then uses its own sentences.
+  - actionId: response
+    name: Response
+    flow:
+      requires: [write]
+    before:
+      - set('raw', trim(replace(string(get('write')?.message?.content ?? ''), '\n', ' ')))
+    apiResponse:
+      success: true
+      response:
+        text: >-
+          len(get('raw')) >= 40 && len(get('raw')) <= 500 && !(get('raw') matches '[0-9]') ? get('raw') : ''
+
+evals:
+  - name: returns the sentences of the model
+    input:
+      business: "Harbor Bakery"
+      period: "2026-10"
+    mock:
+      write: "We are closing your books for last month and need your help with the bank lines below. Please tell us what each one was for, and send the receipt if you have it."
+    assert:
+      body:
+        jsonPath:
+          - {path: $.text, contains: "closing your books"}
+
+  - name: drops a text that has a number
+    input:
+      business: "Harbor Bakery"
+      period: "2026-10"
+    mock:
+      write: "We need your help with 14 bank lines that add up to 3,200.00 for last month, please answer soon."
+    assert:
+      body:
+        jsonPath:
+          - {path: $.text, equals: ""}

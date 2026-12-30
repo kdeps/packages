@@ -1,0 +1,5 @@
+{
+  "harbor-bakery-2026-10.csv": {"client": "Harbor Bakery", "opening_balance": 8400.00, "closing_balance": 9339.90},
+  "harbor-bakery-2026-11.csv": {"client": "Harbor Bakery", "opening_balance": 9339.90, "closing_balance": 11186.97},
+  "pine-dental-2026-10.csv": {"client": "Pine Dental Studio", "opening_balance": 12150.00, "closing_balance": 14424.00}
+}
