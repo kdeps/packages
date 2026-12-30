@@ -54,6 +54,30 @@ kdeps run .
 The first start downloads one local model (`ministral3`, about 3 GB). No API
 key is needed, and your data stays on your machine.
 
+## Use it in the browser
+
+The package has its own web interface. Start it, and open <http://127.0.0.1:17270/> (kdeps prints
+this address when it starts). The page has a form for each route, with examples
+that you load in one click. Next to each result it shows the API request that it
+sent, as HTTP or as a `curl` command that you can copy, and the API response that
+came back. So you see at once how to call the same route from your own code.
+
+The example "Example survey" fills in the 24 rows of `example/survey.csv`. You can also choose your own CSV or Excel file.
+
+![The example survey sent from the page, with the API request and response](screenshots/web-records.png)
+
+![The personas that the model wrote](screenshots/web-personas.png)
+
+![The persona cards, shown in the page](screenshots/web-cards.png)
+
+![A new lead matched to a persona](screenshots/web-match.png)
+
+The page asks once for the API token, the value of `KDEPS_API_AUTH_TOKEN`, and keeps
+it in your browser. `http://127.0.0.1:17270/#token=dev-token` sets it from the link. The page is
+[`public/index.html`](public/index.html), the same file in every package; what it offers
+for this one is in [`public/app.json`](public/app.json). It calls only the API of the
+package, on the same port: no other server and no build step.
+
 ## 1. Send your data
 
 Send the file as it is. A CSV file and an Excel file (`.xlsx`) both work:

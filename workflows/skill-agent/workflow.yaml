@@ -10,7 +10,7 @@ metadata:
     the folder where kdeps runs. No person is in the loop.
 
     Entry point: POST /api/v1/run  { "task": "Review the changes since main" }
-  version: "1.0.2"
+  version: "1.1.0"
   targetActionId: answer
 
 deploy:
@@ -21,6 +21,11 @@ deploy:
       - path: /api/v1/run
         methods: [POST]
         description: Do one task with the skill, in the folder where kdeps runs
+  webServer:
+    routes:
+      - path: /            # the web interface: public/index.html, on the port of the API
+        serverType: static
+        publicPath: ./public
   runtime:
     timezone: "UTC"
 

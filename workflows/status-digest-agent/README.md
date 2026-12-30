@@ -52,6 +52,24 @@ kdeps run .
 
 The first start downloads one local model (about 3 GB). No API key is needed.
 
+## Use it in the browser
+
+The package has its own web interface. Start it, and open <http://127.0.0.1:17260/> (kdeps prints
+this address when it starts). The page has a form for each route, with examples
+that you load in one click. Next to each result it shows the API request that it
+sent, as HTTP or as a `curl` command that you can copy, and the API response that
+came back. So you see at once how to call the same route from your own code.
+
+The example "Example day" fills in 20 chat messages and 10 issues with times of today, so you can try the digest with no Slack and no Jira.
+
+![The digest of the example day, with the API request and response](screenshots/web-digest.png)
+
+The page asks once for the API token, the value of `KDEPS_API_AUTH_TOKEN`, and keeps
+it in your browser. `http://127.0.0.1:17260/#token=dev-token` sets it from the link. The page is
+[`public/index.html`](public/index.html), the same file in every package; what it offers
+for this one is in [`public/app.json`](public/app.json). It calls only the API of the
+package, on the same port: no other server and no build step.
+
 ## Try it without Slack and Jira
 
 [`example/activity.json`](example/activity.json) has one day of an invented

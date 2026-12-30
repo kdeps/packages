@@ -7,7 +7,7 @@ metadata:
   description: |
     Reply agent. It drafts the first answer to the customer from the message
     and its triage. The intake agent calls it; it has no route.
-  version: "1.2.0"
+  version: "1.3.0"
   targetActionId: response
 
 resources:

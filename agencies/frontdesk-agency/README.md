@@ -83,6 +83,26 @@ curl "http://127.0.0.1:17200/api/v1/inquiries?status=open" \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN"
 ```
 
+## Use it in the browser
+
+The package has its own web interface. Start it, and open <http://127.0.0.1:17200/> (kdeps prints
+this address when it starts). The page has a form for each route, with examples
+that you load in one click. Next to each result it shows the API request that it
+sent, as HTTP or as a `curl` command that you can copy, and the API response that
+came back. So you see at once how to call the same route from your own code.
+
+![An inquiry in the web interface: the reply and the triage on the left, the API request and response on the right](screenshots/web-inquiry.png)
+
+![The inquiry log](screenshots/web-log.png)
+
+![A question to the log, answered by the agent loop](screenshots/web-ask.png)
+
+The page asks once for the API token, the value of `KDEPS_API_AUTH_TOKEN`, and keeps
+it in your browser. `http://127.0.0.1:17200/#token=dev-token` sets it from the link. The page is
+[`agents/intake/public/index.html`](agents/intake/public/index.html), the same file in every package; what it offers
+for this one is in [`agents/intake/public/app.json`](agents/intake/public/app.json). It calls only the API of the
+package, on the same port: no other server and no build step.
+
 ## Ask the log
 
 `POST /api/v1/ask` is for the team. It is an agent loop: the model writes its

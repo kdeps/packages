@@ -1,0 +1,411 @@
+{
+ "name": "status-digest-agent",
+ "version": "1.1.0",
+ "docs": "https://github.com/kdeps/packages/tree/main/workflows/status-digest-agent#readme",
+ "title": "Status digest",
+ "accent": "#047857",
+ "tagline": "Reads the Slack channels and Jira issues of a team and reports the blockers, the decisions, the work at risk and what was done.",
+ "actions": [
+  {
+   "id": "digest",
+   "title": "Write the digest",
+   "method": "POST",
+   "path": "/api/v1/digest",
+   "group": "Digest",
+   "hint": "Reads Slack and Jira when they are connected, and the messages and issues that you add here. Try the example day with no Slack and no Jira.",
+   "slow": "A local model reads the chat: 1 to 3 minutes.",
+   "button": "Write the digest",
+   "fields": [
+    {
+     "name": "days",
+     "label": "Days",
+     "type": "number",
+     "help": "1 to 31. On Monday, ask for 3"
+    },
+    {
+     "name": "post",
+     "label": "Post the text to Slack",
+     "type": "bool"
+    },
+    {
+     "name": "sync",
+     "label": "Read Slack and Jira",
+     "type": "bool",
+     "placeholder": "yes",
+     "help": "false builds the digest from what is stored"
+    },
+    {
+     "name": "channel",
+     "label": "Slack channel to post to"
+    },
+    {
+     "name": "messages",
+     "label": "Chat messages to add (JSON list)",
+     "type": "json",
+     "help": "{channel, author, text, at, id, thread}. Only text is required"
+    },
+    {
+     "name": "issues",
+     "label": "Issues to add (JSON list)",
+     "type": "json",
+     "help": "{key, summary, status, assignee, priority, labels, due, updated, blocked_by}. Only key is required"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Example day: 20 messages, 10 issues",
+     "values": {
+      "days": 1,
+      "messages": [
+       {
+        "id": "m01",
+        "channel": "payments",
+        "author": "Ana",
+        "text": "Morning. Refund webhook work (PAY-12) is going fine, I have the handler and the tests.",
+        "at": "{{now-22h}}"
+       },
+       {
+        "id": "m02",
+        "channel": "payments",
+        "author": "Ana",
+        "text": "I can't finish PAY-12: the sandbox still has the old Stripe key and every refund call returns 401. I need the new key from platform before I can go on.",
+        "at": "{{now-20h}}"
+       },
+       {
+        "id": "m03",
+        "channel": "payments",
+        "author": "Dev",
+        "thread": "m02",
+        "text": "The key rotation is PLAT-7. I am waiting for security to approve it, I asked on Monday.",
+        "at": "{{now-19h}}"
+       },
+       {
+        "id": "m04",
+        "channel": "payments",
+        "author": "Ben",
+        "text": "For duplicate refunds: should we use idempotency keys, or dedupe in a nightly job?",
+        "at": "{{now-18h}}"
+       },
+       {
+        "id": "m05",
+        "channel": "payments",
+        "author": "Ana",
+        "thread": "m04",
+        "text": "The nightly job means a customer can be refunded twice for a day. I prefer the keys.",
+        "at": "{{now-17h}}"
+       },
+       {
+        "id": "m06",
+        "channel": "payments",
+        "author": "Mira",
+        "thread": "m04",
+        "text": "Agreed, decided: we go with idempotency keys on every refund request. No nightly job. Ben, please put it in PAY-15.",
+        "at": "{{now-17h}}"
+       },
+       {
+        "id": "m07",
+        "channel": "payments",
+        "author": "Ben",
+        "text": "Lunch at the noodle place today?",
+        "at": "{{now-17h}}"
+       },
+       {
+        "id": "m08",
+        "channel": "payments",
+        "author": "Cy",
+        "text": "Status: the invoice PDF export (PAY-9) is about half done. The totals row is in, the tax lines are next.",
+        "at": "{{now-16h}}"
+       },
+       {
+        "id": "m09",
+        "channel": "payments",
+        "author": "Ben",
+        "text": "I am stuck on the chargeback report PAY-18. Finance has not sent the list of reason codes, and I cannot map the disputes without it. Asked Priya twice.",
+        "at": "{{now-9h}}"
+       },
+       {
+        "id": "m10",
+        "channel": "payments",
+        "author": "Mira",
+        "text": "Reminder: sprint review is on Thursday at 15:00.",
+        "at": "{{now-8h}}"
+       },
+       {
+        "id": "m11",
+        "channel": "payments",
+        "author": "Cy",
+        "text": "Merged the currency rounding fix, PAY-11 is done.",
+        "at": "{{now-6h}}"
+       },
+       {
+        "id": "m12",
+        "channel": "platform",
+        "author": "Dev",
+        "text": "Staging deploys are slow today, about 12 minutes each. Looking into it, it does not stop anyone.",
+        "at": "{{now-21h}}"
+       },
+       {
+        "id": "m13",
+        "channel": "platform",
+        "author": "Lena",
+        "text": "Do we move the job queue to Postgres or keep Redis? I wrote up both options in the doc.",
+        "at": "{{now-15h}}"
+       },
+       {
+        "id": "m14",
+        "channel": "platform",
+        "author": "Dev",
+        "thread": "m13",
+        "text": "Redis has cost us two incidents this quarter. Postgres is one less system to run.",
+        "at": "{{now-14h}}"
+       },
+       {
+        "id": "m15",
+        "channel": "platform",
+        "author": "Lena",
+        "thread": "m13",
+        "text": "I think Postgres too, but I want Mira to confirm before we commit.",
+        "at": "{{now-14h}}"
+       },
+       {
+        "id": "m16",
+        "channel": "platform",
+        "author": "Mira",
+        "thread": "m13",
+        "text": "Confirmed. We will move the job queue to Postgres in the next sprint and keep Redis only for the cache.",
+        "at": "{{now-12h}}"
+       },
+       {
+        "id": "m17",
+        "channel": "platform",
+        "author": "Lena",
+        "text": "I am blocked on the load test for PLAT-9: I have no access to the production metrics dashboard. The access request has been open with IT for three days.",
+        "at": "{{now-7h}}"
+       },
+       {
+        "id": "m18",
+        "channel": "platform",
+        "author": "Dev",
+        "text": "Found the slow deploys: the image cache was full. Cleared it, deploys are back to 3 minutes.",
+        "at": "{{now-5h}}"
+       },
+       {
+        "id": "m19",
+        "channel": "platform",
+        "author": "Lena",
+        "text": "Thanks Dev! Who is on call this weekend?",
+        "at": "{{now-3h}}"
+       },
+       {
+        "id": "m20",
+        "channel": "platform",
+        "author": "Dev",
+        "thread": "m19",
+        "text": "I am, until Monday morning.",
+        "at": "{{now-2h}}"
+       }
+      ],
+      "issues": [
+       {
+        "key": "PAY-12",
+        "summary": "Refund webhook handler",
+        "status": "In Progress",
+        "assignee": "Ana",
+        "priority": "High",
+        "blocked_by": [
+         "PLAT-7"
+        ],
+        "updated": "{{now-25h}}",
+        "due": "{{now+2d|date}}"
+       },
+       {
+        "key": "PLAT-7",
+        "summary": "Rotate the Stripe sandbox key",
+        "status": "Waiting",
+        "assignee": "Dev",
+        "priority": "High",
+        "updated": "{{now-97h}}"
+       },
+       {
+        "key": "PAY-15",
+        "summary": "Stop duplicate refunds",
+        "status": "To Do",
+        "assignee": "Ben",
+        "priority": "Medium",
+        "updated": "{{now-25h}}"
+       },
+       {
+        "key": "PAY-18",
+        "summary": "Chargeback report for finance",
+        "status": "In Progress",
+        "assignee": "Ben",
+        "priority": "Medium",
+        "updated": "{{now-49h}}",
+        "due": "{{now+5d|date}}"
+       },
+       {
+        "key": "PAY-9",
+        "summary": "Invoice PDF export",
+        "status": "In Progress",
+        "assignee": "Cy",
+        "priority": "Medium",
+        "updated": "{{now-25h}}",
+        "due": "{{now-3d|date}}"
+       },
+       {
+        "key": "PAY-11",
+        "summary": "Currency rounding in totals",
+        "status": "Done",
+        "assignee": "Cy",
+        "priority": "High",
+        "updated": "{{now-1h}}"
+       },
+       {
+        "key": "PLAT-9",
+        "summary": "Load test of the payment API",
+        "status": "In Progress",
+        "assignee": "Lena",
+        "priority": "Medium",
+        "updated": "{{now-73h}}"
+       },
+       {
+        "key": "PLAT-4",
+        "summary": "Move alerts to the new pager",
+        "status": "In Review",
+        "assignee": "Dev",
+        "priority": "Low",
+        "updated": "{{now-217h}}"
+       },
+       {
+        "key": "PLAT-11",
+        "summary": "Job queue on Postgres",
+        "status": "To Do",
+        "assignee": "Lena",
+        "priority": "Medium",
+        "updated": "{{now-1h}}"
+       },
+       {
+        "key": "PAY-20",
+        "summary": "Receipt email in German",
+        "status": "On Hold",
+        "assignee": "",
+        "priority": "Low",
+        "labels": [
+         "translation"
+        ],
+        "updated": "{{now-289h}}"
+       }
+      ]
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "headline"
+    ],
+    "order": [
+     "counts",
+     "blockers",
+     "decisions",
+     "at_risk",
+     "done",
+     "text",
+     "posted_to",
+     "warnings"
+    ],
+    "columns": {
+     "blockers": [
+      "issue",
+      "what",
+      "who",
+      "source",
+      "where"
+     ],
+     "decisions": [
+      "what",
+      "who",
+      "where"
+     ],
+     "at_risk": [
+      "issue",
+      "summary",
+      "why",
+      "assignee"
+     ],
+     "done": [
+      "issue",
+      "summary",
+      "assignee"
+     ]
+    }
+   }
+  },
+  {
+   "id": "last",
+   "title": "Last digest",
+   "method": "GET",
+   "path": "/api/v1/digest",
+   "auto": true,
+   "hint": "The last digest again, or an older one by its id.",
+   "fields": [
+    {
+     "name": "id",
+     "label": "Id",
+     "type": "number"
+    }
+   ],
+   "view": {
+    "lead": [
+     "headline"
+    ],
+    "order": [
+     "counts",
+     "blockers",
+     "decisions",
+     "at_risk",
+     "done",
+     "text"
+    ]
+   }
+  },
+  {
+   "id": "ask",
+   "title": "Ask a question",
+   "method": "POST",
+   "path": "/api/v1/ask",
+   "group": "Ask",
+   "hint": "Ask about the messages, the issues and the findings in plain words. An agent loop writes its own SELECT statements; it cannot change the data.",
+   "slow": "An agent loop with a local model: 1 to 4 minutes.",
+   "button": "Ask",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "question",
+     "label": "Question",
+     "type": "textarea",
+     "required": true,
+     "rows": 2
+    }
+   ],
+   "examples": [
+    {
+     "label": "Who is blocked, and on what?",
+     "values": {
+      "question": "Who is blocked, and on what?"
+     }
+    },
+    {
+     "label": "Which issues are past their due...",
+     "values": {
+      "question": "Which issues are past their due date?"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "answer"
+    ]
+   }
+  }
+ ]
+}

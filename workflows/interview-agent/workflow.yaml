@@ -11,7 +11,7 @@ metadata:
     which each cause is marked as proven by the notes or as an assumption.
 
     Entry point: POST /api/v1/interviews  { "notes": "...", "customer": "...", "segment": "..." }
-  version: "1.0.0"
+  version: "1.1.0"
   targetActionId: answer
 
 deploy:
@@ -31,6 +31,11 @@ deploy:
       - path: /api/v1/ask
         methods: [POST]
         description: Ask a question about the interviews in plain words; an agent loop reads the database
+  webServer:
+    routes:
+      - path: /            # the web interface: public/index.html, on the port of the API
+        serverType: static
+        publicPath: ./public
   runtime:
     timezone: "UTC"
     env:

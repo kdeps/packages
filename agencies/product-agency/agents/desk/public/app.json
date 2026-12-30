@@ -1,0 +1,426 @@
+{
+ "name": "product-agency",
+ "version": "1.1.0",
+ "docs": "https://github.com/kdeps/packages/tree/main/agencies/product-agency#readme",
+ "title": "Product desk",
+ "accent": "#7c3aed",
+ "tagline": "Files user feedback under themes, ranks features by RICE score and writes the scope of a release.",
+ "actions": [
+  {
+   "id": "feedback",
+   "title": "File feedback",
+   "method": "POST",
+   "path": "/api/v1/feedback",
+   "group": "Collect",
+   "prefill": true,
+   "hint": "Paste what a user said. The analyst agent gives the theme, the sentiment, the kind and a summary.",
+   "slow": "A local model reads the text: about 15 seconds.",
+   "button": "File it",
+   "fields": [
+    {
+     "name": "text",
+     "label": "Words of the user",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "name": "source",
+     "label": "Source",
+     "placeholder": "support, survey, interview"
+    },
+    {
+     "name": "segment",
+     "label": "Segment",
+     "placeholder": "Enterprise, SMB, a region"
+    }
+   ],
+   "examples": [
+    {
+     "label": "The lead list takes 20 secon...",
+     "values": {
+      "text": "The lead list takes 20 seconds to load since scoring was turned on.",
+      "source": "support",
+      "segment": "Enterprise"
+     }
+    },
+    {
+     "label": "I do not understand why this...",
+     "values": {
+      "text": "I do not understand why this lead got 82 points. I need to see the reasons before I call.",
+      "source": "interview",
+      "segment": "SMB"
+     }
+    },
+    {
+     "label": "Leads from our southern regi...",
+     "values": {
+      "text": "Leads from our southern region always score low, although they buy as often as the others.",
+      "source": "survey",
+      "segment": "Enterprise"
+     }
+    },
+    {
+     "label": "File all 6 examples",
+     "runs": [
+      {
+       "action": "feedback",
+       "values": {
+        "text": "The lead list takes 20 seconds to load since scoring was turned on.",
+        "source": "support",
+        "segment": "Enterprise"
+       }
+      },
+      {
+       "action": "feedback",
+       "values": {
+        "text": "I do not understand why this lead got 82 points. I need to see the reasons before I call.",
+        "source": "interview",
+        "segment": "SMB"
+       }
+      },
+      {
+       "action": "feedback",
+       "values": {
+        "text": "Leads from our southern region always score low, although they buy as often as the others.",
+        "source": "survey",
+        "segment": "Enterprise"
+       }
+      },
+      {
+       "action": "feedback",
+       "values": {
+        "text": "We had to type every contact again because the sync with Salesforce does not bring the company size.",
+        "source": "support",
+        "segment": "SMB"
+       }
+      },
+      {
+       "action": "feedback",
+       "values": {
+        "text": "Setup took us three days. A checklist for the first week would have helped.",
+        "source": "survey",
+        "segment": "SMB"
+       }
+      },
+      {
+       "action": "feedback",
+       "values": {
+        "text": "The score explanations are great. My reps now trust the list.",
+        "source": "interview",
+        "segment": "Enterprise"
+       }
+      }
+     ]
+    }
+   ],
+   "view": {
+    "lead": [
+     "summary"
+    ],
+    "order": [
+     "theme",
+     "sentiment",
+     "kind",
+     "theme_count",
+     "id"
+    ]
+   }
+  },
+  {
+   "id": "features",
+   "title": "Add a feature",
+   "method": "POST",
+   "path": "/api/v1/features",
+   "prefill": true,
+   "hint": "A candidate feature with its numbers. The score is reach x impact x confidence / effort, computed without a model.",
+   "button": "Add the feature",
+   "fields": [
+    {
+     "name": "name",
+     "label": "Name",
+     "required": true
+    },
+    {
+     "name": "theme",
+     "label": "Theme",
+     "type": "select",
+     "options": [
+      "accuracy",
+      "transparency",
+      "fairness",
+      "performance",
+      "usability",
+      "integration",
+      "onboarding",
+      "pricing",
+      "other"
+     ],
+     "help": "Joins the feature to the feedback"
+    },
+    {
+     "name": "reach",
+     "label": "Reach",
+     "type": "number",
+     "required": true,
+     "help": "Users in a quarter"
+    },
+    {
+     "name": "impact",
+     "label": "Impact",
+     "type": "number",
+     "required": true,
+     "help": "0.25 (minimal) to 3 (massive)"
+    },
+    {
+     "name": "confidence",
+     "label": "Confidence",
+     "type": "number",
+     "required": true,
+     "help": "Percent, 1 to 100"
+    },
+    {
+     "name": "effort",
+     "label": "Effort",
+     "type": "number",
+     "required": true,
+     "help": "Person-weeks"
+    },
+    {
+     "name": "required",
+     "label": "The release must have it",
+     "type": "bool"
+    },
+    {
+     "name": "description",
+     "label": "Description"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Faster lead list",
+     "values": {
+      "name": "Faster lead list",
+      "theme": "performance",
+      "reach": 2500,
+      "impact": 1,
+      "confidence": 90,
+      "effort": 3
+     }
+    },
+    {
+     "label": "Show the reasons of a score",
+     "values": {
+      "name": "Show the reasons of a score",
+      "theme": "transparency",
+      "reach": 1800,
+      "impact": 2,
+      "confidence": 80,
+      "effort": 5
+     }
+    },
+    {
+     "label": "Add all 5 examples",
+     "runs": [
+      {
+       "action": "features",
+       "values": {
+        "name": "Faster lead list",
+        "theme": "performance",
+        "reach": 2500,
+        "impact": 1,
+        "confidence": 90,
+        "effort": 3
+       }
+      },
+      {
+       "action": "features",
+       "values": {
+        "name": "Show the reasons of a score",
+        "theme": "transparency",
+        "reach": 1800,
+        "impact": 2,
+        "confidence": 80,
+        "effort": 5
+       }
+      },
+      {
+       "action": "features",
+       "values": {
+        "name": "Salesforce sync",
+        "theme": "integration",
+        "reach": 900,
+        "impact": 2,
+        "confidence": 60,
+        "effort": 8,
+        "required": true
+       }
+      },
+      {
+       "action": "features",
+       "values": {
+        "name": "Guided setup",
+        "theme": "onboarding",
+        "reach": 600,
+        "impact": 1,
+        "confidence": 70,
+        "effort": 4
+       }
+      },
+      {
+       "action": "features",
+       "values": {
+        "name": "Fairness report",
+        "theme": "fairness",
+        "reach": 400,
+        "impact": 3,
+        "confidence": 50,
+        "effort": 6
+       }
+      }
+     ],
+     "then": "backlog"
+    }
+   ]
+  },
+  {
+   "id": "backlog",
+   "title": "Backlog",
+   "method": "GET",
+   "path": "/api/v1/backlog",
+   "group": "Decide",
+   "auto": true,
+   "hint": "The open features by RICE score, the required ones first, with the count of feedback behind each one.",
+   "view": {
+    "columns": {
+     "features": [
+      "name",
+      "rice",
+      "reach",
+      "impact",
+      "confidence",
+      "effort",
+      "theme",
+      "evidence",
+      "required"
+     ]
+    }
+   }
+  },
+  {
+   "id": "plan",
+   "title": "Plan a release",
+   "method": "POST",
+   "path": "/api/v1/plan",
+   "prefill": true,
+   "hint": "Give a capacity in person-weeks. The desk takes the features in rank order; the planner agent writes the goal and the reason.",
+   "slow": "A local model writes the goal: about 30 seconds.",
+   "button": "Write the plan",
+   "fields": [
+    {
+     "name": "release",
+     "label": "Release",
+     "required": true
+    },
+    {
+     "name": "capacity",
+     "label": "Capacity (person-weeks)",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "goal",
+     "label": "Goal",
+     "type": "textarea",
+     "rows": 2
+    }
+   ],
+   "examples": [
+    {
+     "label": "Release 2.4, 14 weeks",
+     "values": {
+      "release": "2.4",
+      "capacity": 14,
+      "goal": "Sales reps trust the lead score and act on it."
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "goal",
+     "rationale"
+    ],
+    "order": [
+     "release",
+     "capacity",
+     "used",
+     "in_scope",
+     "stretch",
+     "left_out",
+     "risks"
+    ],
+    "columns": {
+     "in_scope": [
+      "name",
+      "priority",
+      "score",
+      "effort",
+      "theme"
+     ],
+     "stretch": [
+      "name",
+      "priority",
+      "score",
+      "effort",
+      "theme"
+     ],
+     "left_out": [
+      "name",
+      "priority",
+      "score",
+      "effort",
+      "theme"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ask",
+   "title": "Ask a question",
+   "method": "POST",
+   "path": "/api/v1/ask",
+   "group": "Ask",
+   "hint": "Ask about the feedback and the features in plain words. An agent loop writes its own SELECT statements; it cannot change the data.",
+   "slow": "An agent loop with a local model: 1 to 4 minutes.",
+   "button": "Ask",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "question",
+     "label": "Question",
+     "type": "textarea",
+     "required": true,
+     "rows": 2
+    }
+   ],
+   "examples": [
+    {
+     "label": "Which theme has the most feedba...",
+     "values": {
+      "question": "Which theme has the most feedback, and what do users say under it?"
+     }
+    },
+    {
+     "label": "Is feedback from one segment mo...",
+     "values": {
+      "question": "Is feedback from one segment more negative?"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "answer"
+    ]
+   }
+  }
+ ]
+}

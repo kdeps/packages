@@ -8,7 +8,7 @@ metadata:
     Entry agent. It saves each lead, scores it with the rules in SQLite, keeps
     the rules that counted, and answers the checks: the score against what was
     won, and the score of one group of leads against the others.
-  version: "1.0.1"
+  version: "1.1.0"
   targetActionId: answer
 
 deploy:
@@ -34,6 +34,11 @@ deploy:
       - path: /api/v1/ask
         methods: [POST]
         description: Ask a question about the leads and their scores in plain words; an agent loop reads the database
+  webServer:
+    routes:
+      - path: /            # the web interface: public/index.html, on the port of the API
+        serverType: static
+        publicPath: ./public
   runtime:
     timezone: "UTC"
     env:

@@ -12,7 +12,7 @@ metadata:
     say, and questions for the first call.
 
     Entry point: POST /api/v1/records  { "csv": "..." }  then  POST /api/v1/personas
-  version: "1.0.0"
+  version: "1.1.0"
   targetActionId: answer
 
 deploy:
@@ -35,6 +35,11 @@ deploy:
       - path: /api/v1/ask
         methods: [POST]
         description: Ask a question about the buyers in plain words; an agent loop reads the database
+  webServer:
+    routes:
+      - path: /            # the web interface: public/index.html, on the port of the API
+        serverType: static
+        publicPath: ./public
   runtime:
     timezone: "UTC"
     env:

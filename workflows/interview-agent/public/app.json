@@ -1,0 +1,298 @@
+{
+ "name": "interview-agent",
+ "version": "1.1.0",
+ "docs": "https://github.com/kdeps/packages/tree/main/workflows/interview-agent#readme",
+ "title": "Interview agent",
+ "accent": "#be185d",
+ "tagline": "Turns customer interview notes into empathy maps, the problems that repeat, and 5 Whys chains to the root cause.",
+ "actions": [
+  {
+   "id": "interview",
+   "title": "Add an interview",
+   "method": "POST",
+   "path": "/api/v1/interviews",
+   "group": "Interviews",
+   "prefill": true,
+   "hint": "Paste your notes or the transcript. You get the empathy map and the problems, each with a quote that is checked against the notes.",
+   "slow": "A local model reads the notes: about one minute.",
+   "button": "Read the interview",
+   "fields": [
+    {
+     "name": "customer",
+     "label": "Customer"
+    },
+    {
+     "name": "segment",
+     "label": "Segment"
+    },
+    {
+     "name": "notes",
+     "label": "Notes",
+     "type": "textarea",
+     "required": true,
+     "rows": 9
+    }
+   ],
+   "examples": [
+    {
+     "label": "Mara, office manager",
+     "values": {
+      "customer": "Mara, office manager",
+      "segment": "agency",
+      "notes": "Mara runs the office of a 12-person design agency. She sends about 40 invoices a month with our tool. Every Friday she opens the time tracker, reads the hours of each project and types them into the invoice. \"I type the same hours twice, once in the tracker and once in the invoice,\" she said. Last month she billed a client for 14 hours where the tracker had 41. \"I found the mistake only when the client was surprised by how cheap we were.\" She now checks every invoice against the tracker with a printed list. She asked the tracker vendor for an export, and they sent a CSV, but our import page rejected it. \"The import said invalid file and nothing else, so I gave up.\" She likes how the invoices look and says clients pay faster since the switch."
+     }
+    },
+    {
+     "label": "Deniz, freelance developer",
+     "values": {
+      "customer": "Deniz, freelance developer",
+      "segment": "freelancer",
+      "notes": "Deniz is a freelance developer with five clients. He invoices at the end of each month. He tracks time in a notes file and adds up the hours with a calculator before he writes the invoice. \"I do not trust my own sums at midnight on the last day of the month,\" he said. He tried our timer once. \"The timer kept running over the weekend because nothing told me it was still on.\" After that he stopped using it. He would pay more if the invoice filled itself from the timer. He does not use the reports page: \"I did not know there was a reports page.\" He is happy with the price."
+     }
+    },
+    {
+     "label": "Ines, finance lead",
+     "values": {
+      "customer": "Ines, finance lead",
+      "segment": "agency",
+      "notes": "Ines is the finance lead of a 60-person marketing agency. Project managers send her hours in spreadsheets, each with different columns. She copies the totals into our tool. \"Half of my Monday is copy and paste from spreadsheets into invoices,\" she said. Twice this quarter a manager changed the hours after she had copied them. \"The invoice and the spreadsheet did not match, and the client noticed before we did.\" She wants one place where the hours are final. She tried our CSV import. \"The import said invalid file and nothing else.\" She thinks the column names were the reason but could not find which names the import expects. Her director asks for a revenue forecast every month and she builds it in a spreadsheet outside the tool."
+     }
+    },
+    {
+     "label": "Add all 5 example interviews",
+     "runs": [
+      {
+       "action": "interview",
+       "values": {
+        "customer": "Mara, office manager",
+        "segment": "agency",
+        "notes": "Mara runs the office of a 12-person design agency. She sends about 40 invoices a month with our tool. Every Friday she opens the time tracker, reads the hours of each project and types them into the invoice. \"I type the same hours twice, once in the tracker and once in the invoice,\" she said. Last month she billed a client for 14 hours where the tracker had 41. \"I found the mistake only when the client was surprised by how cheap we were.\" She now checks every invoice against the tracker with a printed list. She asked the tracker vendor for an export, and they sent a CSV, but our import page rejected it. \"The import said invalid file and nothing else, so I gave up.\" She likes how the invoices look and says clients pay faster since the switch."
+       }
+      },
+      {
+       "action": "interview",
+       "values": {
+        "customer": "Deniz, freelance developer",
+        "segment": "freelancer",
+        "notes": "Deniz is a freelance developer with five clients. He invoices at the end of each month. He tracks time in a notes file and adds up the hours with a calculator before he writes the invoice. \"I do not trust my own sums at midnight on the last day of the month,\" he said. He tried our timer once. \"The timer kept running over the weekend because nothing told me it was still on.\" After that he stopped using it. He would pay more if the invoice filled itself from the timer. He does not use the reports page: \"I did not know there was a reports page.\" He is happy with the price."
+       }
+      },
+      {
+       "action": "interview",
+       "values": {
+        "customer": "Ines, finance lead",
+        "segment": "agency",
+        "notes": "Ines is the finance lead of a 60-person marketing agency. Project managers send her hours in spreadsheets, each with different columns. She copies the totals into our tool. \"Half of my Monday is copy and paste from spreadsheets into invoices,\" she said. Twice this quarter a manager changed the hours after she had copied them. \"The invoice and the spreadsheet did not match, and the client noticed before we did.\" She wants one place where the hours are final. She tried our CSV import. \"The import said invalid file and nothing else.\" She thinks the column names were the reason but could not find which names the import expects. Her director asks for a revenue forecast every month and she builds it in a spreadsheet outside the tool."
+       }
+      },
+      {
+       "action": "interview",
+       "values": {
+        "customer": "Tomas, studio owner",
+        "segment": "agency",
+        "notes": "Tomas owns a small video studio with four employees. He writes the invoices himself on Sunday evenings. His editors log hours in a shared calendar. He counts the calendar blocks and types the total into the invoice. \"I count calendar blocks by hand and I always miss some,\" he said. He believes he bills too little every month but cannot prove it. He looked for a way to connect the calendar. \"I searched the settings for a calendar connection and found nothing.\" He feels embarrassed when a client points out an error. He likes the payment reminders: \"The reminders saved me from chasing two late clients.\""
+       }
+      },
+      {
+       "action": "interview",
+       "values": {
+        "customer": "Priya, operations director",
+        "segment": "enterprise",
+        "notes": "Priya is the operations director of a consulting firm with 300 staff. The firm uses our tool in one department as a trial. Her concern is approval. \"Nobody signs off an invoice before it goes out, and that will not pass our audit,\" she said. Hours come from the company time system. An assistant exports them and re-enters them into our tool. \"We pay a person to re-enter the hours that another system already has.\" She asked about single sign-on and was told it is on the top plan only. She thinks the price of the top plan is too high for a trial. \"I cannot ask for that budget before the trial shows results.\""
+       }
+      }
+     ],
+     "then": "themes"
+    }
+   ],
+   "view": {
+    "order": [
+     "id",
+     "customer",
+     "segment",
+     "analysed",
+     "problems",
+     "empathy_map"
+    ],
+    "hide": [
+     "notes"
+    ],
+    "columns": {
+     "problems": [
+      "theme",
+      "statement",
+      "quote",
+      "also_in"
+     ]
+    }
+   }
+  },
+  {
+   "id": "interviews",
+   "title": "Interviews",
+   "method": "GET",
+   "path": "/api/v1/interviews",
+   "auto": true,
+   "hint": "The interviews so far. Give an id to see one again.",
+   "fields": [
+    {
+     "name": "id",
+     "label": "Id",
+     "type": "number"
+    }
+   ],
+   "view": {
+    "hide": [
+     "notes"
+    ],
+    "columns": {
+     "interviews": [
+      "id",
+      "customer",
+      "segment",
+      "problems",
+      "created_at"
+     ]
+    }
+   }
+  },
+  {
+   "id": "themes",
+   "title": "What customers repeat",
+   "method": "GET",
+   "path": "/api/v1/themes",
+   "group": "Findings",
+   "auto": true,
+   "hint": "The themes that are in two or more interviews, with the words of the customers. No model: it answers at once.",
+   "fields": [
+    {
+     "name": "segment",
+     "label": "Segment"
+    }
+   ],
+   "view": {
+    "order": [
+     "interviews",
+     "repeated",
+     "once"
+    ],
+    "columns": {
+     "repeated": [
+      "theme",
+      "interviews",
+      "evidence"
+     ],
+     "once": [
+      "theme",
+      "interviews",
+      "evidence"
+     ]
+    }
+   }
+  },
+  {
+   "id": "whys",
+   "title": "5 Whys",
+   "method": "POST",
+   "path": "/api/v1/whys",
+   "prefill": true,
+   "hint": "A chain to the root cause, for a repeated theme or for one interview. Each cause is marked as evidence (the notes show it) or assumption.",
+   "slow": "A local model writes the chain: 1 to 2 minutes.",
+   "button": "Find the root cause",
+   "fields": [
+    {
+     "name": "theme",
+     "label": "Theme",
+     "required": true,
+     "or": [
+      "interview_id"
+     ],
+     "help": "Such as manual work, integration, errors"
+    },
+    {
+     "name": "interview_id",
+     "label": "Or the id of one interview",
+     "type": "number"
+    },
+    {
+     "name": "problem",
+     "label": "Start from this problem",
+     "wide": true,
+     "help": "With an interview id only. Default: its first problem"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Theme: manual work",
+     "values": {
+      "theme": "manual work"
+     }
+    },
+    {
+     "label": "Interview 1",
+     "values": {
+      "interview_id": 1
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "root_cause"
+    ],
+    "order": [
+     "problem",
+     "verdict",
+     "chain",
+     "next_questions"
+    ],
+    "columns": {
+     "chain": [
+      "why",
+      "cause",
+      "basis",
+      "proof"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ask",
+   "title": "Ask a question",
+   "method": "POST",
+   "path": "/api/v1/ask",
+   "group": "Ask",
+   "hint": "Ask about the interviews in plain words. An agent loop writes its own SELECT statements; it cannot change the data.",
+   "slow": "An agent loop with a local model: 1 to 4 minutes.",
+   "button": "Ask",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "question",
+     "label": "Question",
+     "type": "textarea",
+     "required": true,
+     "rows": 2
+    }
+   ],
+   "examples": [
+    {
+     "label": "What do customers say about int...",
+     "values": {
+      "question": "What do customers say about integration?"
+     }
+    },
+    {
+     "label": "Which customers feel frustrated...",
+     "values": {
+      "question": "Which customers feel frustrated, and why?"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "answer"
+    ]
+   }
+  }
+ ]
+}

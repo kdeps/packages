@@ -1,0 +1,239 @@
+{
+ "name": "persona-agent",
+ "version": "1.1.0",
+ "docs": "https://github.com/kdeps/packages/tree/main/workflows/persona-agent#readme",
+ "title": "Persona agent",
+ "accent": "#4338ca",
+ "tagline": "Turns the rows of a survey or a CRM export into buyer personas, with the words of the buyers behind each pain.",
+ "actions": [
+  {
+   "id": "records",
+   "title": "Send your data",
+   "method": "POST",
+   "path": "/api/v1/records",
+   "group": "Data",
+   "hint": "Choose a CSV or Excel file, or paste CSV text. You do not have to rename your columns: the agent knows the usual names.",
+   "button": "Send the rows",
+   "fields": [
+    {
+     "name": "file",
+     "label": "CSV or Excel file",
+     "type": "file",
+     "accept": ".csv,.xlsx,.xls",
+     "required": true,
+     "or": [
+      "csv",
+      "records"
+     ]
+    },
+    {
+     "name": "source",
+     "label": "Name of this data",
+     "placeholder": "spring survey"
+    },
+    {
+     "name": "csv",
+     "label": "Or CSV text",
+     "type": "textarea",
+     "rows": 6
+    },
+    {
+     "name": "replace",
+     "label": "Remove the rows and personas that are there first",
+     "type": "bool"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Example survey (24 buyers)",
+     "values": {
+      "csv": "Job Title,Department,Employees,Industry,Current tools,Biggest challenges,What they want,How they buy,Budget,Stage,Deal size\nFinance Director,Finance,1200,Logistics,\"Excel, SAP\",\"Month-end close takes nine days, receipts arrive late\",\"Automatic receipt matching, ERP integration\",\"Finance Director signs off, IT reviews security\",$40k-$80k,Closed won,$52k\nFinancial Controller,Finance,800,Manufacturing,\"Excel, NetSuite\",\"Receipts arrive late, manual data entry into the ERP\",\"ERP integration, approval rules by amount\",\"Controller recommends, CFO approves\",$30k-$60k,Closed won,$38k\nCFO,Finance,450,Software,\"Expensify, QuickBooks\",\"No view of spend until month-end, policy breaches found too late\",\"Real-time spend dashboard, policy checks before payment\",\"CFO decides alone after a pilot\",$20k-$50k,Closed lost,\nHead of Accounting,Finance,2500,Retail,\"SAP Concur, Excel\",\"Manual data entry into the ERP, month-end close takes nine days\",\"Automatic receipt matching, audit trail\",\"Needs approval from the CFO and from procurement\",$60k-$120k,Negotiation,\nAccounts Payable Manager,Finance,1500,Healthcare,\"Excel, Oracle\",\"Receipts arrive late, duplicate payments\",\"Duplicate detection, automatic receipt matching\",\"Manager proposes, Finance Director signs off\",$25k-$45k,Closed won,$31k\nVP Finance,Finance,3000,Logistics,\"SAP, Excel\",\"No view of spend until month-end, auditors ask for evidence we cannot find\",\"Audit trail, real-time spend dashboard\",\"VP Finance decides, legal reviews the contract\",$80k-$150k,Closed lost,\nIT Manager,IT,1200,Logistics,\"Okta, SAP\",\"Every new tool needs a security review, too many logins\",\"Single sign-on, SOC 2 report\",\"IT Manager must approve before finance can buy\",$10k-$20k,Closed won,$52k\nCIO,IT,2500,Retail,\"Azure AD, SAP\",\"Shadow IT, finance buys tools without telling us\",\"Single sign-on, open API, data residency in the EU\",\"CIO has a veto, the security team runs the assessment\",$20k-$40k,Negotiation,\nHead of Information Security,IT,3000,Healthcare,\"Okta, Splunk\",\"Vendors fail our security questionnaire, card data in spreadsheets\",\"SOC 2 report, encryption at rest, single sign-on\",\"Security review first, then procurement\",,Closed lost,\nSystems Engineer,IT,800,Manufacturing,\"NetSuite, Jira\",\"Integrations break after every ERP update, too many logins\",\"Open API, single sign-on\",\"Engineer evaluates, IT Manager approves\",,Closed won,$38k\nDirector of IT,Technology,5000+,Financial services,\"ServiceNow, Okta\",\"Every new tool needs a security review, shadow IT\",\"Open API, SOC 2 report, audit logs\",\"Director of IT and the CFO decide together\",$30k-$50k,Open,\nOperations Manager,Operations,600,Construction,\"Paper forms, Excel\",\"Field crews lose paper receipts, reimbursements take three weeks\",\"Mobile receipt capture, fast reimbursement\",\"Manager asks finance for budget\",$5k-$15k,Closed won,$12k\nDirector of Operations,Operations,1500,Logistics,\"Excel, WhatsApp\",\"Drivers pay for fuel from their own pocket, reimbursements take three weeks\",\"Company cards with limits, mobile receipt capture\",\"Director proposes, the Finance Director signs off\",$15k-$30k,Closed won,$27k\nFleet Manager,Operations,900,Logistics,\"Fuel cards, Excel\",\"Fuel fraud is hard to spot, field crews lose paper receipts\",\"Card limits per driver, alerts on unusual spend\",\"Fleet Manager recommends, operations and finance approve\",$10k-$25k,Negotiation,\nCOO,Operations,2000,Construction,\"Excel, Procore\",\"No cost per project until the job is over, reimbursements take three weeks\",\"Spend by project, mobile receipt capture\",\"COO decides with the CFO\",$40k-$70k,Closed lost,\nSite Operations Lead,Operations,350,Construction,\"Paper forms\",\"Field crews lose paper receipts, cannot buy materials without a card\",\"Company cards with limits, works offline\",\"Lead asks the Operations Manager\",,Open,\nHR Director,HR,1200,Software,\"Workday, Excel\",\"Employees complain about slow reimbursements, travel policy is ignored\",\"Fast reimbursement, clear travel policy in the app\",\"HR Director gives input, finance owns the budget\",,Closed won,$22k\nPeople Operations Manager,People,400,Software,\"BambooHR, Slack\",\"New hires do not know the expense policy, employees complain about slow reimbursements\",\"Policy shown at the moment of spend, fast reimbursement\",\"Manager gives input, the CFO approves\",$5k-$10k,Open,\nHead of Talent,HR,2500,Retail,\"Workday\",\"Relocation and recruiting costs are tracked by hand, travel policy is ignored\",\"Budgets per hire, clear travel policy in the app\",\"Head of Talent asks finance\",,Closed lost,\nHR Business Partner,Human Resources,900,Healthcare,\"ADP, Excel\",\"Employees complain about slow reimbursements, per diem rules differ by country\",\"Per diem rules by country, fast reimbursement\",\"Gives input to the HR Director, finance decides\",,Open,\nRegional Sales Manager,Sales,700,Software,\"Salesforce, Expensify\",\"Reps file expenses at the last minute, client dinners are rejected after the fact\",\"Expense report in two taps, clear limits for client meals\",\"Sales Manager complains to finance, finance chooses\",,Closed won,$18k\nVP Sales,Sales,1500,Software,\"Salesforce, SAP Concur\",\"Reps spend selling time on expense reports, travel booking is separate from expenses\",\"Travel and expenses in one app, expense report in two taps\",\"VP Sales pushes, the CFO approves\",$10k-$20k,Negotiation,\nSales Operations Lead,Sales,1000,Manufacturing,\"HubSpot, Excel\",\"Cannot tie travel cost to a deal, reps file expenses at the last minute\",\"CRM integration, expense report in two taps\",\"Lead builds the case, VP Sales and finance decide\",,Open,\nGeneral Counsel,Legal,3000,Healthcare,\"DocuSign\",\"Vendor contracts lack data processing terms\",\"Standard data processing agreement, audit rights\",\"General Counsel reviews every vendor contract\",,Negotiation,\n",
+      "source": "example survey",
+      "replace": true
+     }
+    }
+   ],
+   "view": {
+    "order": [
+     "added",
+     "records",
+     "segments",
+     "columns_used",
+     "columns_ignored"
+    ]
+   }
+  },
+  {
+   "id": "segments",
+   "title": "Segments",
+   "method": "GET",
+   "path": "/api/v1/segments",
+   "auto": true,
+   "hint": "The groups of buyers in the data with their numbers. No model: it answers at once.",
+   "view": {
+    "columns": {
+     "segments": [
+      "segment",
+      "records",
+      "ready",
+      "titles",
+      "level",
+      "buying_role",
+      "company_size",
+      "challenges",
+      "wants",
+      "decides_with"
+     ]
+    }
+   }
+  },
+  {
+   "id": "build",
+   "title": "Build the personas",
+   "method": "POST",
+   "path": "/api/v1/personas",
+   "group": "Personas",
+   "hint": "Writes one persona for each segment with enough rows, or for one segment. Each quote is checked against the data.",
+   "slow": "A local model writes each persona: about 80 seconds each.",
+   "button": "Build",
+   "fields": [
+    {
+     "name": "segment",
+     "label": "One segment only",
+     "placeholder": "all segments with 3 or more rows"
+    }
+   ],
+   "examples": [
+    {
+     "label": "All segments",
+     "values": {}
+    },
+    {
+     "label": "Finance only",
+     "values": {
+      "segment": "finance"
+     }
+    }
+   ],
+   "view": {
+    "order": [
+     "built",
+     "personas",
+     "not_built",
+     "failed"
+    ]
+   }
+  },
+  {
+   "id": "cards",
+   "title": "Persona cards",
+   "method": "GET",
+   "path": "/api/v1/personas",
+   "auto": true,
+   "hint": "The personas as a page to read and share, as Markdown for a document, or as JSON.",
+   "fields": [
+    {
+     "name": "format",
+     "label": "Format",
+     "type": "select",
+     "options": [
+      "html",
+      "md"
+     ],
+     "default": "html",
+     "placeholder": "json"
+    },
+    {
+     "name": "segment",
+     "label": "One segment only"
+    }
+   ]
+  },
+  {
+   "id": "match",
+   "title": "Match a lead",
+   "method": "POST",
+   "path": "/api/v1/match",
+   "prefill": true,
+   "hint": "Which persona a new lead is, from the job title and the department. No model: the rules that sort the rows also sort the lead.",
+   "button": "Match",
+   "fields": [
+    {
+     "name": "title",
+     "label": "Job title",
+     "required": true
+    },
+    {
+     "name": "department",
+     "label": "Department"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Head of Procurement",
+     "values": {
+      "title": "Head of Procurement"
+     }
+    },
+    {
+     "label": "CFO",
+     "values": {
+      "title": "Chief Financial Officer"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "pitch"
+    ],
+    "order": [
+     "segment",
+     "persona",
+     "buying_role",
+     "level",
+     "objection",
+     "questions"
+    ]
+   }
+  },
+  {
+   "id": "ask",
+   "title": "Ask a question",
+   "method": "POST",
+   "path": "/api/v1/ask",
+   "group": "Ask",
+   "hint": "Ask about the buyers in plain words. An agent loop writes its own SELECT statements; it cannot change the data.",
+   "slow": "An agent loop with a local model: 1 to 4 minutes.",
+   "button": "Ask",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "question",
+     "label": "Question",
+     "type": "textarea",
+     "required": true,
+     "rows": 2
+    }
+   ],
+   "examples": [
+    {
+     "label": "Which buyers talk about securit...",
+     "values": {
+      "question": "Which buyers talk about security, and what do they want?"
+     }
+    },
+    {
+     "label": "Which segments win the most dea...",
+     "values": {
+      "question": "Which segments win the most deals?"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "answer"
+    ]
+   }
+  }
+ ]
+}

@@ -8,7 +8,7 @@ metadata:
     Entry agent. It files user feedback with the analyst agent, keeps the
     features with their RICE score, ranks the backlog, chooses the scope of a
     release with numbers and asks the planner agent to explain it.
-  version: "1.0.0"
+  version: "1.1.0"
   targetActionId: answer
 
 deploy:
@@ -31,6 +31,11 @@ deploy:
       - path: /api/v1/ask
         methods: [POST]
         description: Ask a question about the feedback and the features in plain words; an agent loop reads the database
+  webServer:
+    routes:
+      - path: /            # the web interface: public/index.html, on the port of the API
+        serverType: static
+        publicPath: ./public
   runtime:
     timezone: "UTC"
     env:

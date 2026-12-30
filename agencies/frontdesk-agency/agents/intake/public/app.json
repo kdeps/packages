@@ -1,0 +1,170 @@
+{
+ "name": "frontdesk-agency",
+ "version": "1.3.0",
+ "docs": "https://github.com/kdeps/packages/tree/main/agencies/frontdesk-agency#readme",
+ "title": "Front desk",
+ "accent": "#0f766e",
+ "tagline": "Takes each customer inquiry, finds the emergencies, drafts the reply and keeps a log for the team.",
+ "actions": [
+  {
+   "id": "inquiry",
+   "title": "Take an inquiry",
+   "method": "POST",
+   "path": "/api/v1/inquiry",
+   "group": "Inquiries",
+   "hint": "Paste what the customer wrote. The agency gives the urgency, the contact details and a first reply, and saves it in the log.",
+   "slow": "Local models read the message: about 30 seconds.",
+   "button": "Take the inquiry",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "message",
+     "label": "Message of the customer",
+     "type": "textarea",
+     "required": true
+    },
+    {
+     "name": "name",
+     "label": "Name"
+    },
+    {
+     "name": "phone",
+     "label": "Phone"
+    },
+    {
+     "name": "email",
+     "label": "Email"
+    },
+    {
+     "name": "address",
+     "label": "Address"
+    },
+    {
+     "name": "channel",
+     "label": "Channel",
+     "type": "select",
+     "options": [
+      "web",
+      "email",
+      "sms",
+      "phone",
+      "chat"
+     ],
+     "placeholder": "web"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Smell of gas",
+     "values": {
+      "message": "I can smell gas near my boiler. Call me on 555-0101.",
+      "name": "Ann Lee"
+     }
+    },
+    {
+     "label": "Quote for a boiler",
+     "values": {
+      "message": "Hello, we would like a quote for a new boiler for our office. We want it installed within two weeks. You can reach me at tom@example.com.",
+      "name": "Tom Baker",
+      "channel": "email"
+     }
+    },
+    {
+     "label": "Dripping tap",
+     "values": {
+      "message": "The tap in my kitchen drips. Can someone come next week, best on Tuesday morning? My number is 555-0144.",
+      "name": "Priya Shah"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "reply"
+    ],
+    "order": [
+     "urgency",
+     "category",
+     "escalated",
+     "alerted",
+     "id",
+     "summary",
+     "lead",
+     "lead_score"
+    ]
+   }
+  },
+  {
+   "id": "inquiries",
+   "title": "Inquiry log",
+   "method": "GET",
+   "path": "/api/v1/inquiries",
+   "auto": true,
+   "hint": "The logged inquiries, emergencies first.",
+   "fields": [
+    {
+     "name": "status",
+     "label": "Status",
+     "type": "select",
+     "options": [
+      "open",
+      "closed"
+     ],
+     "placeholder": "open"
+    }
+   ],
+   "view": {
+    "columns": {
+     "inquiries": [
+      "id",
+      "urgency",
+      "received_at",
+      "name",
+      "phone",
+      "email",
+      "category",
+      "summary"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ask",
+   "title": "Ask a question",
+   "method": "POST",
+   "path": "/api/v1/ask",
+   "group": "Ask",
+   "hint": "Ask the log in plain words. An agent loop writes its own SELECT statements; it cannot change the data.",
+   "slow": "An agent loop with a local model: 1 to 4 minutes.",
+   "button": "Ask",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "question",
+     "label": "Question",
+     "type": "textarea",
+     "required": true,
+     "rows": 2
+    }
+   ],
+   "examples": [
+    {
+     "label": "Which emergencies are open, and...",
+     "values": {
+      "question": "Which emergencies are open, and who should I call first?"
+     }
+    },
+    {
+     "label": "How many inquiries are there fo...",
+     "values": {
+      "question": "How many inquiries are there for each urgency?"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "answer"
+    ]
+   }
+  }
+ ]
+}

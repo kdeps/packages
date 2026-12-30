@@ -1,0 +1,112 @@
+{
+ "name": "autoresearch-agent",
+ "version": "1.1.0",
+ "docs": "https://github.com/kdeps/packages/tree/main/workflows/autoresearch-agent#readme",
+ "title": "Autoresearch",
+ "accent": "#0e7490",
+ "tagline": "Improves one file: a model proposes a change, the agent measures it, and the change stays only when the score is better.",
+ "actions": [
+  {
+   "id": "run",
+   "title": "Run the loop",
+   "method": "POST",
+   "path": "/api/v1/run",
+   "prefill": true,
+   "hint": "The file, the measurement and the check come from autoresearch.json in the folder where kdeps runs. Here you give only the number of attempts.",
+   "slow": "Each attempt is one call of a local model and one measurement: 1 to 2 minutes each.",
+   "button": "Start the run",
+   "fields": [
+    {
+     "name": "budget",
+     "label": "Attempts",
+     "type": "number",
+     "required": true,
+     "help": "1 to 50"
+    }
+   ],
+   "examples": [
+    {
+     "label": "3 attempts",
+     "values": {
+      "budget": 3
+     }
+    },
+    {
+     "label": "5 attempts",
+     "values": {
+      "budget": 5
+     }
+    }
+   ],
+   "view": {
+    "root": "result",
+    "code": [
+     "diff"
+    ],
+    "hide": [
+     "ok",
+     "log",
+     "original"
+    ],
+    "order": [
+     "baseline",
+     "best",
+     "gainPercent",
+     "kept",
+     "attemptsUsed",
+     "budget",
+     "direction",
+     "target",
+     "run",
+     "attempts",
+     "diff"
+    ],
+    "columns": {
+     "attempts": [
+      "n",
+      "status",
+      "score",
+      "hypothesis",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "id": "log",
+   "title": "Log of attempts",
+   "method": "GET",
+   "path": "/api/v1/log",
+   "auto": true,
+   "hint": "Every attempt of the runs in this folder, also the ones that were put back.",
+   "view": {
+    "root": "result",
+    "hide": [
+     "ok"
+    ],
+    "columns": {
+     "entries": [
+      "time",
+      "event",
+      "n",
+      "status",
+      "score",
+      "hypothesis",
+      "reason"
+     ]
+    }
+   }
+  },
+  {
+   "id": "restore",
+   "title": "Undo the last run",
+   "method": "POST",
+   "path": "/api/v1/restore",
+   "hint": "Puts the file back as it was before the last run. It refuses when the file changed after the run.",
+   "button": "Put the file back",
+   "view": {
+    "root": "result"
+   }
+  }
+ ]
+}
