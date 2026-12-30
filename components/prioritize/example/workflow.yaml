@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://kdeps.com/schemas/v1/workflow.json
+apiVersion: kdeps.io/v1
+kind: Workflow
+
+metadata:
+  name: prioritize-example
+  description: |
+    A small API around the prioritize component: send a list of items, get
+    them ranked as JSON, or as a page with a value versus effort chart.
+
+    Entry point: POST /api/v1/prioritize  { "items": [...], "capacity": 10 }
+  version: "1.0.0"
+  targetActionId: answer
+
+deploy:
+  apiServer:
+    hostIp: "127.0.0.1"
+    portNum: 17280
+    routes:
+      - path: /api/v1/prioritize
+        methods: [POST]
+        description: Rank the items by RICE score or by value versus effort, as JSON
+      - path: /api/v1/report
+        methods: [POST]
+        description: The same ranking as an HTML page with a value versus effort chart
+
+resources:
+  - actionId: rank
+    name: Rank the items
+    validations:
+      check:
+        - input('items') != nil
+    component:
+      name: prioritize
+      with:
+        items: "{{ input('items') }}"
+        method: "{{ default(input('method'), 'auto') }}"
+        capacity: "{{ input('capacity') }}"
+        valueThreshold: "{{ input('valueThreshold') }}"
+        effortThreshold: "{{ input('effortThreshold') }}"
+
+  - actionId: answer
+    name: Answer
+    flow:
+      requires: [rank]
+    before:
+      - set('r', output('rank').data)
+      - set('title', default(input('title'), 'Priorities'))
+      # One series of points for each quadrant: [effort, value].
+      - |
+        set('series', filter(map(['quick win', 'big bet', 'fill-in', 'time sink'],
+          let q = #;
+          {name: q, points: map(filter(get('r').ranked, .quadrant == q), [.effort, .value])}),
+          len(.points) > 0))
+      - |
+        set('page', '# ' + get('title') + "\n\n"
+          + 'Method: ' + (get('r').method == 'rice' ? 'RICE (reach x impact x confidence / effort)' : 'value / effort')
+          + '. Items ranked: ' + string(get('r').count) + ".\n\n"
+          + (get('r').scope != nil ? 'Capacity ' + string(get('r').scope.capacity) + ', used ' + string(get('r').scope.used) + ', left ' + string(get('r').scope.left) + ".\n\n" : '')
+          + "CHART\n\n" + get('r').table + "\n\n"
+          + (len(get('r').skipped) > 0 ? "## Left out of the ranking\n\n" + join(map(get('r').skipped, '- ' + default(.name, 'item ' + string(.index + 1)) + ': ' + join(.problems, '; ')), "\n") + "\n" : ''))
+    apiResponse:
+      success: true
+      headers:
+        Content-Type: "{{ info('path') == '/api/v1/report' ? 'text/html; charset=utf-8' : 'application/json' }}"
+      response: "{{ info('path') == '/api/v1/report' ? replace(toHTML(get('page'), {page: true, title: get('title')}), '<p>CHART</p>', len(get('series')) > 0 ? chart({type: 'scatter', title: 'Value versus effort', series: get('series'), x_label: 'Effort', y_label: 'Value'}) : '') : get('r') }}"
+
+# kdeps test needs the component: run "kdeps install prioritize" in this folder first.
+evals:
+  - name: ranks the items of a request
+    request:
+      method: POST
+      path: /api/v1/prioritize
+      body:
+        capacity: 10
+        items:
+          - {name: Bulk export, reach: 200, impact: 1, confidence: 50, effort: 8}
+          - {name: Score reasons, reach: 800, impact: 2, confidence: 80, effort: 4}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.method, equals: rice}
+          - {path: "$.data.ranked[0].name", equals: Score reasons}
+          - {path: "$.data.ranked[0].priority", equals: should}
+          - {path: "$.data.scope.stretch[0]", equals: Bulk export}
+
+  - name: the report is a page with a chart and a table
+    request:
+      method: POST
+      path: /api/v1/report
+      body:
+        title: Q1 backlog
+        items:
+          - {name: Onboarding tour, value: 8, effort: 2}
+          - {name: Rewrite billing, value: 9, effort: 13}
+          - {name: No number, value: high, effort: 1}
+    assert:
+      status: 200
+      body:
+        contains: "<svg"
+
+  - name: a method that does not exist is refused with a reason
+    request:
+      method: POST
+      path: /api/v1/prioritize
+      body:
+        method: wsjf
+        items: [{name: A, value: 1, effort: 1}]
+    assert:
+      status: 400
+      body:
+        contains: "'method' must be rice, value_effort or auto"

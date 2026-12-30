@@ -1,0 +1,312 @@
+# yaml-language-server: $schema=https://kdeps.com/schemas/v1/component.json
+apiVersion: kdeps.io/v1
+kind: Component
+
+metadata:
+  name: prioritize
+  description: |
+    Ranks a list of items by RICE score or by value versus effort. Gives each
+    item a score, a rank and a quadrant (quick win, big bet, fill-in, time
+    sink), and with a capacity also a place in the scope (must, should, could,
+    wont). Only arithmetic: no model, no database, no network, no script.
+  version: "1.0.0"
+  targetActionId: prioritizeResult
+
+interface:
+  inputs:
+    - name: items
+      type: array
+      required: true
+      description: >-
+        The items to rank, each an object with a name. For RICE: reach, impact,
+        confidence (0 to 1, or a percentage up to 100) and effort. For value
+        versus effort: value and effort. Optional: id, and required (true puts
+        the item first, whatever its score).
+    - name: method
+      type: string
+      required: false
+      default: auto
+      description: >-
+        rice (reach x impact x confidence / effort), value_effort (value /
+        effort), or auto: rice when an item has a reach, else value_effort.
+    - name: capacity
+      type: number
+      required: false
+      description: >-
+        The effort that is available, in the unit of the efforts. With it, each
+        item gets a priority: must (required), should (fits in what is left), could
+        (fits in 1.5 times the capacity) or wont.
+    - name: valueThreshold
+      type: number
+      required: false
+      description: An item with at least this value has a high value. Default, the median value of the list.
+    - name: effortThreshold
+      type: number
+      required: false
+      description: An item with at most this effort has a low effort. Default, the median effort of the list.
+
+resources:
+  # One step, and all of it is arithmetic. Each line of before: makes one
+  # value; the names start with pz_ so that they do not replace a value of the
+  # workflow that calls the component.
+  - actionId: prioritizeResult
+    name: Score and rank
+    before:
+      # 1. Read each item. A number can be a number or a text ("40"); what is
+      #    not a number becomes nil and is reported in step 3.
+      - |
+        set('pz_read', map(type(input('items')) == 'array' ? input('items') : [],
+          let it = type(#) == 'map' ? # : {name: #};
+          let n = fromPairs(map(['reach', 'impact', 'confidence', 'effort', 'value'],
+            let v = it[#];
+            [#, type(v) in ['int', 'float'] ? float(v)
+              : (type(v) == 'string' && trim(v) matches '^-?[0-9]+([.][0-9]+)?$') ? float(trim(v))
+              : nil]));
+          {index: #index,
+           id: it.id,
+           name: trim(string(it.name ?? '')),
+           required: it.required == true || lower(string(it.required ?? '')) in ['true', 'yes', '1'],
+           reach: n.reach, impact: n.impact, confidence: n.confidence, effort: n.effort, value: n.value}))
+      # 2. The method. A call that cannot be answered gets a message, not a list.
+      - set('pz_asked', replace(lower(trim(default(input('method'), 'auto'))), '-', '_'))
+      - "set('pz_method', get('pz_asked') != 'auto' ? get('pz_asked') : any((get('pz_read') ?? []), .reach != nil) ? 'rice' : 'value_effort')"
+      - "set('pz_error', type(input('items')) != 'array' ? \"'items' must be a list of objects\" : get('pz_asked') not in ['auto', 'rice', 'value_effort'] ? \"'method' must be rice, value_effort or auto\" : nil)"
+      # 3. What is wrong with each item, in words. An item with a problem is
+      #    left out of the ranking and listed under "skipped".
+      - |
+        set('pz_checked', map((get('pz_read') ?? []),
+          let rice = get('pz_method') == 'rice';
+          {item: #, problems: filter([
+            .name == '' ? 'name is missing' : '',
+            rice && (.reach == nil || .reach < 0) ? 'reach must be a number, 0 or more' : '',
+            rice && (.impact == nil || .impact < 0) ? 'impact must be a number, 0 or more' : '',
+            rice && (.confidence == nil || .confidence < 0 || .confidence > 100) ? 'confidence must be from 0 to 1, or a percentage up to 100' : '',
+            !rice && (.value == nil || .value < 0) ? 'value must be a number, 0 or more' : '',
+            .effort == nil || .effort <= 0 ? 'effort must be a number above 0' : ''], # != '')}))
+      - |
+        set('pz_skipped', map(filter((get('pz_checked') ?? []), len(.problems) > 0),
+          {index: .item.index, id: .item.id, name: .item.name, problems: .problems}))
+      # 4. The score. A confidence above 1 is a percentage. "value" is what the
+      #    item is worth before the effort: reach x impact x confidence for RICE.
+      - |
+        set('pz_scored', map(filter((get('pz_checked') ?? []), len(.problems) == 0),
+          let it = .item;
+          let rice = get('pz_method') == 'rice';
+          let confidence = !rice ? nil : it.confidence > 1 ? it.confidence / 100 : it.confidence;
+          let value = rice ? it.reach * it.impact * confidence : it.value;
+          {index: it.index, id: it.id, name: it.name, required: it.required,
+           reach: rice ? it.reach : nil, impact: rice ? it.impact : nil, confidence: confidence,
+           value: round(value, 2), effort: it.effort, score: round(value / it.effort, 2)}))
+      # 5. The order: required items first, then the highest score. Equal
+      #    scores: the lower effort first, then the order of the input.
+      - set('pz_byScore', sortBy(sortBy((get('pz_scored') ?? []), .effort), .score, 'desc'))
+      - set('pz_order', concat(filter((get('pz_byScore') ?? []), .required), filter((get('pz_byScore') ?? []), !.required)))
+      # 6. The quadrant and the scope.
+      - "set('pz_valueLine', input('valueThreshold') != nil ? float(input('valueThreshold')) : len((get('pz_scored') ?? [])) > 0 ? median(map((get('pz_scored') ?? []), .value)) : nil)"
+      - "set('pz_effortLine', input('effortThreshold') != nil ? float(input('effortThreshold')) : len((get('pz_scored') ?? [])) > 0 ? median(map((get('pz_scored') ?? []), .effort)) : nil)"
+      - "set('pz_capacity', input('capacity') != nil ? float(input('capacity')) : nil)"
+      # The scope is filled in rank order. An item that does not fit is passed
+      # over, so that a smaller item after it can still use what is left.
+      - |
+        set('pz_fill', get('pz_capacity') == nil ? nil : reduce((get('pz_order') ?? []),
+          let cap = get('pz_capacity');
+          let e = #.effort;
+          #.required ? {used: #acc.used + e, extra: #acc.extra, priority: concat(#acc.priority, ['must'])}
+          : round(#acc.used + e, 6) <= cap ? {used: #acc.used + e, extra: #acc.extra, priority: concat(#acc.priority, ['should'])}
+          : round(#acc.used + #acc.extra + e, 6) <= cap * 1.5 ? {used: #acc.used, extra: #acc.extra + e, priority: concat(#acc.priority, ['could'])}
+          : {used: #acc.used, extra: #acc.extra, priority: concat(#acc.priority, ['wont'])},
+          {used: 0, extra: 0, priority: []}))
+      - |
+        set('pz_ranked', map((get('pz_order') ?? []),
+          let high = .value >= get('pz_valueLine');
+          let low = .effort <= get('pz_effortLine');
+          {rank: #index + 1, id: .id, name: .name, score: .score, value: .value, effort: .effort,
+           reach: .reach, impact: .impact, confidence: .confidence, required: .required,
+           quadrant: high && low ? 'quick win' : high ? 'big bet' : low ? 'fill-in' : 'time sink',
+           priority: get('pz_fill') == nil ? nil : get('pz_fill').priority[#index]}))
+      - set('pz_in', filter((get('pz_ranked') ?? []), .priority in ['must', 'should']))
+      - "set('pz_used', len((get('pz_in') ?? [])) > 0 ? round(sum((get('pz_in') ?? []), .effort), 2) : 0)"
+      # 7. The answer.
+      - "set('pz_names', {quickWins: 'quick win', bigBets: 'big bet', fillIns: 'fill-in', timeSinks: 'time sink'})"
+      - |
+        set('pz_result', {
+          method: get('pz_method'),
+          count: len(get('pz_ranked') ?? []),
+          top: len(get('pz_ranked') ?? []) > 0 ? get('pz_ranked')[0].name : nil,
+          ranked: get('pz_ranked') ?? [],
+          skipped: get('pz_skipped') ?? [],
+          thresholds: {value: get('pz_valueLine'), effort: get('pz_effortLine')},
+          quadrants: fromPairs(map(toPairs(get('pz_names')),
+            let label = #[1];
+            [#[0], map(filter(get('pz_ranked') ?? [], .quadrant == label), .name)])),
+          scope: get('pz_capacity') == nil ? nil : {
+            capacity: get('pz_capacity'),
+            used: get('pz_used'),
+            left: round(get('pz_capacity') - get('pz_used'), 2),
+            overCapacity: get('pz_used') > get('pz_capacity'),
+            included: map(get('pz_in') ?? [], .name),
+            stretch: map(filter(get('pz_ranked') ?? [], .priority == 'could'), .name),
+            excluded: map(filter(get('pz_ranked') ?? [], .priority == 'wont'), .name)},
+          table: len(get('pz_ranked') ?? []) == 0 ? '' : toTable(get('pz_ranked'),
+            get('pz_capacity') == nil ? ['rank', 'name', 'score', 'value', 'effort', 'quadrant']
+              : ['rank', 'name', 'score', 'value', 'effort', 'quadrant', 'priority'])})
+    apiResponse:
+      success: "{{ get('pz_error') == nil }}"
+      statusCode: "{{ get('pz_error') == nil ? 200 : 400 }}"
+      response: "{{ get('pz_error') != nil ? {message: get('pz_error')} : get('pz_result') }}"
+
+# kdeps test, run in this folder, calls the component with input: as its with: values.
+evals:
+  - name: RICE ranks by reach x impact x confidence / effort
+    input:
+      items:
+        - {id: F1, name: Bulk export, reach: 200, impact: 1, confidence: 50, effort: 8}
+        - {id: F2, name: Score reasons, reach: 800, impact: 2, confidence: 80, effort: 4}
+        - {id: F3, name: Saved filters, reach: 600, impact: 1, confidence: 0.9, effort: 2}
+        - {id: F4, name: Audit log, reach: 150, impact: 3, confidence: "70", effort: "9"}
+    assert:
+      body:
+        jsonPath:
+          - {path: $.method, equals: rice}
+          - {path: $.count, equals: 4}
+          - {path: $.top, equals: Score reasons}
+          - {path: "$.ranked[0].score", equals: 320}
+          - {path: "$.ranked[0].id", equals: F2}
+          - {path: "$.ranked[0].confidence", equals: 0.8}
+          - {path: "$.ranked[0].quadrant", equals: quick win}
+          - {path: "$.ranked[1].name", equals: Saved filters}
+          - {path: "$.ranked[1].score", equals: 270}
+          - {path: "$.ranked[2].name", equals: Audit log}
+          - {path: "$.ranked[2].score", equals: 35}
+          - {path: "$.ranked[2].quadrant", equals: time sink}
+          - {path: "$.ranked[3].score", equals: 12.5}
+          - {path: "$.ranked[3].rank", equals: 4}
+          - {path: $.thresholds.effort, equals: 6}
+          - {path: $.scope, equals: null}
+
+  - name: value versus effort is chosen when no item has a reach
+    input:
+      items:
+        - {name: Onboarding tour, value: 8, effort: 2}
+        - {name: Rewrite billing, value: 9, effort: 13}
+        - {name: Tooltips, value: 2, effort: 1}
+        - {name: Legacy sync, value: 3, effort: 8}
+    assert:
+      body:
+        jsonPath:
+          - {path: $.method, equals: value_effort}
+          - {path: "$.ranked[0].name", equals: Onboarding tour}
+          - {path: "$.ranked[0].score", equals: 4}
+          - {path: "$.quadrants.quickWins[0]", equals: Onboarding tour}
+          - {path: "$.quadrants.bigBets[0]", equals: Rewrite billing}
+          - {path: "$.quadrants.fillIns[0]", equals: Tooltips}
+          - {path: "$.quadrants.timeSinks[0]", equals: Legacy sync}
+          - {path: "$.ranked[3].score", equals: 0.38}
+        contains: "| 1 | Onboarding tour | 4 | 8 | 2 | quick win |"
+
+  - name: a capacity gives must, should, could and wont
+    input:
+      capacity: 10
+      items:
+        - {name: Bulk export, reach: 200, impact: 1, confidence: 50, effort: 8}
+        - {name: Score reasons, reach: 800, impact: 2, confidence: 80, effort: 4}
+        - {name: Saved filters, reach: 600, impact: 1, confidence: 90, effort: 2}
+        - {name: Single sign-on, reach: 150, impact: 3, confidence: 70, effort: 3, required: true}
+        - {name: Mobile app, reach: 900, impact: 2, confidence: 60, effort: 14}
+        - {name: Dark mode, reach: 100, impact: 0.5, confidence: 80, effort: 1}
+    assert:
+      body:
+        jsonPath:
+          - {path: "$.ranked[0].name", equals: Single sign-on}
+          - {path: "$.ranked[0].priority", equals: must}
+          - {path: "$.ranked[1].priority", equals: should}
+          - {path: "$.ranked[2].priority", equals: should}
+          # 14 does not fit in 10, and not in 15 with the 9 that is used
+          - {path: "$.ranked[3].name", equals: Mobile app}
+          - {path: "$.ranked[3].priority", equals: wont}
+          # the smaller item after it still fits
+          - {path: "$.ranked[4].name", equals: Dark mode}
+          - {path: "$.ranked[4].priority", equals: should}
+          # 8 does not fit in the 0 that is left, but 10 + 8 is above 15
+          - {path: "$.ranked[5].name", equals: Bulk export}
+          - {path: "$.ranked[5].priority", equals: wont}
+          - {path: $.scope.used, equals: 10}
+          - {path: $.scope.left, equals: 0}
+          - {path: $.scope.overCapacity, equals: false}
+          - {path: "$.scope.included[3]", equals: Dark mode}
+          - {path: "$.scope.excluded[0]", equals: Mobile app}
+
+  - name: required items above the capacity are reported
+    input:
+      capacity: 4
+      items:
+        - {name: A, value: 5, effort: 3, required: true}
+        - {name: B, value: 1, effort: 3, required: true}
+    assert:
+      body:
+        jsonPath:
+          - {path: $.scope.used, equals: 6}
+          - {path: $.scope.overCapacity, equals: true}
+          - {path: $.scope.left, equals: -2}
+
+  - name: an item that fits in 1.5 times the capacity is a could
+    input:
+      capacity: 10
+      items:
+        - {name: A, value: 9, effort: 6}
+        - {name: B, value: 6, effort: 6}
+        - {name: C, value: 1, effort: 4}
+    assert:
+      body:
+        jsonPath:
+          - {path: "$.ranked[1].priority", equals: could}
+          - {path: "$.ranked[2].priority", equals: should}
+          - {path: "$.scope.stretch[0]", equals: B}
+          - {path: $.scope.used, equals: 10}
+
+  - name: an item with a problem is left out and named
+    input:
+      method: RICE
+      items:
+        - {name: Good, reach: 10, impact: 1, confidence: 100, effort: 1}
+        - {name: No effort, reach: 10, impact: 1, confidence: 50, effort: 0}
+        - {name: Words, reach: many, impact: 1, confidence: 150, effort: 2}
+        - just text
+    assert:
+      body:
+        jsonPath:
+          - {path: $.count, equals: 1}
+          - {path: "$.skipped[0].name", equals: No effort}
+          - {path: "$.skipped[0].problems[0]", equals: "effort must be a number above 0"}
+          - {path: "$.skipped[1].index", equals: 2}
+          - {path: "$.skipped[1].problems[0]", equals: "reach must be a number, 0 or more"}
+          - {path: "$.skipped[1].problems[1]", equals: "confidence must be from 0 to 1, or a percentage up to 100"}
+          - {path: "$.skipped[2].name", equals: just text}
+
+  - name: equal scores keep the lower effort first, and thresholds can be given
+    input:
+      method: value-effort
+      valueThreshold: 5
+      effortThreshold: 2
+      items:
+        - {name: Big, value: 8, effort: 4}
+        - {name: Small, value: 4, effort: 2}
+        - {name: Large number, value: 3000000, effort: 1500000}
+    assert:
+      body:
+        jsonPath:
+          - {path: "$.ranked[0].name", equals: Small}
+          - {path: "$.ranked[0].quadrant", equals: fill-in}
+          - {path: "$.ranked[1].name", equals: Big}
+          - {path: "$.ranked[1].quadrant", equals: big bet}
+          - {path: "$.ranked[2].score", equals: 2}
+
+  - name: an empty list is an empty ranking
+    input:
+      items: []
+    assert:
+      body:
+        jsonPath:
+          - {path: $.count, equals: 0}
+          - {path: $.top, equals: null}
+          - {path: $.table, equals: ""}
