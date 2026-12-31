@@ -57,7 +57,7 @@ Install it from [kdeps.io](https://kdeps.io):
 ```bash
 kdeps install bookkeeping-agency
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec bookkeeping-agency
+kdeps run bookkeeping-agency
 ```
 
 Or run it from the source folder:

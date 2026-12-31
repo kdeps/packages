@@ -8,7 +8,7 @@ metadata:
     Entry agent. It screens the message for emergency words, asks the triage and
     lead agents at the same time, asks the reply agent, saves the inquiry and
     alerts the team about an emergency.
-  version: "1.3.2"
+  version: "1.3.3"
   targetActionId: answer
 
 deploy:

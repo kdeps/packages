@@ -37,7 +37,7 @@ Install it from [kdeps.io](https://kdeps.io):
 ```bash
 kdeps install leadscore-agency
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec leadscore-agency
+kdeps run leadscore-agency
 ```
 
 Or run it from the source folder:
@@ -239,10 +239,10 @@ one: check an answer against `GET /api/v1/leads` before you act on it.
 inquiry here. Start both, and give the front desk the address:
 
 ```bash
-kdeps exec leadscore-agency &
+kdeps run leadscore-agency &
 FRONTDESK_LEADSCORE_URL=http://127.0.0.1:17220/api/v1/leads \
 FRONTDESK_LEADSCORE_TOKEN=$KDEPS_API_AUTH_TOKEN \
-kdeps exec frontdesk-agency
+kdeps run frontdesk-agency
 ```
 
 The answer of `/api/v1/inquiry` then has `lead_score` with the score, the

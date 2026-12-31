@@ -38,7 +38,7 @@ Install it from [kdeps.io](https://kdeps.io):
 ```bash
 kdeps install status-digest-agent
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec status-digest-agent
+kdeps run status-digest-agent
 ```
 
 Or run it from the source folder:

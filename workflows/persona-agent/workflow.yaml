@@ -12,7 +12,7 @@ metadata:
     say, and questions for the first call.
 
     Entry point: POST /api/v1/records  { "csv": "..." }  then  POST /api/v1/personas
-  version: "1.1.2"
+  version: "1.1.3"
   targetActionId: answer
 
 deploy:
