@@ -1,5 +1,5 @@
 name: bookkeeping-agency
-version: "1.0.3"
+version: "1.0.4"
 type: agency
 description: "Monthly books for small businesses: agents book the bank lines that rules know, a person reviews only the exceptions, decisions become rules, review time is kept for each client, and only a person closes a month; with a web interface"
 license: Apache-2.0

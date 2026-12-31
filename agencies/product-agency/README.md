@@ -34,7 +34,7 @@ Install it from [kdeps.io](https://kdeps.io):
 ```bash
 kdeps install product-agency
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec product-agency
+kdeps run product-agency
 ```
 
 Or run it from the source folder:

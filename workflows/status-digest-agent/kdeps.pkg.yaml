@@ -1,5 +1,5 @@
 name: status-digest-agent
-version: "1.1.3"
+version: "1.1.4"
 type: workflow
 description: "Reads a team's Slack channels and Jira issues and reports the blockers, the decisions, the work at risk and what was done, as JSON and as a message for Slack"
 license: Apache-2.0

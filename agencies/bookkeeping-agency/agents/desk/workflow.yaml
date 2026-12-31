@@ -13,7 +13,7 @@ metadata:
 
     Open http://127.0.0.1:17300/ for the web interface.
     Entry point: POST /api/v1/transactions  { "client": "...", "csv": "date,description,amount\n..." }
-  version: "1.0.3"
+  version: "1.0.4"
   targetActionId: answer
 
 deploy:

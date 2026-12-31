@@ -45,7 +45,7 @@ your experiment**:
 kdeps install autoresearch-agent
 cd my-experiment                      # has autoresearch.json
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec autoresearch-agent
+kdeps run autoresearch-agent
 ```
 
 Or run it from the source folder:

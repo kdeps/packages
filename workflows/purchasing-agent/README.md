@@ -45,7 +45,7 @@ Install it from [kdeps.io](https://kdeps.io):
 ```bash
 kdeps install purchasing-agent
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec purchasing-agent
+kdeps run purchasing-agent
 ```
 
 Or run it from the source folder:

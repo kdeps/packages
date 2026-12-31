@@ -10,7 +10,7 @@ metadata:
     the contact details, drafts the reply and keeps a log for the team.
 
     Entry point: POST /api/v1/inquiry  { "message": "...", "name": "...", "phone": "..." }
-  version: "1.3.2"
+  version: "1.3.3"
   targetAgentId: frontdesk-intake
 
 agents:

@@ -11,7 +11,7 @@ metadata:
     which each cause is marked as proven by the notes or as an assumption.
 
     Entry point: POST /api/v1/interviews  { "notes": "...", "customer": "...", "segment": "..." }
-  version: "1.1.3"
+  version: "1.1.4"
   targetActionId: answer
 
 deploy:

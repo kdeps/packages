@@ -35,7 +35,7 @@ Install it from [kdeps.io](https://kdeps.io):
 ```bash
 kdeps install interview-agent
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec interview-agent
+kdeps run interview-agent
 ```
 
 Or run it from the source folder:

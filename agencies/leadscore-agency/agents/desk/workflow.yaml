@@ -8,7 +8,7 @@ metadata:
     Entry agent. It saves each lead, scores it with the rules in SQLite, keeps
     the rules that counted, and answers the checks: the score against what was
     won, and the score of one group of leads against the others.
-  version: "1.1.3"
+  version: "1.1.4"
   targetActionId: answer
 
 deploy:

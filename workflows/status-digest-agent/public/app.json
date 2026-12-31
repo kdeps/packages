@@ -1,6 +1,6 @@
 {
  "name": "status-digest-agent",
- "version": "1.1.0",
+ "version": "1.1.4",
  "docs": "https://github.com/kdeps/packages/tree/main/workflows/status-digest-agent#readme",
  "title": "Status digest",
  "accent": "#047857",

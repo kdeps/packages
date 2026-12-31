@@ -19,7 +19,7 @@ repository that you want to review:
 kdeps install skill-agent               # once, from kdeps.io
 cd ~/src/my-project                     # the target
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec skill-agent
+kdeps run skill-agent
 ```
 
 ```bash
@@ -55,8 +55,8 @@ package, on the same port: no other server and no build step.
 local folder with a `SKILL.md`:
 
 ```bash
-SKILL=mattpocock/skills/skills/engineering/diagnosing-bugs kdeps exec skill-agent
-SKILL=./my-skills/release-notes kdeps exec skill-agent
+SKILL=mattpocock/skills/skills/engineering/diagnosing-bugs kdeps run skill-agent
+SKILL=./my-skills/release-notes kdeps run skill-agent
 ```
 
 kdeps downloads a GitHub skill on the first request and keeps a copy for 24
@@ -97,10 +97,10 @@ step checks each call of `git_read`.
 
 The default model is `ministral3`, a local llamafile of 3.2 GB that calls
 tools. kdeps downloads it on the first run. `SKILL_MODEL` names another local
-model of `kdeps llm models` or a cloud model:
+model of `kdeps model --list` or a cloud model:
 
 ```bash
-SKILL_MODEL=claude-sonnet-5-5 kdeps exec skill-agent
+SKILL_MODEL=claude-sonnet-5-5 kdeps run skill-agent
 ```
 
 What a test with the real model showed (4 CPU cores, no GPU): the agent

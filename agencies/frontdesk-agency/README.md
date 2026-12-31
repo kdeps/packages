@@ -37,7 +37,7 @@ Install it from [kdeps.io](https://kdeps.io):
 ```bash
 kdeps install frontdesk-agency
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec frontdesk-agency
+kdeps run frontdesk-agency
 ```
 
 Or run it from the source folder:
@@ -176,7 +176,7 @@ For a dental practice:
 ```bash
 FRONTDESK_BUSINESS="a dental practice" \
 FRONTDESK_EMERGENCY_WORDS="bleeding|swelling|knocked out|severe pain|cannot breathe|can.t breathe" \
-kdeps exec frontdesk-agency
+kdeps run frontdesk-agency
 ```
 
 ## Model
@@ -185,7 +185,7 @@ The triage, lead and reply agents use `llama3.2:3b` (2.3 GB). `/api/v1/ask`
 uses `ministral3` (3.2 GB), because an agent loop needs a model that calls
 tools. Both are local llamafiles that kdeps downloads on the first run. To use
 other models, set `FRONTDESK_MODEL` and `FRONTDESK_ASK_MODEL` to a local model
-of `kdeps llm models` or to a cloud model.
+of `kdeps model --list` or to a cloud model.
 
 What a test with real models showed, on 10 inquiries (4 CPU cores, no GPU):
 
@@ -211,10 +211,10 @@ can read and change:
 
 ```bash
 kdeps install leadscore-agency
-kdeps exec leadscore-agency &
+kdeps run leadscore-agency &
 FRONTDESK_LEADSCORE_URL=http://127.0.0.1:17220/api/v1/leads \
 FRONTDESK_LEADSCORE_TOKEN=$KDEPS_API_AUTH_TOKEN \
-kdeps exec frontdesk-agency
+kdeps run frontdesk-agency
 ```
 
 The answer of `/api/v1/inquiry` then has the score and its reasons. In a real
