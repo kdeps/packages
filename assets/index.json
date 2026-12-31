@@ -18481,8 +18481,8 @@
         "kdeps run",
         "kdeps validate",
         "kdeps schema",
-        "kdeps explain",
         "kdeps add",
+        "kdeps explain",
         "kdeps info"
       ],
       "code": [
@@ -18933,9 +18933,9 @@
         "kdeps run",
         "kdeps validate",
         "kdeps schema",
+        "kdeps add",
         "kdeps doctor",
-        "kdeps env",
-        "kdeps explain"
+        "kdeps env"
       ],
       "code": [
         "kdeps (agent loop)",
