@@ -13456,7 +13456,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.50.0",
+      "latest": "2.50.1",
       "category": "schemas",
       "versions": [
         {
@@ -13992,6 +13992,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
           "date": "2026-12-31T08:24:12.444816207Z"
+        },
+        {
+          "version": "2.50.1",
+          "sha256": "d289503712d6bbbe277504a1adc77949036e3dbaf69763e28f878b6b6e5680a0",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "2371ae730ec56c10e16f08f9f97cb2b49f09b853",
+          "date": "2026-12-31T08:45:01.921400413Z"
         }
       ]
     },
@@ -18420,8 +18427,7 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps run",
-        "kdeps build"
+        "kdeps run"
       ],
       "code": [
         "kdeps (agent loop)",
