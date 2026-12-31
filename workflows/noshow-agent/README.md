@@ -125,6 +125,8 @@ curl -X POST http://127.0.0.1:17320/api/v1/appointments \
   -d "$(jq -Rs '{csv: ., replace: true}' example/calendar.csv)"
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 ```
 client,phone,service,provider,start,value,visits,no_shows
 Ana Reyes,+1 555 0101,Cleaning,Dr. Lee,2027-01-05 09:00,120,6,0

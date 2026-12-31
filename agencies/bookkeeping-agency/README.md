@@ -101,6 +101,8 @@ curl -X POST http://127.0.0.1:17300/api/v1/transactions \
        "csv": "date,description,amount\n2026-10-01,RENT 118 HARBOR ST,-2400.00\n2026-10-01,STRIPE PAYOUT 1001,1840.50\n"}'
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 ```json
 {
   "client": "Harbor Bakery", "month": "2026-10",

@@ -84,6 +84,8 @@ prints the digest, from any folder:
 curl -s https://raw.githubusercontent.com/kdeps/packages/main/workflows/status-digest-agent/example/load.py | python3 -
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 It takes about a minute on a laptop CPU. The picture above is its output.
 
 ## Connect Slack

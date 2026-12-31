@@ -83,6 +83,8 @@ interviews about an invoicing tool. This sends them all, from any folder:
 curl -s https://raw.githubusercontent.com/kdeps/packages/main/workflows/interview-agent/example/load.py | python3 -
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 Each interview takes about a minute on a laptop CPU. To send your own, give
 the script a file with the same fields: `python3 load.py my-interviews.json`.
 

@@ -35,6 +35,8 @@ curl -X POST http://127.0.0.1:17310/api/v1/run \
   -d '{"task": "Review the changes since main"}'
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 The answer has the result of the skill as Markdown, in `data.result`.
 
 ## Use it in the browser

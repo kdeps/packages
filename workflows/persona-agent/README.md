@@ -90,6 +90,8 @@ curl -X POST http://127.0.0.1:17270/api/v1/records \
   -F file=@survey.csv -F source="spring survey"
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 To try it, [`example/survey.csv`](example/survey.csv) has 24 invented answers
 of buyers of an expense management app:
 
