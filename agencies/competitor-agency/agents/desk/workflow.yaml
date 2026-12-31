@@ -9,7 +9,7 @@ metadata:
     your notes), asks the researcher agent for the profile, keeps the
     competitor map, counts the competitors for each segment and asks the
     strategist agent where a product can stand.
-  version: "1.1.2"
+  version: "1.1.3"
   targetActionId: answer
 
 deploy:
@@ -336,7 +336,7 @@ resources:
       requires: [known, saveCompetitor, rows, coverage, pricing, callStrategist, ask]
     apiResponse:
       success: true
-      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('saveCompetitor') != nil ? {id: output('saveCompetitor').id, name: output('saveCompetitor').name, pricing_model: get('pricingModel'), price: get('profile').price, replaced: output('known').n > 0, segments: default(get('segments'), []), strengths: get('profile').strengths, weaknesses: get('profile').weaknesses, summary: get('profile').summary, evidence: default(get('evidence'), []), sources: default(get('sources'), []), warning: len(default(get('evidence'), [])) == 0 ? 'Nothing was found about this competitor: give a url or notes' : ''} : info('method') == 'GET' ? {competitors: output('rows').data, count: len(output('rows').data), segments: output('coverage').data, open_segments: default(get('open'), []), pricing: output('pricing').data, markdown: get('markdown')} : {product: trim(get('product')), position: default(output('callStrategist')?.position, ''), watch: default(output('callStrategist')?.watch, ''), opportunities: default(get('opportunities'), []), threats: default(get('threats'), []), unused_pricing: default(get('unused'), []), open_segments: default(get('open'), []), crowded_segments: default(get('served'), []), pricing: output('pricing').data, count: len(output('rows').data)} }}"
+      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('saveCompetitor') != nil ? {id: output('saveCompetitor').id, name: output('saveCompetitor').name, pricing_model: get('pricingModel', 'memory'), price: get('profile', 'memory').price, replaced: output('known').n > 0, segments: default(get('segments', 'memory'), []), strengths: get('profile', 'memory').strengths, weaknesses: get('profile', 'memory').weaknesses, summary: get('profile', 'memory').summary, evidence: default(get('evidence', 'memory'), []), sources: default(get('sources', 'memory'), []), warning: len(default(get('evidence', 'memory'), [])) == 0 ? 'Nothing was found about this competitor: give a url or notes' : ''} : info('method') == 'GET' ? {competitors: output('rows').data, count: len(output('rows').data), segments: output('coverage').data, open_segments: default(get('open', 'memory'), []), pricing: output('pricing').data, markdown: get('markdown', 'memory')} : {product: trim(get('product')), position: default(output('callStrategist')?.position, ''), watch: default(output('callStrategist')?.watch, ''), opportunities: default(get('opportunities', 'memory'), []), threats: default(get('threats', 'memory'), []), unused_pricing: default(get('unused', 'memory'), []), open_segments: default(get('open', 'memory'), []), crowded_segments: default(get('served', 'memory'), []), pricing: output('pricing').data, count: len(output('rows').data)} }}"
 
 
 evals:

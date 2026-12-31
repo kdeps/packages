@@ -11,7 +11,7 @@ metadata:
     the words, the names, the issues and the numbers come from the data.
 
     Entry point: POST /api/v1/digest  { "days": 1, "post": false }
-  version: "1.1.2"
+  version: "1.1.3"
   targetActionId: answer
 
 deploy:
@@ -100,7 +100,7 @@ resources:
         format: row
     after:
       - >-
-        set('since', get('window').since)
+        set('since', output('window').since)
       - >-
         set('channels', filter(map(split(replace(env('STATUS_SLACK_CHANNELS', ''), ';', ','), ','), trim(#, ' #')), # != ''))
       - >-
@@ -249,7 +249,7 @@ resources:
         set('names', map(default(get('slackChannels'), []), default(#?.data?.channel?.name, '')))
     after:
       - >-
-        set('threadRefs', default(fromJSON(get('threadsOf').refs), []))
+        set('threadRefs', default(fromJSON(output('threadsOf').refs), []))
 
   # The replies of each thread; conversations.history has only its first message.
   - actionId: slackReplies
@@ -312,7 +312,7 @@ resources:
         timeout: 60s
     after:
       - >-
-        set('jiraPage', type(get('jiraSearch')) == 'array' ? last(get('jiraSearch')) : get('jiraSearch'))
+        set('jiraPage', type(output('jiraSearch')) == 'array' ? last(output('jiraSearch')) : output('jiraSearch'))
       - >-
         set('jiraNext', string(default(get('jiraPage')?.data?.nextPageToken, '')))
       - >-
@@ -336,7 +336,7 @@ resources:
       - >-
         set('people', map(default(output('slackUsers')?.data?.members, []), {id: #.id, name: replace(replace(default(#?.real_name, default(#?.profile?.display_name, default(#?.name, #.id))), '"', ''), '\\', '')}))
       - >-
-        set('historyText', json(default(get('history'), [])))
+        set('historyText', json(default(get('history', 'memory'), [])))
       - >-
         set('repliesText', json(map(default(output('slackReplies'), []), default(#?.data, {}))))
       - >-
@@ -344,11 +344,11 @@ resources:
       - >-
         set('repliesText', reduce(default(get('people'), []), replace(replace(#acc, '\\u003c@' + #.id + '\\u003e', '@' + #.name), '<@' + #.id + '>', '@' + #.name), get('repliesText')))
       - >-
-        set('slackWarnings', filter(map(default(get('history'), []), #?.ok == true ? '' : 'Slack did not give channel ' + string(default(get('channels'), [])[#index]) + ': ' + string(default(#?.error, 'no answer')) + (default(#?.needed, '') != '' ? ' (the app needs the scope ' + string(#.needed) + ')' : '') + (#?.error == 'not_in_channel' ? ' (invite the app to the channel: /invite @APP)' : '')), # != ''))
+        set('slackWarnings', filter(map(default(get('history', 'memory'), []), #?.ok == true ? '' : 'Slack did not give channel ' + string(default(get('channels'), [])[#index]) + ': ' + string(default(#?.error, 'no answer')) + (default(#?.needed, '') != '' ? ' (the app needs the scope ' + string(#.needed) + ')' : '') + (#?.error == 'not_in_channel' ? ' (invite the app to the channel: /invite @APP)' : '')), # != ''))
       - >-
-        set('jiraOk', get('jiraOn') != true || get('jiraStatus') == 200)
+        set('jiraOk', get('jiraOn') != true || get('jiraStatus', 'memory') == 200)
       - >-
-        set('warnings', flatten([default(get('slackWarnings'), []), get('jiraOk') ? [] : ['Jira did not give the issues: status ' + string(get('jiraStatus')) + ' ' + truncate(default(get('jiraBody'), ''), 200)]]))
+        set('warnings', flatten([default(get('slackWarnings'), []), get('jiraOk') ? [] : ['Jira did not give the issues: status ' + string(get('jiraStatus', 'memory')) + ' ' + truncate(default(get('jiraBody', 'memory'), ''), 200)]]))
     component:
       name: sql
       with:
@@ -381,14 +381,14 @@ resources:
             params:
               - "{{ get('historyText') }}"
               - "{{ json(default(get('channels'), [])) }}"
-              - "{{ json(default(get('names'), [])) }}"
+              - "{{ json(default(get('names', 'memory'), [])) }}"
               - "{{ default(output('slackWho')?.data?.url, '') }}"
               - "{{ json(default(get('people'), [])) }}"
           - <<: *slackInsert
             params:
               - "{{ get('repliesText') }}"
-              - "{{ json(map(default(get('threadRefs'), []), #.channel)) }}"
-              - "{{ json(map(default(get('threadRefs'), []), #.name)) }}"
+              - "{{ json(map(default(get('threadRefs', 'memory'), []), #.channel)) }}"
+              - "{{ json(map(default(get('threadRefs', 'memory'), []), #.name)) }}"
               - "{{ default(output('slackWho')?.data?.url, '') }}"
               - "{{ json(default(get('people'), [])) }}"
           # The messages of the request body.
@@ -443,7 +443,7 @@ resources:
                 due = excluded.due, updated = excluded.updated, blocked_by = excluded.blocked_by,
                 url = excluded.url, synced_at = excluded.synced_at
             params:
-              - "{{ json(default(get('jiraIssues'), [])) }}"
+              - "{{ json(default(get('jiraIssues', 'memory'), [])) }}"
               - "{{ get('jiraUrl') }}"
               - "{{ get('window').now }}"
           # The issues of the request body. Without "category", the status
@@ -543,7 +543,7 @@ resources:
         format: row
     after:
       - >-
-        set('chunks', default(fromJSON(get('pick').chunks), []))
+        set('chunks', default(fromJSON(output('pick').chunks), []))
 
   # The model points: for each blocker or decision one sentence and the number
   # of the message. It does not quote. Two short tasks: a small model that
@@ -794,23 +794,23 @@ resources:
         format: row
     after:
       - >-
-        set('jb', default(fromJSON(get('build').jira_blockers), []))
+        set('jb', default(fromJSON(output('build').jira_blockers), []))
       - >-
-        set('cb', default(fromJSON(get('build').chat_blockers), []))
+        set('cb', default(fromJSON(output('build').chat_blockers), []))
       - >-
         set('blockers', flatten([default(get('jb'), []), default(get('cb'), [])]))
       - >-
-        set('decisions', default(fromJSON(get('build').decisions), []))
+        set('decisions', default(fromJSON(output('build').decisions), []))
       - >-
-        set('atRisk', default(fromJSON(get('build').at_risk), []))
+        set('atRisk', default(fromJSON(output('build').at_risk), []))
       - >-
-        set('done', default(fromJSON(get('build').done), []))
+        set('done', default(fromJSON(output('build').done), []))
       - >-
-        set('seen', default(fromJSON(get('build').channels), []))
+        set('seen', default(fromJSON(output('build').channels), []))
       - >-
         set('headline', string(len(default(get('blockers'), []))) + (len(default(get('blockers'), [])) == 1 ? ' blocker, ' : ' blockers, ') + string(len(default(get('decisions'), []))) + (len(default(get('decisions'), [])) == 1 ? ' decision, ' : ' decisions, ') + string(len(default(get('atRisk'), []))) + ' at risk, ' + string(len(default(get('done'), []))) + ' done')
       - >-
-        set('readLine', 'Read ' + string(get('build').messages) + (get('build').messages == 1 ? ' message' : ' messages') + (len(default(get('seen'), [])) > 0 ? ' in #' + join(default(get('seen'), []), ', #') : '') + ' and ' + string(get('build').issues) + (get('build').issues == 1 ? ' issue.' : ' issues.') + (get('build').not_read > 0 ? ' ' + string(get('build').not_read) + ' messages are not read yet: ask for the digest again.' : ''))
+        set('readLine', 'Read ' + string(output('build').messages) + (output('build').messages == 1 ? ' message' : ' messages') + (len(default(get('seen'), [])) > 0 ? ' in #' + join(default(get('seen'), []), ', #') : '') + ' and ' + string(output('build').issues) + (output('build').issues == 1 ? ' issue.' : ' issues.') + (output('build').not_read > 0 ? ' ' + string(output('build').not_read) + ' messages are not read yet: ask for the digest again.' : ''))
       - >-
         set('jbLines', map(default(get('jb'), []), '• ' + #.issue + ' ' + #.summary + ' (' + default(#.owner, 'nobody assigned') + '): ' + (len(#.waiting_on) > 0 ? 'waits for ' + join(map(#.waiting_on, #.issue + (#.summary != '' ? ' ' + #.summary : '') + ' (' + default(#.status, 'not in the data') + (#.owner != '' ? ', ' + #.owner : '') + ')'), ' and ') : #.reason) + (#.quiet_days >= 2 ? ', no update for ' + string(#.quiet_days) + ' days' : '') + join(map(#.said, "\n      " + #.author + ' in #' + #.channel + ': "' + truncate(#.text, 180) + '"'), '')))
       - >-
@@ -890,7 +890,7 @@ resources:
       - >-
         set('result', get('body'))
       - >-
-        set('digestId', get('saveDigest').id)
+        set('digestId', output('saveDigest').id)
 
   # --- GET /api/v1/digest ----------------------------------------------------
   # The last digest, or the one of ?id=. ?format=text answers with the text only.
@@ -912,11 +912,11 @@ resources:
         format: row
     after:
       - >-
-        set('notFound', get('last')?.id == nil)
+        set('notFound', output('last')?.id == nil)
       - >-
-        set('result', get('notFound') ? {} : fromJSON(get('last').body))
+        set('result', get('notFound') ? {} : fromJSON(output('last').body))
       - >-
-        set('digestId', get('last')?.id)
+        set('digestId', output('last')?.id)
 
   # --- POST /api/v1/ask ------------------------------------------------------
   # An agent loop: the model writes its own SELECT statements with sql_read,
@@ -986,9 +986,9 @@ resources:
     flow:
       requires: [saveDigest, last, ask]
     apiResponse:
-      success: "{{ get('notFound') != true }}"
-      statusCode: "{{ get('notFound') == true ? 404 : 200 }}"
-      response: "{{ get('notFound') == true ? {message: 'No digest yet: send POST /api/v1/digest'} : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
+      success: "{{ get('notFound', 'memory') != true }}"
+      statusCode: "{{ get('notFound', 'memory') == true ? 404 : 200 }}"
+      response: "{{ get('notFound', 'memory') == true ? {message: 'No digest yet: send POST /api/v1/digest'} : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result', 'memory') }}"
 
 evals:
   - name: health

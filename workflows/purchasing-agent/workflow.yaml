@@ -12,7 +12,7 @@ metadata:
 
     Open http://127.0.0.1:17290/ for the web interface.
     Entry point: POST /api/v1/stock, POST /api/v1/offers, then POST /api/v1/orders
-  version: "1.0.2"
+  version: "1.0.3"
   targetActionId: answer
 
 deploy:
@@ -270,11 +270,11 @@ resources:
         format: row
     after:
       - >-
-        set('code', get('counted').saved == 0 ? 422 : 200)
+        set('code', output('counted').saved == 0 ? 422 : 200)
       - >-
-        set('result', get('counted').saved == 0
-          ? {message: get('note') != '' ? 'No item of the note was saved. A note can only update items that are in the stock list, and each quantity must be next to its item in the note.' : 'No row was saved: the rows need a column named item.', ignored: fromJSON(get('counted').ignored)}
-          : {saved: get('counted').saved, items: get('counted').total, below_par: get('counted').below, understood: fromJSON(get('counted').understood), ignored: fromJSON(get('counted').ignored), next: 'POST /api/v1/offers saves the price list of a supplier; POST /api/v1/orders writes the draft orders'})
+        set('result', output('counted').saved == 0
+          ? {message: get('note') != '' ? 'No item of the note was saved. A note can only update items that are in the stock list, and each quantity must be next to its item in the note.' : 'No row was saved: the rows need a column named item.', ignored: fromJSON(output('counted').ignored)}
+          : {saved: output('counted').saved, items: output('counted').total, below_par: output('counted').below, understood: fromJSON(output('counted').understood), ignored: fromJSON(output('counted').ignored), next: 'POST /api/v1/offers saves the price list of a supplier; POST /api/v1/orders writes the draft orders'})
 
   # --- GET /api/v1/stock -----------------------------------------------------
   - actionId: stock
@@ -303,7 +303,7 @@ resources:
         format: row
     after:
       - >-
-        set('result', {items: get('stock').total, below_par: get('stock').below, stock: fromJSON(get('stock').items)})
+        set('result', {items: output('stock').total, below_par: output('stock').below, stock: fromJSON(output('stock').items)})
 
   # --- POST /api/v1/offers ---------------------------------------------------
   - actionId: list
@@ -421,11 +421,11 @@ resources:
         format: row
     after:
       - >-
-        set('code', get('listed').saved == 0 ? 422 : 200)
+        set('code', output('listed').saved == 0 ? 422 : 200)
       - >-
-        set('result', get('listed').saved == 0
+        set('result', output('listed').saved == 0
           ? {message: 'No offer was saved: each row needs a supplier, an item and a price.'}
-          : {saved: get('listed').saved, offers: get('listed').total, suppliers: get('listed').suppliers, prices_changed: fromJSON(get('listed').changed), not_in_stock_list: fromJSON(get('listed').unknown), next: 'POST /api/v1/orders writes the draft orders'})
+          : {saved: output('listed').saved, offers: output('listed').total, suppliers: output('listed').suppliers, prices_changed: fromJSON(output('listed').changed), not_in_stock_list: fromJSON(output('listed').unknown), next: 'POST /api/v1/orders writes the draft orders'})
 
   # --- GET /api/v1/offers ----------------------------------------------------
   - actionId: offers
@@ -560,10 +560,10 @@ resources:
           - "{{ lower(trim(string(default(input('category'), '')))) }}"
         format: row
     after:
-      - set('drafts', fromJSON(get('drafted').orders))
-      - set('missing', fromJSON(get('drafted').no_offer))
+      - set('drafts', fromJSON(output('drafted').orders))
+      - set('missing', fromJSON(output('drafted').no_offer))
       - >-
-        set('refused', get('drafted').rule != 'allow' && get('drafted').rule != 'log')
+        set('refused', output('drafted').rule != 'allow' && output('drafted').rule != 'log')
       - >-
         set('code', get('refused') ? 403 : 200)
 
@@ -573,11 +573,11 @@ resources:
         set('ready', map(filter(get('drafts'), {len(#.checks) == 0}), {'order ' + string(#.id) + ' (' + #.supplier + ')'}))
       - >-
         set('result', get('refused')
-          ? {message: 'The policy does not let the agent write draft orders (draft_order: ' + string(get('drafted').rule) + ')'}
-          : {drafts: len(get('drafts')), total: get('drafted').total, saving: get('drafted').saving,
+          ? {message: 'The policy does not let the agent write draft orders (draft_order: ' + string(output('drafted').rule) + ')'}
+          : {drafts: len(get('drafts')), total: output('drafted').total, saving: output('drafted').saving,
              summary: trim((len(get('toCheck')) > 0 ? 'Check before you approve: ' + join(get('toCheck'), ', ') + '. ' : '') + (len(get('ready')) > 0 ? 'Nothing to check: ' + join(get('ready'), ', ') + '.' : '')),
              orders: get('drafts'), no_offer: get('missing'),
-             next: len(get('drafts')) > 0 ? 'Nothing is placed. A person approves each order: POST /api/v1/decisions {"order": id, "decision": "approve", "approver": "name"}' : get('drafted').items == 0 ? 'The stock list is empty: POST /api/v1/stock' : 'Nothing to order'})
+             next: len(get('drafts')) > 0 ? 'Nothing is placed. A person approves each order: POST /api/v1/decisions {"order": id, "decision": "approve", "approver": "name"}' : output('drafted').items == 0 ? 'The stock list is empty: POST /api/v1/stock' : 'Nothing to order'})
 
   # --- GET /api/v1/orders ----------------------------------------------------
   - actionId: orders
@@ -602,11 +602,11 @@ resources:
           - "{{ trim(string(default(input('id'), ''))) }}"
         format: row
     after:
-      - set('shown', fromJSON(get('orders').orders))
+      - set('shown', fromJSON(output('orders').orders))
       - >-
         set('code', trim(string(default(input('id'), ''))) != '' && len(get('shown')) == 0 ? 404 : 200)
       - >-
-        set('result', get('code') == 404 ? {message: 'No order has this id'} : trim(string(default(input('id'), ''))) != '' ? get('shown')[0] : {count: len(get('shown')), waiting_for_approval: get('orders').waiting, orders: get('shown')})
+        set('result', get('code') == 404 ? {message: 'No order has this id'} : trim(string(default(input('id'), ''))) != '' ? get('shown')[0] : {count: len(get('shown')), waiting_for_approval: output('orders').waiting, orders: get('shown')})
 
   # --- POST /api/v1/decisions ------------------------------------------------
   # The policy decides here. With the rule "approve", an order is placed only
@@ -642,16 +642,16 @@ resources:
       - >-
         set('approvers', filter(map(split(env('PURCHASING_APPROVERS', ''), ','), {lower(trim(#))}), {# != ''}))
       - >-
-        set('problem', get('find').status == '' ? 'no order has this id'
-          : get('decision') == 'receive' && get('find').status != 'placed' ? 'only a placed order can be received; this order is ' + get('find').status
-          : get('decision') != 'receive' && get('find').status != 'draft' ? 'only a draft order can be decided; this order is ' + get('find').status
-          : get('find').rule == 'deny' ? 'the policy denies it'
-          : get('find').rule == 'approve' && get('approver') == '' ? 'the policy needs the approval of a person: name the approver'
-          : get('find').rule == 'approve' && len(get('approvers')) > 0 && !(lower(get('approver')) in get('approvers')) ? get('approver') + ' is not in the list of approvers'
-          : get('find').rule == 'approve' && env('PURCHASING_APPROVAL_PIN', '') != '' && string(default(input('pin'), '')) != env('PURCHASING_APPROVAL_PIN', '') ? 'the PIN is not right'
+        set('problem', output('find').status == '' ? 'no order has this id'
+          : get('decision') == 'receive' && output('find').status != 'placed' ? 'only a placed order can be received; this order is ' + output('find').status
+          : get('decision') != 'receive' && output('find').status != 'draft' ? 'only a draft order can be decided; this order is ' + output('find').status
+          : output('find').rule == 'deny' ? 'the policy denies it'
+          : output('find').rule == 'approve' && get('approver') == '' ? 'the policy needs the approval of a person: name the approver'
+          : output('find').rule == 'approve' && len(get('approvers')) > 0 && !(lower(get('approver')) in get('approvers')) ? get('approver') + ' is not in the list of approvers'
+          : output('find').rule == 'approve' && env('PURCHASING_APPROVAL_PIN', '') != '' && string(default(input('pin'), '')) != env('PURCHASING_APPROVAL_PIN', '') ? 'the PIN is not right'
           : '')
       - >-
-        set('code', get('problem') == '' ? 200 : get('find').status == '' ? 404 : (get('find').status != 'draft' && get('decision') != 'receive') || (get('find').status != 'placed' && get('decision') == 'receive') ? 409 : 403)
+        set('code', get('problem') == '' ? 200 : output('find').status == '' ? 404 : (output('find').status != 'draft' && get('decision') != 'receive') || (output('find').status != 'placed' && get('decision') == 'receive') ? 409 : 403)
 
   - actionId: decide
     name: Record the decision
@@ -719,7 +719,7 @@ resources:
           - "{{ string(input('order')) }}"
         format: row
     after:
-      - set('orderDoc', fromJSON(get('decided').doc))
+      - set('orderDoc', fromJSON(output('decided').doc))
       - >-
         set('placed', get('problem') == '' && get('decision') == 'approve')
       - >-
@@ -775,7 +775,7 @@ resources:
         format: row
     after:
       - >-
-        set('result', {policy: fromJSON(get('audit').policy), refused: get('audit').refused, entries: fromJSON(get('audit').entries)})
+        set('result', {policy: fromJSON(output('audit').policy), refused: output('audit').refused, entries: fromJSON(output('audit').entries)})
 
   # --- POST /api/v1/ask ------------------------------------------------------
   # An agent loop: the model writes its own SELECT statements with sql_read,
@@ -847,9 +847,9 @@ resources:
     flow:
       requires: [counted, stock, listed, offers, drafted, orders, send, audit, ask]
     apiResponse:
-      success: "{{ default(get('code'), 200) == 200 }}"
-      statusCode: "{{ default(get('code'), 200) }}"
-      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('placed') == true && env('PURCHASING_ORDER_WEBHOOK', '') != '' && output('send')?.failed != true ? fromPairs(concat(filter(toPairs(get('result')), {#[0] != 'sent'}), [['sent', true]])) : get('result') }}"
+      success: "{{ default(get('code', 'memory'), 200) == 200 }}"
+      statusCode: "{{ default(get('code', 'memory'), 200) }}"
+      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('placed', 'memory') == true && env('PURCHASING_ORDER_WEBHOOK', '') != '' && output('send')?.failed != true ? fromPairs(concat(filter(toPairs(get('result', 'memory')), {#[0] != 'sent'}), [['sent', true]])) : get('result', 'memory') }}"
 
 evals:
   - name: health

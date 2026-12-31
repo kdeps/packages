@@ -10,7 +10,7 @@ metadata:
     the score is better. Each attempt is in a log.
 
     Entry point: POST /api/v1/run  { "budget": 5 }
-  version: "1.1.1"
+  version: "1.1.2"
   targetActionId: answer
 
 deploy:
@@ -138,7 +138,7 @@ resources:
           NEW_TEXT: "{{ default(get('new_text'), '') }}"
           HYPOTHESIS: "{{ default(get('hypothesis'), '') }}"
     after:
-      - set('left', int(default(safe(get('tryChange'), 'left'), 0)))
+      - set('left', int(default(safe(output('tryChange'), 'left'), 0)))
 
   - actionId: finish
     name: Close the run
@@ -193,7 +193,7 @@ resources:
     flow:
       requires: [finish, restore, readLog]
     before:
-      - "set('out', info('path') == '/api/v1/log' ? output('readLog') : (info('path') == '/api/v1/restore' ? output('restore') : (get('started') == true ? output('finish') : output('start'))))"
+      - "set('out', info('path') == '/api/v1/log' ? output('readLog') : (info('path') == '/api/v1/restore' ? output('restore') : (get('started', 'memory') == true ? output('finish') : output('start'))))"
       - set('ok', default(safe(get('out'), 'ok'), false) == true)
     apiResponse:
       success: "{{ get('ok') }}"
