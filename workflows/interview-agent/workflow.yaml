@@ -11,7 +11,7 @@ metadata:
     which each cause is marked as proven by the notes or as an assumption.
 
     Entry point: POST /api/v1/interviews  { "notes": "...", "customer": "...", "segment": "..." }
-  version: "1.1.2"
+  version: "1.1.3"
   targetActionId: answer
 
 deploy:
@@ -268,7 +268,7 @@ resources:
           LIMIT 200
     after:
       - >-
-        set('result', {interviews: get('list').data, count: len(get('list').data)})
+        set('result', {interviews: output('list').data, count: len(output('list').data)})
 
   # One interview with its empathy map. also_in = the number of other
   # interviews with a problem under the same theme.
@@ -302,9 +302,9 @@ resources:
           - "{{ output('saveInterview')?.id ?? default(input('id'), 0) }}"
         format: row
     after:
-      - set('notFound', get('detail')?.id == nil)
+      - set('notFound', output('detail')?.id == nil)
       - >-
-        set('result', get('notFound') ? {} : {id: get('detail').id, received_at: get('detail').received_at, customer: get('detail').customer, segment: get('detail').segment, summary: get('detail').summary, analysed: len(fromJSON(get('detail').problems)) + len(fromJSON(get('detail').says)) > 0, empathy_map: {says: fromJSON(get('detail').says), thinks: fromJSON(get('detail').thinks), does: fromJSON(get('detail').does), feels: fromJSON(get('detail').feels)}, problems: fromJSON(get('detail').problems) })
+        set('result', get('notFound') ? {} : {id: output('detail').id, received_at: output('detail').received_at, customer: output('detail').customer, segment: output('detail').segment, summary: output('detail').summary, analysed: len(fromJSON(output('detail').problems)) + len(fromJSON(output('detail').says)) > 0, empathy_map: {says: fromJSON(output('detail').says), thinks: fromJSON(output('detail').thinks), does: fromJSON(output('detail').does), feels: fromJSON(output('detail').feels)}, problems: fromJSON(output('detail').problems) })
 
   # --- GET /api/v1/themes ----------------------------------------------------
   # No model. A theme counts once for each interview, however often the
@@ -342,9 +342,9 @@ resources:
           - "{{ env('INTERVIEW_REPEAT_MIN', '2') }}"
         format: row
     after:
-      - set('allThemes', fromJSON(get('themes').themes))
+      - set('allThemes', fromJSON(output('themes').themes))
       - >-
-        set('result', {interviews: get('themes').interviews, repeat_min: int(env('INTERVIEW_REPEAT_MIN', '2')), repeated: filter(get('allThemes'), {#.repeated == true}), once: filter(get('allThemes'), {#.repeated != true}) })
+        set('result', {interviews: output('themes').interviews, repeat_min: int(env('INTERVIEW_REPEAT_MIN', '2')), repeated: filter(get('allThemes'), {#.repeated == true}), once: filter(get('allThemes'), {#.repeated != true}) })
 
   # --- POST /api/v1/whys -----------------------------------------------------
   # The text that the chain must stand on: the notes of one interview, or the
@@ -388,8 +388,8 @@ resources:
           - "{{ lower(trim(string(default(input('theme'), '')))) }}"
         format: row
     after:
-      - set('notFound', get('evidence')?.text == nil)
-      - set('problem', trim(string(default(input('problem'), get('evidence')?.problem ?? ''))))
+      - set('notFound', output('evidence')?.text == nil)
+      - set('problem', trim(string(default(input('problem'), output('evidence')?.problem ?? ''))))
 
   - actionId: whys
     name: Write the 5 Whys chain
@@ -508,9 +508,9 @@ resources:
             {{ json(default(get('asks'), [])[:min(3, len(default(get('asks'), [])))]) }}
         format: row
     after:
-      - set('noChain', get('saveWhys')?.id == nil)
+      - set('noChain', output('saveWhys')?.id == nil)
       - >-
-        set('result', get('noChain') ? {} : {id: get('saveWhys').id, interview_id: get('saveWhys').interview_id, theme: get('saveWhys').theme, interviews: get('evidence').interviews, problem: get('saveWhys').problem, chain: fromJSON(get('saveWhys').chain), root_cause: get('saveWhys').root_cause, proven: get('saveWhys').proven, steps: get('saveWhys').steps, verdict: string(get('saveWhys').proven) + ' of ' + string(get('saveWhys').steps) + ' causes have words in the notes behind them. ' + (get('saveWhys').proven == get('saveWhys').steps ? 'The chain stands on what customers said.' : 'Treat the others as assumptions and test them with the questions.'), next_questions: fromJSON(get('saveWhys').questions) })
+        set('result', get('noChain') ? {} : {id: output('saveWhys').id, interview_id: output('saveWhys').interview_id, theme: output('saveWhys').theme, interviews: get('evidence').interviews, problem: output('saveWhys').problem, chain: fromJSON(output('saveWhys').chain), root_cause: output('saveWhys').root_cause, proven: output('saveWhys').proven, steps: output('saveWhys').steps, verdict: string(output('saveWhys').proven) + ' of ' + string(output('saveWhys').steps) + ' causes have words in the notes behind them. ' + (output('saveWhys').proven == output('saveWhys').steps ? 'The chain stands on what customers said.' : 'Treat the others as assumptions and test them with the questions.'), next_questions: fromJSON(output('saveWhys').questions) })
 
   # --- POST /api/v1/ask ------------------------------------------------------
   # An agent loop: the model writes its own SELECT statements with sql_read,
@@ -577,9 +577,9 @@ resources:
     flow:
       requires: [detail, list, themes, saveWhys, ask]
     apiResponse:
-      success: "{{ get('notFound') != true && get('noChain') != true }}"
-      statusCode: "{{ get('notFound') == true ? 404 : get('noChain') == true ? 502 : 200 }}"
-      response: "{{ get('notFound') == true ? {message: 'No interview has this id, and no problem has this theme'} : get('noChain') == true ? {message: 'The model wrote no chain. Send the request again.'} : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
+      success: "{{ get('notFound', 'memory') != true && get('noChain', 'memory') != true }}"
+      statusCode: "{{ get('notFound', 'memory') == true ? 404 : get('noChain', 'memory') == true ? 502 : 200 }}"
+      response: "{{ get('notFound', 'memory') == true ? {message: 'No interview has this id, and no problem has this theme'} : get('noChain', 'memory') == true ? {message: 'The model wrote no chain. Send the request again.'} : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result', 'memory') }}"
 
 evals:
   - name: health

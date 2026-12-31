@@ -12,7 +12,7 @@ metadata:
     say, and questions for the first call.
 
     Entry point: POST /api/v1/records  { "csv": "..." }  then  POST /api/v1/personas
-  version: "1.1.1"
+  version: "1.1.2"
   targetActionId: answer
 
 deploy:
@@ -260,7 +260,7 @@ resources:
         format: row
     after:
       - >-
-        set('result', {total: get('count').total, personas: get('count').personas, sources: fromJSON(get('count').sources)})
+        set('result', {total: output('count').total, personas: output('count').personas, sources: fromJSON(output('count').sources)})
 
   # --- GET /api/v1/segments --------------------------------------------------
   # No model: the numbers of each segment (view segment_profiles).
@@ -284,7 +284,7 @@ resources:
         format: row
     after:
       - >-
-        set('result', {records: get('segments').total, min_records: int(env('PERSONA_MIN_RECORDS', '3')), segments: fromJSON(get('segments').segments)})
+        set('result', {records: output('segments').total, min_records: int(env('PERSONA_MIN_RECORDS', '3')), segments: fromJSON(output('segments').segments)})
 
   # --- POST /api/v1/personas -------------------------------------------------
   # The segments to write a persona for: all that have enough rows, the
@@ -311,7 +311,7 @@ resources:
           - "{{ env('PERSONA_MIN_RECORDS', '3') }}"
           - "{{ env('PERSONA_MAX', '6') }}"
     after:
-      - set('picked', default(get('pick').data, []))
+      - set('picked', default(output('pick').data, []))
       - set('notFound', len(get('picked')) == 0 && trim(string(default(input('segment'), ''))) != '')
       - set('nothing', len(get('picked')) == 0 && trim(string(default(input('segment'), ''))) == '')
 
@@ -534,10 +534,10 @@ resources:
           - "{{ info('ID') }}"
         format: row
     after:
-      - set('builtList', fromJSON(get('built').personas))
+      - set('builtList', fromJSON(output('built').personas))
       - set('noPersona', get('nothing') != true && len(get('builtList')) == 0)
       - >-
-        set('result', {built: len(get('builtList')), personas: get('builtList'), failed: fromJSON(get('built').failed), not_built: fromJSON(get('built').waiting), min_records: int(env('PERSONA_MIN_RECORDS', '3')), cards: 'GET /api/v1/personas?format=html shows the personas as a page'})
+        set('result', {built: len(get('builtList')), personas: get('builtList'), failed: fromJSON(output('built').failed), not_built: fromJSON(output('built').waiting), min_records: int(env('PERSONA_MIN_RECORDS', '3')), cards: 'GET /api/v1/personas?format=html shows the personas as a page'})
 
   # --- GET /api/v1/personas --------------------------------------------------
   - actionId: show
@@ -566,12 +566,12 @@ resources:
           - "{{ trim(string(default(input('id'), ''))) }}"
         format: row
     after:
-      - set('shown', fromJSON(get('show').personas))
+      - set('shown', fromJSON(output('show').personas))
       - set('one', trim(string(default(input('segment'), ''))) != '' || trim(string(default(input('id'), ''))) != '')
       - set('notFound', get('one') && len(get('shown')) == 0)
       - set('format', lower(trim(string(default(input('format'), 'json')))))
       - >-
-        set('page', "# Buyer personas\n\n" + (get('show').markdown == '' ? 'No persona yet. Send the rows to POST /api/v1/records, then call POST /api/v1/personas.' : string(len(get('shown'))) + ' personas from ' + string(get('show').records) + " rows of data. The numbers and the quotes are counted in the data; the sentences are written by a model.\n\n" + get('show').markdown))
+        set('page', "# Buyer personas\n\n" + (output('show').markdown == '' ? 'No persona yet. Send the rows to POST /api/v1/records, then call POST /api/v1/personas.' : string(len(get('shown'))) + ' personas from ' + string(output('show').records) + " rows of data. The numbers and the quotes are counted in the data; the sentences are written by a model.\n\n" + output('show').markdown))
       - >-
         set('result', get('one') && len(get('shown')) > 0 ? get('shown')[0] : {count: len(get('shown')), personas: get('shown')})
 
@@ -626,9 +626,9 @@ resources:
         format: row
     after:
       - >-
-        set('persona', get('match').persona == nil ? nil : fromJSON(get('match').persona))
+        set('persona', output('match').persona == nil ? nil : fromJSON(output('match').persona))
       - >-
-        set('result', {segment: get('match').segment, seniority: get('match').seniority, buying_role: get('match').buying_role, records_in_segment: get('match').records ?? 0, matched: get('persona') != nil, persona: get('persona') == nil ? nil : get('persona').name, pitch: get('persona') == nil ? '' : get('persona').pitch, objection: get('persona') == nil ? '' : get('persona').objection, questions: get('persona') == nil ? [] : get('persona').questions, note: get('persona') != nil ? 'This lead is in the segment of this persona.' : (get('match').records ?? 0) > 0 ? 'The segment has rows but no persona yet: call POST /api/v1/personas.' : 'No row of the data is in this segment, so there is no persona for this lead.'})
+        set('result', {segment: output('match').segment, seniority: output('match').seniority, buying_role: output('match').buying_role, records_in_segment: output('match').records ?? 0, matched: get('persona') != nil, persona: get('persona') == nil ? nil : get('persona').name, pitch: get('persona') == nil ? '' : get('persona').pitch, objection: get('persona') == nil ? '' : get('persona').objection, questions: get('persona') == nil ? [] : get('persona').questions, note: get('persona') != nil ? 'This lead is in the segment of this persona.' : (output('match').records ?? 0) > 0 ? 'The segment has rows but no persona yet: call POST /api/v1/personas.' : 'No row of the data is in this segment, so there is no persona for this lead.'})
 
   # --- POST /api/v1/ask ------------------------------------------------------
   # An agent loop: the model writes its own SELECT statements with sql_read,
@@ -694,11 +694,11 @@ resources:
     flow:
       requires: [saved, count, segments, built, show, match, ask]
     apiResponse:
-      success: "{{ get('notFound') != true && get('noRows') != true && get('noPersona') != true }}"
-      statusCode: "{{ get('notFound') == true ? 404 : get('noRows') == true ? 422 : get('noPersona') == true ? 502 : 200 }}"
+      success: "{{ get('notFound', 'memory') != true && get('noRows') != true && get('noPersona', 'memory') != true }}"
+      statusCode: "{{ get('notFound', 'memory') == true ? 404 : get('noRows') == true ? 422 : get('noPersona', 'memory') == true ? 502 : 200 }}"
       headers:
-        Content-Type: "{{ get('notFound') == true ? 'application/json' : get('format') == 'html' ? 'text/html; charset=utf-8' : get('format') == 'md' ? 'text/markdown; charset=utf-8' : 'application/json' }}"
-      response: "{{ get('notFound') == true ? {message: 'No persona or segment has this name or id'} : get('noRows') == true ? {message: 'No row was saved: no column of the file has a name that this agent knows. Name the columns title, department, challenges, wants, decision, budget, or see column_aliases in the README.', columns_ignored: fromJSON(output('saved').ignored)} : get('noPersona') == true ? {message: 'The model wrote no persona. Send the request again.'} : get('format') == 'html' ? toHTML(get('page'), {page: true}) : get('format') == 'md' ? get('page') : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
+        Content-Type: "{{ get('notFound', 'memory') == true ? 'application/json' : get('format') == 'html' ? 'text/html; charset=utf-8' : get('format') == 'md' ? 'text/markdown; charset=utf-8' : 'application/json' }}"
+      response: "{{ get('notFound', 'memory') == true ? {message: 'No persona or segment has this name or id'} : get('noRows') == true ? {message: 'No row was saved: no column of the file has a name that this agent knows. Name the columns title, department, challenges, wants, decision, budget, or see column_aliases in the README.', columns_ignored: fromJSON(output('saved').ignored)} : get('noPersona', 'memory') == true ? {message: 'The model wrote no persona. Send the request again.'} : get('format') == 'html' ? toHTML(get('page', 'memory'), {page: true}) : get('format') == 'md' ? get('page', 'memory') : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
 
 evals:
   - name: health

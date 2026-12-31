@@ -8,7 +8,7 @@ metadata:
     Entry agent. It screens the message for emergency words, asks the triage and
     lead agents at the same time, asks the reply agent, saves the inquiry and
     alerts the team about an emergency.
-  version: "1.3.1"
+  version: "1.3.2"
   targetActionId: answer
 
 deploy:
@@ -285,7 +285,7 @@ resources:
       requires: [alert, leadScore, list, ask]
     apiResponse:
       success: true
-      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('list') != nil ? {inquiries: output('list').data, count: len(output('list').data)} : {id: output('save').id, urgency: get('urgency'), category: get('category'), summary: get('summary'), escalated: get('urgency') == 'emergency', alerted: output('alert') != nil && output('alert')?.failed != true, lead: {name: get('leadName'), phone: get('leadPhone'), email: get('leadEmail'), address: get('leadAddress'), preferred_time: default(output('callLead').preferred_time, '')}, reply: get('replyText'), lead_score: output('leadScore') == nil ? nil : (output('leadScore')?.failed == true ? {failed: true} : {id: output('leadScore').data.data.id, score: output('leadScore').data.data.score, grade: output('leadScore').data.data.grade, reasons: output('leadScore').data.data.reasons})} }}"
+      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('list') != nil ? {inquiries: output('list').data, count: len(output('list').data)} : {id: output('save').id, urgency: get('urgency', 'memory'), category: get('category', 'memory'), summary: get('summary', 'memory'), escalated: get('urgency', 'memory') == 'emergency', alerted: output('alert') != nil && output('alert')?.failed != true, lead: {name: get('leadName', 'memory'), phone: get('leadPhone', 'memory'), email: get('leadEmail', 'memory'), address: get('leadAddress', 'memory'), preferred_time: default(output('callLead').preferred_time, '')}, reply: get('replyText', 'memory'), lead_score: output('leadScore') == nil ? nil : (output('leadScore')?.failed == true ? {failed: true} : {id: output('leadScore').data.data.id, score: output('leadScore').data.data.score, grade: output('leadScore').data.data.grade, reasons: output('leadScore').data.data.reasons})} }}"
 
 evals:
   - name: health

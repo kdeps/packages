@@ -13,7 +13,7 @@ metadata:
 
     Open http://127.0.0.1:17300/ for the web interface.
     Entry point: POST /api/v1/transactions  { "client": "...", "csv": "date,description,amount\n..." }
-  version: "1.0.2"
+  version: "1.0.3"
   targetActionId: answer
 
 deploy:
@@ -378,7 +378,7 @@ resources:
           - "{{ info('ID') }}"
         format: row
     after:
-      - set('imp', get('imported'))
+      - set('imp', output('imported'))
       - set('monthDoc', fromJSON(get('imp').doc))
       - >-
         set('code', get('imp').closed == 1 ? 409 : get('imp').good == 0 && input('opening_balance') == nil && input('closing_balance') == nil ? 422 : 200)
@@ -418,7 +418,7 @@ resources:
           - "{{ lower(trim(string(default(input('status'), '')))) }}"
         format: row
     after:
-      - set('shown', fromJSON(get('lines').docs))
+      - set('shown', fromJSON(output('lines').docs))
       - >-
         set('result', {count: len(get('shown')), transactions: get('shown')})
 
@@ -448,8 +448,8 @@ resources:
         format: row
     after:
       - >-
-        set('result', {transactions: get('queue').total, booked_by_rule: get('queue').auto, to_review: get('queue').review, waiting_for_client: get('queue').waiting,
-          exceptions: fromJSON(get('queue').docs), accounts: fromJSON(get('queue').accounts)})
+        set('result', {transactions: output('queue').total, booked_by_rule: output('queue').auto, to_review: output('queue').review, waiting_for_client: output('queue').waiting,
+          exceptions: fromJSON(output('queue').docs), accounts: fromJSON(output('queue').accounts)})
 
   # --- POST /api/v1/decisions ------------------------------------------------
   # A person decides. Without the name of a person the answer is 403, and the
@@ -486,19 +486,19 @@ resources:
       - set('who', trim(string(default(input('reviewer'), ''))))
       - set('given', trim(string(default(input('account'), ''))))
       - >-
-        set('acct', get('given') != '' ? get('find').named : get('find').suggested)
+        set('acct', get('given') != '' ? output('find').named : output('find').suggested)
       - >-
         set('reviewers', filter(map(split(env('BOOKS_REVIEWERS', ''), ','), {lower(trim(#))}), {# != ''}))
       - >-
-        set('problem', get('find').state == '' ? 'no line has this id'
-          : get('find').month_state == 'closed' ? 'the month is closed'
+        set('problem', output('find').state == '' ? 'no line has this id'
+          : output('find').month_state == 'closed' ? 'the month is closed'
           : get('who') == '' ? 'a person decides: name the reviewer'
           : len(default(get('reviewers'), [])) > 0 && !(lower(get('who')) in get('reviewers')) ? get('who') + ' is not in the list of reviewers'
           : get('what') == 'accept' && get('given') != '' && get('acct') == '' ? get('given') + ' is not in the chart of accounts'
           : get('what') == 'accept' && get('acct') == '' ? 'this line has no suggested account: send the account'
           : '')
       - >-
-        set('code', get('problem') == '' ? 200 : get('find').state == '' ? 404 : get('find').month_state == 'closed' ? 409 : get('what') == 'accept' && get('who') != '' && (len(default(get('reviewers'), [])) == 0 || lower(get('who')) in get('reviewers')) ? 422 : 403)
+        set('code', get('problem') == '' ? 200 : output('find').state == '' ? 404 : output('find').month_state == 'closed' ? 409 : get('what') == 'accept' && get('who') != '' && (len(default(get('reviewers'), [])) == 0 || lower(get('who')) in get('reviewers')) ? 422 : 403)
 
   - actionId: decide
     name: Record the decision
@@ -580,10 +580,10 @@ resources:
       - >-
         set('result', get('problem') != ''
           ? {message: 'Refused: ' + get('problem'), decision: get('what'), logged: true}
-          : {decision: get('what'), by: get('who'), transaction: fromJSON(get('decided').doc),
+          : {decision: get('what'), by: get('who'), transaction: fromJSON(output('decided').doc),
              rule_saved: get('what') == 'accept' && input('remember') == true,
-             also_booked: get('what') == 'accept' && input('remember') == true ? get('decided').also : 0,
-             left_to_review: get('decided').left_open})
+             also_booked: get('what') == 'accept' && input('remember') == true ? output('decided').also : 0,
+             left_to_review: output('decided').left_open})
 
   # --- GET /api/v1/books -----------------------------------------------------
   - actionId: books
@@ -606,9 +606,9 @@ resources:
         format: row
     after:
       - >-
-        set('code', get('books').doc == '' ? 404 : 200)
+        set('code', output('books').doc == '' ? 404 : 200)
       - >-
-        set('result', get('books').doc == '' ? {message: 'No month of this client was found'} : fromJSON(get('books').doc))
+        set('result', output('books').doc == '' ? {message: 'No month of this client was found'} : fromJSON(output('books').doc))
 
   # --- POST /api/v1/close ----------------------------------------------------
   # The agents prepare the month; only a person closes it, and only when no
@@ -638,7 +638,7 @@ resources:
       - set('who', trim(string(default(input('closed_by'), ''))))
       - set('again', input('reopen') == true)
       - >-
-        set('before', get('closing').doc == '' ? {status: '', blockers: []} : fromJSON(get('closing').doc))
+        set('before', output('closing').doc == '' ? {status: '', blockers: []} : fromJSON(output('closing').doc))
       - >-
         set('reviewers', filter(map(split(env('BOOKS_REVIEWERS', ''), ','), {lower(trim(#))}), {# != ''}))
       - >-
@@ -702,7 +702,7 @@ resources:
       - >-
         set('result', get('problem') != ''
           ? {message: 'Refused: ' + get('problem'), blockers: get('before').blockers, logged: true}
-          : fromJSON(get('closed').doc))
+          : fromJSON(output('closed').doc))
 
   # --- GET /api/v1/clients ---------------------------------------------------
   - actionId: overview
@@ -733,7 +733,7 @@ resources:
         format: row
     after:
       - >-
-        set('result', {clients: fromJSON(get('overview').docs)})
+        set('result', {clients: fromJSON(output('overview').docs)})
 
   # --- POST /api/v1/questions ------------------------------------------------
   - actionId: asked
@@ -762,7 +762,7 @@ resources:
         format: row
     after:
       - >-
-        set('code', get('asked').name == '' ? 404 : 200)
+        set('code', output('asked').name == '' ? 404 : 200)
 
   # The writer agent (a model) writes the first lines. The list of the bank
   # lines is from the database, never from the model.
@@ -865,9 +865,9 @@ resources:
         format: row
     after:
       - >-
-        set('code', get('ruleAdded').doc == '' ? 422 : 200)
+        set('code', output('ruleAdded').doc == '' ? 422 : 200)
       - >-
-        set('result', get('ruleAdded').doc == '' ? {message: 'The account is not in the chart of accounts: GET /api/v1/rules lists the accounts'} : {rule: fromJSON(get('ruleAdded').doc), next: 'The rule books the lines of the next import. It does not change the lines that are there'})
+        set('result', output('ruleAdded').doc == '' ? {message: 'The account is not in the chart of accounts: GET /api/v1/rules lists the accounts'} : {rule: fromJSON(output('ruleAdded').doc), next: 'The rule books the lines of the next import. It does not change the lines that are there'})
 
   - actionId: ruleList
     name: List the accounts and the rules
@@ -888,7 +888,7 @@ resources:
         format: row
     after:
       - >-
-        set('result', {learned_in_review: get('ruleList').learned, rules: fromJSON(get('ruleList').rules), accounts: fromJSON(get('ruleList').accounts)})
+        set('result', {learned_in_review: output('ruleList').learned, rules: fromJSON(output('ruleList').rules), accounts: fromJSON(output('ruleList').accounts)})
 
   # --- GET /api/v1/audit -----------------------------------------------------
   - actionId: log
@@ -907,7 +907,7 @@ resources:
         format: row
     after:
       - >-
-        set('result', {refused: get('log').refused, entries: fromJSON(get('log').entries)})
+        set('result', {refused: output('log').refused, entries: fromJSON(output('log').entries)})
 
   # --- POST /api/v1/ask ------------------------------------------------------
   # An agent loop: the model writes its own SELECT statements with sql_read,
@@ -978,9 +978,9 @@ resources:
     flow:
       requires: [imported, lines, queue, decided, books, closed, overview, questions, ruleAdded, ruleList, log, ask]
     apiResponse:
-      success: "{{ default(get('code'), 200) == 200 }}"
-      statusCode: "{{ default(get('code'), 200) }}"
-      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
+      success: "{{ default(get('code', 'memory'), 200) == 200 }}"
+      statusCode: "{{ default(get('code', 'memory'), 200) }}"
+      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result', 'memory') }}"
 
 evals:
   - name: health
