@@ -528,7 +528,7 @@
       ]
     },
     "components/archive_write": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Make a zip or tar.gz archive of files and folders",
       "category": "components",
       "versions": [
@@ -543,6 +543,18 @@
           "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
           "tokens": 101,
           "date": "2026-12-29T14:34:22.008428849Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "6ebac32209b850a28d01417384cf1b58880bbe349b1c5e8a2ac97069a9919ab8",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/archive_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 101,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -920,7 +932,7 @@
       ]
     },
     "components/calendar_free": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Find free times for an appointment in a calendar",
       "category": "components",
       "versions": [
@@ -947,6 +959,18 @@
           "commit": "334330b8e1aab042e8265230b1f63a2c7a4037dd",
           "tokens": 394,
           "date": "2026-12-26T10:57:34.425580532Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "4e3e7158ed5a970d74f15dd043c972acbb27ef8dce37ea4aae2e6966c6de4c4a",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/calendar_free": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 394,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -994,7 +1018,7 @@
       ]
     },
     "components/calendar_write": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Add, change or cancel an event in a calendar (.ics file or CalDAV server)",
       "category": "components",
       "versions": [
@@ -1021,11 +1045,23 @@
           "commit": "334330b8e1aab042e8265230b1f63a2c7a4037dd",
           "tokens": 672,
           "date": "2026-12-26T10:57:34.425580532Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "078e7bd94aea2fd7703f6b00ac5c91003902cc4d61e0ef62de7105b615313fd5",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/calendar_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 672,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
     "components/chart_write": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Draw a bar, line, area, pie or scatter chart from numbers, as a PNG or SVG file",
       "category": "components",
       "versions": [
@@ -1040,6 +1076,18 @@
           "commit": "a600db26515241c388b176c6a9810ef9b97ca513",
           "tokens": 582,
           "date": "2026-12-29T19:41:42.436497705Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "076dbd6a0c420edfca90198e92d5068dc43a48d6b3e7b14201db3a759beed20b",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/chart_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 582,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -1193,7 +1241,7 @@
       ]
     },
     "components/data_write": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Write a value as a JSON, JSON lines, XML, YAML or TOML file",
       "category": "components",
       "versions": [
@@ -1208,6 +1256,18 @@
           "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
           "tokens": 239,
           "date": "2026-12-29T16:01:44.227841724Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "36007e04a19ca8af9b7ce2d5752733496d9fdec1899515fbe9d6655f9922c3c9",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/data_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 239,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -2381,7 +2441,7 @@
       ]
     },
     "components/html_write": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Make a web page from Markdown, as one file with its pictures inside",
       "category": "components",
       "versions": [
@@ -2408,6 +2468,18 @@
           "commit": "2494a65dec864192636e750428f30ff75f8aac7c",
           "tokens": 175,
           "date": "2026-12-29T18:41:44.143762318Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "5ab411450a9b646f473db04d7b74191b559ad1ed4e7443e74d9f64e645215508",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/html_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 175,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -2539,7 +2611,7 @@
       ]
     },
     "components/image_write": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Make a smaller, cut, turned or converted copy of a picture file",
       "category": "components",
       "versions": [
@@ -2554,6 +2626,18 @@
           "commit": "77b51c9b634f7b367b7b58fff251197ed7e774ee",
           "tokens": 364,
           "date": "2026-12-29T16:41:43.617799324Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "157ac8e4316ffbfcea5e2c3315b19732508d201d5b840301f8a839074a489d4a",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/image_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 364,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -3690,7 +3774,7 @@
       ]
     },
     "components/pdf_write": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Make a PDF from Markdown",
       "category": "components",
       "versions": [
@@ -3717,6 +3801,18 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 267,
           "date": "2026-12-29T12:40:43.100080663Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "7b19e868d41fc61cae5262b353c7f5c59c9ab72151518ea0d12c2b54dfdd3e2a",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/pdf_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 267,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -3810,7 +3906,7 @@
       ]
     },
     "components/qr_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read the QR codes and the barcode in a picture file",
       "category": "components",
       "versions": [
@@ -3825,11 +3921,23 @@
           "commit": "d62cefb03f1b98b18804d80cb2a1eeaf60b8d817",
           "tokens": 50,
           "date": "2026-12-29T21:33:12.128681702Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "a3310ca968b3a70ae3c43f592409bd473c485f3aedc893a2f9043434a8bda1fc",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/qr_read": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 50,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
     "components/qr_write": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Make a QR code or a barcode, as a PNG or SVG file",
       "category": "components",
       "versions": [
@@ -3844,6 +3952,18 @@
           "commit": "d62cefb03f1b98b18804d80cb2a1eeaf60b8d817",
           "tokens": 663,
           "date": "2026-12-29T21:33:12.128681702Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "a38737fa21bdcf654993f499f29ec9c76f08262651177f07dbcf8b2c149daa0f",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/qr_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 663,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -3960,7 +4080,7 @@
       ]
     },
     "components/search_local": {
-      "latest": "1.3.2",
+      "latest": "1.4.0",
       "description": "Search local files through the kdeps API",
       "category": "components",
       "versions": [
@@ -4039,6 +4159,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 277,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "9fdefc0a4fad6427fd400ac75b739e72d82573db5102befcdbd6235ddef6d76f",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/search_local": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 277,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -4086,7 +4218,7 @@
       ]
     },
     "components/sheet_write": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Write rows to a sheet of an Excel file, or make the file",
       "category": "components",
       "versions": [
@@ -4113,6 +4245,18 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 264,
           "date": "2026-12-29T12:40:43.100080663Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "9dc0e5baf238f573f9e5d0404b79a34cb865e63c561cffeabe691fd76eb124e1",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/sheet_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 264,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
@@ -5400,7 +5544,7 @@
       ]
     },
     "components/word_write": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Make a Word file from Markdown, or fill in a Word template",
       "category": "components",
       "versions": [
@@ -5439,6 +5583,18 @@
           "commit": "6d989362cb693eb9d389aa384bc6b3597c4838ad",
           "tokens": 141,
           "date": "2026-12-29T20:02:22.612080812Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "fe2e3d5c867d84cbaec89fab861da9fcc3504c3f065e5864c6f7544b58ab8af2",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/word_write": "any"
+          },
+          "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
+          "tokens": 141,
+          "date": "2026-12-31T23:29:06.371376036Z"
         }
       ]
     },
