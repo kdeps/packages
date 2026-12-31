@@ -951,7 +951,7 @@
       ]
     },
     "components/calendar_read": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Read the events of a calendar (.ics file or address) in a period",
       "category": "components",
       "versions": [
@@ -978,6 +978,18 @@
           "commit": "334330b8e1aab042e8265230b1f63a2c7a4037dd",
           "tokens": 275,
           "date": "2026-12-26T10:57:34.425580532Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "a4343132dacab85acf1eb701136793a4bbca666876c017d2a9bb8e03a1b0da9d",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/calendar_read": "any"
+          },
+          "commit": "8da459360e5b838165ffff099fd0c0e129a8c7ab",
+          "tokens": 275,
+          "date": "2026-12-31T22:53:01.469572188Z"
         }
       ]
     },
@@ -1718,7 +1730,7 @@
       ]
     },
     "components/feed_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read a news feed (RSS, Atom or JSON Feed) through the kdeps API",
       "category": "components",
       "versions": [
@@ -1733,6 +1745,18 @@
           "commit": "25b61ab13e7e95c82b5a2002444ddc0870ae8090",
           "tokens": 127,
           "date": "2026-12-26T07:57:07.712618826Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "96fee0133c33f4a2aef9bfefdef2ec0c26132f8318051b9ea944909d6ee7c692",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/feed_read": "any"
+          },
+          "commit": "8da459360e5b838165ffff099fd0c0e129a8c7ab",
+          "tokens": 127,
+          "date": "2026-12-31T22:53:01.469572188Z"
         }
       ]
     },
@@ -4019,7 +4043,7 @@
       ]
     },
     "components/sheet_read": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Read the rows of a sheet of an Excel, OpenDocument or CSV file",
       "category": "components",
       "versions": [
@@ -4046,6 +4070,18 @@
           "commit": "72fdae399fef5fa2dae7891787294796260ce0d2",
           "tokens": 191,
           "date": "2026-12-31T02:52:06.916204615Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "1711af266ecde3d46b2877b1ee34707286504e5c0e56956d079569be22661860",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/sheet_read": "any"
+          },
+          "commit": "8da459360e5b838165ffff099fd0c0e129a8c7ab",
+          "tokens": 191,
+          "date": "2026-12-31T22:53:01.469572188Z"
         }
       ]
     },
@@ -4674,7 +4710,7 @@
       ]
     },
     "components/table_query": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Ask a question over CSV, Excel and data files with SQL",
       "category": "components",
       "versions": [
@@ -4689,6 +4725,18 @@
           "commit": "9bc7e0ff0d83ebdeb76e90253a4d95f2c3ddff82",
           "tokens": 117,
           "date": "2026-12-31T05:42:37.96344956Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "e6af1a04c7b67a6d6b6c64b255a4f98c10bc8ca3777c862c6c24090d4aba72c4",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/table_query": "any"
+          },
+          "commit": "8da459360e5b838165ffff099fd0c0e129a8c7ab",
+          "tokens": 117,
+          "date": "2026-12-31T22:53:01.469572188Z"
         }
       ]
     },
