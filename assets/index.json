@@ -4385,6 +4385,25 @@
         }
       ]
     },
+    "components/table_query": {
+      "latest": "1.0.0",
+      "description": "Ask a question over CSV, Excel and data files with SQL",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "b0ae0da879469b85b786cb158daf9befc4a4ea9705c5f7f27d72f9bab5f73971",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/table_query": "any"
+          },
+          "commit": "9bc7e0ff0d83ebdeb76e90253a4d95f2c3ddff82",
+          "tokens": 117,
+          "date": "2026-12-31T05:42:37.96344956Z"
+        }
+      ]
+    },
     "components/tail_file": {
       "latest": "1.0.3",
       "description": "Read the last lines of a file through the kdeps API",
@@ -10988,7 +11007,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.32.0",
+      "latest": "1.33.0",
       "category": "guardrails",
       "versions": [
         {
@@ -11254,6 +11273,12 @@
           "sha256": "4951db695265bc822acb8026ee3106f078778d333ed1b9e2ffbd83f899feef4e",
           "commit": "a88a807993d81b0695e4a967c01e71cce03cfe78",
           "date": "2026-12-30T01:32:30.113459294Z"
+        },
+        {
+          "version": "1.33.0",
+          "sha256": "17d7ac82faeda5f18ac07de68560da0c3bdd5b18dd04a02c9d3ec2256b49b506",
+          "commit": "9bc7e0ff0d83ebdeb76e90253a4d95f2c3ddff82",
+          "date": "2026-12-31T05:42:37.96344956Z"
         }
       ]
     },
@@ -17282,6 +17307,21 @@
           "commit": "f07c5fafc652ff70d8cd31b2ec22f2a3496c9c43",
           "tokens": 247,
           "date": "2026-12-25T09:20:38.064203522Z"
+        }
+      ]
+    },
+    "tools/table_query": {
+      "latest": "1.0.0",
+      "description": "Answer a question over tables in files with one SQL query - the total per customer, the ten largest orders, the rows of one file that are not in another one. Each .csv, .tsv, .xlsx, .ods file, and each .json, .jsonl, .yaml, .toml or .xml file with a list of records, becomes a table, so a query can JOIN two files. Use it in place of reading all rows and counting or adding them up yourself. It needs no database, no Python and no other program.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "6404a3b53816feb2803a56eaba07cb53e6f2ab4f8660ad51c4c85003e6ae5f35",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "9bc7e0ff0d83ebdeb76e90253a4d95f2c3ddff82",
+          "tokens": 486,
+          "date": "2026-12-31T05:42:37.96344956Z"
         }
       ]
     },
