@@ -11,7 +11,7 @@ metadata:
     the words, the names, the issues and the numbers come from the data.
 
     Entry point: POST /api/v1/digest  { "days": 1, "post": false }
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:
@@ -334,11 +334,11 @@ resources:
       requires: [slackWho, slackUsers, slackChannels, slackHistory, slackReplies, jiraSearch]
     before:
       - >-
-        set('people', map(default(get('slackUsers')?.data?.members, []), {id: #.id, name: replace(replace(default(#?.real_name, default(#?.profile?.display_name, default(#?.name, #.id))), '"', ''), '\\', '')}))
+        set('people', map(default(output('slackUsers')?.data?.members, []), {id: #.id, name: replace(replace(default(#?.real_name, default(#?.profile?.display_name, default(#?.name, #.id))), '"', ''), '\\', '')}))
       - >-
         set('historyText', json(default(get('history'), [])))
       - >-
-        set('repliesText', json(map(default(get('slackReplies'), []), default(#?.data, {}))))
+        set('repliesText', json(map(default(output('slackReplies'), []), default(#?.data, {}))))
       - >-
         set('historyText', reduce(default(get('people'), []), replace(replace(#acc, '\\u003c@' + #.id + '\\u003e', '@' + #.name), '<@' + #.id + '>', '@' + #.name), get('historyText')))
       - >-
@@ -382,14 +382,14 @@ resources:
               - "{{ get('historyText') }}"
               - "{{ json(default(get('channels'), [])) }}"
               - "{{ json(default(get('names'), [])) }}"
-              - "{{ default(get('slackWho')?.data?.url, '') }}"
+              - "{{ default(output('slackWho')?.data?.url, '') }}"
               - "{{ json(default(get('people'), [])) }}"
           - <<: *slackInsert
             params:
               - "{{ get('repliesText') }}"
               - "{{ json(map(default(get('threadRefs'), []), #.channel)) }}"
               - "{{ json(map(default(get('threadRefs'), []), #.name)) }}"
-              - "{{ default(get('slackWho')?.data?.url, '') }}"
+              - "{{ default(output('slackWho')?.data?.url, '') }}"
               - "{{ json(default(get('people'), [])) }}"
           # The messages of the request body.
           - query: |
@@ -865,9 +865,9 @@ resources:
       requires: [build, post]
     before:
       - >-
-        set('posted', default(get('postTo'), '') != '' && get('post')?.data?.ok == true ? get('postTo') : '')
+        set('posted', default(get('postTo'), '') != '' && output('post')?.data?.ok == true ? get('postTo') : '')
       - >-
-        set('allWarnings', flatten([default(get('warnings'), []), default(get('postTo'), '') != '' && get('slackToken') != '' && get('post')?.data?.ok != true ? ['Slack did not take the digest: ' + string(default(get('post')?.data?.error, 'no answer'))] : [], input('post') == true && (default(get('postTo'), '') == '' || get('slackToken') == '') ? ['The digest was not posted: set SLACK_BOT_TOKEN, and STATUS_SLACK_POST_CHANNEL or "channel"'] : []]))
+        set('allWarnings', flatten([default(get('warnings'), []), default(get('postTo'), '') != '' && get('slackToken') != '' && output('post')?.data?.ok != true ? ['Slack did not take the digest: ' + string(default(output('post')?.data?.error, 'no answer'))] : [], input('post') == true && (default(get('postTo'), '') == '' || get('slackToken') == '') ? ['The digest was not posted: set SLACK_BOT_TOKEN, and STATUS_SLACK_POST_CHANNEL or "channel"'] : []]))
       - >-
         set('body', {since: get('since'), until: get('window').now, headline: get('headline'), counts: {blockers: len(default(get('blockers'), [])), decisions: len(default(get('decisions'), [])), at_risk: len(default(get('atRisk'), [])), done: len(default(get('done'), [])), messages: get('build').messages, messages_not_read: get('build').not_read, issues: get('build').issues, open_issues: get('build').open_issues}, blockers: default(get('blockers'), []), decisions: default(get('decisions'), []), at_risk: default(get('atRisk'), []), done: default(get('done'), []), sources: {slack: get('slackOn') == true, jira: get('jiraOn') == true, channels: default(get('seen'), [])}, posted_to: get('posted'), warnings: default(get('allWarnings'), []), text: get('text')})
     component:

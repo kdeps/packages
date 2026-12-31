@@ -1,5 +1,5 @@
 name: interview-agent
-version: "1.1.0"
+version: "1.1.1"
 type: workflow
 description: "Customer interview notes into an empathy map, the problems that customers keep repeating, and a 5 Whys chain that marks each cause as proven or assumed"
 license: Apache-2.0

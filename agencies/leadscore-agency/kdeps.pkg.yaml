@@ -1,5 +1,5 @@
 name: leadscore-agency
-version: "1.1.0"
+version: "1.1.1"
 type: agency
 description: "Explainable lead scoring: a score from rules that you can read, the factors behind it, a check against won deals, a fairness check between groups, and an agent loop that answers questions"
 license: Apache-2.0

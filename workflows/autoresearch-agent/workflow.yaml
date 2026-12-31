@@ -10,7 +10,7 @@ metadata:
     the score is better. Each attempt is in a log.
 
     Entry point: POST /api/v1/run  { "budget": 5 }
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:
@@ -54,8 +54,8 @@ resources:
         env:
           BUDGET: "{{ default(get('budget'), 5) }}"
     after:
-      - set('started', default(safe(get('start'), 'ok'), false) == true)
-      - "set('left', get('started') ? int(get('start').budget) : 0)"
+      - set('started', default(safe(output('start'), 'ok'), false) == true)
+      - "set('left', get('started') ? int(output('start').budget) : 0)"
 
   # One attempt for each turn of the loop: a new conversation, with the file and
   # the earlier attempts as the harness wrote them. The model has one tool.
@@ -168,7 +168,7 @@ resources:
         args: [restore]
         timeout: 1m
     after:
-      - set('restoreOk', default(safe(get('restore'), 'ok'), false) == true)
+      - set('restoreOk', default(safe(output('restore'), 'ok'), false) == true)
 
   - actionId: readLog
     name: Read the log
@@ -193,7 +193,7 @@ resources:
     flow:
       requires: [finish, restore, readLog]
     before:
-      - "set('out', info('path') == '/api/v1/log' ? get('readLog') : (info('path') == '/api/v1/restore' ? get('restore') : (get('started') == true ? get('finish') : get('start'))))"
+      - "set('out', info('path') == '/api/v1/log' ? output('readLog') : (info('path') == '/api/v1/restore' ? output('restore') : (get('started') == true ? output('finish') : output('start'))))"
       - set('ok', default(safe(get('out'), 'ok'), false) == true)
     apiResponse:
       success: "{{ get('ok') }}"

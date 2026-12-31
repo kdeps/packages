@@ -9,7 +9,7 @@ metadata:
     your notes), asks the researcher agent for the profile, keeps the
     competitor map, counts the competitors for each segment and asks the
     strategist agent where a product can stand.
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:
@@ -103,7 +103,7 @@ resources:
       methods: [POST]
       routes: [/api/v1/competitors]
       skip:
-        - "default(input('url'), len(default(get('search'), [])) > 0 ? get('search')[0].url : '') == ''"
+        - "default(input('url'), len(default(output('search'), [])) > 0 ? output('search')[0].url : '') == ''"
     flow:
       requires: [search]
       onError:
@@ -112,7 +112,7 @@ resources:
     component:
       name: web_scraper
       with:
-        url: "{{ default(input('url'), len(default(get('search'), [])) > 0 ? get('search')[0].url : '') }}"
+        url: "{{ default(input('url'), len(default(output('search'), [])) > 0 ? output('search')[0].url : '') }}"
 
   # The researcher gets your notes first, then the page, then the search
   # results, cut to COMPETITOR_TEXT_CHARS characters. With no text there is
@@ -123,7 +123,7 @@ resources:
       methods: [POST]
       routes: [/api/v1/competitors]
       skip:
-        - "trim(default(input('notes'), '') + string(default(get('scrape'), '')) + join(map(default(get('search'), []), {#.title}), '')) == ''"
+        - "trim(default(input('notes'), '') + string(default(output('scrape'), '')) + join(map(default(output('search'), []), {#.title}), '')) == ''"
     flow:
       requires: [search, scrape]
       onError:
@@ -133,7 +133,7 @@ resources:
       name: competitor-researcher
       params:
         name: "{{ trim(get('name')) }}"
-        text: "{{ truncate(trim(default(input('notes'), '') + '\\n' + string(default(get('scrape'), '')) + '\\n' + join(map(default(get('search'), []), {#.title + ': ' + #.description}), '\\n')), int(env('COMPETITOR_TEXT_CHARS', '6000'))) }}"
+        text: "{{ truncate(trim(default(input('notes'), '') + '\\n' + string(default(output('scrape'), '')) + '\\n' + join(map(default(output('search'), []), {#.title + ': ' + #.description}), '\\n')), int(env('COMPETITOR_TEXT_CHARS', '6000'))) }}"
         pricingModels: "{{ env('COMPETITOR_PRICING', 'unknown') }}"
         segments: "{{ env('COMPETITOR_SEGMENTS', 'other') }}"
 
@@ -149,11 +149,11 @@ resources:
     flow:
       requires: [callResearcher]
     before:
-      - "set('profile', default(get('callResearcher'), {pricing_model: 'unknown', price: 'not stated', segments: '', strengths: [], weaknesses: [], summary: ''}))"
+      - "set('profile', default(output('callResearcher'), {pricing_model: 'unknown', price: 'not stated', segments: '', strengths: [], weaknesses: [], summary: ''}))"
       - "set('pricingModel', get('profile').pricing_model in split(env('COMPETITOR_PRICING', 'unknown'), ', ') ? get('profile').pricing_model : 'unknown')"
       - set('segments', filter(map(split(string(get('profile').segments), ','), {trim(#)}), {# in split(env('COMPETITOR_SEGMENTS', 'other'), ', ')}))
-      - set('results', default(get('search'), []))
-      - set('page', string(default(get('scrape'), '')))
+      - set('results', default(output('search'), []))
+      - set('page', string(default(output('scrape'), '')))
       - "set('pageUrl', get('page') == '' ? '' : default(input('url'), len(get('results')) > 0 ? get('results')[0].url : ''))"
       - "set('evidence', filter([default(input('notes'), '') != '' ? 'notes' : '', get('page') != '' ? 'page' : '', len(get('results')) > 0 ? 'search' : ''], {# != ''}))"
       - "set('sources', default(concat(get('pageUrl') != '' ? [get('pageUrl')] : [], filter(map(get('results'), {#.url}), {# != get('pageUrl')})), []))"
