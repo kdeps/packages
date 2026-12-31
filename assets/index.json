@@ -2894,7 +2894,7 @@
       ]
     },
     "components/load_document": {
-      "latest": "1.8.0",
+      "latest": "1.9.0",
       "description": "Load a document or a web page through the kdeps API",
       "category": "components",
       "versions": [
@@ -3046,6 +3046,18 @@
           "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
           "tokens": 363,
           "date": "2026-12-31T11:20:04.648499016Z"
+        },
+        {
+          "version": "1.9.0",
+          "sha256": "d5d5273744ea2cd92a77fe70d20c0557abb68bbb013e87e253d48e37a8ae2967",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/load_document": "\u003e=1.8.0"
+          },
+          "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
+          "tokens": 377,
+          "date": "2026-12-31T12:06:17.417804224Z"
         }
       ]
     },
@@ -4788,7 +4800,7 @@
       ]
     },
     "components/transcribe_audio": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Transcribe audio or video through a Whisper API with the kdeps API",
       "category": "components",
       "versions": [
@@ -4857,11 +4869,23 @@
           "commit": "0aa02e3ad42cfa953a1d579d9d3346263e5a846b",
           "tokens": 285,
           "date": "2026-12-24T01:01:08.834120368Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "7b6c9a1ef23488c07f8c8eb6223fbc78ca7f5afbf79a24a4bdc308f064a676e0",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/transcribe_audio": "any"
+          },
+          "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
+          "tokens": 292,
+          "date": "2026-12-31T12:06:17.417804224Z"
         }
       ]
     },
     "components/transcribe_audio_offline": {
-      "latest": "1.0.3",
+      "latest": "1.1.0",
       "description": "Transcribe audio offline with whisper.cpp through the kdeps API",
       "category": "components",
       "versions": [
@@ -4908,6 +4932,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 110,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "c08b4c7bd253d11cc9ed2eabb94a21a5991cdaf8fb309405a21ca0231d1885fe",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/transcribe_audio_offline": "any"
+          },
+          "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
+          "tokens": 223,
+          "date": "2026-12-31T12:06:17.417804224Z"
         }
       ]
     },
@@ -16570,8 +16606,8 @@
       ]
     },
     "tools/load_document": {
-      "latest": "1.7.0",
-      "description": "Load a document, from a file or a web address, and return its content as text. An address (https://...) of a page gives the text that the page is about, without its menu and footer; an address of a PDF or another file is read as that file. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a zip or tar archive (the documents of each file in it, with its name in metadata.filename, and notRead for the files without text), a saved email (.eml, Outlook .msg, .mbox: a document for each email and the documents of its attachments), a data file (JSON lines: a document for each line; JSON, XML, YAML and TOML: a document for each record when records says where they are), a directory and a Notion export; EPUB and RTF need pandoc. A web page (.html) comes back as Markdown, with its headings, lists, tables and links, and its title in metadata.title. The front matter of a Markdown file (.md) is in the metadata and not in the text; sections: true gives a document for each heading of a Markdown or HTML file. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path, or a web address). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter, and the fields of a record), records (the path to the records of a data file, such as orders), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
+      "latest": "1.8.0",
+      "description": "Load a document, from a file or a web address, and return its content as text. An address (https://...) of a page gives the text that the page is about, without its menu and footer; an address of a PDF or another file is read as that file. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a zip or tar archive (the documents of each file in it, with its name in metadata.filename, and notRead for the files without text), a saved email (.eml, Outlook .msg, .mbox: a document for each email and the documents of its attachments), a data file (JSON lines: a document for each line; JSON, XML, YAML and TOML: a document for each record when records says where they are), a subtitle file (.srt, .vtt: what is said, with the names of the speakers and without the times), a directory and a Notion export; EPUB and RTF need pandoc. A web page (.html) comes back as Markdown, with its headings, lists, tables and links, and its title in metadata.title. The front matter of a Markdown file (.md) is in the metadata and not in the text; sections: true gives a document for each heading of a Markdown or HTML file. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path, or a web address). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter, and the fields of a record), records (the path to the records of a data file, such as orders), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
       "category": "rag",
       "versions": [
         {
@@ -16658,6 +16694,14 @@
           "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
           "tokens": 882,
           "date": "2026-12-31T11:20:04.648499016Z"
+        },
+        {
+          "version": "1.8.0",
+          "sha256": "70a6888463c02acf15a038fa878b1c3aa4139a4a70afd1f62bd7c6ab76da3c3f",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
+          "tokens": 941,
+          "date": "2026-12-31T12:06:17.417804224Z"
         }
       ]
     },
@@ -17949,8 +17993,8 @@
       ]
     },
     "tools/transcribe_audio": {
-      "latest": "1.3.1",
-      "description": "Transcribe an audio or video file to text through a Whisper API: openai (default), groq, or local (a self-hosted OpenAI-compatible Whisper server). Supports mp3, mp4, mpeg, mpga, m4a, wav, webm. Returns the transcribed text. For offline transcription with no API key use transcribe_audio_offline.",
+      "latest": "1.4.0",
+      "description": "Transcribe an audio or video file to text through a Whisper API: openai (default), groq, or local (a self-hosted OpenAI-compatible Whisper server). Takes any sound or video file: kdeps changes it with ffmpeg when the service does not read it, and sends a long recording in parts. Returns the transcribed text, or the text with times as segments, srt or vtt. For offline transcription with no API key use transcribe_audio_offline.",
       "category": "tools",
       "versions": [
         {
@@ -17988,12 +18032,20 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 339,
           "date": "2026-12-30T13:20:57.419219946Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "c19bcdf9b657f37fe2c77ba517c367525ec805b6ed5ded4bdf77b97acf930a4c",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
+          "tokens": 450,
+          "date": "2026-12-31T12:06:17.417804224Z"
         }
       ]
     },
     "tools/transcribe_audio_offline": {
-      "latest": "1.0.2",
-      "description": "Transcribe an audio file to text offline with whisper.cpp (whisper-cli): no API key, no network. Supports flac, mp3, ogg, wav. Uses the GGML model at modelPath, or ggml-base.en.bin in the kdeps models dir. The model is not downloaded: place the GGML file there first. Returns the transcribed text.",
+      "latest": "1.1.0",
+      "description": "Transcribe a recording to text offline with whisper.cpp (whisper-cli): no API key, no network. Reads flac, mp3, ogg and wav, and with ffmpeg on this computer any other sound or video file. Uses the GGML model at modelPath, or the one that model and language name in the kdeps models dir. The model is not downloaded: place the GGML file there first. Returns the transcribed text, or the text with times as segments, srt or vtt.",
       "category": "tools",
       "versions": [
         {
@@ -18016,6 +18068,14 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 171,
           "date": "2026-12-30T13:20:57.419219946Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "65afdc93cdd0885cc0a739bb2fb19d73626bb58e4ea43a5a751306c01937b8e1",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
+          "tokens": 399,
+          "date": "2026-12-31T12:06:17.417804224Z"
         }
       ]
     },
