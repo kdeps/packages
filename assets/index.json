@@ -1379,7 +1379,7 @@
       ]
     },
     "components/embedding": {
-      "latest": "1.0.3",
+      "latest": "1.1.0",
       "description": "Run one embedding operation through the kdeps API",
       "category": "components",
       "versions": [
@@ -1428,6 +1428,18 @@
           "commit": "580b423281fc54514228535180c91359a6e79d70",
           "tokens": 403,
           "date": "2026-12-19T08:02:54.708507974Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "f88079f90179e85c892736966981eee1cec1cdb9fa4c2952e8d4c98887ea091e",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/embedding": "\u003e=1.2.0"
+          },
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 486,
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -2882,8 +2894,8 @@
       ]
     },
     "components/load_document": {
-      "latest": "1.7.1",
-      "description": "Load a document through the kdeps API",
+      "latest": "1.8.0",
+      "description": "Load a document or a web page through the kdeps API",
       "category": "components",
       "versions": [
         {
@@ -3022,6 +3034,18 @@
           "commit": "2494a65dec864192636e750428f30ff75f8aac7c",
           "tokens": 351,
           "date": "2026-12-29T18:41:44.143762318Z"
+        },
+        {
+          "version": "1.8.0",
+          "sha256": "6ff44fa8572322ccfcf0c0a1e3e5cf2035cc0a0d7bbc8ab4d31df1df01c233f7",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/load_document": "\u003e=1.7.0"
+          },
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 363,
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -3998,6 +4022,63 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 264,
           "date": "2026-12-29T12:40:43.100080663Z"
+        }
+      ]
+    },
+    "components/site_check": {
+      "latest": "1.0.0",
+      "description": "Find the broken links and pictures of a website, with the pages that they are on",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "b04cac359e121bba03bb2d636aff5a1989051fb0e32cbf684427a93df633ff9c",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/site_check": "any"
+          },
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 210,
+          "date": "2026-12-31T11:20:04.648499016Z"
+        }
+      ]
+    },
+    "components/site_pages": {
+      "latest": "1.0.0",
+      "description": "List the addresses of the pages of a website, from its sitemap, or from its links when it has none",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "ea9688521841fc7802ae5a2303dab2401cf14c2dbf443e19e8934b4cdf581489",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/site_pages": "any"
+          },
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 252,
+          "date": "2026-12-31T11:20:04.648499016Z"
+        }
+      ]
+    },
+    "components/site_read": {
+      "latest": "1.0.0",
+      "description": "Read the pages of a whole website",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "267d0cf816c838323729683456765eb84ef070d10343a6aa41ed2c7f0bcf5623",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/site_read": "any"
+          },
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 247,
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -9941,7 +10022,7 @@
       ]
     },
     "models/gguf": {
-      "latest": "1.0.83",
+      "latest": "1.0.84",
       "category": "model",
       "versions": [
         {
@@ -10447,11 +10528,17 @@
           "sha256": "13226eeed3177f59e2f27be41d385d9efd0a9e96303776b05b6c28f96a3c5aec",
           "commit": "20b927eb5c9aa69db37b97d2d7a42eff7373b419",
           "date": "2026-12-30T09:43:15.67308917Z"
+        },
+        {
+          "version": "1.0.84",
+          "sha256": "2805072e034c2a4fb5453e46bd4cd081c207ef409abfcfbe5bd6ebd36310c6d3",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
     "models/llamafile": {
-      "latest": "1.0.83",
+      "latest": "1.0.84",
       "category": "model",
       "versions": [
         {
@@ -10957,6 +11044,12 @@
           "sha256": "f761b0bc388c666ebb1a25af281059deeb8cdfeaff8958cbc599ffeb70dde734",
           "commit": "20b927eb5c9aa69db37b97d2d7a42eff7373b419",
           "date": "2026-12-30T09:43:15.67308917Z"
+        },
+        {
+          "version": "1.0.84",
+          "sha256": "cabcc5a5bb6b7c7ce4e925f6def3c57d1d08f9dfcf32502dce1fb99432892f1d",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -11159,7 +11252,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.35.0",
+      "latest": "1.36.0",
       "category": "guardrails",
       "versions": [
         {
@@ -11443,6 +11536,12 @@
           "sha256": "45ef6829495c59017feef8f33b12ef8892e9fe6d0e2f69c41db16f9d523efd36",
           "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
           "date": "2026-12-31T08:24:12.444816207Z"
+        },
+        {
+          "version": "1.36.0",
+          "sha256": "3c1b44f4e8f2cb0de61ef1687d40803952e5463c76c40fe8b35ade6b3875d61b",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -14054,7 +14153,7 @@
       ]
     },
     "templates/api-service": {
-      "latest": "3.0.22",
+      "latest": "3.0.23",
       "category": "templates",
       "versions": [
         {
@@ -14206,6 +14305,12 @@
           "sha256": "08dc4e1221dac1a6fb4267f53a5464ffcb2f628cff208613d61a96f639794ce5",
           "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
           "date": "2026-12-30T13:45:45.255493445Z"
+        },
+        {
+          "version": "3.0.23",
+          "sha256": "504b12684b468bd829e0b8fcc969c2badff5f4293e918bf3e6757069870e3bee",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -14329,7 +14434,7 @@
       ]
     },
     "templates/resources": {
-      "latest": "1.0.4",
+      "latest": "1.0.5",
       "category": "templates",
       "versions": [
         {
@@ -14361,11 +14466,17 @@
           "sha256": "fbd8824580617e9a8d53bc382143bbd20e082cd7ba665c36e881229b824de1cc",
           "commit": "383c1d11552106fd1b7aeb6877a9ed0fc20740ef",
           "date": "2026-10-22T21:15:14.764194827Z"
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "3b8b38e1280aa1a0a5d0b10b1a7a179cbcb23adb49788b2f9325767b16efdef4",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
     "templates/sql-agent": {
-      "latest": "3.2.1",
+      "latest": "3.2.2",
       "category": "templates",
       "versions": [
         {
@@ -14447,11 +14558,18 @@
           "kdeps": "\u003e=3.41.1",
           "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
           "date": "2026-12-30T13:45:45.255493445Z"
+        },
+        {
+          "version": "3.2.2",
+          "sha256": "6ddd7430de314e63d6e62a58d04307860b9ae313fa6cfaeeb46c9214e0b33f86",
+          "kdeps": "\u003e=3.41.1",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
     "templates/telegram-bot": {
-      "latest": "1.0.2",
+      "latest": "1.0.3",
       "category": "templates",
       "versions": [
         {
@@ -14474,11 +14592,18 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
           "date": "2026-12-30T13:45:45.255493445Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "a48f78bab1ea77f3032b3a8c68b5dd3bb4c5f7e8538c75bc0f45fbaf91a99626",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
     "templates/whatsapp-bot": {
-      "latest": "4.2.2",
+      "latest": "4.2.3",
       "category": "templates",
       "versions": [
         {
@@ -14546,6 +14671,13 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "0f1cac80c12035cace26d210a1a2c9ec461eeb7c",
           "date": "2026-12-30T13:45:45.255493445Z"
+        },
+        {
+          "version": "4.2.3",
+          "sha256": "3e29a35a0118c29f4f50263451b515428090784a10e13cf24991c51df9398eb0",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -15428,8 +15560,8 @@
       ]
     },
     "tools/embedding": {
-      "latest": "1.1.1",
-      "description": "Run one embedding operation: index, search, upsert or delete in the local SQLite embedding database, vectorize or embed_query through an embedding backend, or rerank documents with Cohere. Call it through the embedding component. Requires: operation. Optional: text, source, collection, dbPath, limit, inputs, model, backend, baseURL, rerankQuery, rerankDocuments, rerankTopN.",
+      "latest": "1.2.0",
+      "description": "Run one embedding operation: index, upsert, replace, search or delete texts in the local SQLite embedding database, vectorize or embed_query through an embedding backend, or rerank documents with Cohere. Call it through the embedding component. Requires: operation. Optional: text, documents, keep, source, collection, dbPath, limit, inputs, model, backend, baseURL, rerankQuery, rerankDocuments, rerankTopN.",
       "category": "tools",
       "versions": [
         {
@@ -15452,6 +15584,14 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 560,
           "date": "2026-12-30T13:20:57.419219946Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "a5b0ce78fa2e3ba59282a5fe823f59bc27fedb1deaf032c504429d77b42f6138",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 691,
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -16430,8 +16570,8 @@
       ]
     },
     "tools/load_document": {
-      "latest": "1.6.2",
-      "description": "Load a document file and return its content as text. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a zip or tar archive (the documents of each file in it, with its name in metadata.filename, and notRead for the files without text), a saved email (.eml, Outlook .msg, .mbox: a document for each email and the documents of its attachments), a data file (JSON lines: a document for each line; JSON, XML, YAML and TOML: a document for each record when records says where they are), a directory and a Notion export; EPUB and RTF need pandoc. A web page (.html) comes back as Markdown, with its headings, lists, tables and links, and its title in metadata.title. The front matter of a Markdown file (.md) is in the metadata and not in the text; sections: true gives a document for each heading of a Markdown or HTML file. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter, and the fields of a record), records (the path to the records of a data file, such as orders), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
+      "latest": "1.7.0",
+      "description": "Load a document, from a file or a web address, and return its content as text. An address (https://...) of a page gives the text that the page is about, without its menu and footer; an address of a PDF or another file is read as that file. Supports PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), HTML, CSV, text, a zip or tar archive (the documents of each file in it, with its name in metadata.filename, and notRead for the files without text), a saved email (.eml, Outlook .msg, .mbox: a document for each email and the documents of its attachments), a data file (JSON lines: a document for each line; JSON, XML, YAML and TOML: a document for each record when records says where they are), a directory and a Notion export; EPUB and RTF need pandoc. A web page (.html) comes back as Markdown, with its headings, lists, tables and links, and its title in metadata.title. The front matter of a Markdown file (.md) is in the metadata and not in the text; sections: true gives a document for each heading of a Markdown or HTML file. A sheet gives one document for each row, and a presentation one for each slide. Use for reading documents into the conversation for analysis or RAG pipelines. Returns document content with optional splitting into chunks. Requires: source (absolute file path, or a web address). Optional: type (pdf, csv, html, text - auto-detected from extension), columns (CSV and Excel column filter, and the fields of a record), records (the path to the records of a data file, such as orders), password (encrypted PDF), chunkSize (split into chunks of N characters), chunkOverlap, chunkSplitter (recursive, token, markdown).",
       "category": "rag",
       "versions": [
         {
@@ -16510,6 +16650,14 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 820,
           "date": "2026-12-30T13:20:57.419219946Z"
+        },
+        {
+          "version": "1.7.0",
+          "sha256": "cc6c53cfd6b48760176757cede870805eae547f3e83c1b3c2171d36e13a18519",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 882,
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
@@ -17216,6 +17364,51 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 437,
           "date": "2026-12-29T12:40:43.100080663Z"
+        }
+      ]
+    },
+    "tools/site_check": {
+      "latest": "1.0.0",
+      "description": "Find the broken links and pictures of a website, with the pages that they are on.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "795d1badb022e6af5d0393a17d1f929f87e6b863778d65773d69f9832329a8fb",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 307,
+          "date": "2026-12-31T11:20:04.648499016Z"
+        }
+      ]
+    },
+    "tools/site_pages": {
+      "latest": "1.0.0",
+      "description": "List the addresses of the pages of a website, from its sitemap, or from its links when it has none.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "50faa702175e27ad2e7e11a433c04473aceefc987a2c2067ba98fc31997c4d07",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 319,
+          "date": "2026-12-31T11:20:04.648499016Z"
+        }
+      ]
+    },
+    "tools/site_read": {
+      "latest": "1.0.0",
+      "description": "Read the pages of a whole website: the ones in its sitemap and the ones that its pages link to. Each page comes back as Markdown without the menu and the footer.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "85ecb5300f04d6c159fa598a374618bc1354079550e38b255182cb664803d59e",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
+          "tokens": 416,
+          "date": "2026-12-31T11:20:04.648499016Z"
         }
       ]
     },
