@@ -57,7 +57,7 @@ Install it from [kdeps.io](https://kdeps.io):
 ```bash
 kdeps install noshow-agent
 export KDEPS_API_AUTH_TOKEN=dev-token
-kdeps exec noshow-agent
+kdeps run noshow-agent
 ```
 
 Or run it from the source folder:
