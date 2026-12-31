@@ -2773,6 +2773,63 @@
         }
       ]
     },
+    "components/later_add": {
+      "latest": "1.0.0",
+      "description": "Run the workflow again at a later time: a reminder, a follow-up",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "bca03ac7d24176f6e456dd21730654e5e1cfbcbe8e4952f0d6dcb51aacc91a75",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/later_add": "any"
+          },
+          "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
+          "tokens": 367,
+          "date": "2026-12-31T08:24:12.444816207Z"
+        }
+      ]
+    },
+    "components/later_cancel": {
+      "latest": "1.0.0",
+      "description": "Cancel a reminder or a job that waits",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "f8842fadbbf12a9b673066c0795f2b664eb00e924f0551761034d466183fa09e",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/later_cancel": "any"
+          },
+          "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
+          "tokens": 59,
+          "date": "2026-12-31T08:24:12.444816207Z"
+        }
+      ]
+    },
+    "components/later_list": {
+      "latest": "1.0.0",
+      "description": "Show the reminders and jobs that wait",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "e1e71f7a782c05f196262307b3f8a157ae09284332e1466f128ec01d5f174802",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/later_list": "any"
+          },
+          "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
+          "tokens": 83,
+          "date": "2026-12-31T08:24:12.444816207Z"
+        }
+      ]
+    },
     "components/list_files": {
       "latest": "1.0.3",
       "description": "List a directory through the kdeps API and return names and types",
@@ -11102,7 +11159,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.34.0",
+      "latest": "1.35.0",
       "category": "guardrails",
       "versions": [
         {
@@ -11380,6 +11437,12 @@
           "sha256": "6b728e0ab08c836ca97b894fe61d8ca06b98ab57a1617404f6b56875118f7b0d",
           "commit": "01dc552ad1f544474c47c94a3bdc0b247250b7b4",
           "date": "2026-12-31T06:50:52.295344033Z"
+        },
+        {
+          "version": "1.35.0",
+          "sha256": "45ef6829495c59017feef8f33b12ef8892e9fe6d0e2f69c41db16f9d523efd36",
+          "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
+          "date": "2026-12-31T08:24:12.444816207Z"
         }
       ]
     },
@@ -13393,7 +13456,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.49.0",
+      "latest": "2.50.0",
       "category": "schemas",
       "versions": [
         {
@@ -13922,6 +13985,13 @@
           "kdeps": "\u003e=3.36.0",
           "commit": "50457d55211e520f12c0efa5c20367ef6f538399",
           "date": "2026-12-31T07:42:32.456937089Z"
+        },
+        {
+          "version": "2.50.0",
+          "sha256": "08002786d9cdd72ee4d70ca7a69a9d769a3d2b84ac69840a2e6853c90eec0b1c",
+          "kdeps": "\u003e=3.36.0",
+          "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
+          "date": "2026-12-31T08:24:12.444816207Z"
         }
       ]
     },
@@ -16269,6 +16339,51 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 175,
           "date": "2026-12-30T13:20:57.419219946Z"
+        }
+      ]
+    },
+    "tools/later_add": {
+      "latest": "1.0.0",
+      "description": "Start this workflow again at a later time, one time or again and again - a reminder, a follow-up, a check tomorrow. Use it when the user says \"remind me\", \"in two hours\", \"next Monday\" or \"every day\". The later run gets the text and does the work or tells the user.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "183845d0ce0fec308a536be9ba185c45171a20eca9d32740443ea0760525a5d8",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
+          "tokens": 488,
+          "date": "2026-12-31T08:24:12.444816207Z"
+        }
+      ]
+    },
+    "tools/later_cancel": {
+      "latest": "1.0.0",
+      "description": "Cancel a reminder or another job that waits for its time.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "b1103c6781f82fed224a21bda2c1a472d39203c3e1775ec675b64880be595abc",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
+          "tokens": 106,
+          "date": "2026-12-31T08:24:12.444816207Z"
+        }
+      ]
+    },
+    "tools/later_list": {
+      "latest": "1.0.0",
+      "description": "Show the reminders and other jobs that wait for their time, the next one first.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "7ba7711d35c2c0aa44fe9f1645cd700929c8d9a0ff8e3078aa9f195dd0851da0",
+          "kdeps": "\u003e=3.47.0",
+          "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
+          "tokens": 146,
+          "date": "2026-12-31T08:24:12.444816207Z"
         }
       ]
     },
