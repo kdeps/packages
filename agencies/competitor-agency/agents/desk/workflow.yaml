@@ -9,7 +9,7 @@ metadata:
     your notes), asks the researcher agent for the profile, keeps the
     competitor map, counts the competitors for each segment and asks the
     strategist agent where a product can stand.
-  version: "1.1.1"
+  version: "1.1.2"
   targetActionId: answer
 
 deploy:
@@ -246,13 +246,13 @@ resources:
           ORDER BY competitors DESC, pricing_model
     # Here and not in the next step: a step that an eval mocks skips its 'before'.
     after:
-      - "set('open', map(filter(get('coverage').data, {#.competitors == 0 && #.segment != 'other'}), {#.segment}))"
-      - set('served', sortBy(filter(get('coverage').data, {#.competitors > 0}), {#.competitors}, 'desc'))
-      - "set('used', map(get('pricing').data, {#.pricing_model}))"
+      - "set('open', map(filter(output('coverage').data, {#.competitors == 0 && #.segment != 'other'}), {#.segment}))"
+      - set('served', sortBy(filter(output('coverage').data, {#.competitors > 0}), {#.competitors}, 'desc'))
+      - "set('used', map(output('pricing').data, {#.pricing_model}))"
       - "set('unused', filter(split(env('COMPETITOR_PRICING', 'unknown'), ', '), {# not in get('used') && # != 'unknown'}))"
-      - "set('opportunities', default(concat(map(default(get('open'), []), {'No competitor in the map sells to ' + string(#)}), map(filter(get('rows').data, {#.weaknesses != ''}), {#.name + ': ' + #.weaknesses})), []))"
-      - "set('threats', default(map(filter(get('rows').data, {#.strengths != ''}), {#.name + ': ' + #.strengths}), []))"
-      - "set('markdown', len(get('rows').data) == 0 ? '' : '| Competitor | Pricing | Price | Segments | Strengths | Weaknesses |\\n|---|---|---|---|---|---|\\n' + join(map(get('rows').data, {'| ' + #.name + ' | ' + #.pricing_model + ' | ' + replace(#.price, '|', '/') + ' | ' + #.segments + ' | ' + replace(#.strengths, '|', '/') + ' | ' + replace(#.weaknesses, '|', '/') + ' |'}), '\\n'))"
+      - "set('opportunities', default(concat(map(default(get('open'), []), {'No competitor in the map sells to ' + string(#)}), map(filter(output('rows').data, {#.weaknesses != ''}), {#.name + ': ' + #.weaknesses})), []))"
+      - "set('threats', default(map(filter(output('rows').data, {#.strengths != ''}), {#.name + ': ' + #.strengths}), []))"
+      - "set('markdown', len(output('rows').data) == 0 ? '' : '| Competitor | Pricing | Price | Segments | Strengths | Weaknesses |\\n|---|---|---|---|---|---|\\n' + join(map(output('rows').data, {'| ' + #.name + ' | ' + #.pricing_model + ' | ' + replace(#.price, '|', '/') + ' | ' + #.segments + ' | ' + replace(#.strengths, '|', '/') + ' | ' + replace(#.weaknesses, '|', '/') + ' |'}), '\\n'))"
 
   - actionId: callStrategist
     name: Ask the strategist agent
@@ -260,7 +260,7 @@ resources:
       methods: [POST]
       routes: [/api/v1/brief]
       skip:
-        - len(get('rows').data) == 0
+        - len(output('rows').data) == 0
     flow:
       requires: [rows, coverage, pricing]
       onError:
@@ -273,7 +273,7 @@ resources:
         open: "{{ join(default(get('open'), []), ', ') }}"
         unused: "{{ join(default(get('unused'), []), ', ') }}"
         crowded: "{{ len(default(get('served'), [])) > 0 ? get('served')[0].segment + ' (' + string(get('served')[0].competitors) + ': ' + get('served')[0].names + ')' : '' }}"
-        weaknesses: "{{ join(map(filter(get('rows').data, {#.weaknesses != ''}), {'- ' + #.name + ': ' + #.weaknesses}), '\\n') }}"
+        weaknesses: "{{ join(map(filter(output('rows').data, {#.weaknesses != ''}), {'- ' + #.name + ': ' + #.weaknesses}), '\\n') }}"
 
   # --- POST /api/v1/ask ------------------------------------------------------
   # An agent loop: the model writes its own SELECT statements with sql_read,
@@ -336,7 +336,7 @@ resources:
       requires: [known, saveCompetitor, rows, coverage, pricing, callStrategist, ask]
     apiResponse:
       success: true
-      response: "{{ get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('saveCompetitor') != nil ? {id: get('saveCompetitor').id, name: get('saveCompetitor').name, pricing_model: get('pricingModel'), price: get('profile').price, replaced: get('known').n > 0, segments: default(get('segments'), []), strengths: get('profile').strengths, weaknesses: get('profile').weaknesses, summary: get('profile').summary, evidence: default(get('evidence'), []), sources: default(get('sources'), []), warning: len(default(get('evidence'), [])) == 0 ? 'Nothing was found about this competitor: give a url or notes' : ''} : info('method') == 'GET' ? {competitors: get('rows').data, count: len(get('rows').data), segments: get('coverage').data, open_segments: default(get('open'), []), pricing: get('pricing').data, markdown: get('markdown')} : {product: trim(get('product')), position: default(get('callStrategist')?.position, ''), watch: default(get('callStrategist')?.watch, ''), opportunities: default(get('opportunities'), []), threats: default(get('threats'), []), unused_pricing: default(get('unused'), []), open_segments: default(get('open'), []), crowded_segments: default(get('served'), []), pricing: get('pricing').data, count: len(get('rows').data)} }}"
+      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('saveCompetitor') != nil ? {id: output('saveCompetitor').id, name: output('saveCompetitor').name, pricing_model: get('pricingModel'), price: get('profile').price, replaced: output('known').n > 0, segments: default(get('segments'), []), strengths: get('profile').strengths, weaknesses: get('profile').weaknesses, summary: get('profile').summary, evidence: default(get('evidence'), []), sources: default(get('sources'), []), warning: len(default(get('evidence'), [])) == 0 ? 'Nothing was found about this competitor: give a url or notes' : ''} : info('method') == 'GET' ? {competitors: output('rows').data, count: len(output('rows').data), segments: output('coverage').data, open_segments: default(get('open'), []), pricing: output('pricing').data, markdown: get('markdown')} : {product: trim(get('product')), position: default(output('callStrategist')?.position, ''), watch: default(output('callStrategist')?.watch, ''), opportunities: default(get('opportunities'), []), threats: default(get('threats'), []), unused_pricing: default(get('unused'), []), open_segments: default(get('open'), []), crowded_segments: default(get('served'), []), pricing: output('pricing').data, count: len(output('rows').data)} }}"
 
 
 evals:

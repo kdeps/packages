@@ -11,7 +11,7 @@ metadata:
     the words, the names, the issues and the numbers come from the data.
 
     Entry point: POST /api/v1/digest  { "days": 1, "post": false }
-  version: "1.1.1"
+  version: "1.1.2"
   targetActionId: answer
 
 deploy:
@@ -988,7 +988,7 @@ resources:
     apiResponse:
       success: "{{ get('notFound') != true }}"
       statusCode: "{{ get('notFound') == true ? 404 : 200 }}"
-      response: "{{ get('notFound') == true ? {message: 'No digest yet: send POST /api/v1/digest'} : get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('result') }}"
+      response: "{{ get('notFound') == true ? {message: 'No digest yet: send POST /api/v1/digest'} : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
 
 evals:
   - name: health

@@ -8,7 +8,7 @@ metadata:
     Entry agent. It files user feedback with the analyst agent, keeps the
     features with their RICE score, ranks the backlog, chooses the scope of a
     release with numbers and asks the planner agent to explain it.
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:
@@ -229,7 +229,7 @@ resources:
       # The risks are numbers too: low confidence, one feature that takes much
       # of the capacity, and a theme with feedback that the scope does not cover.
       - set('scopeThemes', map(get('inScope'), {#.theme}))
-      - "set('risks', concat(map(filter(get('inScope'), {#.confidence < 60}), {'Low confidence (' + string(#.confidence) + '%): ' + #.name}), map(filter(get('inScope'), {#.effort > float(get('capacity')) * 0.4}), {'Large effort (' + string(#.effort) + ' of ' + string(get('capacity')) + ' person-weeks): ' + #.name}), map(filter(get('themes').data, {#.asks > 0 && #.theme not in get('scopeThemes')}), {'Feedback that the scope does not cover: ' + #.theme + ' (' + string(#.asks) + ')'}), get('scopeEffort') > float(get('capacity')) ? ['The required features need ' + string(get('scopeEffort')) + ' person-weeks, more than the capacity of ' + string(get('capacity'))] : []))"
+      - "set('risks', concat(map(filter(get('inScope'), {#.confidence < 60}), {'Low confidence (' + string(#.confidence) + '%): ' + #.name}), map(filter(get('inScope'), {#.effort > float(get('capacity')) * 0.4}), {'Large effort (' + string(#.effort) + ' of ' + string(get('capacity')) + ' person-weeks): ' + #.name}), map(filter(output('themes').data, {#.asks > 0 && #.theme not in get('scopeThemes')}), {'Feedback that the scope does not cover: ' + #.theme + ' (' + string(#.asks) + ')'}), get('scopeEffort') > float(get('capacity')) ? ['The required features need ' + string(get('scopeEffort')) + ' person-weeks, more than the capacity of ' + string(get('capacity'))] : []))"
 
   - actionId: callPlanner
     name: Ask the planner agent
@@ -252,7 +252,7 @@ resources:
         scopeEffort: "{{ get('scopeEffort') }}"
         included: "{{ join(map(get('inScope'), {'- ' + #.name + ' (' + (#.priority == 'must' ? 'required by the team' : 'fits the capacity') + ', theme ' + #.theme + ', RICE ' + string(#.rice) + ', confidence ' + string(#.confidence) + '%, effort ' + string(#.effort) + ', feedback ' + string(#.evidence) + ')'}), '\\n') }}"
         excluded: "{{ join(map(concat(get('stretch'), get('leftOut')), {'- ' + #.name + ' (theme ' + #.theme + ', RICE ' + string(#.rice) + ', effort ' + string(#.effort) + ', feedback ' + string(#.evidence) + ')'}), '\\n') }}"
-        themes: "{{ join(map(get('themes').data, {'- ' + #.theme + ': ' + string(#.total) + ' in total, ' + string(#.negative) + ' negative, ' + string(#.requests) + ' requests'}), '\\n') }}"
+        themes: "{{ join(map(output('themes').data, {'- ' + #.theme + ': ' + string(#.total) + ' in total, ' + string(#.negative) + ' negative, ' + string(#.requests) + ' requests'}), '\\n') }}"
 
   # --- POST /api/v1/ask ------------------------------------------------------
   # An agent loop: the model writes its own SELECT statements with sql_read,
@@ -319,7 +319,7 @@ resources:
       requires: [saveFeedback, saveFeature, backlog, themes, callPlanner, ask]
     apiResponse:
       success: true
-      response: "{{ get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('saveFeedback') != nil ? {id: get('saveFeedback').id, theme: get('theme'), sentiment: get('sentiment'), kind: get('kind'), summary: get('summary'), theme_count: get('saveFeedback').theme_count} : get('saveFeature') != nil ? get('saveFeature') : get('backlog') != nil ? {features: get('backlog').data, count: len(get('backlog').data), themes: get('themes').data} : {release: get('release'), capacity: get('capacity'), scope_effort: default(get('scopeEffort'), 0), overcommitted: default(get('scopeEffort'), 0) > float(get('capacity')), goal: default(get('callPlanner')?.goal, default(input('goal'), '')), rationale: default(get('callPlanner')?.rationale, ''), risks: default(get('risks'), []), in_scope: default(get('inScope'), []), stretch: default(get('stretch'), []), left_out: default(get('leftOut'), []), feedback_themes: get('themes').data} }}"
+      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('saveFeedback') != nil ? {id: output('saveFeedback').id, theme: get('theme'), sentiment: get('sentiment'), kind: get('kind'), summary: get('summary'), theme_count: output('saveFeedback').theme_count} : output('saveFeature') != nil ? output('saveFeature') : output('backlog') != nil ? {features: output('backlog').data, count: len(output('backlog').data), themes: output('themes').data} : {release: get('release'), capacity: get('capacity'), scope_effort: default(get('scopeEffort'), 0), overcommitted: default(get('scopeEffort'), 0) > float(get('capacity')), goal: default(output('callPlanner')?.goal, default(input('goal'), '')), rationale: default(output('callPlanner')?.rationale, ''), risks: default(get('risks'), []), in_scope: default(get('inScope'), []), stretch: default(get('stretch'), []), left_out: default(get('leftOut'), []), feedback_themes: output('themes').data} }}"
 
 evals:
   - name: health

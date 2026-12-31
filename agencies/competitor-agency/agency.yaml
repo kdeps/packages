@@ -11,7 +11,7 @@ metadata:
     competitor map with the segments that nobody serves.
 
     Entry point: POST /api/v1/competitors  { "name": "...", "url": "..." }
-  version: "1.1.1"
+  version: "1.1.2"
   targetAgentId: competitor-desk
 
 agents:

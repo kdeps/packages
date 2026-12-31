@@ -13,7 +13,7 @@ metadata:
 
     Open http://127.0.0.1:17300/ for the web interface.
     Entry point: POST /api/v1/transactions  { "client": "...", "csv": "date,description,amount\n..." }
-  version: "1.0.1"
+  version: "1.0.2"
   targetActionId: answer
 
 deploy:
@@ -980,7 +980,7 @@ resources:
     apiResponse:
       success: "{{ default(get('code'), 200) == 200 }}"
       statusCode: "{{ default(get('code'), 200) }}"
-      response: "{{ get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('result') }}"
+      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
 
 evals:
   - name: health

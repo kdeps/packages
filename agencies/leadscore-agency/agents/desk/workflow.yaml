@@ -8,7 +8,7 @@ metadata:
     Entry agent. It saves each lead, scores it with the rules in SQLite, keeps
     the rules that counted, and answers the checks: the score against what was
     won, and the score of one group of leads against the others.
-  version: "1.1.1"
+  version: "1.1.2"
   targetActionId: answer
 
 deploy:
@@ -250,13 +250,13 @@ resources:
         params: ["{{ output('saveLead').id }}"]
     # Here and not in the next step: a step that an eval mocks skips its 'before'.
     after:
-      - set('raised', filter(get('factors').data, {#.points > 0}))
-      - set('lowered', filter(get('factors').data, {#.points < 0}))
-      - "set('reasons', trim((len(get('raised')) > 0 ? 'Raised by: ' + join(map(get('raised')[0:3], {#.label + ' (+' + string(#.points) + ')'}), ', ') + '. ' : '') + (len(get('lowered')) > 0 ? 'Lowered by: ' + join(map(get('lowered'), {#.label + ' (' + string(#.points) + ')'}), ', ') + '. ' : '') + (len(get('factors').data) == 0 ? 'No rule is true for this lead.' : '')))"
+      - set('raised', filter(output('factors').data, {#.points > 0}))
+      - set('lowered', filter(output('factors').data, {#.points < 0}))
+      - "set('reasons', trim((len(get('raised')) > 0 ? 'Raised by: ' + join(map(get('raised')[0:3], {#.label + ' (+' + string(#.points) + ')'}), ', ') + '. ' : '') + (len(get('lowered')) > 0 ? 'Lowered by: ' + join(map(get('lowered'), {#.label + ' (' + string(#.points) + ')'}), ', ') + '. ' : '') + (len(output('factors').data) == 0 ? 'No rule is true for this lead.' : '')))"
       # What a rep can ask the lead. Visits and page views are not on this list.
       - "set('questions', {demo_requested: 'whether the lead wants a demo or a quote', employees: 'how many people work at the company', role: 'who decides on the purchase', urgency: 'how urgent the need is', timeline_days: 'when the lead wants to buy', budget_confirmed: 'whether the lead has a budget'})"
-      - set('askable', filter(get('unknown').data, {#.field in keys(get('questions'))}))
-      - "set('advice', get('scored').grade == 'hot' ? 'Contact the lead today.' + (len(get('raised')) > 0 ? ' The strongest fact to start from: ' + lower(get('raised')[0].label) + '.' : '') : (len(get('askable')) > 0 ? 'Find out ' + get('questions')[get('askable')[0].field] + ': it is not known and can add up to ' + string(get('askable')[0].up_to) + ' points.' : (get('scored').grade == 'warm' ? 'Follow up this week, and ask for the next concrete step.' : 'Do not call now. Keep the lead on the newsletter and look again when it shows interest.')))"
+      - set('askable', filter(output('unknown').data, {#.field in keys(get('questions'))}))
+      - "set('advice', output('scored').grade == 'hot' ? 'Contact the lead today.' + (len(get('raised')) > 0 ? ' The strongest fact to start from: ' + lower(get('raised')[0].label) + '.' : '') : (len(get('askable')) > 0 ? 'Find out ' + get('questions')[get('askable')[0].field] + ': it is not known and can add up to ' + string(get('askable')[0].up_to) + ' points.' : (output('scored').grade == 'warm' ? 'Follow up this week, and ask for the next concrete step.' : 'Do not call now. Keep the lead on the newsletter and look again when it shows interest.')))"
 
   # Step 4: the explainer agent puts the factors in a sentence. It cannot
   # change them. With "explain": false, no model runs.
@@ -275,10 +275,10 @@ resources:
     agent:
       name: leadscore-explainer
       params:
-        grade: "{{ get('scored').grade }}"
+        grade: "{{ output('scored').grade }}"
         raised: "{{ join(map(get('raised'), {'- ' + #.label}), '\\n') }}"
         lowered: "{{ join(map(get('lowered'), {'- ' + #.label}), '\\n') }}"
-        missing: "{{ join(map(get('unknown').data, {'- ' + #.factor}), '\\n') }}"
+        missing: "{{ join(map(output('unknown').data, {'- ' + #.factor}), '\\n') }}"
         advice: "Advice: {{ get('advice') }}"
 
   # --- GET /api/v1/leads -----------------------------------------------------
@@ -658,7 +658,7 @@ resources:
     apiResponse:
       success: "{{ get('notFound') != true }}"
       statusCode: "{{ get('notFound') == true ? 404 : 200 }}"
-      response: "{{ get('notFound') == true ? {message: 'No lead or rule has this id'} : get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('scored') != nil ? {id: get('scored').id, ref: get('scored').ref, name: get('scored').name, company: get('scored').company, score: get('scored').score, grade: get('scored').grade, reasons: get('reasons'), summary: get('callExplainer')?.summary ?? '', next_step: default(get('callExplainer')?.next_step ?? '', get('advice')), factors: get('factors').data, unknown: get('unknown').data, from_note: get('fromNote')} : get('result') }}"
+      response: "{{ get('notFound') == true ? {message: 'No lead or rule has this id'} : output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('scored') != nil ? {id: output('scored').id, ref: output('scored').ref, name: output('scored').name, company: output('scored').company, score: output('scored').score, grade: output('scored').grade, reasons: get('reasons'), summary: output('callExplainer')?.summary ?? '', next_step: default(output('callExplainer')?.next_step ?? '', get('advice')), factors: output('factors').data, unknown: output('unknown').data, from_note: get('fromNote')} : get('result') }}"
 
 evals:
   - name: health

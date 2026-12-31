@@ -12,7 +12,7 @@ metadata:
     say, and questions for the first call.
 
     Entry point: POST /api/v1/records  { "csv": "..." }  then  POST /api/v1/personas
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:
@@ -238,9 +238,9 @@ resources:
           - "{{ json(default(get('docs'), [])) }}"
         format: row
     after:
-      - set('noRows', get('saved').added == 0)
+      - set('noRows', output('saved').added == 0)
       - >-
-        set('result', {added: get('saved').added, sent: len(default(get('rows'), [])) + len(default(get('docs'), [])), total: get('saved').total, columns_used: fromJSON(get('saved').used), columns_ignored: fromJSON(get('saved').ignored), segments: fromJSON(get('saved').segments), next: 'POST /api/v1/personas writes a persona for each segment that is ready'})
+        set('result', {added: output('saved').added, sent: len(default(get('rows'), [])) + len(default(get('docs'), [])), total: output('saved').total, columns_used: fromJSON(output('saved').used), columns_ignored: fromJSON(output('saved').ignored), segments: fromJSON(output('saved').segments), next: 'POST /api/v1/personas writes a persona for each segment that is ready'})
 
   # --- GET /api/v1/records ---------------------------------------------------
   - actionId: count
@@ -698,7 +698,7 @@ resources:
       statusCode: "{{ get('notFound') == true ? 404 : get('noRows') == true ? 422 : get('noPersona') == true ? 502 : 200 }}"
       headers:
         Content-Type: "{{ get('notFound') == true ? 'application/json' : get('format') == 'html' ? 'text/html; charset=utf-8' : get('format') == 'md' ? 'text/markdown; charset=utf-8' : 'application/json' }}"
-      response: "{{ get('notFound') == true ? {message: 'No persona or segment has this name or id'} : get('noRows') == true ? {message: 'No row was saved: no column of the file has a name that this agent knows. Name the columns title, department, challenges, wants, decision, budget, or see column_aliases in the README.', columns_ignored: fromJSON(get('saved').ignored)} : get('noPersona') == true ? {message: 'The model wrote no persona. Send the request again.'} : get('format') == 'html' ? toHTML(get('page'), {page: true}) : get('format') == 'md' ? get('page') : get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('result') }}"
+      response: "{{ get('notFound') == true ? {message: 'No persona or segment has this name or id'} : get('noRows') == true ? {message: 'No row was saved: no column of the file has a name that this agent knows. Name the columns title, department, challenges, wants, decision, budget, or see column_aliases in the README.', columns_ignored: fromJSON(output('saved').ignored)} : get('noPersona') == true ? {message: 'The model wrote no persona. Send the request again.'} : get('format') == 'html' ? toHTML(get('page'), {page: true}) : get('format') == 'md' ? get('page') : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
 
 evals:
   - name: health
