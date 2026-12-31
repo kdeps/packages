@@ -32,6 +32,11 @@ POST /api/v1/records    CSV text, JSON rows, or a CSV or Excel file
  POST /api/v1/ask       an agent loop answers questions with sql_read
 ```
 
+## You need
+
+About 3 GB of disk space for one local model (`ministral3`), which downloads
+the first time. No API key. Your data stays on your machine.
+
 ## Run it
 
 Install it from [kdeps.io](https://kdeps.io):
@@ -50,9 +55,6 @@ kdeps test .                          # 24 evals, no model and no network
 export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
-
-The first start downloads one local model (`ministral3`, about 3 GB). No API
-key is needed, and your data stays on your machine.
 
 ## Use it in the browser
 

@@ -50,6 +50,11 @@ POST /api/v1/close         a person closes the month; refused while a line waits
 POST /api/v1/ask           an agent loop answers questions with sql_read              (model)
 ```
 
+## You need
+
+About 3 GB of disk space for one local model (`ministral3`), which downloads
+the first time. No API key. The bank lines stay on your machine.
+
 ## Run it
 
 Install it from [kdeps.io](https://kdeps.io):
@@ -73,9 +78,6 @@ Then open **http://127.0.0.1:17300/** and press **Load the example**.
 
 kdeps asks for `KDEPS_API_AUTH_TOKEN` at each start. The page does not need
 it while the routes are `public: true`.
-
-The first start downloads one local model (`ministral3`, about 3 GB). No API
-key is needed, and the bank lines stay on your machine.
 
 ## The web interface
 
