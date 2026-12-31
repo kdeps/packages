@@ -1,0 +1,101 @@
+version: 1.5.0
+kdeps: '>=3.48.0'
+requires:
+    schemas/v1: '>=2.59.0'
+    tools/http_request: any
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: http_request
+          description: Make an HTTP request through the kdeps API
+          version: "1.5.0"
+        interface:
+          inputs:
+            - name: url
+              type: string
+              required: true
+              description: URL to request
+            - name: query
+              type: object
+              description: Query parameters added to the URL; kdeps encodes the values, a list repeats the parameter
+            - name: method
+              type: string
+              description: HTTP method (default GET)
+            - name: timeout
+              type: string
+              description: Request timeout, for example 30s
+            - name: headers
+              type: object
+              description: HTTP headers as key-value pairs
+            - name: data
+              type: object
+              description: Request body, as JSON or in the format of a Content-Type header (for POST, PUT, PATCH)
+            - name: files
+              type: object
+              description: Multipart form file fields; each value is a file path, data entries become text fields
+            - name: failOnError
+              type: boolean
+              default: false
+              suggest: true
+              description: "true: an answer such as 404 or 500 stops the run at this step. false: the step gives the answer and you read statusCode"
+            - name: saveTo
+              type: string
+              description: Absolute path to stream a 2xx response body into; returns savedTo and bytes
+            - name: retry
+              type: object
+              description: Retry block with maxAttempts, backoff, maxBackoff and retryOn status codes; three attempts when maxAttempts is not set
+            - name: cache
+              type: object
+              description: Cache block with ttl and key; presence enables response caching
+            - name: pages
+              type: object
+              description: "true gets every page of a list and gives one list in data; a number is the most pages; or a block with items, next, param, by, more, max, maxItems and wait"
+            - name: connectionName
+              type: string
+              connection: http
+              description: Named connection in ~/.kdeps/config.yaml supplying auth and proxy
+            - name: accountName
+              type: string
+              description: Named account under the agent identity; resolved as Basic Auth
+            - name: followRedirects
+              type: boolean
+              description: Follow redirects; leave unset to follow, false to stop at the first 3xx
+            - name: tls
+              type: object
+              description: TLS block with insecureSkipVerify, certFile, keyFile and caFile
+          # The handler returns the executor's structured result (statusCode, headers,
+          # body, url, method), the same shape the native resource produced.
+          output: "{{ fromJSON(output('call').body) }}"
+          # Every field that a result can have: body and data, savedTo and bytes with
+          # saveTo, count, pages, complete and stopped with pages.
+          outputFields: [statusCode, status, headers, body, data, savedTo, bytes, count, pages, complete, stopped]
+        resources:
+          - actionId: call
+            name: HTTP request
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/http_request/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 600s  # hard stop for the call; the request's own timeout fires first
+              data:
+                url: "{{ get('http_request.url') }}"
+                query: "{{ get('http_request.query') }}"
+                method: "{{ get('http_request.method') }}"
+                timeout: "{{ get('http_request.timeout') }}"
+                headers: "{{ get('http_request.headers') }}"
+                data: "{{ get('http_request.data') }}"
+                files: "{{ get('http_request.files') }}"
+                failOnError: "{{ get('http_request.failOnError') }}"
+                saveTo: "{{ get('http_request.saveTo') }}"
+                retry: "{{ get('http_request.retry') }}"
+                cache: "{{ get('http_request.cache') }}"
+                pages: "{{ get('http_request.pages') }}"
+                connectionName: "{{ get('http_request.connectionName') }}"
+                accountName: "{{ get('http_request.accountName') }}"
+                followRedirects: "{{ get('http_request.followRedirects') }}"
+                tls: "{{ get('http_request.tls') }}"

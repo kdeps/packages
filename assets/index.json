@@ -1641,7 +1641,7 @@
       ]
     },
     "components/exec": {
-      "latest": "1.1.1",
+      "latest": "1.2.0",
       "description": "Run a shell command through the kdeps API and return its stdout, stderr and exit code",
       "category": "components",
       "versions": [
@@ -1702,6 +1702,18 @@
           "commit": "a88a807993d81b0695e4a967c01e71cce03cfe78",
           "tokens": 250,
           "date": "2026-12-30T01:32:30.113459294Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "cad837211ca81521b2725c3d6ff8a9aabde494594b878e05eecb25517f8ca241",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/exec": "any"
+          },
+          "commit": "93690affbf568e5e4d16ebaea778b35526d68901",
+          "tokens": 250,
+          "date": "2026-12-31T22:05:38.783274785Z"
         }
       ]
     },
@@ -2376,7 +2388,7 @@
       ]
     },
     "components/http_request": {
-      "latest": "1.4.0",
+      "latest": "1.5.0",
       "description": "Make an HTTP request through the kdeps API",
       "category": "components",
       "versions": [
@@ -2468,6 +2480,18 @@
           "commit": "35b73c59211df23005c9c90377645429b6236ad5",
           "tokens": 557,
           "date": "2026-12-30T01:59:36.26973513Z"
+        },
+        {
+          "version": "1.5.0",
+          "sha256": "84580594a52ffd9a76540bd600206bca23789cc1774854a1811982ba0fa30e9f",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/http_request": "any"
+          },
+          "commit": "93690affbf568e5e4d16ebaea778b35526d68901",
+          "tokens": 577,
+          "date": "2026-12-31T22:05:38.783274785Z"
         }
       ]
     },
@@ -13644,7 +13668,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.58.0",
+      "latest": "2.59.0",
       "category": "schemas",
       "versions": [
         {
@@ -14243,6 +14267,13 @@
           "kdeps": "\u003e=3.48.0",
           "commit": "0e6c900c14f1c2df19a08dcfee2292a21b598b9c",
           "date": "2026-12-31T21:40:09.564927703Z"
+        },
+        {
+          "version": "2.59.0",
+          "sha256": "8098030bb22d11539e6c9be1a6021b7d7bcb0a01b3c06989339e59ce27ed3a2d",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "93690affbf568e5e4d16ebaea778b35526d68901",
+          "date": "2026-12-31T22:05:38.783274785Z"
         }
       ]
     },
