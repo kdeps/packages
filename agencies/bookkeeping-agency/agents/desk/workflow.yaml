@@ -13,7 +13,7 @@ metadata:
 
     Open http://127.0.0.1:17300/ for the web interface.
     Entry point: POST /api/v1/transactions  { "client": "...", "csv": "date,description,amount\n..." }
-  version: "1.0.0"
+  version: "1.0.1"
   targetActionId: answer
 
 deploy:
@@ -345,7 +345,7 @@ resources:
                 AND NOT (m.kind = 'income' AND transactions.amount < 0)
             params:
               - "{{ info('ID') }}"
-              - "{{ string(get('callCoder')?.lines ?? '') }}"
+              - "{{ string(output('callCoder')?.lines ?? '') }}"
 
   - actionId: imported
     name: Read what was saved
@@ -799,7 +799,7 @@ resources:
           SELECT 1 AS ok
         format: row
     after:
-      - set('intro', trim(string(get('callWriter')?.text ?? '')))
+      - set('intro', trim(string(output('callWriter')?.text ?? '')))
       - >-
         set('opening', get('intro') != '' ? get('intro') : 'We are closing your books for ' + get('asked').mon + ' and need your help with the bank lines below. For each one, please tell us what it was for, and send the receipt if you have it.')
       - >-

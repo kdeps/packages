@@ -11,7 +11,7 @@ metadata:
     which each cause is marked as proven by the notes or as an assumption.
 
     Entry point: POST /api/v1/interviews  { "notes": "...", "customer": "...", "segment": "..." }
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:
@@ -215,7 +215,7 @@ resources:
                    json_each(k.list) v
               WHERE v.value IS NOT NULL AND v.key < 4
             params:
-              - "{{ get('saveInterview').id }}"
+              - "{{ output('saveInterview').id }}"
               - "{{ json(default(get('says'), [])) }}"
               - "{{ json(default(get('thinks'), [])) }}"
               - "{{ json(default(get('does'), [])) }}"
@@ -243,7 +243,7 @@ resources:
               ORDER BY key
               LIMIT 4
             params:
-              - "{{ get('saveInterview').id }}"
+              - "{{ output('saveInterview').id }}"
               - "{{ json(default(get('probLines'), [])) }}"
               - "{{ json(get('themeList')) }}"
               - "{{ get('notes') }}"
@@ -299,7 +299,7 @@ resources:
           FROM interviews i
           WHERE i.id = CAST($1 AS INTEGER)
         params:
-          - "{{ get('saveInterview')?.id ?? default(input('id'), 0) }}"
+          - "{{ output('saveInterview')?.id ?? default(input('id'), 0) }}"
         format: row
     after:
       - set('notFound', get('detail')?.id == nil)

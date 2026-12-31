@@ -8,7 +8,7 @@ metadata:
     Entry agent. It saves each lead, scores it with the rules in SQLite, keeps
     the rules that counted, and answers the checks: the score against what was
     won, and the score of one group of leads against the others.
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:
@@ -99,7 +99,7 @@ resources:
     flow:
       requires: [callReader]
     before:
-      - "set('rd', get('callReader') ?? {employees: '', role: '', timeline_days: '', demo_requested: '', budget_confirmed: ''})"
+      - "set('rd', output('callReader') ?? {employees: '', role: '', timeline_days: '', demo_requested: '', budget_confirmed: ''})"
       - "set('titleRole', (lower(input('title') ?? '') matches 'owner|founder|chief|president|director|head of|\\bvp\\b|\\bc[a-z]o\\b|partner|principal') ? 'decision_maker' : ((lower(input('title') ?? '') matches 'manager|lead|architect|consultant|specialist|analyst') ? 'influencer' : ''))"
       - "set('role', lower(input('role') ?? '') in ['decision_maker', 'influencer', 'user'] ? lower(input('role')) : (get('titleRole') != '' ? get('titleRole') : string(get('rd').role ?? '')))"
       - "set('urgency', lower(input('urgency') ?? '') in ['emergency', 'urgent', 'routine'] ? lower(input('urgency')) : '')"
@@ -168,19 +168,19 @@ resources:
         connectionName: leadscore
         queries:
           - query: DELETE FROM lead_factors WHERE CAST($1 AS INTEGER) = 0 OR lead_id = CAST($1 AS INTEGER)
-            params: ["{{ get('saveLead')?.id ?? 0 }}"]
+            params: ["{{ output('saveLead')?.id ?? 0 }}"]
           - query: |
               INSERT INTO lead_factors (lead_id, rule_id, factor, kind, label, points)
               SELECT lead_id, rule_id, factor, kind, label, points
               FROM rule_matches
               WHERE rn = 1 AND (CAST($1 AS INTEGER) = 0 OR lead_id = CAST($1 AS INTEGER))
-            params: ["{{ get('saveLead')?.id ?? 0 }}"]
+            params: ["{{ output('saveLead')?.id ?? 0 }}"]
           - query: |
               UPDATE leads
               SET score = (SELECT max(0, min(100, CAST(round(coalesce(sum(points), 0)) AS INTEGER)))
                            FROM lead_factors WHERE lead_id = leads.id)
               WHERE CAST($1 AS INTEGER) = 0 OR id = CAST($1 AS INTEGER)
-            params: ["{{ get('saveLead')?.id ?? 0 }}"]
+            params: ["{{ output('saveLead')?.id ?? 0 }}"]
           - query: |
               UPDATE leads
               SET grade = CASE WHEN score >= CAST($2 AS INTEGER) THEN 'hot'
@@ -188,7 +188,7 @@ resources:
                                ELSE 'cold' END
               WHERE CAST($1 AS INTEGER) = 0 OR id = CAST($1 AS INTEGER)
             params:
-              - "{{ get('saveLead')?.id ?? 0 }}"
+              - "{{ output('saveLead')?.id ?? 0 }}"
               - "{{ env('LEADSCORE_HOT', '60') }}"
               - "{{ env('LEADSCORE_WARM', '30') }}"
 
@@ -204,7 +204,7 @@ resources:
       with:
         connectionName: leadscore
         query: SELECT id, ref, name, company, segment, source, score, grade FROM leads WHERE id = $1
-        params: ["{{ get('saveLead').id }}"]
+        params: ["{{ output('saveLead').id }}"]
         format: row
 
   # The explanation is data: the rules that counted, the strongest first.
@@ -224,7 +224,7 @@ resources:
           FROM lead_factors
           WHERE lead_id = $1
           ORDER BY abs(points) DESC, rule_id
-        params: ["{{ get('saveLead').id }}"]
+        params: ["{{ output('saveLead').id }}"]
 
   # What is not known about the lead, and how many points it can add.
   - actionId: unknown
@@ -247,7 +247,7 @@ resources:
           GROUP BY r.factor, v.field
           HAVING max(r.points) > 0
           ORDER BY up_to DESC, r.factor
-        params: ["{{ get('saveLead').id }}"]
+        params: ["{{ output('saveLead').id }}"]
     # Here and not in the next step: a step that an eval mocks skips its 'before'.
     after:
       - set('raised', filter(get('factors').data, {#.points > 0}))
@@ -415,8 +415,8 @@ resources:
         query: SELECT count(*) AS leads FROM leads
         format: row
     after:
-      - "set('result', {rule: get('addRule') ?? (get('changeRule') ?? {}), rescored: get('rescored').leads})"
-      - set('notFound', get('addRule') == nil && get('changeRule') == nil)
+      - "set('result', {rule: output('addRule') ?? (output('changeRule') ?? {}), rescored: get('rescored').leads})"
+      - set('notFound', output('addRule') == nil && output('changeRule') == nil)
 
   - actionId: rules
     name: List the rules

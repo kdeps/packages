@@ -12,7 +12,7 @@ metadata:
 
     Open http://127.0.0.1:17290/ for the web interface.
     Entry point: POST /api/v1/stock, POST /api/v1/offers, then POST /api/v1/orders
-  version: "1.0.0"
+  version: "1.0.1"
   targetActionId: answer
 
 deploy:
@@ -144,7 +144,7 @@ resources:
       - >-
         set('rows', len(default(input('items'), [])) > 0 ? input('items') : trim(string(default(input('csv'), ''))) != '' ? fromCSV(string(input('csv'))) : [])
       - >-
-        set('lines', string(get('read')?.message?.content ?? ''))
+        set('lines', string(output('read')?.message?.content ?? ''))
     component:
       name: sql
       with:

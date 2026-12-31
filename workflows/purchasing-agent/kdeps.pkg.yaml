@@ -1,5 +1,5 @@
 name: purchasing-agent
-version: "1.0.0"
+version: "1.0.1"
 type: workflow
 description: "Purchasing for an independent restaurant: checks stock, compares supplier offers, writes draft orders and asks a person for approval before an order is placed; with a policy, an audit log and a web interface"
 license: Apache-2.0
