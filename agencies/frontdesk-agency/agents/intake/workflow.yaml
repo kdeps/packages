@@ -8,7 +8,7 @@ metadata:
     Entry agent. It screens the message for emergency words, asks the triage and
     lead agents at the same time, asks the reply agent, saves the inquiry and
     alerts the team about an emergency.
-  version: "1.3.0"
+  version: "1.3.1"
   targetActionId: answer
 
 deploy:
@@ -99,9 +99,9 @@ resources:
         message: "{{ get('message') }}"
         urgency: "{{ (lower(get('message')) matches env('FRONTDESK_EMERGENCY_WORDS', '')) ? 'emergency' : (get('callTriage').urgency in ['emergency', 'urgent', 'routine'] ? get('callTriage').urgency : 'routine') }}"
         category: "{{ default(get('callTriage').category, 'general') }}"
-        name: "{{ default(input('name'), default(get('callLead').name, '')) }}"
+        name: "{{ default(input('name'), default(output('callLead').name, '')) }}"
         safety: "{{ (lower(get('message')) matches 'gas|carbon monoxide') ? 'Leave the building now, do not touch a switch or a flame, and call the gas emergency number from outside.' : ((lower(get('message')) matches 'fire|smoke|burning|spark') ? 'Keep away from it, turn off the power at the fuse board if that is safe, and call the fire service if you see fire or smoke.' : ((lower(get('message')) matches 'water|flood|leak|pipe|sewage') ? 'Turn off the water at the main stop valve and keep away from wet sockets and lights.' : 'If a person is in danger, call the emergency number now.')) }}"
-        hasPhone: "{{ default(input('phone'), default(get('callLead').phone, '')) != '' ? 'yes' : 'no' }}"
+        hasPhone: "{{ default(input('phone'), default(output('callLead').phone, '')) != '' ? 'yes' : 'no' }}"
 
   # Step 3: put the answers together and save them. Fields of the form win over
   # what the model read. The inquiry is saved also when a model failed.
@@ -116,10 +116,10 @@ resources:
       - "set('urgency', (lower(get('message')) matches env('FRONTDESK_EMERGENCY_WORDS', '')) ? 'emergency' : (get('callTriage').urgency in ['emergency', 'urgent', 'routine'] ? get('callTriage').urgency : 'routine'))"
       - set('category', default(get('callTriage').category, 'general'))
       - set('summary', default(get('callTriage').summary, truncate(get('message'), 140)))
-      - set('leadName', default(input('name'), default(get('callLead').name, '')))
-      - set('leadPhone', default(input('phone'), default(get('callLead').phone, '')))
-      - set('leadEmail', default(input('email'), default(get('callLead').email, '')))
-      - set('leadAddress', default(input('address'), default(get('callLead').address, '')))
+      - set('leadName', default(input('name'), default(output('callLead').name, '')))
+      - set('leadPhone', default(input('phone'), default(output('callLead').phone, '')))
+      - set('leadEmail', default(input('email'), default(output('callLead').email, '')))
+      - set('leadAddress', default(input('address'), default(output('callLead').address, '')))
       - "set('replyText', default(get('callReply').reply, get('urgency') == 'emergency' ? 'Thank you. We have marked this as an emergency and a member of the team will call you now.' : 'Thank you for your message. A member of the team will contact you soon.'))"
     component:
       name: sql
@@ -168,7 +168,7 @@ resources:
         headers:
           Content-Type: application/json
         data:
-          text: "EMERGENCY inquiry #{{ get('save').id }} ({{ get('category') }}): {{ get('summary') }} | {{ default(get('leadName'), 'no name') }} {{ default(get('leadPhone'), 'no phone') }}"
+          text: "EMERGENCY inquiry #{{ output('save').id }} ({{ get('category') }}): {{ get('summary') }} | {{ default(get('leadName'), 'no name') }} {{ default(get('leadPhone'), 'no phone') }}"
         timeout: 10s
 
   # Step 5: score the inquiry as a lead. FRONTDESK_LEADSCORE_URL is the address
@@ -195,7 +195,7 @@ resources:
           Content-Type: application/json
           Authorization: "Bearer {{ env('FRONTDESK_LEADSCORE_TOKEN', '') }}"
         data:
-          ref: "frontdesk-{{ get('save').id }}"
+          ref: "frontdesk-{{ output('save').id }}"
           name: "{{ get('leadName') }}"
           phone: "{{ get('leadPhone') }}"
           email: "{{ get('leadEmail') }}"
@@ -285,7 +285,7 @@ resources:
       requires: [alert, leadScore, list, ask]
     apiResponse:
       success: true
-      response: "{{ get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('list') != nil ? {inquiries: get('list').data, count: len(get('list').data)} : {id: get('save').id, urgency: get('urgency'), category: get('category'), summary: get('summary'), escalated: get('urgency') == 'emergency', alerted: get('alert') != nil && get('alert')?.failed != true, lead: {name: get('leadName'), phone: get('leadPhone'), email: get('leadEmail'), address: get('leadAddress'), preferred_time: default(get('callLead').preferred_time, '')}, reply: get('replyText'), lead_score: get('leadScore') == nil ? nil : (get('leadScore')?.failed == true ? {failed: true} : {id: get('leadScore').data.data.id, score: get('leadScore').data.data.score, grade: get('leadScore').data.data.grade, reasons: get('leadScore').data.data.reasons})} }}"
+      response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('list') != nil ? {inquiries: output('list').data, count: len(output('list').data)} : {id: output('save').id, urgency: get('urgency'), category: get('category'), summary: get('summary'), escalated: get('urgency') == 'emergency', alerted: output('alert') != nil && output('alert')?.failed != true, lead: {name: get('leadName'), phone: get('leadPhone'), email: get('leadEmail'), address: get('leadAddress'), preferred_time: default(output('callLead').preferred_time, '')}, reply: get('replyText'), lead_score: output('leadScore') == nil ? nil : (output('leadScore')?.failed == true ? {failed: true} : {id: output('leadScore').data.data.id, score: output('leadScore').data.data.score, grade: output('leadScore').data.data.grade, reasons: output('leadScore').data.data.reasons})} }}"
 
 evals:
   - name: health

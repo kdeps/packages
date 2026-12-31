@@ -11,7 +11,7 @@ metadata:
     which each cause is marked as proven by the notes or as an assumption.
 
     Entry point: POST /api/v1/interviews  { "notes": "...", "customer": "...", "segment": "..." }
-  version: "1.1.1"
+  version: "1.1.2"
   targetActionId: answer
 
 deploy:
@@ -579,7 +579,7 @@ resources:
     apiResponse:
       success: "{{ get('notFound') != true && get('noChain') != true }}"
       statusCode: "{{ get('notFound') == true ? 404 : get('noChain') == true ? 502 : 200 }}"
-      response: "{{ get('notFound') == true ? {message: 'No interview has this id, and no problem has this theme'} : get('noChain') == true ? {message: 'The model wrote no chain. Send the request again.'} : get('ask') != nil ? {answer: trim(get('ask').message.content)} : get('result') }}"
+      response: "{{ get('notFound') == true ? {message: 'No interview has this id, and no problem has this theme'} : get('noChain') == true ? {message: 'The model wrote no chain. Send the request again.'} : output('ask') != nil ? {answer: trim(output('ask').message.content)} : get('result') }}"
 
 evals:
   - name: health
