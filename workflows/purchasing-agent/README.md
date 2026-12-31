@@ -38,6 +38,12 @@ POST /api/v1/decisions  a person approves ──► placed ──► received in
 POST /api/v1/ask        an agent loop answers questions with sql_read
 ```
 
+## You need
+
+About 5 GB of disk space for two local models (`llama3.2:3b` and
+`ministral3`), which download the first time. No API key. Your data stays on
+your machine.
+
 ## Run it
 
 Install it from [kdeps.io](https://kdeps.io):
@@ -61,10 +67,6 @@ Then open **http://127.0.0.1:17290/** and press **Load the example**.
 
 kdeps asks for `KDEPS_API_AUTH_TOKEN` at each start. The page does not need
 it while the routes are `public: true`.
-
-The first start downloads two local models (`llama3.2:3b`, about 2 GB, and
-`ministral3`, about 3 GB). No API key is needed, and your data stays on your
-machine.
 
 ## The web interface
 

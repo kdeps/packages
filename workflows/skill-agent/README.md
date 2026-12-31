@@ -10,6 +10,12 @@ The default skill is `code-review` of
 the changes since a fixed point, against the standards of the repository and
 against its spec.
 
+## You need
+
+A folder to work in, such as the repository to review, and about 3 GB of disk
+space for one local model (`ministral3`), which downloads the first time. No
+API key.
+
 ## Run it
 
 The agent works in the folder where you start kdeps. Start it in the

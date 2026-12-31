@@ -50,6 +50,11 @@ that it missed ("Ok great, thank you") went to a person; no reply led to a
 wrong action. Two rules were tuned with these same 32 replies, so expect less
 on your own messages: the safe way out (a person reads it) is what counts.
 
+## You need
+
+About 5 GB of disk space for two local models (`llama3.2:3b` and
+`ministral3`), which download the first time. No API key.
+
 ## Run it
 
 Install it from [kdeps.io](https://kdeps.io):
@@ -68,8 +73,6 @@ kdeps test .                          # 37 evals, no model and no network
 export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
-
-The first start downloads two local models (about 5 GB). No API key is needed.
 
 ## Use it in the browser
 

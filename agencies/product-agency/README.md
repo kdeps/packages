@@ -27,6 +27,11 @@ POST /api/v1/feedback                POST /api/v1/features
         POST /api/v1/ask      an agent loop answers questions of the team with sql_read
 ```
 
+## You need
+
+About 5 GB of disk space for two local models (`llama3.2:3b` and
+`ministral3`), which download the first time. No API key.
+
 ## Run it
 
 Install it from [kdeps.io](https://kdeps.io):

@@ -28,6 +28,11 @@ POST /api/v1/interviews   notes of one interview
  POST /api/v1/ask         │  an agent loop answers questions with sql_read
 ```
 
+## You need
+
+About 5 GB of disk space for two local models (`llama3.2:3b` and
+`ministral3`), which download the first time. No API key.
+
 ## Run it
 
 Install it from [kdeps.io](https://kdeps.io):
@@ -46,8 +51,6 @@ kdeps test .                          # 17 evals, no model and no network
 export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
-
-The first start downloads two local models (about 5 GB). No API key is needed.
 
 ## Use it in the browser
 

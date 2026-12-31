@@ -19,6 +19,8 @@ writes one sentence and the number of a message. All else comes from the
 data: the words, the person, the time, the issue, the status and every count.
 A finding that points to a message that does not exist is dropped.
 
+![The digest of the example day, with the API request and response](https://raw.githubusercontent.com/kdeps/packages/main/workflows/status-digest-agent/screenshots/web-digest.png)
+
 ```
  Slack channels ──┐                      ┌──► JSON
  (history,        │                      │
@@ -30,6 +32,12 @@ A finding that points to a message that does not exist is dropped.
 ```
 
 ![A digest of the example team](https://raw.githubusercontent.com/kdeps/packages/main/workflows/status-digest-agent/screenshots/digest.png)
+
+## You need
+
+About 3 GB of disk space for one local model (`ministral3`), which downloads
+the first time. No API key. For your own digest, access to Slack or Jira; the
+example needs neither.
 
 ## Run it
 
@@ -50,8 +58,6 @@ export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
 
-The first start downloads one local model (about 3 GB). No API key is needed.
-
 ## Use it in the browser
 
 The package has its own web interface. Start it, and open <http://127.0.0.1:17260/> (kdeps prints
@@ -61,8 +67,6 @@ sent, as HTTP or as a `curl` command that you can copy, and the API response tha
 came back. So you see at once how to call the same route from your own code.
 
 The example "Example day" fills in 20 chat messages and 10 issues with times of today, so you can try the digest with no Slack and no Jira.
-
-![The digest of the example day, with the API request and response](screenshots/web-digest.png)
 
 The page asks once for the API token, the value of `KDEPS_API_AUTH_TOKEN`, and keeps
 it in your browser. `http://127.0.0.1:17260/#token=dev-token` sets it from the link. The page is

@@ -36,6 +36,12 @@ POST /api/v1/restore   put the file back as it was before the last run
 The model only proposes text. The scores, the comparison, the decision to keep
 or to put back, and the budget are code (`scripts/autoresearch.py`).
 
+## You need
+
+`python3`, [`uv`](https://docs.astral.sh/uv/), a folder with an experiment to
+start it in, and about 3 GB of disk space for one local model (`ministral3`),
+which downloads the first time. No API key.
+
 ## Run it
 
 Install it from [kdeps.io](https://kdeps.io), and start it **in the folder of
@@ -58,8 +64,7 @@ export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run ..
 ```
 
-It needs `python3` and [`uv`](https://docs.astral.sh/uv/) (kdeps runs Python
-steps with it). The harness uses only the standard library.
+kdeps runs the Python steps with `uv`. The harness uses only the standard library.
 
 ## Use it in the browser
 

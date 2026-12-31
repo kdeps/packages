@@ -5,6 +5,8 @@ a clinic or a law firm. It takes each inquiry at any hour. It finds the
 emergencies, takes the contact details, drafts the first reply and keeps a log
 for the team.
 
+![An inquiry in the web interface: the reply and the triage on the left, the API request and response on the right](https://raw.githubusercontent.com/kdeps/packages/main/agencies/frontdesk-agency/screenshots/web-inquiry.png)
+
 ```
 POST /api/v1/inquiry
         │
@@ -29,6 +31,11 @@ POST /api/v1/inquiry
           │ sql_read
  POST /api/v1/ask      an agent loop answers questions of the team from the log
 ```
+
+## You need
+
+About 5 GB of disk space for two local models (`llama3.2:3b` and
+`ministral3`), which download the first time. No API key.
 
 ## Run it
 
@@ -90,8 +97,6 @@ this address when it starts). The page has a form for each route, with examples
 that you load in one click. Next to each result it shows the API request that it
 sent, as HTTP or as a `curl` command that you can copy, and the API response that
 came back. So you see at once how to call the same route from your own code.
-
-![An inquiry in the web interface: the reply and the triage on the left, the API request and response on the right](screenshots/web-inquiry.png)
 
 ![The inquiry log](screenshots/web-log.png)
 
