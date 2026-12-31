@@ -87,6 +87,8 @@ curl -X POST http://127.0.0.1:17290/api/v1/stock \
   -d '{"note": "We are down to two kg of tomatoes, out of basil, and olive oil is at 6 l.", "counted_by": "Ana"}'
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 ```json
 {
   "saved": 3,

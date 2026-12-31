@@ -126,6 +126,8 @@ curl -X POST http://127.0.0.1:17240/api/v1/run \
   -d '{"budget": 4}'
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 This is a real run of the example with the local model `ministral3` on a
 computer with 4 CPU cores and no GPU. It took 6 minutes 23 seconds:
 

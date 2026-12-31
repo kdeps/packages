@@ -80,6 +80,8 @@ curl -X POST http://127.0.0.1:17210/api/v1/feedback \
   -d '{"text": "The lead list takes 20 seconds to load since scoring was turned on.", "source": "support", "segment": "Enterprise"}'
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 ```json
 {
   "success": true,

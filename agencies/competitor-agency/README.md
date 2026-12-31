@@ -81,6 +81,8 @@ curl -X POST http://127.0.0.1:17230/api/v1/competitors \
   -d '{"name": "Rocket.Chat", "url": "https://raw.githubusercontent.com/RocketChat/Rocket.Chat/develop/README.md"}'
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 ![Two competitors, one from a web page and one from notes](https://raw.githubusercontent.com/kdeps/packages/main/agencies/competitor-agency/screenshots/research.png)
 
 The pictures on this page are from a real run with `llama3.2:3b` on a computer

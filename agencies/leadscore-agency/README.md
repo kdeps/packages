@@ -87,6 +87,8 @@ curl -X POST http://127.0.0.1:17220/api/v1/leads \
        "note": "Spoke at the trade fair. She runs operations and signs the contracts herself. About 180 staff across two depots. They want a new system live before the end of this quarter and asked us to send a quote."}'
 ```
 
+In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
+
 This is a real run with `llama3.2:3b` on a computer with 4 CPU cores and no
 GPU, 27 seconds:
 
