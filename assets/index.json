@@ -3553,6 +3553,25 @@
         }
       ]
     },
+    "components/office_texts": {
+      "latest": "1.0.0",
+      "description": "Read the texts of a Word, PowerPoint or Excel file, or put other texts in their places",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "27c1472e9eef7ef99b9f1bfcaa0989d6dc75d55bb225f20594c5fcf859e3e47c",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/office_texts": "any"
+          },
+          "commit": "5ff67203828764157759efd2cbd377f28c5a036f",
+          "tokens": 127,
+          "date": "2026-12-31T15:12:40.5626073Z"
+        }
+      ]
+    },
     "components/pdf_form_fill": {
       "latest": "1.0.1",
       "description": "Fill in a PDF form",
@@ -11295,7 +11314,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.36.0",
+      "latest": "1.37.0",
       "category": "guardrails",
       "versions": [
         {
@@ -11585,6 +11604,12 @@
           "sha256": "3c1b44f4e8f2cb0de61ef1687d40803952e5463c76c40fe8b35ade6b3875d61b",
           "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
           "date": "2026-12-31T11:20:04.648499016Z"
+        },
+        {
+          "version": "1.37.0",
+          "sha256": "4039ee5d9242c5232917fb16b32b575a9e09c2986ee3e0c55956fff4982b79a9",
+          "commit": "5ff67203828764157759efd2cbd377f28c5a036f",
+          "date": "2026-12-31T15:12:40.5626073Z"
         }
       ]
     },
@@ -13598,7 +13623,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.52.0",
+      "latest": "2.53.0",
       "category": "schemas",
       "versions": [
         {
@@ -14155,6 +14180,13 @@
           "kdeps": "\u003e=3.48.0",
           "commit": "4a063b73bec17eceaf59a87bd7754100fe6962a5",
           "date": "2026-12-31T13:55:46.844586782Z"
+        },
+        {
+          "version": "2.53.0",
+          "sha256": "a4e53e17e993d99e13c505d99a425511d180685c7fc23ca2ac9ccfbaab76bbbb",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "5ff67203828764157759efd2cbd377f28c5a036f",
+          "date": "2026-12-31T15:12:40.5626073Z"
         }
       ]
     },
@@ -17076,6 +17108,21 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 205,
           "date": "2026-12-30T13:20:57.419219946Z"
+        }
+      ]
+    },
+    "tools/office_texts": {
+      "latest": "1.0.0",
+      "description": "Read the texts of a Word (.docx), PowerPoint (.pptx) or Excel (.xlsx) file as a list, or write a copy of the file with other texts in the same places, such as a translation. The look, the pictures and the layout stay.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "8c3785b42cd0a21882ec8d775d414baf59b424eb0e192c4508ab1b4861fcecef",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "5ff67203828764157759efd2cbd377f28c5a036f",
+          "tokens": 239,
+          "date": "2026-12-31T15:12:40.5626073Z"
         }
       ]
     },
