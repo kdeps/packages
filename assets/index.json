@@ -13623,7 +13623,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.53.0",
+      "latest": "2.54.0",
       "category": "schemas",
       "versions": [
         {
@@ -14187,6 +14187,13 @@
           "kdeps": "\u003e=3.48.0",
           "commit": "5ff67203828764157759efd2cbd377f28c5a036f",
           "date": "2026-12-31T15:12:40.5626073Z"
+        },
+        {
+          "version": "2.54.0",
+          "sha256": "8f24d7fad3fd50c2c3ef1333668b61860189342f6e2ceb3a7bb36cc10e235650",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "c2c13ad1646f90e8d16b85ccca03d43517c992e1",
+          "date": "2026-12-31T16:39:01.555836899Z"
         }
       ]
     },
@@ -18417,7 +18424,7 @@
       ]
     },
     "tools/write_file": {
-      "latest": "2.0.0",
+      "latest": "2.1.0",
       "description": "Write or overwrite a text file on the local filesystem. Creates a new file if it does not exist; overwrites existing files entirely. Use for creating or updating configuration files, source code, scripts, or any text-based file. Takes an absolute path.",
       "category": "tools",
       "versions": [
@@ -18441,6 +18448,13 @@
           "commit": "a95d505bd8f75dd07b9a43634ef9126200a63ff8",
           "tokens": 168,
           "date": "2026-10-24T15:06:57.219678409Z"
+        },
+        {
+          "version": "2.1.0",
+          "sha256": "0d5ed528b6cab7e6edeb51726799a9bd1ca179bcedecbec7fe45d8097a6e7305",
+          "commit": "c2c13ad1646f90e8d16b85ccca03d43517c992e1",
+          "tokens": 171,
+          "date": "2026-12-31T16:39:01.555836899Z"
         }
       ]
     }
