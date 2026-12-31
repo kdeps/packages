@@ -18375,7 +18375,7 @@
       ]
     },
     "components": {
-      "purpose": "Ready-made workflow steps (sql, browser, email, git, ocr...) a resource calls by name; in agent mode they are also tools.",
+      "purpose": "Ready-made workflow steps (sql, browser, email, git, ocr...) a resource calls by name; in an agent loop they are also tools.",
       "mode": "both",
       "flow": [
         {
@@ -18499,7 +18499,7 @@
       ]
     },
     "harness": {
-      "purpose": "The text kdeps sends the model in agent mode: the sections of the system prompt, and the prompts behind compaction, goals, judges, prompt refinement and nudges.",
+      "purpose": "The text kdeps sends the model in an agent loop: the sections of the system prompt, and the prompts behind compaction, goals, judges, prompt refinement and nudges.",
       "mode": "both",
       "flow": [
         {
