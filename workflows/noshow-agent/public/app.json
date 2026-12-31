@@ -1,0 +1,656 @@
+{
+ "name": "noshow-agent",
+ "version": "1.0.0",
+ "title": "No-show agent",
+ "tagline": "Reminds clients of their appointments, understands what they write back, and fills each freed place from the waitlist.",
+ "accent": "#0e7490",
+ "docs": "https://github.com/kdeps/packages/tree/main/workflows/noshow-agent#readme",
+ "actions": [
+  {
+   "id": "calendar",
+   "title": "Send the calendar",
+   "method": "POST",
+   "path": "/api/v1/appointments",
+   "group": "Calendar",
+   "hint": "Paste the appointments as CSV text. A row without a client is a free place. You do not have to rename your columns: the agent knows the usual names.",
+   "button": "Send the rows",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "csv",
+     "label": "CSV text",
+     "type": "textarea",
+     "rows": 10,
+     "required": true,
+     "help": "Columns: client, phone, service, provider, start, value, visits, no_shows"
+    },
+    {
+     "name": "replace",
+     "label": "Remove everything that is there first",
+     "type": "bool"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Example: a dental practice",
+     "values": {
+      "csv": "client,phone,service,provider,start,value,visits,no_shows\nAna Reyes,+1 555 0101,Cleaning,Dr. Lee,{{now+1d|date}} 09:00,120,6,0\nBen Ortiz,+1 555 0102,Cleaning,Dr. Lee,{{now+1d|date}} 10:00,120,2,2\nCara Diaz,+1 555 0103,Filling,Dr. Lee,{{now+1d|date}} 11:30,300,0,0\nOmar Haddad,+1 555 0104,Check-up,Dr. Kim,{{now+1d|date}} 14:00,90,4,1\nLena Fischer,+1 555 0105,Whitening,Dr. Kim,{{now+1d|date}} 15:30,350,3,0\nDan Wu,+1 555 0106,Cleaning,Dr. Kim,{{now+3d|date}} 09:00,120,3,0\nPriya Nair,+1 555 0107,Check-up,Dr. Lee,{{now+3d|date}} 10:00,90,1,0\n,,Cleaning,Dr. Kim,{{now+2d|date}} 15:00,120,,\n,,Check-up,Dr. Kim,{{now+2d|date}} 16:00,90,,\n,,Filling,Dr. Lee,{{now+3d|date}} 11:00,300,,\n,,Filling,Dr. Lee,{{now+4d|date}} 14:00,300,,\n",
+      "replace": true
+     }
+    },
+    {
+     "label": "Run the whole example day (11 calls, about 1 minute)",
+     "runs": [
+      {
+       "action": "calendar",
+       "values": {
+        "csv": "client,phone,service,provider,start,value,visits,no_shows\nAna Reyes,+1 555 0101,Cleaning,Dr. Lee,{{now+1d|date}} 09:00,120,6,0\nBen Ortiz,+1 555 0102,Cleaning,Dr. Lee,{{now+1d|date}} 10:00,120,2,2\nCara Diaz,+1 555 0103,Filling,Dr. Lee,{{now+1d|date}} 11:30,300,0,0\nOmar Haddad,+1 555 0104,Check-up,Dr. Kim,{{now+1d|date}} 14:00,90,4,1\nLena Fischer,+1 555 0105,Whitening,Dr. Kim,{{now+1d|date}} 15:30,350,3,0\nDan Wu,+1 555 0106,Cleaning,Dr. Kim,{{now+3d|date}} 09:00,120,3,0\nPriya Nair,+1 555 0107,Check-up,Dr. Lee,{{now+3d|date}} 10:00,90,1,0\n,,Cleaning,Dr. Kim,{{now+2d|date}} 15:00,120,,\n,,Check-up,Dr. Kim,{{now+2d|date}} 16:00,90,,\n,,Filling,Dr. Lee,{{now+3d|date}} 11:00,300,,\n,,Filling,Dr. Lee,{{now+4d|date}} 14:00,300,,\n",
+        "replace": true
+       }
+      },
+      {
+       "action": "join",
+       "values": {
+        "entries": [
+         {
+          "client": "Fay Moss",
+          "phone": "+1 555 0201",
+          "service": "Cleaning"
+         },
+         {
+          "client": "Gus Hill",
+          "phone": "+1 555 0202",
+          "service": "Cleaning",
+          "provider": "Dr. Lee"
+         },
+         {
+          "client": "Hana Sato",
+          "phone": "+1 555 0203",
+          "service": "Filling"
+         }
+        ]
+       }
+      },
+      {
+       "action": "round",
+       "values": {}
+      },
+      {
+       "action": "reply",
+       "values": {
+        "phone": "+1 555 0101",
+        "text": "YES"
+       }
+      },
+      {
+       "action": "reply",
+       "values": {
+        "phone": "+1 555 0102",
+        "text": "Sorry, I can't make it tomorrow, my car broke down."
+       }
+      },
+      {
+       "action": "reply",
+       "values": {
+        "phone": "+1 555 0202",
+        "text": "Yes please, I'll take it!"
+       }
+      },
+      {
+       "action": "reply",
+       "values": {
+        "phone": "+1 555 0103",
+        "text": "Could we do it later in the week instead?"
+       }
+      },
+      {
+       "action": "reply",
+       "values": {
+        "phone": "+1 555 0103",
+        "text": "1"
+       }
+      },
+      {
+       "action": "reply",
+       "values": {
+        "phone": "+1 555 0104",
+        "text": "Is there parking near the office?"
+       }
+      },
+      {
+       "action": "reply",
+       "values": {
+        "phone": "+1 555 0105",
+        "text": "Yes, see you then. Can I pay by card?"
+       }
+      },
+      {
+       "action": "reply",
+       "values": {
+        "phone": "+1 555 0201",
+        "text": "No"
+       }
+      }
+     ],
+     "then": "report"
+    }
+   ],
+   "view": {
+    "order": [
+     "added",
+     "appointments",
+     "free_places",
+     "already_there",
+     "ignored"
+    ],
+    "hide": [
+     "next"
+    ]
+   }
+  },
+  {
+   "id": "appointments",
+   "title": "Appointments",
+   "method": "GET",
+   "path": "/api/v1/appointments",
+   "auto": true,
+   "hint": "Each appointment with the risk that the client does not come, and why. No model: it answers at once.",
+   "fields": [
+    {
+     "name": "status",
+     "label": "Status",
+     "type": "select",
+     "options": [
+      "booked",
+      "confirmed",
+      "moving",
+      "open",
+      "attended",
+      "no_show"
+     ]
+    },
+    {
+     "name": "risk",
+     "label": "Risk",
+     "type": "select",
+     "options": [
+      "high",
+      "medium",
+      "low"
+     ]
+    },
+    {
+     "name": "day",
+     "label": "Day",
+     "placeholder": "2027-01-05"
+    }
+   ],
+   "view": {
+    "order": [
+     "waiting_for_an_answer",
+     "confirmed",
+     "choosing_another_time",
+     "free_places",
+     "high_risk"
+    ],
+    "columns": {
+     "appointments": [
+      "id",
+      "when",
+      "client",
+      "service",
+      "provider",
+      "status",
+      "risk",
+      "why"
+     ]
+    }
+   }
+  },
+  {
+   "id": "join",
+   "title": "Add to the waitlist",
+   "method": "POST",
+   "path": "/api/v1/waitlist",
+   "group": "Waitlist",
+   "hint": "A person who wants a place, or an earlier one. The one who waits longest is asked first.",
+   "button": "Add",
+   "fields": [
+    {
+     "name": "client",
+     "label": "Name",
+     "required": true,
+     "or": [
+      "entries"
+     ]
+    },
+    {
+     "name": "phone",
+     "label": "Phone"
+    },
+    {
+     "name": "service",
+     "label": "Service",
+     "placeholder": "Cleaning"
+    },
+    {
+     "name": "provider",
+     "label": "Only with",
+     "placeholder": "anyone"
+    },
+    {
+     "name": "from_day",
+     "label": "Not before",
+     "placeholder": "2027-01-05"
+    },
+    {
+     "name": "to_day",
+     "label": "Not after"
+    },
+    {
+     "name": "entries",
+     "label": "Or several people, as a list",
+     "type": "json"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Three people",
+     "values": {
+      "entries": [
+       {
+        "client": "Fay Moss",
+        "phone": "+1 555 0201",
+        "service": "Cleaning"
+       },
+       {
+        "client": "Gus Hill",
+        "phone": "+1 555 0202",
+        "service": "Cleaning",
+        "provider": "Dr. Lee"
+       },
+       {
+        "client": "Hana Sato",
+        "phone": "+1 555 0203",
+        "service": "Filling"
+       }
+      ]
+     }
+    },
+    {
+     "label": "One person",
+     "values": {
+      "client": "Ivo Brandt",
+      "phone": "+1 555 0204",
+      "service": "Check-up"
+     }
+    }
+   ],
+   "view": {
+    "hide": [
+     "next"
+    ]
+   }
+  },
+  {
+   "id": "waitlist",
+   "title": "Waitlist",
+   "method": "GET",
+   "path": "/api/v1/waitlist",
+   "auto": true,
+   "hint": "Who waits, in the order in which they are asked.",
+   "view": {
+    "columns": {
+     "waitlist": [
+      "place",
+      "client",
+      "service",
+      "provider",
+      "status",
+      "offer",
+      "days",
+      "phone"
+     ]
+    }
+   }
+  },
+  {
+   "id": "round",
+   "title": "Do a round",
+   "method": "POST",
+   "path": "/api/v1/reminders",
+   "group": "Work",
+   "hint": "Writes the reminders that are due, offers free places to the waitlist, and lists whom to call. The agent also does a round by itself every 15 minutes. No model.",
+   "button": "Do a round now",
+   "fields": [],
+   "examples": [
+    {
+     "label": "Now",
+     "values": {}
+    }
+   ],
+   "view": {
+    "lead": [
+     "summary"
+    ],
+    "order": [
+     "time",
+     "sent",
+     "call_these",
+     "reminders",
+     "offers"
+    ],
+    "hide": [
+     "next"
+    ],
+    "columns": {
+     "reminders": [
+      "to",
+      "kind",
+      "text",
+      "state"
+     ],
+     "offers": [
+      "to",
+      "text",
+      "state"
+     ],
+     "call_these": [
+      "client",
+      "phone",
+      "when",
+      "service",
+      "risk",
+      "why"
+     ]
+    }
+   }
+  },
+  {
+   "id": "reply",
+   "title": "A client wrote back",
+   "method": "POST",
+   "path": "/api/v1/replies",
+   "hint": "What a client answered. One known word (YES, NO, MOVE, 1) needs no model; a sentence is read by a local model, and the agent acts only when the words of the message fit.",
+   "slow": "A sentence: a local model reads it, a few seconds.",
+   "button": "Read the message",
+   "fields": [
+    {
+     "name": "phone",
+     "label": "From (phone)",
+     "required": true
+    },
+    {
+     "name": "text",
+     "label": "Message",
+     "type": "textarea",
+     "rows": 3,
+     "required": true
+    }
+   ],
+   "examples": [
+    {
+     "label": "Ana confirms",
+     "values": {
+      "phone": "+1 555 0101",
+      "text": "YES"
+     }
+    },
+    {
+     "label": "Ben cannot come",
+     "values": {
+      "phone": "+1 555 0102",
+      "text": "Sorry, I can't make it tomorrow, my car broke down."
+     }
+    },
+    {
+     "label": "Gus takes Ben's place",
+     "values": {
+      "phone": "+1 555 0202",
+      "text": "Yes please, I'll take it!"
+     }
+    },
+    {
+     "label": "Cara wants another time",
+     "values": {
+      "phone": "+1 555 0103",
+      "text": "Could we do it later in the week instead?"
+     }
+    },
+    {
+     "label": "Cara chooses",
+     "values": {
+      "phone": "+1 555 0103",
+      "text": "1"
+     }
+    },
+    {
+     "label": "Omar asks a question",
+     "values": {
+      "phone": "+1 555 0104",
+      "text": "Is there parking near the office?"
+     }
+    },
+    {
+     "label": "Lena confirms and asks",
+     "values": {
+      "phone": "+1 555 0105",
+      "text": "Yes, see you then. Can I pay by card?"
+     }
+    },
+    {
+     "label": "Fay passes",
+     "values": {
+      "phone": "+1 555 0201",
+      "text": "No"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "reply"
+    ],
+    "order": [
+     "understood",
+     "decided_by",
+     "needs_person",
+     "sent",
+     "appointment",
+     "offered_to_the_waitlist",
+     "messages"
+    ],
+    "columns": {
+     "messages": [
+      "to",
+      "kind",
+      "text",
+      "state"
+     ],
+     "offered_to_the_waitlist": [
+      "to",
+      "place",
+      "phone"
+     ]
+    }
+   }
+  },
+  {
+   "id": "outcome",
+   "title": "Did the client come?",
+   "method": "POST",
+   "path": "/api/v1/outcomes",
+   "hint": "After the appointment. A no-show raises the risk of the next appointment of this client.",
+   "button": "Save",
+   "fields": [
+    {
+     "name": "appointment",
+     "label": "Appointment id",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "outcome",
+     "label": "What happened",
+     "type": "select",
+     "options": [
+      "attended",
+      "no_show"
+     ],
+     "required": true
+    }
+   ],
+   "examples": [
+    {
+     "label": "Appointment 1 came",
+     "values": {
+      "appointment": 1,
+      "outcome": "attended"
+     }
+    },
+    {
+     "label": "Appointment 4 did not come",
+     "values": {
+      "appointment": 4,
+      "outcome": "no_show"
+     }
+    }
+   ]
+  },
+  {
+   "id": "messages",
+   "title": "Messages",
+   "method": "GET",
+   "path": "/api/v1/messages",
+   "group": "See",
+   "auto": true,
+   "hint": "Every message in and out. Those that a person must answer come first.",
+   "fields": [
+    {
+     "name": "phone",
+     "label": "One phone"
+    },
+    {
+     "name": "needs_person",
+     "label": "Only those for a person",
+     "type": "bool"
+    }
+   ],
+   "view": {
+    "order": [
+     "needs_person",
+     "drafts",
+     "sent",
+     "failed"
+    ],
+    "columns": {
+     "messages": [
+      "id",
+      "at",
+      "direction",
+      "client",
+      "text",
+      "understood",
+      "decided_by",
+      "needs_person",
+      "state"
+     ]
+    }
+   }
+  },
+  {
+   "id": "handled",
+   "title": "Close a message",
+   "method": "POST",
+   "path": "/api/v1/messages",
+   "hint": "When a person answered a message, close it here with its id.",
+   "button": "Close",
+   "fields": [
+    {
+     "name": "handled",
+     "label": "Message id",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "view": {
+    "order": [
+     "needs_person"
+    ],
+    "columns": {
+     "messages": [
+      "id",
+      "at",
+      "direction",
+      "client",
+      "text",
+      "needs_person"
+     ]
+    }
+   }
+  },
+  {
+   "id": "report",
+   "title": "Report",
+   "method": "GET",
+   "path": "/api/v1/report",
+   "auto": true,
+   "hint": "What the agent did, and the money behind it.",
+   "view": {
+    "lead": [
+     "summary"
+    ],
+    "columns": {
+     "latest": [
+      "at",
+      "what",
+      "client",
+      "service",
+      "start",
+      "detail"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ask",
+   "title": "Ask a question",
+   "method": "POST",
+   "path": "/api/v1/ask",
+   "group": "Ask",
+   "hint": "A question about the calendar in plain words. An agent loop writes its own SELECT statements; it can read and cannot change anything.",
+   "slow": "A local model in an agent loop: 1 to 3 minutes.",
+   "button": "Ask",
+   "fields": [
+    {
+     "name": "question",
+     "label": "Question",
+     "type": "textarea",
+     "rows": 2,
+     "required": true
+    }
+   ],
+   "examples": [
+    {
+     "label": "Who has not answered?",
+     "values": {
+      "question": "Who has not answered the reminder yet?"
+     }
+    },
+    {
+     "label": "What must a person answer?",
+     "values": {
+      "question": "Which messages wait for a person?"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "answer"
+    ],
+    "markdown": [
+     "answer"
+    ]
+   }
+  }
+ ]
+}
