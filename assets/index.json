@@ -17752,7 +17752,7 @@
         "kdeps run",
         "kdeps new",
         "kdeps validate",
-        "kdeps exec",
+        "kdeps build",
         "kdeps install",
         "kdeps list",
         "kdeps test"
@@ -17783,10 +17783,10 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
+        "kdeps build",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall",
-        "kdeps update"
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -17844,9 +17844,8 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
-        "kdeps exec",
-        "kdeps export k8s",
-        "kdeps export mcp"
+        "kdeps export mcp",
+        "kdeps build"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -17858,7 +17857,7 @@
       "mode": "cli",
       "flow": [
         {
-          "label": "kdeps bundle build or kdeps export"
+          "label": "kdeps build or kdeps export"
         },
         {
           "label": "the Dockerfile is rendered from the template",
@@ -17872,11 +17871,10 @@
         }
       ],
       "usedBy": [
-        "kdeps bundle build",
-        "kdeps export iso"
+        "kdeps build"
       ],
       "code": [
-        "kdeps bundle build",
+        "kdeps build",
         "docker.(*Builder).GenerateDockerfile",
         "docker.dockerTemplate"
       ]
@@ -17908,9 +17906,9 @@
         "kdeps run",
         "kdeps validate",
         "kdeps doctor",
+        "kdeps build",
         "kdeps install",
-        "kdeps list",
-        "kdeps uninstall"
+        "kdeps list"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -17947,9 +17945,9 @@
         "kdeps run",
         "kdeps validate",
         "kdeps knowledge build",
+        "kdeps build",
         "kdeps doctor",
-        "kdeps install",
-        "kdeps list"
+        "kdeps install"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -17962,7 +17960,7 @@
       "mode": "cli",
       "flow": [
         {
-          "label": "kdeps export k8s"
+          "label": "kdeps build --to k8s"
         },
         {
           "label": "the manifests are rendered from the templates",
@@ -17976,10 +17974,10 @@
         }
       ],
       "usedBy": [
-        "kdeps export k8s"
+        "kdeps build"
       ],
       "code": [
-        "kdeps export k8s",
+        "kdeps build",
         "k8s.(*Generator).GenerateManifests",
         "k8s.(*Generator).renderManifest"
       ]
@@ -18008,6 +18006,7 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
+        "kdeps build",
         "kdeps knowledge build",
         "kdeps knowledge add",
         "kdeps doctor"
@@ -18042,7 +18041,7 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
-        "kdeps exec"
+        "kdeps build"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -18076,10 +18075,10 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
+        "kdeps build",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall",
-        "kdeps update"
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -18107,9 +18106,9 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
+        "kdeps build",
         "kdeps install",
         "kdeps list",
-        "kdeps llamafile list",
         "kdeps model"
       ],
       "code": [
@@ -18170,10 +18169,10 @@
         "kdeps new",
         "kdeps run",
         "kdeps validate",
+        "kdeps build",
         "kdeps doctor",
         "kdeps install",
-        "kdeps list",
-        "kdeps uninstall"
+        "kdeps list"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -18205,9 +18204,9 @@
         "kdeps validate",
         "kdeps config",
         "kdeps doctor",
-        "kdeps export k8s",
+        "kdeps build",
         "kdeps env",
-        "kdeps llm client-config"
+        "kdeps model-server client-config"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -18220,7 +18219,7 @@
       "mode": "cli",
       "flow": [
         {
-          "label": "kdeps llm build or kdeps llm run"
+          "label": "kdeps model-server build or kdeps model-server run"
         },
         {
           "label": "the recipe is rendered into an image",
@@ -18234,15 +18233,15 @@
         }
       ],
       "usedBy": [
-        "kdeps llm list",
-        "kdeps llm show",
-        "kdeps llm build",
-        "kdeps llm export iso",
-        "kdeps llm export k8s",
-        "kdeps llm run"
+        "kdeps model-server engines",
+        "kdeps model-server show",
+        "kdeps model-server build",
+        "kdeps model-server export iso",
+        "kdeps model-server export k8s",
+        "kdeps model-server run"
       ],
       "code": [
-        "kdeps llm list",
+        "kdeps model-server engines",
         "catalog.LoadDefaultWarn",
         "catalog.Load"
       ]
@@ -18268,9 +18267,9 @@
         "kdeps run",
         "kdeps validate",
         "kdeps schema",
-        "kdeps bundle package",
         "kdeps doctor",
-        "kdeps env"
+        "kdeps env",
+        "kdeps explain"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -18297,6 +18296,7 @@
         "kdeps (agent loop)",
         "kdeps new",
         "kdeps run",
+        "kdeps build",
         "kdeps knowledge add",
         "kdeps knowledge build"
       ],
@@ -18332,9 +18332,9 @@
         "kdeps run",
         "kdeps validate",
         "kdeps add",
+        "kdeps build",
         "kdeps doctor",
-        "kdeps env",
-        "kdeps export k8s"
+        "kdeps env"
       ],
       "code": [
         "kdeps (agent loop)",
