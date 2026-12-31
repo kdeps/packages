@@ -14912,7 +14912,7 @@
       ]
     },
     "tools/a2a_call": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "description": "Call one skill of an A2A agent (protocol 0.3.0), or list its skills. Give server (a command kdeps starts, one JSON-RPC message per line) or url (a remote agent). The arguments are one data part of message/send, so the remote run sees them as its body. Returns the agent message as JSON: text, and structured when the agent sends a data part.",
       "category": "tools",
       "versions": [
@@ -14923,6 +14923,14 @@
           "commit": "633e8b5cd77341cb72db66a522aab51d1e0d5b4b",
           "tokens": 374,
           "date": "2026-12-02T12:02:21.107920462Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "3ee7f4b45b4202c5ee6c8439a315798dcd3b448ebd356171296cd0e855e2ad0e",
+          "kdeps": "\u003e=3.17.0",
+          "commit": "c06a5271837efe67f8e99c8f7164d8d51872ee62",
+          "tokens": 374,
+          "date": "2026-12-31T23:02:48.533550631Z"
         }
       ]
     },
