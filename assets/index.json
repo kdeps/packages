@@ -992,7 +992,7 @@
       ]
     },
     "components/calendar_free": {
-      "latest": "1.3.0",
+      "latest": "1.4.0",
       "description": "Find free times for an appointment in a calendar",
       "category": "components",
       "versions": [
@@ -1043,11 +1043,23 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 394,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "2151ead3df71c4a6902c52617c1397a05ce4fad319bbc615a87fd5ab41686bf3",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/calendar_free": "any"
+          },
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "tokens": 394,
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
     "components/calendar_read": {
-      "latest": "1.3.0",
+      "latest": "1.4.0",
       "description": "Read the events of a calendar (.ics file or address) in a period",
       "category": "components",
       "versions": [
@@ -1098,6 +1110,18 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 275,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "9cf92c4e59ee4cab7f4d5c58a0e43428f14bc9fc03692700e49280f8fe72dcb9",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/calendar_read": "any"
+          },
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "tokens": 275,
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
@@ -2054,7 +2078,7 @@
       ]
     },
     "components/feed_read": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Read a news feed (RSS, Atom or JSON Feed) through the kdeps API",
       "category": "components",
       "versions": [
@@ -2093,6 +2117,18 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 127,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "a7051739c65369fbea343fd2db517d8910f4f98df372a23d21c65a345e0526f7",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/feed_read": "any"
+          },
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "tokens": 127,
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
@@ -2268,7 +2304,7 @@
       ]
     },
     "components/file_server_list": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "List the files on a server: SFTP, FTP, WebDAV (Nextcloud) or an S3 bucket. Needs the address and sign-in of your server in FILE_SERVER_URL",
       "category": "components",
       "versions": [
@@ -2307,6 +2343,18 @@
           "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
           "tokens": 236,
           "date": "2027-01-01T01:00:48.73965584Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "9ea44be88782a27b8a5bb9199a2b040bbbccb76cd6d7f148e4665c96335e5c4a",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/file_server_list": "any"
+          },
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "tokens": 236,
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
@@ -3580,7 +3628,7 @@
       ]
     },
     "components/later_list": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Show the reminders and jobs that wait",
       "category": "components",
       "versions": [
@@ -3607,6 +3655,18 @@
           "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
           "tokens": 83,
           "date": "2027-01-01T01:00:48.73965584Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "6cf3f48571387eaf98541ab050bdbf710e27447167037bb345c6fe57728442a5",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/later_list": "any"
+          },
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "tokens": 83,
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
@@ -4626,7 +4686,7 @@
       ]
     },
     "components/qr_read": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Read the QR codes and the barcode in a picture file",
       "category": "components",
       "versions": [
@@ -4665,6 +4725,18 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 50,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "889a697fcf7e9e99fcc0e6cbcf3f36566e47a318b0b20f29d27e13d8e1488f06",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/qr_read": "any"
+          },
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "tokens": 50,
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
@@ -5017,7 +5089,7 @@
       ]
     },
     "components/site_check": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Find the broken links and pictures of a website, with the pages that they are on",
       "category": "components",
       "versions": [
@@ -5044,11 +5116,23 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 210,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "001b7c823af477d0d8e9e28af9b5f34fced74a2b783d833410fd11e21f5e02b5",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/site_check": "any"
+          },
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "tokens": 210,
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
     "components/site_pages": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "List the addresses of the pages of a website, from its sitemap, or from its links when it has none",
       "category": "components",
       "versions": [
@@ -5075,6 +5159,18 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 252,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "a0d8b4c0f95bd9df6471e673299e849c262cf3513512c36e85d60d22ff752a6b",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/site_pages": "any"
+          },
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "tokens": 252,
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
@@ -14869,7 +14965,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.61.0",
+      "latest": "2.62.0",
       "category": "schemas",
       "versions": [
         {
@@ -15489,6 +15585,13 @@
           "kdeps": "\u003e=3.48.0",
           "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
           "date": "2027-01-01T01:00:48.73965584Z"
+        },
+        {
+          "version": "2.62.0",
+          "sha256": "f9adfeb0632df89318af02e49277cce7e8341757d739dfca7f957a97ae099880",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
+          "date": "2027-01-01T01:38:29.625411197Z"
         }
       ]
     },
