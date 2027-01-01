@@ -20530,6 +20530,8 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
+        "kdeps map",
+        "kdeps explain",
         "kdeps replay"
       ],
       "code": [
