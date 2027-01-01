@@ -4857,8 +4857,8 @@
       ]
     },
     "components/retrieve_context": {
-      "latest": "1.0.4",
-      "description": "Retrieve relevant chunks from the RAG index. Needs a RAG service of your own in KDEPS_RAG_BASE_URL",
+      "latest": "1.0.5",
+      "description": "Get the parts of your documents that fit a question from a search service that agents share. Needs its address in KDEPS_RAG_BASE_URL, and its key in KDEPS_RAG_API_KEY if it checks one",
       "category": "components",
       "versions": [
         {
@@ -4916,6 +4916,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 84,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "093d5bc523dd8250f38683ce536c30d4992317edfbc154eb5bafd148b2768a9c",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/retrieve_context": "any"
+          },
+          "commit": "9e4c21b393af61c53cdb55f0e22221752b615643",
+          "tokens": 105,
+          "date": "2027-01-01T12:07:14.914048264Z"
         }
       ]
     },
@@ -19004,7 +19016,7 @@
       ]
     },
     "tools/retrieve_context": {
-      "latest": "1.1.1",
+      "latest": "1.2.0",
       "description": "Retrieve semantically relevant text chunks from the configured RAG index. Use for finding code, documentation, or notes related to a query before implementing or answering. Requires KDEPS_RAG_BASE_URL pointing to a compatible RAG service.",
       "category": "rag",
       "versions": [
@@ -19027,6 +19039,13 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 148,
           "date": "2026-12-30T13:20:57.419219946Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "8743a06248a30076dab261cb296e453db89a3d575069096ea5ca639f563de273",
+          "commit": "9e4c21b393af61c53cdb55f0e22221752b615643",
+          "tokens": 148,
+          "date": "2027-01-01T12:07:14.914048264Z"
         }
       ]
     },
@@ -19735,7 +19754,7 @@
       ]
     },
     "tools/transcribe_audio": {
-      "latest": "1.4.0",
+      "latest": "1.4.1",
       "description": "Transcribe an audio or video file to text through a Whisper API: openai (default), groq, or local (a self-hosted OpenAI-compatible Whisper server). Takes any sound or video file: kdeps changes it with ffmpeg when the service does not read it, and sends a long recording in parts. Returns the transcribed text, or the text with times as segments, srt or vtt. For offline transcription with no API key use transcribe_audio_offline.",
       "category": "tools",
       "versions": [
@@ -19782,6 +19801,14 @@
           "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
           "tokens": 450,
           "date": "2026-12-31T12:06:17.417804224Z"
+        },
+        {
+          "version": "1.4.1",
+          "sha256": "ce45e3b3c1fa517704e725480e9149696af0991094b5d207e0295401dc754aed",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "9e4c21b393af61c53cdb55f0e22221752b615643",
+          "tokens": 450,
+          "date": "2027-01-01T12:07:14.914048264Z"
         }
       ]
     },

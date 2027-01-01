@@ -1,0 +1,71 @@
+version: 1.4.1
+kdeps: ">=3.48.0"
+description: 'Transcribe an audio or video file to text through a Whisper API: openai (default), groq, or local (a self-hosted OpenAI-compatible Whisper server). Takes any sound or video file: kdeps changes it with ffmpeg when the service does not read it, and sends a long recording in parts. Returns the transcribed text, or the text with times as segments, srt or vtt. For offline transcription with no API key use transcribe_audio_offline.'
+outputFormat: 'the words that were said, as plain text. With responseFormat segments: [{"start", "end", "text", "speaker" when the service gives one}] in seconds. With srt or vtt: a subtitle file. With json or verbose_json: the JSON of the service'
+parameters:
+  file:
+    type: string
+    description: Absolute path to the audio/video file to transcribe
+    required: true
+  backend:
+    type: string
+    description: 'Provider: openai (default), groq, or local'
+    enum: [openai, groq, local]
+    default: openai
+  model:
+    type: string
+    description: 'Transcription model. Default: gpt-transcribe (openai; whisper-1 for srt, vtt and verbose_json), whisper-large-v3-turbo (groq), whisper-1 (local)'
+  baseURL:
+    type: string
+    description: 'Overrides the backend''s API base URL (the .../v1 part)'
+  language:
+    type: string
+    description: 'ISO-639-1 code (e.g. en, fr); empty = auto-detect'
+  prompt:
+    type: string
+    description: 'Spelling hints for names and terms'
+  responseFormat:
+    type: string
+    description: 'text (default), segments (a list with the start and the end of each part in seconds), srt or vtt (subtitles), json or verbose_json'
+    enum: [text, segments, srt, vtt, json, verbose_json]
+    default: text
+  temperature:
+    type: string
+    description: 'Sampling temperature 0-1'
+http:
+  env:
+    OPENAI: [OPENAI_API_KEY, ""]   # optional: local servers may take it or no key at all
+    GROQ: [GROQ_API_KEY, ""]
+  # Said before the audio is sent. A baseURL of your own may need no key.
+  require: '{{if not .args.baseURL}}{{if and (eq .args.backend "openai") (not .env.OPENAI)}}the openai backend needs OPENAI_API_KEY. For a server of your own, set backend: local. With no server, use transcribe_audio_offline{{else if and (eq .args.backend "groq") (not .env.GROQ)}}the groq backend needs GROQ_API_KEY{{end}}{{end}}'
+  method: POST
+  url: '{{if .args.baseURL}}{{trimSuffix .args.baseURL "/"}}{{else if eq .args.backend "groq"}}https://api.groq.com/openai/v1{{else if eq .args.backend "local"}}http://localhost:8080/v1{{else}}https://api.openai.com/v1{{end}}/audio/transcriptions'
+  headers:
+    Authorization: '{{if eq .args.backend "groq"}}{{with .env.GROQ}}Bearer {{.}}{{end}}{{else}}{{with .env.OPENAI}}Bearer {{.}}{{end}}{{end}}'
+  files:
+    file: "{{.args.file}}"
+  form:
+    # OpenAI: only whisper-1 makes subtitles and segments. It stops on 2027-02-26.
+    model: '{{if .args.model}}{{.args.model}}{{else if eq .args.backend "groq"}}whisper-large-v3-turbo{{else if eq .args.backend "local"}}whisper-1{{else if or (eq .args.responseFormat "text") (eq .args.responseFormat "json")}}gpt-transcribe{{else}}whisper-1{{end}}'
+    # The gpt models of OpenAI answer only with JSON; result: takes the text out of it.
+    # Every server of your own knows json; LocalAI has another word for text.
+    # Groq makes no subtitles: kdeps makes them from its segments, see audio:.
+    response_format: '{{if and (eq .args.backend "openai") (eq .args.responseFormat "text") (or (not .args.model) (contains .args.model "gpt"))}}json{{else if and (eq .args.backend "local") (eq .args.responseFormat "text")}}json{{else if or (eq .args.responseFormat "segments") (and (eq .args.backend "groq") (or (eq .args.responseFormat "srt") (eq .args.responseFormat "vtt")))}}verbose_json{{else}}{{.args.responseFormat}}{{end}}'
+    # gpt-transcribe takes a list of languages, the other models one.
+    language: '{{if not (and (eq .args.backend "openai") (or (eq .args.model "gpt-transcribe") (and (not .args.model) (or (eq .args.responseFormat "text") (eq .args.responseFormat "json")))))}}{{.args.language}}{{end}}'
+    "languages[]": '{{if and (eq .args.backend "openai") (or (eq .args.model "gpt-transcribe") (and (not .args.model) (or (eq .args.responseFormat "text") (eq .args.responseFormat "json"))))}}{{.args.language}}{{end}}'
+    prompt: "{{.args.prompt}}"
+    temperature: "{{.args.temperature}}"
+  # A text answer is the transcript as it is.
+  result: '{{if and (eq .args.responseFormat "text") (isObject .response)}}{{get .response "text"}}{{else}}{{json .response}}{{end}}'
+  paths: [file]
+  audio:
+    param: file
+    reads: [flac, mp3, mp4, mpeg, mpga, m4a, ogg, oga, wav, webm]
+    format: mp3
+    # OpenAI and Groq take 25 MB in one call. A server of your own has its own limit.
+    maxMB: '{{if ne .args.backend "local"}}24{{end}}'
+    # The gpt models take about 25 minutes in one call.
+    maxSeconds: '{{if and (eq .args.backend "openai") (or (and (not .args.model) (or (eq .args.responseFormat "text") (eq .args.responseFormat "json"))) (and .args.model (contains .args.model "gpt")))}}1200{{end}}'
+    output: '{{.args.responseFormat}}'
+  timeout: 300s
