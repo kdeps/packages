@@ -20,7 +20,10 @@ import sys
 import time
 import uuid
 
-WORKSPACE = os.path.realpath(os.getcwd())
+PACKAGE = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+# The folder where kdeps runs. The evals set AUTORESEARCH_SELFTEST: their
+# experiment is in example/ of this package, from wherever you start them.
+WORKSPACE = PACKAGE if os.environ.get("AUTORESEARCH_SELFTEST") else os.path.realpath(os.getcwd())
 CONFIG_NAME = os.environ.get("AUTORESEARCH_CONFIG") or "autoresearch.json"
 STATE_DIR = os.path.join(WORKSPACE, ".autoresearch")
 STATE_FILE = os.path.join(STATE_DIR, "state.json")
