@@ -10251,7 +10251,7 @@
       ]
     },
     "harness/edit-workflow": {
-      "latest": "1.2.1",
+      "latest": "1.2.2",
       "category": "harness",
       "versions": [
         {
@@ -10281,6 +10281,13 @@
           "commit": "509c06e8fd8d6387dc19927070b6f6d27a09c81e",
           "tokens": 280,
           "date": "2026-12-31T22:03:53.636796233Z"
+        },
+        {
+          "version": "1.2.2",
+          "sha256": "e40dcebcf5496290fa956febc99288fb8dd5f3e33da2da53db4795e8ad5142f9",
+          "commit": "e40200ae03bfe8fe3a141e4a171dfd99664b0faa",
+          "tokens": 286,
+          "date": "2027-01-01T07:23:22.632678903Z"
         }
       ]
     },
@@ -17123,8 +17130,8 @@
       ]
     },
     "tools/edit_file": {
-      "latest": "2.1.0",
-      "description": "Edit one line of an existing file. Give file_path, the line to change (line, 1-based) or words that are on it (match), and either:",
+      "latest": "2.2.0",
+      "description": "Change one line of an existing file. Use read_file first to get the line number.",
       "category": "tools",
       "versions": [
         {
@@ -17154,6 +17161,13 @@
           "commit": "4bbf0fd62042f3195df8c899fddc4508273b1073",
           "tokens": 331,
           "date": "2026-11-21T08:22:10.25133089Z"
+        },
+        {
+          "version": "2.2.0",
+          "sha256": "d554be4cb5908dfc741f7c166f48879116d033961b7d8ddf28be51c569fa4ad3",
+          "commit": "e40200ae03bfe8fe3a141e4a171dfd99664b0faa",
+          "tokens": 489,
+          "date": "2027-01-01T07:23:22.632678903Z"
         }
       ]
     },
