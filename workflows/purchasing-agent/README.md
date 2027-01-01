@@ -189,7 +189,8 @@ refuse?".
 ## Before you use it for real orders
 
 - The page needs no token, so the routes are `public: true` and the agent
-  listens on `127.0.0.1` only. The name of the approver is a statement, not a
+  listens on `127.0.0.1` only. Another website in your browser cannot use them:
+  `cors` names only this page, and a `POST` must be JSON. The name of the approver is a statement, not a
   login. To open the agent to a network, remove `public: true` from
   `workflow.yaml`, set `KDEPS_API_AUTH_TOKEN`, and type the token at the
   bottom of the page. Set `PURCHASING_APPROVERS` and `PURCHASING_APPROVAL_PIN`.

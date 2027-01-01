@@ -13,7 +13,7 @@ metadata:
 
     Open http://127.0.0.1:17300/ for the web interface.
     Entry point: POST /api/v1/transactions  { "client": "...", "csv": "date,description,amount\n..." }
-  version: "1.0.4"
+  version: "1.0.5"
   targetActionId: answer
 
 deploy:
@@ -22,6 +22,10 @@ deploy:
     # agency to a network, remove "public: true" and set KDEPS_API_AUTH_TOKEN.
     hostIp: "127.0.0.1"
     portNum: 17300
+    # Only the page of this agent: another website that is open in the browser
+    # cannot read the answers, and cannot send a change: each POST must be JSON.
+    cors:
+      allowOrigins: ["http://127.0.0.1:17300", "http://localhost:17300"]
     routes:
       - path: /api/v1/transactions
         methods: [GET, POST]
@@ -104,11 +108,13 @@ resources:
         - {field: imported_by, type: string, maxLength: 80}
         - {field: suggest, type: boolean, description: "false: the coder agent (a model) suggests no account"}
       check:
+        # A page of another website can send text without a question of the browser, but not JSON.
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
         - trim(string(default(input('client'), ''))) != ''
         - len(default(input('transactions'), [])) > 0 || trim(string(default(input('csv'), ''))) != '' || input('opening_balance') != nil || input('closing_balance') != nil
       error:
         code: 400
-        message: "Send 'client' and the bank lines: 'csv' (the text of a CSV file with a header row) or 'transactions' (a list of objects)"
+        message: "Send 'client' and the bank lines: 'csv' (the text of a CSV file with a header row) or 'transactions' (a list of objects), as JSON (Content-Type: application/json)"
     before:
       - >-
         set('rows', len(default(input('transactions'), [])) > 0 ? input('transactions') : trim(string(default(input('csv'), ''))) != '' ? fromCSV(string(input('csv'))) : [])
@@ -468,6 +474,11 @@ resources:
         - {field: remember, type: boolean, description: "true: make a rule, so that the next line of this vendor is booked by itself"}
         - {field: seconds, type: number, min: 0, description: "The time that the person needed for this line"}
         - {field: note, type: string, maxLength: 300}
+      check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+      error:
+        code: 400
+        message: "Send JSON, with the header Content-Type: application/json"
     component:
       name: sql
       with:
@@ -624,6 +635,11 @@ resources:
         - {field: month, type: string, pattern: "^[0-9]{4}-[0-9]{2}$"}
         - {field: closed_by, type: string, maxLength: 80, description: "The name of the person who closes the month"}
         - {field: reopen, type: boolean, description: "true: open a closed month again"}
+      check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+      error:
+        code: 400
+        message: "Send JSON, with the header Content-Type: application/json"
     component:
       name: sql
       with:
@@ -746,6 +762,11 @@ resources:
         - {field: client, type: string, maxLength: 80}
         - {field: month, type: string, pattern: "^[0-9]{4}-[0-9]{2}$"}
         - {field: write, type: boolean, description: "false: no model writes the first lines of the message"}
+      check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+      error:
+        code: 400
+        message: "Send JSON, with the header Content-Type: application/json"
     component:
       name: sql
       with:
@@ -824,6 +845,11 @@ resources:
         - {field: client, type: string, maxLength: 80, description: "Without it, the rule is for every client"}
         - {field: direction, type: string, enum: [any, in, out]}
         - {field: created_by, type: string, maxLength: 80}
+      check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+      error:
+        code: 400
+        message: "Send JSON, with the header Content-Type: application/json"
     component:
       name: sql
       with:
@@ -921,10 +947,11 @@ resources:
       rules:
         - {field: question, type: string, maxLength: 1000}
       check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
         - trim(get('question')) != ''
       error:
         code: 400
-        message: "'question' is required"
+        message: "'question' is required, as JSON (Content-Type: application/json)"
     chat:
       model:
         name: "{{ env.BOOKS_MODEL | default('ministral3') }}"

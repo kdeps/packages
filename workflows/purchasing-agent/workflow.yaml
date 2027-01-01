@@ -12,7 +12,7 @@ metadata:
 
     Open http://127.0.0.1:17290/ for the web interface.
     Entry point: POST /api/v1/stock, POST /api/v1/offers, then POST /api/v1/orders
-  version: "1.0.4"
+  version: "1.0.5"
   targetActionId: answer
 
 deploy:
@@ -21,6 +21,10 @@ deploy:
     # agent to a network, remove "public: true" and set KDEPS_API_AUTH_TOKEN.
     hostIp: "127.0.0.1"
     portNum: 17290
+    # Only the page of this agent: another website that is open in the browser
+    # cannot read the answers, and cannot send a change: each POST must be JSON.
+    cors:
+      allowOrigins: ["http://127.0.0.1:17290", "http://localhost:17290"]
     routes:
       - path: /api/v1/stock
         methods: [GET, POST]
@@ -73,6 +77,12 @@ resources:
     validations:
       methods: [POST]
       routes: [/api/v1/stock]
+      check:
+        # A page of another website can send text without a question of the browser, but not JSON.
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+      error:
+        code: 400
+        message: "Send JSON, with the header Content-Type: application/json"
     component:
       name: sql
       with:
@@ -316,10 +326,11 @@ resources:
         - {field: offers, type: array, maxItems: 2000, description: "The rows as a list of objects, in place of csv"}
         - {field: supplier, type: string, maxLength: 80, description: "The supplier of every row that names none"}
       check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
         - len(default(input('offers'), [])) > 0 || trim(string(default(input('csv'), ''))) != ''
       error:
         code: 400
-        message: "Send the price list: 'csv' (the text of a CSV file with a header row) or 'offers' (a list of objects)"
+        message: "Send the price list: 'csv' (the text of a CSV file with a header row) or 'offers' (a list of objects), as JSON (Content-Type: application/json)"
     before:
       - >-
         set('rows', len(default(input('offers'), [])) > 0 ? input('offers') : fromCSV(string(input('csv'))))
@@ -466,6 +477,11 @@ resources:
       routes: [/api/v1/orders]
       rules:
         - {field: category, type: string, maxLength: 60, description: "Order for this category of items only"}
+      check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+      error:
+        code: 400
+        message: "Send JSON, with the header Content-Type: application/json"
     component:
       name: sql
       with:
@@ -625,6 +641,11 @@ resources:
         - {field: approver, type: string, maxLength: 80, description: "The name of the person who decides"}
         - {field: pin, type: string, maxLength: 40, description: "The PIN, when PURCHASING_APPROVAL_PIN is set"}
         - {field: reason, type: string, maxLength: 300}
+      check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+      error:
+        code: 400
+        message: "Send JSON, with the header Content-Type: application/json"
     component:
       name: sql
       with:
@@ -789,10 +810,11 @@ resources:
       rules:
         - {field: question, type: string, maxLength: 1000}
       check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
         - trim(get('question')) != ''
       error:
         code: 400
-        message: "'question' is required"
+        message: "'question' is required, as JSON (Content-Type: application/json)"
     chat:
       model:
         name: "{{ env.PURCHASING_ASK_MODEL | default('ministral3') }}"
