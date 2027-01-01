@@ -20230,7 +20230,7 @@
         "kdeps build",
         "kdeps install",
         "kdeps list",
-        "kdeps test"
+        "kdeps replay"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -20320,7 +20320,8 @@
         "kdeps run",
         "kdeps validate",
         "kdeps export mcp",
-        "kdeps build"
+        "kdeps build",
+        "kdeps replay"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -20515,7 +20516,8 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps run"
+        "kdeps run",
+        "kdeps replay"
       ],
       "code": [
         "kdeps (agent loop)",
