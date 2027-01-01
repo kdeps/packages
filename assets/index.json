@@ -20510,7 +20510,7 @@
       ],
       "code": [
         "kdeps (agent loop)",
-        "config.PromptAndSaveLLMKey",
+        "config.LoadWithAgent",
         "config.assetProviders"
       ]
     },
