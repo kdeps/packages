@@ -576,7 +576,7 @@
         {
           "version": "1.1.0",
           "sha256": "f300e9f6eece9f9c7066c8fae9ca739b41d892ffee1820da8a698da1faf8657b",
-          "kdeps": "\u003e=3.43.3",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/archive_read": "any"
@@ -588,7 +588,7 @@
         {
           "version": "1.2.0",
           "sha256": "b98f55d84985df34d6cd37503253fb0545dcc7f0d412f58038034cd57deb1c79",
-          "kdeps": "\u003e=3.43.3",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.62.0",
             "tools/archive_read": "any"
@@ -1359,7 +1359,7 @@
         {
           "version": "1.1.0",
           "sha256": "6112b05624b59dac6059669ff9168b5e20c133b12aa23f98b9322bda9aa58a14",
-          "kdeps": "\u003e=3.45.1",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/compare_files": "any"
@@ -1421,7 +1421,7 @@
         {
           "version": "1.1.0",
           "sha256": "4126a82d9f05977d8b5d0ee5290eaa687cc008772d6ddcf23498bb0f5c375b25",
-          "kdeps": "\u003e=3.43.3",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/data_read": "any"
@@ -1672,7 +1672,7 @@
         {
           "version": "1.1.0",
           "sha256": "efefa2477c336a6172ce9ed20c366f7712196bc3714307c47192dce308418de2",
-          "kdeps": "\u003e=3.39.1",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.61.0",
             "tools/email_read": "any"
@@ -1715,7 +1715,7 @@
         {
           "version": "1.1.0",
           "sha256": "83a0a5b8b38eb8b06df243fb33bce3cb0e650f371cc1a8c83c01ceca0ed86462",
-          "kdeps": "\u003e=3.39.1",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/email_send": "any"
@@ -2109,7 +2109,7 @@
         {
           "version": "1.0.0",
           "sha256": "6ea645c4a2e57b0556a6da347c09ea12e058dfaa0a0e5ca569414cd52ff7a3bf",
-          "kdeps": "\u003e=3.10.0",
+          "kdeps": "\u003e=3.40.0",
           "requires": {
             "schemas/v1": "any",
             "tools/feed_read": "any"
@@ -2273,7 +2273,7 @@
         {
           "version": "1.1.0",
           "sha256": "7cb59e39bf7c4ef59d5abe6ad0c5c76c21dab93cbd02fc6c0d6fd2577289c10f",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/file_server_delete": "any"
@@ -2316,7 +2316,7 @@
         {
           "version": "1.1.0",
           "sha256": "a14b2897b585d1dd6a9787eef78aa1f2d1b62c5070b9d48a7f9e84a9c88347e4",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/file_server_get": "any"
@@ -2359,7 +2359,7 @@
         {
           "version": "1.1.0",
           "sha256": "282fa58612d36c7af61a6148c8e980a22abdb9f25bff49b7e5de5fceaae499c0",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/file_server_list": "any"
@@ -2371,7 +2371,7 @@
         {
           "version": "1.2.0",
           "sha256": "9ea44be88782a27b8a5bb9199a2b040bbbccb76cd6d7f148e4665c96335e5c4a",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.62.0",
             "tools/file_server_list": "any"
@@ -2414,7 +2414,7 @@
         {
           "version": "1.1.0",
           "sha256": "d2b6991e6a72ddeff2e53bfedcdaa04ff6b32230155bda33b63e049ec2c111ab",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/file_server_move": "any"
@@ -2457,7 +2457,7 @@
         {
           "version": "1.1.0",
           "sha256": "2ea01c93d967b86c8670d976ab63a6179faaa4d2d5b84c7dbf2100f076a8619c",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/file_server_put": "any"
@@ -3199,7 +3199,7 @@
         {
           "version": "1.1.0",
           "sha256": "ddb1032b0f710d9e5f79260240f4b695373582db778b60203237644f365f27d2",
-          "kdeps": "\u003e=3.43.3",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/image_read": "any"
@@ -3336,7 +3336,7 @@
         {
           "version": "1.2.0",
           "sha256": "20bb0dc61a9a54e41f778461e292d195bf2eecbba6b90f6ab38f42fde80b7582",
-          "kdeps": "\u003e=3.33.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/jev_decide": "any"
@@ -3609,7 +3609,7 @@
         {
           "version": "1.1.0",
           "sha256": "187db5a39d65258bfd54afcc91ff74567faf93a432819c5840781e7a94022f27",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/later_add": "any"
@@ -3640,7 +3640,7 @@
         {
           "version": "1.1.0",
           "sha256": "8b28536b237a0b754a1a9aafd67f39f5894cc5126166838ebc8f7312edb50f80",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/later_cancel": "any"
@@ -3671,7 +3671,7 @@
         {
           "version": "1.1.0",
           "sha256": "a78055ddbee7035b7957883526649279fab3f448e88269b9acfc15a2244909d8",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/later_list": "any"
@@ -3683,7 +3683,7 @@
         {
           "version": "1.2.0",
           "sha256": "6cf3f48571387eaf98541ab050bdbf710e27447167037bb345c6fe57728442a5",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.62.0",
             "tools/later_list": "any"
@@ -4504,7 +4504,7 @@
         {
           "version": "1.1.0",
           "sha256": "5eafaeb96c3a5b248216d19e0a615b66caca067ea6a3b8f37f265a33d606d93e",
-          "kdeps": "\u003e=3.43.3",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/pdf_form_fill": "any"
@@ -4535,7 +4535,7 @@
         {
           "version": "1.1.0",
           "sha256": "ec074b72f3b7650f36c529cc3e5592920a4a7527eeb420823be601f194399a07",
-          "kdeps": "\u003e=3.43.3",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/pdf_form_read": "any"
@@ -4566,7 +4566,7 @@
         {
           "version": "1.1.0",
           "sha256": "c820ffe6c92a4ce9c16488765d35804fd8cd1f77a159f54ab1728b0e21042296",
-          "kdeps": "\u003e=3.43.3",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/pdf_pages": "any"
@@ -5132,7 +5132,7 @@
         {
           "version": "1.1.0",
           "sha256": "7e550e31cea422d89a0f2e9f1ed60c2b5974e21ccb4a5545a32fd0d57d679698",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/site_check": "any"
@@ -5144,7 +5144,7 @@
         {
           "version": "1.2.0",
           "sha256": "001b7c823af477d0d8e9e28af9b5f34fced74a2b783d833410fd11e21f5e02b5",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.62.0",
             "tools/site_check": "any"
@@ -5175,7 +5175,7 @@
         {
           "version": "1.1.0",
           "sha256": "c4e08e5a3bf1342f9d3cfda4c006bd3e9a4d71f07b7985005f8135ae1149df20",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/site_pages": "any"
@@ -5187,7 +5187,7 @@
         {
           "version": "1.2.0",
           "sha256": "a0d8b4c0f95bd9df6471e673299e849c262cf3513512c36e85d60d22ff752a6b",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.62.0",
             "tools/site_pages": "any"
@@ -5218,7 +5218,7 @@
         {
           "version": "1.1.0",
           "sha256": "cb30538ca9ec31c1cadeb986670ff1566c45a74388d7d47c5fa800c7e6c7320d",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.59.0",
             "tools/site_read": "any"
@@ -5230,7 +5230,7 @@
         {
           "version": "1.2.0",
           "sha256": "2e9382b3c63bef3189b3eeba2c9a8096df7ca7888a5762c16ed053e6468bf000",
-          "kdeps": "\u003e=3.47.0",
+          "kdeps": "\u003e=3.48.0",
           "requires": {
             "schemas/v1": "\u003e=2.62.0",
             "tools/site_read": "any"
