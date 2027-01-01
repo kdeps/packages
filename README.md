@@ -18,7 +18,7 @@ You do not need to clone this repository to use a package. Install it by name (s
 
 ```bash
 kdeps install frontdesk-agency      # the release that the registry names
-kdeps run frontdesk-agency          # run it from any folder
+kdeps run frontdesk-agency --dev    # run it from any folder; --dev makes an API token
 kdeps list                          # show what is installed
 ```
 
@@ -32,7 +32,9 @@ kdeps info prioritize               # its inputs
 Each agent and agency has its own web interface on the port of its API. `kdeps run`
 prints the address, such as `http://127.0.0.1:17200/`: open it for a form for each route,
 examples that you load in one click, and next to each result the API request and
-response. It asks once for the API token (`KDEPS_API_AUTH_TOKEN`).
+response. It asks once for the API token, which
+`kdeps config --token` prints. Without `--dev`, set a token of your own in
+`KDEPS_API_AUTH_TOKEN` first.
 
 If kdeps finds no package with that name, run `kdeps upgrade --check`, then install again. The README in the folder of a package tells you what it does and what it needs.
 
