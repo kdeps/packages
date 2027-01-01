@@ -11505,7 +11505,7 @@
       ]
     },
     "models/gguf": {
-      "latest": "1.0.85",
+      "latest": "1.0.86",
       "category": "model",
       "versions": [
         {
@@ -12023,6 +12023,12 @@
           "sha256": "7ed3530ebec61f08399a4a0f370da6ba552e90ab399c5976a35f8d79bcc9b92f",
           "commit": "3bcb77678ee79e5202a4bd34dbe6fd44950c0ad3",
           "date": "2027-01-01T10:10:08.972424886Z"
+        },
+        {
+          "version": "1.0.86",
+          "sha256": "e564634a6d6cd20e75937ceea83deecee795deb1d76dc83229ff661eef8ca84f",
+          "commit": "6702c1c3ea09a20373816e5d3e6f49c8ecca8aea",
+          "date": "2027-01-01T17:44:36.191830999Z"
         }
       ]
     },
