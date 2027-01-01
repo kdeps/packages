@@ -557,7 +557,7 @@
       ]
     },
     "components/archive_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "List and unpack the files of an archive or the attachments of a saved email",
       "category": "components",
       "versions": [
@@ -572,6 +572,18 @@
           "commit": "0542a601730d01b8f6b0847be1b1533633d28b16",
           "tokens": 143,
           "date": "2026-12-29T14:34:22.008428849Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "f300e9f6eece9f9c7066c8fae9ca739b41d892ffee1820da8a698da1faf8657b",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/archive_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 143,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -980,7 +992,7 @@
       ]
     },
     "components/calendar_free": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Find free times for an appointment in a calendar",
       "category": "components",
       "versions": [
@@ -1019,11 +1031,23 @@
           "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
           "tokens": 394,
           "date": "2026-12-31T23:29:06.371376036Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "d6c1bcd3d3dfefe625eb9905678a2b6145a6b322cd377456b32763ca94ace17c",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/calendar_free": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 394,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
     "components/calendar_read": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Read the events of a calendar (.ics file or address) in a period",
       "category": "components",
       "versions": [
@@ -1062,11 +1086,23 @@
           "commit": "8da459360e5b838165ffff099fd0c0e129a8c7ab",
           "tokens": 275,
           "date": "2026-12-31T22:53:01.469572188Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "fcd8deb295737e233825651d0893716047485b1b8b67952efb743a89ee529fa6",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/calendar_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 275,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
     "components/calendar_write": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Add, change or cancel an event in a calendar (.ics file or CalDAV server)",
       "category": "components",
       "versions": [
@@ -1105,6 +1141,18 @@
           "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
           "tokens": 672,
           "date": "2026-12-31T23:29:06.371376036Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "7651d785367da761251eea3e20b7e54233fad256e97854a45fee99a868079a0e",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/calendar_write": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 672,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -1294,7 +1342,7 @@
       ]
     },
     "components/data_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read a JSON, JSON lines, XML, YAML or TOML file and give the value at a path in it",
       "category": "components",
       "versions": [
@@ -1309,6 +1357,18 @@
           "commit": "ad88b8793082cc39b4f69b3a6ae937e7d50557ef",
           "tokens": 186,
           "date": "2026-12-29T16:01:44.227841724Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "4126a82d9f05977d8b5d0ee5290eaa687cc008772d6ddcf23498bb0f5c375b25",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/data_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 186,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -1869,7 +1929,7 @@
       ]
     },
     "components/exec": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Run a shell command through the kdeps API and return its stdout, stderr and exit code",
       "category": "components",
       "versions": [
@@ -1942,11 +2002,23 @@
           "commit": "93690affbf568e5e4d16ebaea778b35526d68901",
           "tokens": 250,
           "date": "2026-12-31T22:05:38.783274785Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "ccd426d51c4ced9d80f028b027d8473bd0a88b1fadf07997b1413b261e341af6",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/exec": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 250,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
     "components/feed_read": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Read a news feed (RSS, Atom or JSON Feed) through the kdeps API",
       "category": "components",
       "versions": [
@@ -1973,6 +2045,18 @@
           "commit": "8da459360e5b838165ffff099fd0c0e129a8c7ab",
           "tokens": 127,
           "date": "2026-12-31T22:53:01.469572188Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "1b595ed61c962e646373239c40c1c8d8cad8b906f9336220c5b71fcad415031d",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/feed_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 127,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -2808,7 +2892,7 @@
       ]
     },
     "components/http_request": {
-      "latest": "1.5.0",
+      "latest": "1.6.0",
       "description": "Make an HTTP request through the kdeps API",
       "category": "components",
       "versions": [
@@ -2912,11 +2996,23 @@
           "commit": "93690affbf568e5e4d16ebaea778b35526d68901",
           "tokens": 577,
           "date": "2026-12-31T22:05:38.783274785Z"
+        },
+        {
+          "version": "1.6.0",
+          "sha256": "d4f1d6d17742c6eb58c78675857347a2b056b3f1cd80a8d3faadf3ba1dd4e063",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/http_request": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 577,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
     "components/image_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read the format, the size, and the date, camera and place of a picture file",
       "category": "components",
       "versions": [
@@ -2931,6 +3027,18 @@
           "commit": "77b51c9b634f7b367b7b58fff251197ed7e774ee",
           "tokens": 56,
           "date": "2026-12-29T16:41:43.617799324Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "ddb1032b0f710d9e5f79260240f4b695373582db778b60203237644f365f27d2",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/image_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 56,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -4125,7 +4233,7 @@
       ]
     },
     "components/pdf_form_fill": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Fill in a PDF form",
       "category": "components",
       "versions": [
@@ -4152,11 +4260,23 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 168,
           "date": "2026-12-29T12:40:43.100080663Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "5eafaeb96c3a5b248216d19e0a615b66caca067ea6a3b8f37f265a33d606d93e",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/pdf_form_fill": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 168,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
     "components/pdf_form_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "List the fields of a PDF form",
       "category": "components",
       "versions": [
@@ -4171,11 +4291,23 @@
           "commit": "ece97a0956e2acb1f884ad02f72c3931f1f39902",
           "tokens": 60,
           "date": "2026-12-29T12:01:43.686775385Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "ec074b72f3b7650f36c529cc3e5592920a4a7527eeb420823be601f194399a07",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/pdf_form_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 60,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
     "components/pdf_pages": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Join, split, turn and protect PDF files",
       "category": "components",
       "versions": [
@@ -4190,6 +4322,18 @@
           "commit": "69b9e0f158fd856ff1b92cf70efc32bbe858fdc9",
           "tokens": 270,
           "date": "2026-12-29T12:40:43.100080663Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "c820ffe6c92a4ce9c16488765d35804fd8cd1f77a159f54ab1728b0e21042296",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/pdf_pages": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 270,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -4326,7 +4470,7 @@
       ]
     },
     "components/qr_read": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Read the QR codes and the barcode in a picture file",
       "category": "components",
       "versions": [
@@ -4353,6 +4497,18 @@
           "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
           "tokens": 50,
           "date": "2026-12-31T23:29:06.371376036Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "7c83fd01f6af8b271ac28d0b51df0b3d82688c71fc6798437ba0b2294d3a7ca7",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/qr_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 50,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -4607,7 +4763,7 @@
       ]
     },
     "components/sheet_read": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Read the rows of a sheet of an Excel, OpenDocument or CSV file",
       "category": "components",
       "versions": [
@@ -4646,6 +4802,18 @@
           "commit": "8da459360e5b838165ffff099fd0c0e129a8c7ab",
           "tokens": 191,
           "date": "2026-12-31T22:53:01.469572188Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "7316fc367e7485900789803bdf289c2934c62fc6bd5927d5955c15fb4c7fc509",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/sheet_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 191,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -4693,7 +4861,7 @@
       ]
     },
     "components/site_check": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Find the broken links and pictures of a website, with the pages that they are on",
       "category": "components",
       "versions": [
@@ -4708,11 +4876,23 @@
           "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
           "tokens": 210,
           "date": "2026-12-31T11:20:04.648499016Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "7e550e31cea422d89a0f2e9f1ed60c2b5974e21ccb4a5545a32fd0d57d679698",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/site_check": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 210,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
     "components/site_pages": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "List the addresses of the pages of a website, from its sitemap, or from its links when it has none",
       "category": "components",
       "versions": [
@@ -4727,11 +4907,23 @@
           "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
           "tokens": 252,
           "date": "2026-12-31T11:20:04.648499016Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "c4e08e5a3bf1342f9d3cfda4c006bd3e9a4d71f07b7985005f8135ae1149df20",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/site_pages": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 252,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
     "components/site_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read the pages of a whole website",
       "category": "components",
       "versions": [
@@ -4746,6 +4938,18 @@
           "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
           "tokens": 247,
           "date": "2026-12-31T11:20:04.648499016Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "cb30538ca9ec31c1cadeb986670ff1566c45a74388d7d47c5fa800c7e6c7320d",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/site_read": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 247,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -5370,7 +5574,7 @@
       ]
     },
     "components/table_query": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Ask a question over CSV, Excel and data files with SQL",
       "category": "components",
       "versions": [
@@ -5397,6 +5601,18 @@
           "commit": "8da459360e5b838165ffff099fd0c0e129a8c7ab",
           "tokens": 117,
           "date": "2026-12-31T22:53:01.469572188Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "9a94ea5074384f97c54ae98a847d6bac6a85f013a555dbba600ecd53223082d9",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/table_query": "any"
+          },
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "tokens": 117,
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
@@ -14497,7 +14713,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.59.0",
+      "latest": "2.60.0",
       "category": "schemas",
       "versions": [
         {
@@ -15103,6 +15319,13 @@
           "kdeps": "\u003e=3.48.0",
           "commit": "93690affbf568e5e4d16ebaea778b35526d68901",
           "date": "2026-12-31T22:05:38.783274785Z"
+        },
+        {
+          "version": "2.60.0",
+          "sha256": "693d4e6928c73bd80804b2245d4e6a114c13ba8b501b9bfb1d602824445234af",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
+          "date": "2027-01-01T00:09:10.131573113Z"
         }
       ]
     },
