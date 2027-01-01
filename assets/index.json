@@ -15722,7 +15722,7 @@
       ]
     },
     "templates/agency": {
-      "latest": "2.2.4",
+      "latest": "2.2.5",
       "category": "templates",
       "versions": [
         {
@@ -15783,11 +15783,18 @@
           "kdeps": "\u003e=3.39.1",
           "commit": "519d15a3ea18b4a5e0252698e25265a30391cab9",
           "date": "2027-01-01T07:49:52.381306271Z"
+        },
+        {
+          "version": "2.2.5",
+          "sha256": "901fa91c5d03f3d4cb821d905b5fa95c4ad1b45f28142861b8d6a213249edce4",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "34cf17d6fb5f4458628106a4c085fec2787e5c87",
+          "date": "2027-01-01T13:08:05.013703716Z"
         }
       ]
     },
     "templates/api-service": {
-      "latest": "3.0.26",
+      "latest": "3.0.27",
       "category": "templates",
       "versions": [
         {
@@ -15963,6 +15970,12 @@
           "sha256": "832a541c1f4275610a568753ccf0d22d42b272fcc5466c2a1bd21a38203a3a15",
           "commit": "519d15a3ea18b4a5e0252698e25265a30391cab9",
           "date": "2027-01-01T07:49:52.381306271Z"
+        },
+        {
+          "version": "3.0.27",
+          "sha256": "20a1cad9f7c769b69e9174ce35e0c3f0e8b5d66661c1a04de919c4c8f82135fc",
+          "commit": "34cf17d6fb5f4458628106a4c085fec2787e5c87",
+          "date": "2027-01-01T13:08:05.013703716Z"
         }
       ]
     },
@@ -16027,7 +16040,7 @@
       ]
     },
     "templates/component": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "category": "templates",
       "versions": [
         {
@@ -16048,6 +16061,13 @@
           "kdeps": "\u003e=3.39.1",
           "commit": "442e963f2b5bb58252a4c65ecc2d047a2c789376",
           "date": "2026-12-24T10:16:22.42248178Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "b661272f44adb903de5cfdb57e4e1808ddbb938644938e76d100a1b52d44fb22",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "34cf17d6fb5f4458628106a4c085fec2787e5c87",
+          "date": "2027-01-01T13:08:05.013703716Z"
         }
       ]
     },
