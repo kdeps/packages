@@ -1,0 +1,3918 @@
+version: 2.63.0
+kdeps: '>=3.48.0'
+files:
+    agency.json: |
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": ["apiVersion", "kind", "metadata"],
+          "properties": {
+            "apiVersion": {
+              "type": "string",
+              "enum": ["kdeps.io/v1"]
+            },
+            "kind": {
+              "type": "string",
+              "enum": ["Agency"]
+            },
+            "kdeps": {
+              "type": "string",
+              "pattern": "^>= ?[0-9]+\\.[0-9]+\\.[0-9]+$",
+              "description": "The oldest kdeps that can run this project, such as >=3.42.0. An older one stops and says so."
+            },
+            "metadata": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "targetAgentId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Name (metadata.name) of the agent that acts as the agency entry point"
+                }
+              }
+            },
+            "agents": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+    component.json: |
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": ["apiVersion", "kind", "metadata"],
+          "properties": {
+            "apiVersion": {
+              "type": "string",
+              "enum": ["kdeps.io/v1"]
+            },
+            "kind": {
+              "type": "string",
+              "enum": ["Component"]
+            },
+            "kdeps": {
+              "type": "string",
+              "pattern": "^>= ?[0-9]+\\.[0-9]+\\.[0-9]+$",
+              "description": "The oldest kdeps that can run this project, such as >=3.42.0. An older one stops and says so."
+            },
+            "metadata": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "targetActionId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "ActionID of the resource that acts as the component entry point"
+                }
+              },
+              "additionalProperties": false
+            },
+            "interface": {
+              "type": "object",
+              "properties": {
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["name", "type"],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": ["string", "integer", "number", "boolean", "array", "object"]
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "default": {},
+                      "connection": {
+                        "type": "string",
+                        "enum": ["search", "sql", "smtp", "imap", "http"],
+                        "description": "The input names a connection of this kind in ~/.kdeps/config.yaml; kdeps run prompts for a missing one."
+                      },
+                      "suggest": {
+                        "description": "The value that kdeps add writes for the input in a new step. Use it for a value that is right for a new step and is not the default."
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "requireOneOf": {
+                  "type": "array",
+                  "description": "Groups of inputs; a call sets at least one input of each group, such as [script, scriptFile].",
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {"type": "string", "minLength": 1}
+                  }
+                },
+                "output": {
+                  "description": "The component's result, evaluated after its resources run (expressions resolved, maps and lists walked). Without it the result is the last resource's output."
+                },
+                "outputFields": {
+                  "type": "array",
+                  "description": "The names of all fields of the result, when the result is an object with the same fields for each call. kdeps validate then finds a read such as get('ID').NAME of a field that is not in the list. Write the field that a step reads most first: kdeps explain, kdeps info and kdeps add show a read of it.",
+                  "items": {"type": "string", "minLength": 1}
+                },
+                "outputItemFields": {
+                  "type": "array",
+                  "description": "For a result that is a list: the names of all fields of an item of it. kdeps validate then finds a read of a field on the list itself, such as get('ID').NAME where get('ID')[0].NAME is meant, and a read of a field that an item does not have. Write the field that a step reads most first.",
+                  "items": {"type": "string", "minLength": 1}
+                },
+                "outputListFields": {
+                  "type": "object",
+                  "description": "For the fields of the result that are lists: the name of such a field of outputFields, and the names of all fields of an item of it, such as items: [title, url]. kdeps validate then finds a read of a field that an item does not have, such as get('ID').items[0].NAME, and a read of a field on the list itself. Write the field that a step reads most first.",
+                  "additionalProperties": {
+                    "type": "array",
+                    "items": {"type": "string", "minLength": 1}
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "pythonPackages": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Deprecated: use setup.pythonPackages. Python packages merged into workflow agentSettings at load time."
+            },
+            "setup": {
+              "type": "object",
+              "properties": {
+                "pythonPackages": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 },
+                  "description": "Python packages installed via 'uv pip install' before component resources run."
+                },
+                "osPackages": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 },
+                  "description": "OS packages installed via apt-get/apk/brew before component resources run."
+                },
+                "provides": {
+                  "type": "array",
+                  "items": { "type": "string", "minLength": 1 },
+                  "description": "Programs the osPackages install (e.g. tesseract). When all are on PATH, the OS package install is skipped."
+                },
+                "commands": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Shell commands run once before component resources execute."
+                }
+              },
+              "additionalProperties": false
+            },
+            "teardown": {
+              "type": "object",
+              "properties": {
+                "commands": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "Shell commands run after component resources finish executing."
+                }
+              },
+              "additionalProperties": false
+            },
+            "evals": {
+              "type": "array",
+              "description": "Eval cases that kdeps test runs on the folder of the component.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "input"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "input": {
+                    "type": "object",
+                    "description": "The values that with: has in a call of the component.",
+                    "additionalProperties": true
+                  },
+                  "mock": {
+                    "type": "object",
+                    "description": "Fixed outputs for steps in this case: actionId -> value. A chat step answers with it and calls no model (an object reply is sent as JSON); any other step does not run and its output is the value.",
+                    "additionalProperties": true
+                  },
+                  "env": {
+                    "type": "object",
+                    "description": "Environment variables for this case: NAME -> value. A value here wins over the shell and .env.",
+                    "additionalProperties": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  },
+                  "fail": {
+                    "type": "object",
+                    "description": "Steps that fail in this case: actionId -> error text. The step does not run, and its onError applies.",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "approve": {
+                    "type": "boolean",
+                    "description": "Answers every approval this case meets: true runs the step, false rejects it. Left out, a case that meets an approval fails at once."
+                  },
+                  "timeout": {
+                    "type": "string",
+                    "description": "Per-case timeout (e.g. 30s). Defaults to 30s."
+                  },
+                  "assert": {
+                    "type": "object",
+                    "properties": {
+                      "error": {
+                        "type": "string",
+                        "description": "Text of the error that the run of an event or an input must fail with."
+                      },
+                      "approvals": {
+                        "type": "array",
+                        "description": "The approval names this case asks, in order; [] means none.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "steps": {
+                        "type": "object",
+                        "description": "Steps to look at: actionId -> what the step must have done.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "ran": {
+                              "type": "boolean",
+                              "description": "true: the step ran, or its mock answered. false: it was skipped."
+                            },
+                            "with": {
+                              "type": "object",
+                              "description": "with: values that the component of the step, or params that its agent, must get, after the expressions. A key that is not listed is not compared.",
+                              "additionalProperties": true
+                            },
+                            "prompt": {
+                              "type": "string",
+                              "description": "Text that the prompt of a chat step must contain, after the expressions."
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "contains": {
+                            "type": "string"
+                          },
+                          "equals": {
+                            "type": "string"
+                          },
+                          "jsonPath": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "path"
+                              ],
+                              "properties": {
+                                "path": {
+                                  "type": "string",
+                                  "description": "JSONPath subset: $, .key, and [n] steps."
+                                },
+                                "equals": {},
+                                "contains": {
+                                  "type": "string"
+                                },
+                                "matches": {
+                                  "type": "string",
+                                  "description": "A regular expression that the value, as text, has to match."
+                                },
+                                "exists": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "judges": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "criteria": {
+                          "type": "string"
+                        },
+                        "allowedTools": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "maxRounds": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "graders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "exact",
+                                  "contains",
+                                  "not_contains",
+                                  "regex",
+                                  "json",
+                                  "expr"
+                                ]
+                              },
+                              "pattern": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "judgeModel": {
+                    "type": "object",
+                    "description": "Model that reviews judges with criteria.",
+                    "required": [
+                      "name"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "backend": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "repeat": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Runs of the case (default 1)."
+                  },
+                  "threshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Pass rate the runs need (default 1: every run)."
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "resources": {
+              "type": "array"
+            }
+          },
+          "additionalProperties": false
+        }
+    resource.json: |
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "definitions": {
+            "chatTool": {
+              "type": "object",
+              "description": "One tool the model may call. Set script, mcp or a2a, or only the name of a kdeps tool.",
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Unique in this chat: letters, digits, _ and -."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "The model reads this to decide when to call the tool."
+                },
+                "script": {
+                  "type": "string",
+                  "description": "The actionId of the resource that runs the tool."
+                },
+                "mcp": {
+                  "type": "object",
+                  "description": "The MCP server that runs the tool: server or url.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "server": {
+                      "type": "string"
+                    },
+                    "args": {
+                      "type": "array"
+                    },
+                    "env": {
+                      "type": "object"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "headers": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "a2a": {
+                  "type": "object",
+                  "description": "The A2A agent that runs the tool: server or url.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "server": {
+                      "type": "string"
+                    },
+                    "args": {
+                      "type": "array"
+                    },
+                    "env": {
+                      "type": "object"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "headers": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "strict": {
+                  "type": "boolean"
+                },
+                "parameters": {
+                  "type": "object",
+                  "description": "The arguments of the tool, by name.",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "number",
+                          "integer",
+                          "boolean",
+                          "object",
+                          "array"
+                        ]
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      },
+                      "enum": {
+                        "type": "array"
+                      },
+                      "default": {},
+                      "itemsType": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "responseBlock": {
+              "type": "object",
+              "properties": {
+                "success": {
+                  "type": [
+                    "boolean",
+                    "string"
+                  ],
+                  "description": "true, false, or an expression, such as {{ get('valid') }}"
+                },
+                "response": {
+                  "description": "Response data - can be any type: string, array, object, number, etc."
+                },
+                "file": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Path of a file to send as the body in place of JSON, such as {{ get('speak') }} or out/{{ get('name') }}. Its extension gives the Content-Type."
+                },
+                "headers": {
+                  "type": "object",
+                  "description": "HTTP headers for the response"
+                },
+                "statusCode": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ],
+                  "minimum": 200,
+                  "maximum": 599,
+                  "description": "HTTP status of the answer: a number, or an expression such as {{ get('found') ? 200 : 404 }} (default: 200, or 500 with success: false)"
+                },
+                "meta": {
+                  "type": "object",
+                  "description": "Model and backend reported in the response _meta; a chat that ran fills them when unset.",
+                  "properties": {
+                    "model": {
+                      "type": "string"
+                    },
+                    "backend": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "fieldRule": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "string",
+                    "integer",
+                    "number",
+                    "boolean",
+                    "array",
+                    "object",
+                    "email",
+                    "url",
+                    "uuid",
+                    "date",
+                    "phone",
+                    "iban"
+                  ]
+                },
+                "minLength": {
+                  "type": "integer"
+                },
+                "maxLength": {
+                  "type": "integer"
+                },
+                "pattern": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "minimum": {
+                  "type": "number"
+                },
+                "maximum": {
+                  "type": "number"
+                },
+                "minItems": {
+                  "type": "integer"
+                },
+                "maxItems": {
+                  "type": "integer"
+                },
+                "enum": {
+                  "type": "array"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "type": "object",
+          "required": [
+            "actionId"
+          ],
+          "properties": {
+            "validations": {
+              "type": "object",
+              "description": "Request validations: allowed methods/routes, required fields, rules and checks.",
+              "properties": {
+                "methods": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "POST",
+                      "PUT",
+                      "DELETE",
+                      "PATCH"
+                    ]
+                  }
+                },
+                "routes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^/"
+                  }
+                },
+                "headers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "params": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "skip": {
+                  "type": "array",
+                  "description": "OR logic: any true condition skips the resource"
+                },
+                "check": {
+                  "type": "array",
+                  "description": "AND logic: all must be true or error is returned"
+                },
+                "error": {
+                  "type": "object",
+                  "description": "Error returned when check conditions fail",
+                  "properties": {
+                    "code": {
+                      "type": "integer"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "List of required field names"
+                },
+                "rules": {
+                  "type": "array",
+                  "description": "Field-specific validation rules",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "field": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "string",
+                          "integer",
+                          "number",
+                          "boolean",
+                          "array",
+                          "object",
+                          "email",
+                          "url",
+                          "uuid",
+                          "date",
+                          "phone",
+                          "iban"
+                        ]
+                      },
+                      "minLength": {
+                        "type": "integer"
+                      },
+                      "maxLength": {
+                        "type": "integer"
+                      },
+                      "pattern": {
+                        "type": "string"
+                      },
+                      "min": {
+                        "type": "number"
+                      },
+                      "max": {
+                        "type": "number"
+                      },
+                      "minimum": {
+                        "type": "number"
+                      },
+                      "maximum": {
+                        "type": "number"
+                      },
+                      "minItems": {
+                        "type": "integer"
+                      },
+                      "maxItems": {
+                        "type": "integer"
+                      },
+                      "enum": {
+                        "type": "array"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "properties": {
+                  "type": "object",
+                  "description": "Alias for rules: map of field name to rule config",
+                  "additionalProperties": {
+                    "$ref": "#/definitions/fieldRule"
+                  }
+                },
+                "fields": {
+                  "type": "object",
+                  "description": "Alias for rules: map of field name to rule config",
+                  "additionalProperties": {
+                    "$ref": "#/definitions/fieldRule"
+                  }
+                },
+                "expr": {
+                  "type": "array",
+                  "description": "Custom expression-based validation rules (bare scalar strings)",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "chat": {
+              "type": "object",
+              "properties": {
+                "model": {
+                  "type": "object",
+                  "description": "Which model answers and how it samples.",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Model id, \"router\" / \"auto-router\" to delegate to the router, or \"system\" to follow the machine config (~/.kdeps/config.yaml). Empty behaves like \"system\"."
+                    },
+                    "backend": {
+                      "type": "string",
+                      "description": "LLM backend name (openai, anthropic, ollama, file, ...) or \"system\" to follow the machine config. Usually left unset."
+                    },
+                    "streaming": {
+                      "type": "boolean"
+                    },
+                    "timeout": {
+                      "type": "string"
+                    },
+                    "thinking": {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "enum": [
+                            "none",
+                            "minimal",
+                            "low",
+                            "medium",
+                            "high",
+                            "xhigh",
+                            "auto"
+                          ]
+                        },
+                        "budgetTokens": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "returnOutput": {
+                          "type": "boolean"
+                        },
+                        "streamThinking": {
+                          "type": "boolean"
+                        },
+                        "interleaveThinking": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "promptCaching": {
+                      "type": "boolean"
+                    },
+                    "useCache": {
+                      "type": "boolean"
+                    },
+                    "temperature": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2
+                    },
+                    "maxTokens": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "topP": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "topK": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "seed": {
+                      "type": "integer"
+                    },
+                    "frequencyPenalty": {
+                      "type": "number",
+                      "minimum": -2,
+                      "maximum": 2
+                    },
+                    "presencePenalty": {
+                      "type": "number",
+                      "minimum": -2,
+                      "maximum": 2
+                    },
+                    "repetitionPenalty": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "stopWords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "candidateCount": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "n": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "minLength": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "maxLength": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "googleCachedContent": {
+                      "type": "string"
+                    },
+                    "googleHarmThreshold": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 4
+                    },
+                    "googleCloudProject": {
+                      "type": "string"
+                    },
+                    "googleCloudLocation": {
+                      "type": "string"
+                    },
+                    "googleCredentialsJSON": {
+                      "type": "string"
+                    },
+                    "googleCredentialsFile": {
+                      "type": "string"
+                    },
+                    "anthropicExtendedOutput": {
+                      "type": "boolean"
+                    },
+                    "anthropicBetaHeaders": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "openAILegacyMaxTokens": {
+                      "type": "boolean"
+                    },
+                    "openAIWebSearch": {
+                      "type": "boolean"
+                    },
+                    "ollamaThink": {
+                      "type": "boolean"
+                    },
+                    "ollamaKeepAlive": {
+                      "type": "string"
+                    },
+                    "ollamaPullModel": {
+                      "type": "boolean"
+                    },
+                    "ollamaPullTimeout": {
+                      "type": "string"
+                    },
+                    "ollamaNumCtx": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "subagent": {
+                      "type": "string",
+                      "description": "The model of the helpers that the subagent tool starts: a model id, free, or current (this chat's model). Without it, llm.subagent of ~/.kdeps/config.yaml counts."
+                    },
+                    "contextSize": {
+                      "description": "Another name for context.contextLength.",
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "cache": {
+                      "type": "string",
+                      "description": "How long to keep an answer, such as 1h or 7d. The same request to the same model then gets the same answer, with no model call."
+                    },
+                    "retries": {
+                      "description": "Retries after a transient failure (rate limit, 5xx, dropped connection). auto (or omitted) uses the chat-retries event; 0 turns retrying off.",
+                      "oneOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "string",
+                          "const": "auto"
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "context": {
+                  "type": "object",
+                  "description": "What the model sees: prompt, history, files, examples.",
+                  "properties": {
+                    "contextLength": {
+                      "description": "The context of the model in tokens: what the prompt, the history and the answer share. A local model (file, gguf, ollama) starts with this size. auto (or omitted) is the default size.",
+                      "oneOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1024
+                        },
+                        {
+                          "type": "string",
+                          "const": "auto"
+                        }
+                      ]
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "messages": {
+                      "type": "string"
+                    },
+                    "scenario": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "role": {
+                            "type": "string"
+                          },
+                          "prompt": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "cacheControl": {
+                            "type": "string",
+                            "enum": [
+                              "ephemeral"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "role",
+                          "prompt"
+                        ]
+                      }
+                    },
+                    "fewShot": {
+                      "type": "object",
+                      "properties": {
+                        "examples": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "role": {
+                                "type": "string"
+                              },
+                              "prompt": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "cacheControl": {
+                                "type": "string",
+                                "enum": [
+                                  "ephemeral"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "role",
+                              "prompt"
+                            ]
+                          }
+                        },
+                        "selectK": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "maxTokens": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "embeddingModel": {
+                          "type": "string"
+                        },
+                        "embeddingBackend": {
+                          "type": "string"
+                        },
+                        "from": {
+                          "type": "string",
+                          "description": "An expression that gives more examples: records with the fields prompt and answer, such as the rows of a CSV file."
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "files": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "promptVars": {
+                      "type": "object"
+                    },
+                    "goTemplate": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "harness": {
+                  "type": "object",
+                  "description": "System sections, prompt mode, and output format.",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "json": {
+                          "type": "boolean"
+                        },
+                        "keys": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "schema": {
+                          "type": "object"
+                        },
+                        "parser": {
+                          "type": "string"
+                        },
+                        "collect": {
+                          "description": "Collects the details that an agent needs from a person, such as the name, the date and the phone number of a booking, from one message or from more. kdeps keeps what is known, checks it, and says what to ask next. The output is {status, complete, values, question, field, told, other, missing, problems}.",
+                          "type": "object",
+                          "required": [
+                            "fields"
+                          ],
+                          "properties": {
+                            "fields": {
+                              "description": "The details in the order of the questions. Each is name: what it is, or name: with the keys below.",
+                              "type": "object",
+                              "minProperties": 1,
+                              "additionalProperties": {
+                                "type": [
+                                  "string",
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "description": {
+                                    "type": "string",
+                                    "description": "What the field is. The model reads it."
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "text",
+                                      "string",
+                                      "integer",
+                                      "number",
+                                      "boolean",
+                                      "date",
+                                      "time",
+                                      "email",
+                                      "phone",
+                                      "url",
+                                      "iban"
+                                    ],
+                                    "description": "What the value must be. The default is text."
+                                  },
+                                  "enum": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "description": "The only values that are good."
+                                  },
+                                  "ask": {
+                                    "type": "string",
+                                    "description": "The question for this field."
+                                  },
+                                  "optional": {
+                                    "type": "boolean",
+                                    "description": "true: the details are complete without this field. With ask, the person gets the question one time."
+                                  },
+                                  "min": {
+                                    "type": [
+                                      "number",
+                                      "string"
+                                    ],
+                                    "description": "The lowest number, or the first date or time, such as today."
+                                  },
+                                  "max": {
+                                    "type": [
+                                      "number",
+                                      "string"
+                                    ],
+                                    "description": "The highest number, or the last date or time, such as in 3 months."
+                                  },
+                                  "pattern": {
+                                    "type": "string",
+                                    "description": "A regular expression that a text must match."
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "description": "The country of a phone number with no country code, such as NL."
+                                  },
+                                  "check": {
+                                    "type": "string",
+                                    "description": "An expression that is true for a good value. It can use value, and values.NAME for the other fields."
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "description": "What the person reads when the value is not good. The default says what is wrong, in English."
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            },
+                            "session": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "Names the conversation, for a bot: the id of the chat. Without it, kdeps uses the HTTP session of the caller."
+                            },
+                            "have": {
+                              "type": [
+                                "object",
+                                "string"
+                              ],
+                              "description": "What the agent knows already: a record with names of fields. The person gets no question about these."
+                            },
+                            "confirm": {
+                              "type": [
+                                "boolean",
+                                "string"
+                              ],
+                              "description": "true: asks the person if all is right before it is complete. Or write the question, which can use values.NAME."
+                            },
+                            "change": {
+                              "type": "string",
+                              "description": "With confirm: the question after a no."
+                            },
+                            "stop": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "The messages that end the conversation. The default is cancel and stop."
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "write": {
+                          "description": "Writes a text that keeps to rules: a length, words to use and to avoid, and no numbers that the facts do not have. kdeps checks each text, and asks for a new one when it breaks a rule. The output is {text, ok, check, characters, words, tries, versions}. Write the most that the text may have, such as 160 characters, true, or a map.",
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "max": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "array"
+                                  ],
+                                  "items": {
+                                    "type": ["string", "number"]
+                                  },
+                                  "description": "The most that the text may have: a number of characters, words, sentences or paragraphs, such as 160 characters. A list has one for each."
+                                },
+                                "min": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "array"
+                                  ],
+                                  "items": {
+                                    "type": ["string", "number"]
+                                  },
+                                  "description": "The least that the text must have, such as 80 words."
+                                },
+                                "use": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "array"
+                                  ],
+                                  "description": "Words, names or amounts that must be in the text. An empty one asks for nothing."
+                                },
+                                "avoid": {
+                                  "type": [
+                                    "string",
+                                    "number",
+                                    "array"
+                                  ],
+                                  "description": "Words that must not be in the text. With a * at the end it is the start of a word: cheap* also finds cheaper."
+                                },
+                                "sentenceWords": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "description": "The most words of one sentence, for a text that is easy to read."
+                                },
+                                "from": {
+                                  "type": [
+                                    "string",
+                                    "array",
+                                    "object"
+                                  ],
+                                  "description": "The facts for the text: a text, a record or a list. Without it, the facts are in the prompt and the files."
+                                },
+                                "language": {
+                                  "type": "string",
+                                  "description": "The language of the text: a code such as nl, or a name. The default is the language of the prompt."
+                                },
+                                "ownNumbers": {
+                                  "type": "boolean",
+                                  "description": "true: the text may have numbers that the facts and the prompt do not have, such as in a story."
+                                },
+                                "like": {
+                                  "type": [
+                                    "string",
+                                    "array"
+                                  ],
+                                  "description": "Texts that have the style that you want."
+                                },
+                                "note": {
+                                  "type": "string",
+                                  "description": "More for the model, such as the tone, the reader and the language."
+                                },
+                                "rules": {
+                                  "type": "array",
+                                  "description": "Expressions that are true for a good text. They know text.",
+                                  "items": {
+                                    "oneOf": [
+                                      {
+                                        "type": "string",
+                                        "minLength": 1
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "check": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "description": "An expression that is true for a good text."
+                                          },
+                                          "message": {
+                                            "type": "string",
+                                            "description": "What is wrong when it is not true. The model reads it too."
+                                          }
+                                        },
+                                        "required": [
+                                          "check"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  }
+                                },
+                                "markdown": {
+                                  "type": "boolean",
+                                  "description": "true: the text may have Markdown. The default takes it out."
+                                },
+                                "emoji": {
+                                  "type": "boolean",
+                                  "description": "true: the text may have emoji. The default takes them out."
+                                },
+                                "versions": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 10,
+                                  "description": "How many texts to write that differ from each other."
+                                },
+                                "tries": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 10,
+                                  "description": "How many times the model may write a text, when it breaks a rule. The default is 4."
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "query": {
+                          "description": "Answers the prompt, a question, from tables: files, records or a database. The model writes a query that only reads, and kdeps runs it, so the numbers are exact. The output is {answer, found, query, columns, rows, count, more, tries, check}. Write the path of a file, a list of paths, or a map.",
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            {
+                              "type": "array",
+                              "minItems": 1,
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "files": {
+                                  "type": [
+                                    "string",
+                                    "array"
+                                  ],
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "CSV, TSV, Excel, ODS, JSON, YAML or XML files. Each file or sheet is a table with its name."
+                                },
+                                "from": {
+                                  "type": "object",
+                                  "description": "Records of the workflow, by the name of the table: orders: \"{{ get('orders') }}\".",
+                                  "additionalProperties": {
+                                    "type": [
+                                      "string",
+                                      "array"
+                                    ]
+                                  }
+                                },
+                                "connection": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "description": "The name of a database: one of databases in workflow.yaml, or of sql_connections in config.yaml."
+                                },
+                                "tables": {
+                                  "type": [
+                                    "string",
+                                    "array"
+                                  ],
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "The tables that a query may read. The default is all of them."
+                                },
+                                "hide": {
+                                  "type": [
+                                    "string",
+                                    "array"
+                                  ],
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Columns that a query may not read, such as email or customers.email. The model does not see their names."
+                                },
+                                "about": {
+                                  "type": "object",
+                                  "description": "What a column means, in your words: amount: in euros, without VAT. A key can also be orders.amount.",
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  }
+                                },
+                                "note": {
+                                  "type": "string",
+                                  "description": "More about the tables for the model, such as: revenue counts only paid orders."
+                                },
+                                "examples": {
+                                  "type": "array",
+                                  "description": "Questions with the query that answers them.",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "question": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "description": "A question."
+                                      },
+                                      "query": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "description": "The query that answers it."
+                                      }
+                                    },
+                                    "required": [
+                                      "question",
+                                      "query"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "dates": {
+                                  "type": "string",
+                                  "description": "dmy (day first) or mdy (month first), for a file with dates such as 03/04/2026 that do not show it."
+                                },
+                                "rows": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "description": "The most rows in the output. The default is 100."
+                                },
+                                "onlyRows": {
+                                  "type": "boolean",
+                                  "description": "true: only the rows, with no answer in words. The model then does not see the rows."
+                                },
+                                "notFound": {
+                                  "type": "string",
+                                  "description": "The answer when the tables do not have one."
+                                },
+                                "tries": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 10,
+                                  "description": "How many queries the model may write, when one has an error. The default is 3."
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "cite": {
+                          "description": "Answers the prompt, a question, from your own texts and says which sentence has the answer. The output is {answer, found, sources, check}. Give the texts, such as the output of a search step, or a map.",
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "array"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "from": {
+                                  "type": [
+                                    "string",
+                                    "array"
+                                  ],
+                                  "description": "The texts: the output of embedding, vector_store, search_local or load_document, or a list of texts. Without it, the answer comes from context.files."
+                                },
+                                "notFound": {
+                                  "type": "string",
+                                  "description": "The answer when the texts do not have one."
+                                },
+                                "note": {
+                                  "type": "string",
+                                  "description": "More about the texts or the answer, for the model."
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        "extract": {
+                          "description": "Takes data out of the document in the prompt or in files, such as the number, the date, the total and the lines of an invoice. kdeps looks up each value in the document, reads the numbers and dates, and adds up the totals. The output is {complete, values, words, missing, check}.",
+                          "type": "object",
+                          "required": [
+                            "fields"
+                          ],
+                          "properties": {
+                            "fields": {
+                              "description": "The values to take out. Each is name: what it is, or name: with the keys below.",
+                              "type": "object",
+                              "minProperties": 1,
+                              "additionalProperties": {
+                                "type": [
+                                  "string",
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "description": {
+                                    "type": "string",
+                                    "description": "What the field is. The model reads it."
+                                  },
+                                  "type": {
+                                    "type": "string",
+                                    "enum": [
+                                      "text",
+                                      "string",
+                                      "integer",
+                                      "number",
+                                      "boolean",
+                                      "date",
+                                      "time",
+                                      "email",
+                                      "phone",
+                                      "url",
+                                      "iban"
+                                    ],
+                                    "description": "What the value must be. The default is text."
+                                  },
+                                  "enum": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "type": "string"
+                                    },
+                                    "description": "The only values that are good."
+                                  },
+                                  "optional": {
+                                    "type": "boolean",
+                                    "description": "true: it is no problem when the document does not have it."
+                                  },
+                                  "min": {
+                                    "type": [
+                                      "number",
+                                      "string"
+                                    ],
+                                    "description": "The lowest number, or the first date or time."
+                                  },
+                                  "max": {
+                                    "type": [
+                                      "number",
+                                      "string"
+                                    ],
+                                    "description": "The highest number, or the last date or time, such as today."
+                                  },
+                                  "pattern": {
+                                    "type": "string",
+                                    "description": "A regular expression that a text must match."
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "description": "The country of a phone number with no country code, such as NL."
+                                  },
+                                  "check": {
+                                    "type": "string",
+                                    "description": "An expression that is true for a good value. It can use value, and values.NAME for the other fields."
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "description": "The reason in check when check: is not true."
+                                  },
+                                  "ownWords": {
+                                    "type": "boolean",
+                                    "description": "true: the model writes this value itself, such as a summary. Without it, a value must be in the document."
+                                  },
+                                  "many": {
+                                    "type": "boolean",
+                                    "description": "true: a list of all the values that the document has."
+                                  },
+                                  "fields": {
+                                    "description": "The columns of a table: the value is a list with a record for each row.",
+                                    "type": "object",
+                                    "minProperties": 1,
+                                    "additionalProperties": {
+                                      "type": [
+                                        "string",
+                                        "object",
+                                        "null"
+                                      ],
+                                      "properties": {
+                                        "description": {
+                                          "type": "string",
+                                          "description": "What the field is. The model reads it."
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "enum": [
+                                            "text",
+                                            "string",
+                                            "integer",
+                                            "number",
+                                            "boolean",
+                                            "date",
+                                            "time",
+                                            "email",
+                                            "phone",
+                                            "url",
+                                            "iban"
+                                          ],
+                                          "description": "What the value must be. The default is text."
+                                        },
+                                        "enum": {
+                                          "type": "array",
+                                          "minItems": 1,
+                                          "items": {
+                                            "type": "string"
+                                          },
+                                          "description": "The only values that are good."
+                                        },
+                                        "optional": {
+                                          "type": "boolean",
+                                          "description": "true: it is no problem when the document does not have it."
+                                        },
+                                        "min": {
+                                          "type": [
+                                            "number",
+                                            "string"
+                                          ],
+                                          "description": "The lowest number, or the first date or time."
+                                        },
+                                        "max": {
+                                          "type": [
+                                            "number",
+                                            "string"
+                                          ],
+                                          "description": "The highest number, or the last date or time, such as today."
+                                        },
+                                        "pattern": {
+                                          "type": "string",
+                                          "description": "A regular expression that a text must match."
+                                        },
+                                        "country": {
+                                          "type": "string",
+                                          "description": "The country of a phone number with no country code, such as NL."
+                                        },
+                                        "check": {
+                                          "type": "string",
+                                          "description": "An expression that is true for a good value. It can use value, and values.NAME for the other fields."
+                                        },
+                                        "message": {
+                                          "type": "string",
+                                          "description": "The reason in check when check: is not true."
+                                        },
+                                        "ownWords": {
+                                          "type": "boolean",
+                                          "description": "true: the model writes this value itself, such as a summary. Without it, a value must be in the document."
+                                        }
+                                      },
+                                      "additionalProperties": false
+                                    }
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            },
+                            "totals": {
+                              "description": "Amounts that add up: total: subtotal + vat. For a column of a table: subtotal: lines.amount.",
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              }
+                            },
+                            "rules": {
+                              "description": "Expressions that are true for good values, such as values.due >= values.date.",
+                              "type": "array",
+                              "items": {
+                                "type": [
+                                  "string",
+                                  "object"
+                                ],
+                                "required": [
+                                  "check"
+                                ],
+                                "properties": {
+                                  "check": {
+                                    "type": "string",
+                                    "description": "The expression. It can use values.NAME."
+                                  },
+                                  "message": {
+                                    "type": "string",
+                                    "description": "The reason in check when it is not true."
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            },
+                            "dates": {
+                              "description": "How to read 03/04/2027 when nothing in the document shows it: dmy (day first) or mdy (month first).",
+                              "type": "string"
+                            },
+                            "note": {
+                              "description": "More about the documents, for the model.",
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "translate": {
+                          "description": "Translates the prompt, a text or a file: Markdown, HTML, JSON, YAML, .po, .properties, .strings, strings.xml of Android, subtitles. Only the texts go to the model. Write the language, or a mapping with more settings. The output is {translation, language, translated, reused, check}.",
+                          "type": [
+                            "string",
+                            "object"
+                          ],
+                          "minLength": 1,
+                          "required": [
+                            "to"
+                          ],
+                          "properties": {
+                            "to": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "The language of the translation: a code such as nl or pt-BR, or a name."
+                            },
+                            "from": {
+                              "type": "string",
+                              "description": "The language of the prompt. The model sees it by itself."
+                            },
+                            "format": {
+                              "type": "string",
+                              "description": "The format of the prompt, when kdeps does not see it: text, markdown, html, json, yaml, po, properties, strings, android, srt or vtt."
+                            },
+                            "have": {
+                              "type": "string",
+                              "description": "The translated file that is there already. Only the texts that it lacks go to the model."
+                            },
+                            "haveFrom": {
+                              "type": "string",
+                              "description": "The source at the time of have. A text that changed since then gets a new translation."
+                            },
+                            "glossary": {
+                              "type": [
+                                "object",
+                                "array",
+                                "string"
+                              ],
+                              "description": "Words with the translation that they must get, or rows with the fields term and translation."
+                            },
+                            "keep": {
+                              "type": [
+                                "array",
+                                "string"
+                              ],
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "Names that stay as they are."
+                            },
+                            "note": {
+                              "type": "string",
+                              "description": "What the translator must know, such as what the app is and how formal the texts are."
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "choices": {
+                          "description": "The labels that the answer must be one of, such as the categories of a message: label: what it means. Also a list of labels, or an expression that gives them. The output is {choice: LABEL}.",
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "minProperties": 2,
+                              "additionalProperties": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            },
+                            {
+                              "type": "array",
+                              "minItems": 2,
+                              "items": {
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "boolean"
+                                ]
+                              }
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "many": {
+                          "type": "boolean",
+                          "description": "With choices: the answer can have more than one label, or none. The output is {choices: [LABEL, ...]}."
+                        },
+                        "votes": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 25,
+                          "description": "With choices: ask the model this many times. The label with the most votes wins, and the output has confidence, its share of the votes."
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "sections": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "promptMode": {
+                      "type": "string",
+                      "enum": [
+                        "auto",
+                        "full",
+                        "summary"
+                      ],
+                      "description": "How the harness sections go on requests after the first: full (default), summary, or auto."
+                    },
+                    "chainOfThought": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "tools": {
+                  "type": "object",
+                  "description": "Tools the model may call.",
+                  "properties": {
+                    "list": {
+                      "description": "auto offers every built-in kdeps tool a workflow chat can call.",
+                      "oneOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/definitions/chatTool"
+                          }
+                        },
+                        {
+                          "type": "string",
+                          "const": "auto"
+                        }
+                      ]
+                    },
+                    "components": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "choice": {
+                      "type": "string"
+                    },
+                    "maxRounds": {
+                      "description": "auto (or omitted) uses the chat-max-rounds event.",
+                      "oneOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        {
+                          "type": "string",
+                          "const": "auto"
+                        }
+                      ]
+                    },
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "rag": {
+                  "type": "object",
+                  "description": "Knowledge and retrieved context.",
+                  "properties": {
+                    "knowledge": {
+                      "type": "boolean",
+                      "description": "Add the knowledge vault notes related to this prompt (default true when the vault has a graph); false skips recall for this call"
+                    },
+                    "noteText": {
+                      "type": "boolean",
+                      "description": "Also add the text of the recalled notes, within the token budget of recall (knowledge.recall.budget_tokens). Default false: the model gets their names and summaries"
+                    },
+                    "retriever": {
+                      "type": "object",
+                      "properties": {
+                        "passages": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "topK": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "maxTokens": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "chunk": {
+                      "type": "object",
+                      "properties": {
+                        "size": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "overlap": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "splitter": {
+                          "type": "string",
+                          "enum": [
+                            "recursive",
+                            "token",
+                            "markdown"
+                          ]
+                        },
+                        "text": {
+                          "type": "string",
+                          "description": "The long text to split. The model gets context.prompt with each part of it. Without size, a part fits the context of the model."
+                        },
+                        "combine": {
+                          "description": "true asks the model for one final answer from the answers to all parts. A text says how to do that.",
+                          "type": [
+                            "boolean",
+                            "string"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "guardrails": {
+                  "type": "object",
+                  "description": "Judges that review the answer before it is returned, and the personal data that the model does not get.",
+                  "properties": {
+                    "judges": {
+                      "description": "auto picks up to three judges per request.",
+                      "oneOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "name"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "criteria": {
+                                "type": "string"
+                              },
+                              "allowedTools": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "maxRounds": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "graders": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string",
+                                      "enum": [
+                                        "exact",
+                                        "contains",
+                                        "not_contains",
+                                        "regex",
+                                        "json",
+                                        "expr"
+                                      ]
+                                    },
+                                    "pattern": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "type": "string",
+                          "const": "auto"
+                        }
+                      ]
+                    },
+                    "judgePreset": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "mask": {
+                      "description": "Hide personal data from the model. It gets placeholders such as [EMAIL_1], and kdeps puts the values back in the answer. true hides every kind that kdeps finds; a list names the kinds.",
+                      "oneOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "email",
+                              "iban",
+                              "card",
+                              "ssn",
+                              "ip",
+                              "phone"
+                            ]
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kinds": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "email",
+                                  "iban",
+                                  "card",
+                                  "ssn",
+                                  "ip",
+                                  "phone"
+                                ]
+                              }
+                            },
+                            "words": {
+                              "type": "array",
+                              "description": "Exact texts to hide, such as \"{{ get('name') }}\". An expression can give one text or a list.",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "patterns": {
+                              "type": "object",
+                              "description": "Regular expressions, by the name of their placeholder in capital letters.",
+                              "additionalProperties": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "loop": {
+                  "type": [
+                    "object",
+                    "boolean"
+                  ],
+                  "description": "Run this chat as the kdeps agent loop: built-in tools over many rounds, compaction, and a conversation stored per session id. true runs it with the defaults, a mapping sets its rules, false (or omitted) makes one model call.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "tools": {
+                      "oneOf": [
+                        {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "const": "none"
+                        }
+                      ],
+                      "description": "Built-in tools the loop may call (read_file, edit_file, bash_exec, ...). Empty offers every built-in tool. none offers no tools: the loop only keeps the conversation."
+                    },
+                    "maxRounds": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Tool rounds per request. 0 uses the agent default."
+                    },
+                    "session": {
+                      "type": "string",
+                      "description": "Conversation id, usually an expression such as {{ get('session') }}. Requests with the same id continue one stored conversation."
+                    },
+                    "keep": {
+                      "type": "string",
+                      "description": "How long a conversation of session stays after its last message, such as 30d or 12h. kdeps then deletes it. Omitted: it stays until you delete it."
+                    },
+                    "compact": {
+                      "type": [
+                        "string",
+                        "boolean"
+                      ],
+                      "description": "An expression such as {{ get('compact') }}. A request for which it is true makes the stored conversation of session shorter and runs no turn: kdeps replaces the older turns with a summary and keeps the last ones. The reply is the summary, and it is empty when the conversation is too short. Needs session."
+                    },
+                    "memory": {
+                      "type": "boolean",
+                      "description": "Long-term memory of the project: facts, decisions and results that outlive the conversation. One memory for every caller. Omitted: on when tools names a memory tool or kdeps runs with --memory."
+                    },
+                    "subagents": {
+                      "type": "object",
+                      "description": "What the subagents of this loop may do, and how many run at the same time.",
+                      "additionalProperties": false,
+                      "properties": {
+                        "tools": {
+                          "type": "string",
+                          "enum": [
+                            "read-only",
+                            "all"
+                          ],
+                          "description": "read-only (default): a subagent reads and reports. all: it has every tool of this loop, so it can change files and run commands."
+                        },
+                        "parallel": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "How many subagents run at the same time. 0 follows the parallel event (4)."
+                        },
+                        "maxRounds": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "Tool rounds of one subagent. 0 follows an event: subagent-max-rounds (20) for read-only, agent-max-rounds (200) for all."
+                        },
+                        "workspace": {
+                          "type": "string",
+                          "enum": [
+                            "copy",
+                            "shared"
+                          ],
+                          "description": "With tools: all. copy (default): each subagent works in its own copy of the git repository, and its changes come back when it is done. shared: all of them work in one folder at the same time."
+                        },
+                        "workers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "With tools: all. Addresses of kdeps worker on other computers, such as http://192.168.1.60:8200. The subagents run there. Set KDEPS_WORKER_KEY to the key of the workers."
+                        }
+                      }
+                    }
+                  }
+                },
+                "repo": {
+                  "type": "array",
+                  "description": "GitHub repositories for this chat: user/repo, user/repo/path, a github.com URL, each with an optional @branch, @tag or @commit. Their skills join tools.skills; one without skills adds its README.md to the system prompt.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "httpClient": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "query": {
+                  "type": "object",
+                  "description": "Query parameters added to url; kdeps encodes the values"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "GET",
+                    "POST",
+                    "PUT",
+                    "DELETE",
+                    "PATCH"
+                  ]
+                },
+                "headers": {
+                  "type": "object"
+                },
+                "body": {
+                  "type": "object"
+                },
+                "accountName": {
+                  "type": "string"
+                },
+                "pages": {
+                  "description": "Gets every page of a list that the API gives in pages; data is then one list of all items. true finds the list and the next page by the usual names; a number is the most pages.",
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "items": {
+                          "type": "string",
+                          "description": "Path of the list in each response, such as data.items"
+                        },
+                        "next": {
+                          "type": "string",
+                          "description": "Path of the value that leads to the next page: its address, a cursor or a page number"
+                        },
+                        "param": {
+                          "type": "string",
+                          "description": "Query parameter that takes the value of next; without next, the parameter that counts pages or items"
+                        },
+                        "by": {
+                          "type": "string",
+                          "enum": [
+                            "page",
+                            "offset"
+                          ],
+                          "description": "What param counts when there is no next"
+                        },
+                        "more": {
+                          "type": "string",
+                          "description": "Path of the value that is true while more pages exist"
+                        },
+                        "max": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "The most pages. Default 100"
+                        },
+                        "maxItems": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "description": "Stops when the list has this many items"
+                        },
+                        "wait": {
+                          "type": [
+                            "string",
+                            "number"
+                          ],
+                          "description": "Pause between two pages, such as 500ms"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            },
+            "python": {
+              "type": "object",
+              "properties": {
+                "script": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                },
+                "scriptFile": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "timeout": {
+                  "type": "string"
+                },
+                "venvName": {
+                  "type": "string",
+                  "description": "Custom virtual environment name for Python environment isolation"
+                },
+                "env": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "Environment variables for the script (values are expressions); use for secrets instead of args"
+                }
+              }
+            },
+            "exec": {
+              "type": "object",
+              "properties": {
+                "command": {
+                  "type": "string"
+                },
+                "args": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "timeout": {
+                  "type": "string"
+                },
+                "workingDir": {
+                  "type": "string",
+                  "description": "Working directory for command execution"
+                },
+                "env": {
+                  "type": "object",
+                  "description": "Environment variables",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "apiResponse": {
+              "$ref": "#/definitions/responseBlock"
+            },
+            "agent": {
+              "type": "object",
+              "description": "Invoke another agent within the same agency",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Name (metadata.name) of the target agent workflow within the agency"
+                },
+                "params": {
+                  "type": "object",
+                  "description": "Input parameters forwarded to the target agent (accessible via get('key'))"
+                }
+              }
+            },
+            "component": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name of the component to call"
+                },
+                "version": {
+                  "type": "string",
+                  "description": "Pin a specific component version for reproducible builds"
+                },
+                "with": {
+                  "type": "object",
+                  "description": "Input values scoped to the calling resource actionId",
+                  "additionalProperties": true
+                }
+              }
+            },
+            "actionId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Name shown in logs and errors (default: the actionId)"
+            },
+            "description": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string"
+            },
+            "apiVersion": {
+              "type": "string",
+              "enum": [
+                "kdeps.io/v1"
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "Resource"
+              ]
+            },
+            "flow": {
+              "type": "object",
+              "description": "DAG wiring: dependencies, iteration, loop, and error handling.",
+              "properties": {
+                "loop": {
+                  "type": "object",
+                  "description": "Loop iteration config. Repeats the resource body while the optional 'while' expression is true (or indefinitely up to maxIterations when 'while' is omitted). Add 'every' for a fixed inter-iteration delay or 'at' for scheduled fire times.",
+                  "properties": {
+                    "while": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Optional boolean expression evaluated before each iteration. Loop continues while truthy. When omitted, the loop runs until maxIterations (default 1000) or until all 'at' entries are consumed."
+                    },
+                    "maxIterations": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Safety cap on the number of iterations (default: 1000)."
+                    },
+                    "every": {
+                      "type": "string",
+                      "pattern": "^(([0-9]+(\\.[0-9]+)?(ms|s|m|h))+)?$",
+                      "description": "Optional inter-iteration delay (e.g. '1s', '500ms', '2m', '1h30m'). Mutually exclusive with 'at'."
+                    },
+                    "at": {
+                      "type": "array",
+                      "description": "Array of specific dates/times to fire the loop body. Supported formats: RFC3339 ('2026-03-15T10:00:00Z'), time-of-day ('10:00' or '10:00:00'), or date ('2026-03-15'). Mutually exclusive with 'every'.",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                "onError": {
+                  "type": "object",
+                  "description": "Error handling configuration for the resource",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "continue",
+                        "fail",
+                        "retry"
+                      ],
+                      "description": "Action to take when an error occurs: continue (proceed with fallback), fail (stop execution), retry (retry with backoff)"
+                    },
+                    "maxRetries": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10,
+                      "description": "Total number of attempts, the first one included, so 3 is 2 retries (only for action: retry)"
+                    },
+                    "retryDelay": {
+                      "type": "string",
+                      "pattern": "^[0-9]+(ms|s|m)$",
+                      "description": "Delay between retry attempts (e.g., '1s', '500ms')"
+                    },
+                    "backoff": {
+                      "type": "number",
+                      "minimum": 1,
+                      "description": "Multiply the delay after each failed attempt (2: 1s, 2s, 4s)"
+                    },
+                    "maxDelay": {
+                      "type": "string",
+                      "pattern": "^[0-9]+(ms|s|m|h)$",
+                      "description": "Cap for the delay that backoff grows"
+                    },
+                    "jitter": {
+                      "type": "boolean",
+                      "description": "Wait a random time between half the delay and the delay"
+                    },
+                    "fallback": {
+                      "description": "Fallback value to use when error occurs and action is 'continue'"
+                    },
+                    "expr": {
+                      "type": "array",
+                      "description": "Expressions to execute when an error occurs (has access to 'error' object)"
+                    },
+                    "when": {
+                      "type": "array",
+                      "description": "Conditions for when to apply this error handler (has access to 'error' object)"
+                    }
+                  }
+                },
+                "parallel": {
+                  "description": "The step can run at the same time as other steps, and its items at the same time as each other. true: as many items at once as the parallel event allows (4). A number: that many items at once.",
+                  "type": [
+                    "boolean",
+                    "integer"
+                  ],
+                  "minimum": 1
+                },
+                "requires": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+    workflow.json: |
+        {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "apiVersion",
+            "kind",
+            "metadata"
+          ],
+          "properties": {
+            "apiVersion": {
+              "type": "string",
+              "enum": [
+                "kdeps.io/v1"
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "Workflow"
+              ]
+            },
+            "kdeps": {
+              "type": "string",
+              "pattern": "^>= ?[0-9]+\\.[0-9]+\\.[0-9]+$",
+              "description": "The oldest kdeps that can run this project, such as >=3.42.0. An older one stops and says so."
+            },
+            "metadata": {
+              "type": "object",
+              "required": [
+                "name",
+                "targetActionId"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "targetActionId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "deploy": {
+              "type": "object",
+              "description": "How the workflow is served: servers, TLS, input sources, and runtime.",
+              "properties": {
+                "apiServer": {
+                  "type": "object",
+                  "properties": {
+                    "hostIp": {
+                      "type": "string"
+                    },
+                    "portNum": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 65535
+                    },
+                    "routes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "path"
+                        ],
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "pattern": "^/"
+                          },
+                          "methods": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST",
+                                "PUT",
+                                "DELETE",
+                                "PATCH"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "webServer": {
+                  "type": "object"
+                },
+                "certFile": {
+                  "type": "string"
+                },
+                "keyFile": {
+                  "type": "string"
+                },
+                "letsEncrypt": {
+                  "type": "object"
+                },
+                "input": {
+                  "type": "object",
+                  "properties": {
+                    "sources": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "anyOf": [
+                          {
+                            "enum": [
+                              "api",
+                              "file",
+                              "interactive"
+                            ]
+                          },
+                          {
+                            "pattern": "^(skill|github):\\s*\\S"
+                          }
+                        ]
+                      }
+                    },
+                    "file": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "listen": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_.-]+$"
+                          },
+                          "key": {
+                            "type": "string"
+                          },
+                          "idempotency": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "key": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "ttl": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
+                          },
+                          "ttl": {
+                            "type": "string",
+                            "pattern": "^[0-9]+(ms|s|m|h)$",
+                            "description": "Longest wait in the queue; an event that waits longer does not run (its run is expired)"
+                          },
+                          "delay": {
+                            "type": "string",
+                            "pattern": "^[0-9]+(ms|s|m|h)$",
+                            "description": "Hold each event this long before it runs"
+                          },
+                          "debounce": {
+                            "type": "string",
+                            "pattern": "^[0-9]+(ms|s|m|h)$",
+                            "description": "Run only the last event of a burst per key; a newer event in the window replaces the held one"
+                          },
+                          "fifo": {
+                            "type": "object",
+                            "required": [
+                              "path"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "framing": {
+                                "type": "string",
+                                "enum": [
+                                  "line",
+                                  "json"
+                                ]
+                              }
+                            }
+                          },
+                          "file": {
+                            "type": "object",
+                            "required": [
+                              "path"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "framing": {
+                                "type": "string",
+                                "enum": [
+                                  "line",
+                                  "json"
+                                ]
+                              }
+                            }
+                          },
+                          "folder": {
+                            "type": "object",
+                            "required": [
+                              "path"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "match": {
+                                "oneOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  }
+                                ]
+                              },
+                              "subfolders": {
+                                "type": "boolean"
+                              },
+                              "every": {
+                                "type": "string"
+                              },
+                              "first": {
+                                "type": "string",
+                                "enum": [
+                                  "run",
+                                  "skip"
+                                ]
+                              }
+                            }
+                          },
+                          "poll": {
+                            "type": "object",
+                            "required": [
+                              "tool"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "tool": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "with": {
+                                "type": "object"
+                              },
+                              "every": {
+                                "type": "string"
+                              },
+                              "items": {
+                                "type": "string"
+                              },
+                              "cursor": {
+                                "type": "string"
+                              },
+                              "start": {
+                                "type": "string"
+                              },
+                              "watch": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "id": {
+                                    "type": "string"
+                                  },
+                                  "value": {
+                                    "type": "string"
+                                  },
+                                  "selector": {
+                                    "type": "string"
+                                  },
+                                  "first": {
+                                    "type": "string",
+                                    "enum": [
+                                      "skip",
+                                      "run"
+                                    ]
+                                  },
+                                  "failures": {
+                                    "type": "integer",
+                                    "minimum": 0
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "schedule": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "at": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                ]
+                              },
+                              "days": {
+                                "anyOf": [
+                                  {
+                                    "type": ["string", "integer"]
+                                  },
+                                  {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "type": ["string", "integer"]
+                                    }
+                                  }
+                                ]
+                              },
+                              "cron": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "every": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "timezone": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "event": {
+                                "type": "object"
+                              }
+                            },
+                            "oneOf": [
+                              {
+                                "required": [
+                                  "at"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "cron"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "every"
+                                ]
+                              }
+                            ]
+                          },
+                          "later": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "tries": {
+                                "type": "integer",
+                                "minimum": 1
+                              }
+                            }
+                          },
+                          "webhook": {
+                            "type": "object",
+                            "required": [
+                              "path"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "addr": {
+                                "type": "string"
+                              },
+                              "path": {
+                                "type": "string",
+                                "pattern": "^/"
+                              },
+                              "wait": {
+                                "type": "boolean"
+                              },
+                              "items": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "env": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "handshake": {
+                                "type": "string"
+                              },
+                              "when": {
+                                "type": "string"
+                              },
+                              "verify": {
+                                "type": "object",
+                                "required": [
+                                  "secret",
+                                  "signature"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "secret": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "algorithm": {
+                                    "type": "string",
+                                    "enum": [
+                                      "sha256",
+                                      "sha1"
+                                    ]
+                                  },
+                                  "encoding": {
+                                    "type": "string",
+                                    "enum": [
+                                      "hex",
+                                      "base64"
+                                    ]
+                                  },
+                                  "message": {
+                                    "type": "string"
+                                  },
+                                  "signature": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "websocket": {
+                            "type": "object",
+                            "required": [
+                              "url"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "env": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "open": {
+                                "type": "object",
+                                "required": [
+                                  "tool"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "tool": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "with": {
+                                    "type": "object"
+                                  }
+                                }
+                              },
+                              "url": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "headers": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              },
+                              "send": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "heartbeat": {
+                                "type": "object",
+                                "required": [
+                                  "send"
+                                ],
+                                "additionalProperties": false,
+                                "properties": {
+                                  "every": {
+                                    "type": "string"
+                                  },
+                                  "send": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "closeHelp": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              },
+                              "on": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "required": [
+                                    "when"
+                                  ],
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "when": {
+                                      "type": "string"
+                                    },
+                                    "set": {
+                                      "type": "object",
+                                      "additionalProperties": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "every": {
+                                      "type": "string"
+                                    },
+                                    "send": {
+                                      "type": "string"
+                                    },
+                                    "emit": {
+                                      "type": "string"
+                                    },
+                                    "reconnect": {
+                                      "type": "boolean"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "listener": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9_.-]+$"
+                          }
+                        },
+                        "oneOf": [
+                          {
+                            "required": [
+                              "fifo"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "file"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "folder"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "poll"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "schedule"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "later"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "webhook"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "websocket"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "listener"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "sources"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "listen"
+                      ]
+                    }
+                  ]
+                },
+                "runtime": {
+                  "type": "object",
+                  "properties": {
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "pythonVersion": {
+                      "type": "string"
+                    },
+                    "pythonPackages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "requirementsFile": {
+                      "type": "string"
+                    },
+                    "replicas": {
+                      "not": {},
+                      "description": "Removed. Use deploy.scale.min and deploy.scale.max."
+                    }
+                  }
+                },
+                "limits": {
+                  "type": "object",
+                  "description": "Bounds for each run, for every input.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "timeout": {
+                      "type": "string",
+                      "description": "Stop a run after this Go duration, such as 60s. Empty: no limit."
+                    },
+                    "concurrency": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Runs at once in one process. Other runs wait. 0: no limit."
+                    },
+                    "drain": {
+                      "type": "string",
+                      "description": "When kdeps stops, the runs in progress get this Go duration to finish. Default: 60s."
+                    },
+                    "tokens": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "description": "The most tokens (prompt and answer) that model calls may take. A call that would come after it fails. 0: no limit.",
+                      "properties": {
+                        "run": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "One run."
+                        },
+                        "day": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "All runs since midnight, in the timezone of the workflow."
+                        },
+                        "month": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "All runs since the first of the month."
+                        },
+                        "clientDay": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "description": "All runs since midnight of one client of the API."
+                        }
+                      }
+                    },
+                    "cost": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "description": "The most USD that model calls may cost. Each model needs a price (llm.prices in config.yaml). 0: no limit.",
+                      "properties": {
+                        "run": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "One run."
+                        },
+                        "day": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "All runs since midnight, in the timezone of the workflow."
+                        },
+                        "month": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "All runs since the first of the month."
+                        },
+                        "clientDay": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "All runs since midnight of one client of the API."
+                        }
+                      }
+                    }
+                  }
+                },
+                "allowedHosts": {
+                  "type": "array",
+                  "description": "The only hosts that the workflow connects to: api.example.com, *.example.com, 10.0.0.0/8, or local for the local network. This computer is always allowed, and [] allows nothing else. Leave it out for no limit. The steps that run your code (python, exec) are not limited.",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "scale": {
+                  "type": "object",
+                  "description": "Copies of the workflow in a cluster (kdeps build --to k8s). Default: scale to zero with Knative.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "min": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Lowest copy count. 0: scale to zero; the first request wakes a copy."
+                    },
+                    "max": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "description": "Highest copy count. 0: no limit. min equal to max: a fixed count, no autoscaler."
+                    },
+                    "idle": {
+                      "type": "string",
+                      "description": "Keep the last copy this long after the last request (Go duration)."
+                    },
+                    "engine": {
+                      "type": "string",
+                      "enum": [
+                        "knative",
+                        "keda"
+                      ],
+                      "description": "Autoscaler for scale to zero: knative (default) or keda (HTTP add-on)."
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "session": {
+              "type": "object"
+            },
+            "repl": {
+              "type": "object",
+              "description": "Look of the interactive prompt. Add interactive to deploy.input.sources to turn it on.",
+              "additionalProperties": false,
+              "properties": {
+                "prompt": {
+                  "type": "string",
+                  "description": "Text shown before each line."
+                },
+                "sessionId": {
+                  "type": "string",
+                  "description": "Session id for every line; a chat loop: keyed on get('session') keeps one conversation."
+                }
+              }
+            },
+            "resources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/resource"
+              }
+            },
+            "databases": {
+              "type": "object",
+              "description": "SQLite databases that belong to the project, by the connectionName that its sql steps use. kdeps makes the file and runs the setup files. KDEPS_SQL_CONNECTIONS_<NAME>_CONNECTION in the environment puts another database in its place.",
+              "propertyNames": {
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+              },
+              "additionalProperties": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Path of the database file, from the folder of the workflow. Default: data/NAME.db."
+                  },
+                  "setup": {
+                    "type": [
+                      "string",
+                      "array"
+                    ],
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minLength": 1,
+                    "description": "SQL files that make the tables, or a folder of them (in the order of their names). Each file runs once for a database."
+                  }
+                }
+              }
+            },
+            "evals": {
+              "type": "array",
+              "description": "Eval cases run by kdeps test against the workflow's own router.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "anyOf": [
+                  {
+                    "required": [
+                      "request"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "event"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "input"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "event": {
+                    "type": "object",
+                    "description": "Runs the workflow once with this event of a listener, in place of request: input('key') reads its fields.",
+                    "additionalProperties": true
+                  },
+                  "input": {
+                    "type": "object",
+                    "description": "Runs the workflow once with these values, in place of request: for a workflow with no route, such as a prompt or an agent that another agent calls. get('key') and input('key') read them.",
+                    "additionalProperties": true
+                  },
+                  "listener": {
+                    "type": "string",
+                    "description": "The id of the listener that event comes from. Not needed when the workflow has one."
+                  },
+                  "mock": {
+                    "type": "object",
+                    "description": "Fixed outputs for steps in this case: actionId -> value. A chat step answers with it and calls no model (an object reply is sent as JSON); any other step does not run and its output is the value.",
+                    "additionalProperties": true
+                  },
+                  "saved": {
+                    "type": "object",
+                    "description": "Values that an earlier run saved: get('key', 'saved') reads them in this case. A case neither reads nor changes the values of a real run.",
+                    "additionalProperties": true
+                  },
+                  "env": {
+                    "type": "object",
+                    "description": "Environment variables for this case: NAME -> value. A value here wins over the shell and .env.",
+                    "additionalProperties": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean"
+                      ]
+                    }
+                  },
+                  "fail": {
+                    "type": "object",
+                    "description": "Steps that fail in this case: actionId -> error text. The step does not run, and its onError applies.",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "approve": {
+                    "type": "boolean",
+                    "description": "Answers every approval this case meets: true runs the step, false rejects it. Left out, a case that meets an approval fails at once."
+                  },
+                  "timeout": {
+                    "type": "string",
+                    "description": "Per-case timeout (e.g. 30s). Defaults to 30s."
+                  },
+                  "request": {
+                    "type": "object",
+                    "required": [
+                      "path"
+                    ],
+                    "properties": {
+                      "method": {
+                        "type": "string",
+                        "description": "HTTP method (GET, POST, PUT, DELETE, PATCH). Defaults to GET."
+                      },
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "headers": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "query": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "body": {
+                        "description": "Request body, encoded as JSON, or as a form when the Content-Type header is application/x-www-form-urlencoded. With files, a map of the other form fields."
+                      },
+                      "rawBody": {
+                        "type": "string",
+                        "description": "The request body as it is, in place of body: text that is not JSON, or JSON that is not valid. Its Content-Type is application/json when headers sets none."
+                      },
+                      "files": {
+                        "type": "object",
+                        "description": "Uploads files as a form: field name -> path of a file in the project.",
+                        "additionalProperties": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "assert": {
+                    "type": "object",
+                    "properties": {
+                      "error": {
+                        "type": "string",
+                        "description": "Text of the error that the run of an event or an input must fail with."
+                      },
+                      "approvals": {
+                        "type": "array",
+                        "description": "The approval names this case asks, in order; [] means none.",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "steps": {
+                        "type": "object",
+                        "description": "Steps to look at: actionId -> what the step must have done.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "ran": {
+                              "type": "boolean",
+                              "description": "true: the step ran, or its mock answered. false: it was skipped."
+                            },
+                            "with": {
+                              "type": "object",
+                              "description": "with: values that the component of the step, or params that its agent, must get, after the expressions. A key that is not listed is not compared.",
+                              "additionalProperties": true
+                            },
+                            "prompt": {
+                              "type": "string",
+                              "description": "Text that the prompt of a chat step must contain, after the expressions."
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "status": {
+                        "type": "integer",
+                        "minimum": 100,
+                        "maximum": 599
+                      },
+                      "headers": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      },
+                      "body": {
+                        "type": "object",
+                        "properties": {
+                          "contains": {
+                            "type": "string"
+                          },
+                          "equals": {
+                            "type": "string"
+                          },
+                          "jsonPath": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "path"
+                              ],
+                              "properties": {
+                                "path": {
+                                  "type": "string",
+                                  "description": "JSONPath subset: $, .key, and [n] steps."
+                                },
+                                "equals": {},
+                                "contains": {
+                                  "type": "string"
+                                },
+                                "matches": {
+                                  "type": "string",
+                                  "description": "A regular expression that the value, as text, has to match."
+                                },
+                                "exists": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "judges": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "name"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "criteria": {
+                          "type": "string"
+                        },
+                        "allowedTools": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "maxRounds": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "graders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "kind"
+                            ],
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": [
+                                  "exact",
+                                  "contains",
+                                  "not_contains",
+                                  "regex",
+                                  "json",
+                                  "expr"
+                                ]
+                              },
+                              "pattern": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "judgeModel": {
+                    "type": "object",
+                    "description": "Model that reviews judges with criteria.",
+                    "required": [
+                      "name"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "backend": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "repeat": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Runs of the case (default 1)."
+                  },
+                  "threshold": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Pass rate the runs need (default 1: every run)."
+                  },
+                  "then": {
+                    "type": "array",
+                    "description": "Requests that the same client sends after request, in order, with the cookies of the responses before.",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "request"
+                      ],
+                      "properties": {
+                        "request": {
+                          "type": "object",
+                          "required": [
+                            "path"
+                          ],
+                          "properties": {
+                            "method": {
+                              "type": "string",
+                              "description": "HTTP method (GET, POST, PUT, DELETE, PATCH). Defaults to GET."
+                            },
+                            "path": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "headers": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              }
+                            },
+                            "query": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              }
+                            },
+                            "body": {
+                              "description": "Request body, encoded as JSON, or as a form when the Content-Type header is application/x-www-form-urlencoded. With files, a map of the other form fields."
+                            },
+                            "rawBody": {
+                              "type": "string",
+                              "description": "The request body as it is, in place of body: text that is not JSON, or JSON that is not valid. Its Content-Type is application/json when headers sets none."
+                            },
+                            "files": {
+                              "type": "object",
+                              "description": "Uploads files as a form: field name -> path of a file in the project.",
+                              "additionalProperties": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "mock": {
+                          "type": "object",
+                          "description": "Fixed outputs for steps in this case: actionId -> value. A chat step answers with it and calls no model (an object reply is sent as JSON); any other step does not run and its output is the value.",
+                          "additionalProperties": true
+                        },
+                        "fail": {
+                          "type": "object",
+                          "description": "Steps that fail in this case: actionId -> error text. The step does not run, and its onError applies.",
+                          "additionalProperties": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "approve": {
+                          "type": "boolean",
+                          "description": "Answers every approval this case meets: true runs the step, false rejects it. Left out, a case that meets an approval fails at once."
+                        },
+                        "assert": {
+                          "type": "object",
+                          "properties": {
+                            "approvals": {
+                              "type": "array",
+                              "description": "The approval names this case asks, in order; [] means none.",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "steps": {
+                              "type": "object",
+                              "description": "Steps to look at: actionId -> what the step must have done.",
+                              "additionalProperties": {
+                                "type": "object",
+                                "properties": {
+                                  "ran": {
+                                    "type": "boolean",
+                                    "description": "true: the step ran, or its mock answered. false: it was skipped."
+                                  },
+                                  "with": {
+                                    "type": "object",
+                                    "description": "with: values that the component of the step, or params that its agent, must get, after the expressions. A key that is not listed is not compared.",
+                                    "additionalProperties": true
+                                  },
+                                  "prompt": {
+                                    "type": "string",
+                                    "description": "Text that the prompt of a chat step must contain, after the expressions."
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            },
+                            "status": {
+                              "type": "integer",
+                              "minimum": 100,
+                              "maximum": 599
+                            },
+                            "headers": {
+                              "type": "object",
+                              "additionalProperties": {
+                                "type": "string"
+                              }
+                            },
+                            "body": {
+                              "type": "object",
+                              "properties": {
+                                "contains": {
+                                  "type": "string"
+                                },
+                                "equals": {
+                                  "type": "string"
+                                },
+                                "jsonPath": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "required": [
+                                      "path"
+                                    ],
+                                    "properties": {
+                                      "path": {
+                                        "type": "string",
+                                        "description": "JSONPath subset: $, .key, and [n] steps."
+                                      },
+                                      "equals": {},
+                                      "contains": {
+                                        "type": "string"
+                                      },
+                                      "matches": {
+                                        "type": "string",
+                                        "description": "A regular expression that the value, as text, has to match."
+                                      },
+                                      "exists": {
+                                        "type": "boolean"
+                                      }
+                                    },
+                                    "additionalProperties": false
+                                  }
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "$defs": {
+            "resource": {
+              "type": "object",
+              "required": [
+                "actionId"
+              ],
+              "properties": {
+                "apiVersion": {
+                  "type": "string",
+                  "enum": [
+                    "kdeps.io/v1"
+                  ]
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "Resource"
+                  ]
+                },
+                "actionId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Name shown in logs and errors (default: the actionId)"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "flow": {
+                  "type": "object",
+                  "properties": {
+                    "requires": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
