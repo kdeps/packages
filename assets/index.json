@@ -1292,7 +1292,7 @@
       ]
     },
     "components/compare_files": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Say what changed between two versions of a file",
       "category": "components",
       "versions": [
@@ -1307,6 +1307,18 @@
           "commit": "a88a807993d81b0695e4a967c01e71cce03cfe78",
           "tokens": 424,
           "date": "2026-12-30T01:32:30.113459294Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "6112b05624b59dac6059669ff9168b5e20c133b12aa23f98b9322bda9aa58a14",
+          "kdeps": "\u003e=3.45.1",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/compare_files": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 424,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
@@ -1581,7 +1593,7 @@
       ]
     },
     "components/email_read": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Read emails of a mailbox over IMAP, as a list. Needs a mailbox: EMAIL_ADDRESS and EMAIL_PASSWORD",
       "category": "components",
       "versions": [
@@ -1608,11 +1620,23 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 320,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "efefa2477c336a6172ce9ed20c366f7712196bc3714307c47192dce308418de2",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "\u003e=2.61.0",
+            "tools/email_read": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 320,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
     "components/email_send": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Send an email, with text or HTML and attachments. Needs a mailbox: EMAIL_ADDRESS and EMAIL_PASSWORD",
       "category": "components",
       "versions": [
@@ -1639,6 +1663,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 305,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "83a0a5b8b38eb8b06df243fb33bce3cb0e650f371cc1a8c83c01ceca0ed86462",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/email_send": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 305,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
@@ -2146,7 +2182,7 @@
       ]
     },
     "components/file_server_delete": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Delete files on a server: SFTP, FTP, WebDAV (Nextcloud) or an S3 bucket. Needs the address and sign-in of your server in FILE_SERVER_URL",
       "category": "components",
       "versions": [
@@ -2173,11 +2209,23 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 154,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "7cb59e39bf7c4ef59d5abe6ad0c5c76c21dab93cbd02fc6c0d6fd2577289c10f",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/file_server_delete": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 154,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
     "components/file_server_get": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Fetch files from a server into a folder: SFTP, FTP, WebDAV (Nextcloud) or an S3 bucket. Needs the address and sign-in of your server in FILE_SERVER_URL",
       "category": "components",
       "versions": [
@@ -2204,11 +2252,23 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 234,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "a14b2897b585d1dd6a9787eef78aa1f2d1b62c5070b9d48a7f9e84a9c88347e4",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/file_server_get": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 234,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
     "components/file_server_list": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "List the files on a server: SFTP, FTP, WebDAV (Nextcloud) or an S3 bucket. Needs the address and sign-in of your server in FILE_SERVER_URL",
       "category": "components",
       "versions": [
@@ -2235,11 +2295,23 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 236,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "282fa58612d36c7af61a6148c8e980a22abdb9f25bff49b7e5de5fceaae499c0",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/file_server_list": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 236,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
     "components/file_server_move": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Move or rename files on a server: SFTP, FTP, WebDAV (Nextcloud) or an S3 bucket. Needs the address and sign-in of your server in FILE_SERVER_URL",
       "category": "components",
       "versions": [
@@ -2266,11 +2338,23 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 202,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "d2b6991e6a72ddeff2e53bfedcdaa04ff6b32230155bda33b63e049ec2c111ab",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/file_server_move": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 202,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
     "components/file_server_put": {
-      "latest": "1.0.1",
+      "latest": "1.1.0",
       "description": "Send files to a server (upload): SFTP, FTP, WebDAV (Nextcloud) or an S3 bucket. Needs the address and sign-in of your server in FILE_SERVER_URL",
       "category": "components",
       "versions": [
@@ -2297,6 +2381,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 232,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "2ea01c93d967b86c8670d976ab63a6179faaa4d2d5b84c7dbf2100f076a8619c",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/file_server_put": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 232,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
@@ -3125,7 +3221,7 @@
       ]
     },
     "components/jev_decide": {
-      "latest": "1.1.1",
+      "latest": "1.2.0",
       "description": "Make one typed decision with confidence from the whole context, with TypeSafe's JEV model. Needs a TypeSafe key in TYPESAFE_API_KEY",
       "category": "components",
       "versions": [
@@ -3164,6 +3260,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 240,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "20bb0dc61a9a54e41f778461e292d195bf2eecbba6b90f6ab38f42fde80b7582",
+          "kdeps": "\u003e=3.33.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/jev_decide": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 240,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
@@ -3410,7 +3518,7 @@
       ]
     },
     "components/later_add": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Run the workflow again at a later time: a reminder, a follow-up",
       "category": "components",
       "versions": [
@@ -3425,11 +3533,23 @@
           "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
           "tokens": 367,
           "date": "2026-12-31T08:24:12.444816207Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "187db5a39d65258bfd54afcc91ff74567faf93a432819c5840781e7a94022f27",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/later_add": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 367,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
     "components/later_cancel": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Cancel a reminder or a job that waits",
       "category": "components",
       "versions": [
@@ -3444,11 +3564,23 @@
           "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
           "tokens": 59,
           "date": "2026-12-31T08:24:12.444816207Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "8b28536b237a0b754a1a9aafd67f39f5894cc5126166838ebc8f7312edb50f80",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/later_cancel": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 59,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
     "components/later_list": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Show the reminders and jobs that wait",
       "category": "components",
       "versions": [
@@ -3463,6 +3595,18 @@
           "commit": "2900def922e1d9e8baf1d819bde4f204ca469c7a",
           "tokens": 83,
           "date": "2026-12-31T08:24:12.444816207Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "a78055ddbee7035b7957883526649279fab3f448e88269b9acfc15a2244909d8",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/later_list": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 83,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
@@ -4214,7 +4358,7 @@
       ]
     },
     "components/office_texts": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read the texts of a Word, PowerPoint or Excel file, or put other texts in their places",
       "category": "components",
       "versions": [
@@ -4229,6 +4373,18 @@
           "commit": "5ff67203828764157759efd2cbd377f28c5a036f",
           "tokens": 127,
           "date": "2026-12-31T15:12:40.5626073Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "29df955b4a2d21ce4593a1fc480dda70a8085db1858218d29743f1091904602b",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/office_texts": "any"
+          },
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "tokens": 127,
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
@@ -14713,7 +14869,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.60.0",
+      "latest": "2.61.0",
       "category": "schemas",
       "versions": [
         {
@@ -15326,6 +15482,13 @@
           "kdeps": "\u003e=3.48.0",
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "2.61.0",
+          "sha256": "7c64a8a5cc3cbf12f90ee3ede3858602a4b19b77c033a24ee2d89696b376f5e2",
+          "kdeps": "\u003e=3.48.0",
+          "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
+          "date": "2027-01-01T01:00:48.73965584Z"
         }
       ]
     },
