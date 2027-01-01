@@ -10636,6 +10636,19 @@
         }
       ]
     },
+    "harness/nudge-subagent-unchanged": {
+      "latest": "1.0.0",
+      "category": "harness",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "f2ff4f2911d074a0c66d178f442d587c4b2e9c611cef93816a79f51ee60355de",
+          "commit": "9b561d63b65fb0487857077c541459c748bcb654",
+          "tokens": 82,
+          "date": "2027-01-01T18:34:45.409255629Z"
+        }
+      ]
+    },
     "harness/nudge-unbacked-claim": {
       "latest": "1.0.0",
       "category": "harness",
