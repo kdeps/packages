@@ -1,0 +1,778 @@
+version: 3.0.28
+files:
+    README.md.j2: |
+        # {{ name }}
+
+        {{ description }}
+
+        ## Quick Start
+
+        1. Run in development mode:
+           ```bash
+           kdeps run --dev   # the first run makes an API token (print it: kdeps config --token)
+           ```
+
+        2. If kdeps prints a link that opens the page signed in, open it: it works
+           once. Or open http://localhost:{{ port }} and enter the API token. This
+           prints it:
+           ```bash
+           kdeps config --token
+           ```
+
+        3. Or call the API:
+           ```bash
+           curl -X POST http://localhost:{{ port }}/api/v1/chat \
+             -H "Authorization: Bearer $(kdeps config --token)" \
+             -H "Content-Type: application/json" \
+             -d '{"q": "Hello!"}'
+           ```
+
+        ## Make it yours
+
+        Keep `kdeps run --dev` open: it loads each file again when you save it.
+
+        | To change | Do this |
+        |---|---|
+        | Who the agent is, and how it answers | Edit the text below `scenario:` in `resources/llm.yaml`. It needs a language model: PyBot has fixed answers |
+        | The model | Run `kdeps model llama3.2` in this folder. See [Model](#model) |
+        | The page | Edit `public/index.html`: the name is in `<title>` and `<h1>`, the first question in `value="Hello!"`. Then reload the page |
+        | What the agent knows | Add a step that gets the data, and put its output in the prompt. See [Add a step](#add-a-step) |
+
+        With examples: https://kdeps.com/workflow/customize
+
+        ## Evals
+
+        `kdeps test` runs the evals at the end of `workflow.yaml`, in-process.
+        They need no model and no API token: they check `/health`, the `q`
+        validation, and the answer, with `mock:` giving the chat step a fixed reply.
+        Add a case for each behavior you want to keep.
+
+        ## Add a step
+
+        ```bash
+        kdeps add http_request fetch   # writes resources/fetch.yaml; set its url:
+        ```
+
+        The command makes `response` require the new step; read its output there
+        with `get('fetch')`. `kdeps info components` lists the other components,
+        and `kdeps add chat NAME` adds another model step.
+
+        To give the data to the model, add `--before llm` to the command. Then put
+        the output in `prompt:` of `resources/llm.yaml`, where it needs `{% raw %}{{ }}{% endraw %}`:
+
+        ```yaml
+            prompt: |
+              Use this data: {% raw %}{{ get('fetch').body }}{% endraw %}
+              Question: {% raw %}{{ get('q') }}{% endraw %}
+        ```
+
+        ## Editor
+
+        An editor completes the keys of these files, shows what each key does, and
+        marks a mistake while you type. In VS Code, install the YAML extension of
+        Red Hat; the first line of each file does the rest.
+
+        With a kdeps after 3.48.0, the editor also marks each mistake that
+        `kdeps validate` finds, and repairs a typo with a quick fix. Run this one time
+        for VS Code, Cursor or VSCodium:
+
+            kdeps lsp --vscode
+
+        Other editors: https://kdeps.com/reference/editors
+
+        ## Project Structure
+
+        ```
+        {{ name }}/
+        ├── workflow.yaml        # Workflow config: API server, routing, target resource
+        ├── public/
+        │   └── index.html       # Web page: asks the API a question
+        ├── resources/
+        │   ├── llm.yaml         # LLM resource: validates input, calls the model
+        │   └── response.yaml    # Response resource: formats the API response
+        └── README.md
+        ```
+
+        ## API Endpoint
+
+        ### POST /api/v1/chat
+
+        **Request:**
+        ```json
+        { "q": "Hello!" }
+        ```
+
+        **Response:**
+        ```json
+        {
+          "success": true,
+          "data": {
+            "answer": "...",
+            "model": "pybot"
+          }
+        }
+        ```
+
+        ## Model
+
+        `resources/llm.yaml` uses `pybot`, a rule-based chatbot (14 MB). To use a language model, run `kdeps model NAME` in this folder. `kdeps run` downloads the model once.
+
+        ```bash
+        kdeps model              # show the model of each chat step
+        kdeps model llama3.2     # switch each chat step to llama3.2
+        ```
+
+        | NAME | Size | Use |
+        |---|---|---|
+        | `pybot` | 14 MB | Fixed rules, fast, offline |
+        | `llama3.2` | 1.1 GB | A small language model, offline |
+        | `ministral3` | 3.2 GB | Better answers and tool calls, offline |
+
+        ## Deployment
+
+        ```bash
+        kdeps bundle package .                                   # -> {{ name }}-{{ version }}.kdeps
+        kdeps bundle prepackage {{ name }}-{{ version }}.kdeps   # one binary per OS, no Docker (--arch linux-amd64 for one)
+        kdeps bundle build {{ name }}-{{ version }}.kdeps        # or a Docker image {{ name }}:{{ version }}
+        docker run -p {{ port }}:{{ port }} -e KDEPS_API_AUTH_TOKEN {{ name }}:{{ version }}
+        ```
+    env.example.j2: |
+        # .env — copy to .env and fill in the values you need.
+        # kdeps run, validate, test, env and model read .env from the project folder
+        # (next to workflow.yaml). A variable set in the shell wins over .env, and .env
+        # wins over ~/.kdeps/config.yaml. Resources read a variable with env('VAR').
+        # kdeps build --to package leaves .env out of the package; keep it out of git too.
+        #
+        # Only uncomment lines you actually need: unset vars fall back to
+        # kdeps built-in defaults or ~/.kdeps/config.yaml values.
+
+        # ---------------------------------------------------------------------------
+        # API server
+        # ---------------------------------------------------------------------------
+
+        # Port the API server listens on, in place of portNum in workflow.yaml. With
+        # it, a port that is in use is an error (without it, kdeps takes the next one).
+        # KDEPS_BIND_PORT={{ port }}
+
+        # Override the bind address (default: 0.0.0.0). Use 127.0.0.1 to restrict
+        # to loopback only.
+        # KDEPS_BIND_HOST=0.0.0.0
+
+        # Required when apiServer is enabled. Bearer token on every request except /health.
+        # KDEPS_API_AUTH_TOKEN=change-me
+
+        # Bearer token required for write operations on the management API
+        # (/management/...). Leave unset to disable management endpoints.
+        # KDEPS_MANAGEMENT_TOKEN=change-me
+
+        # ---------------------------------------------------------------------------
+        # LLM backend
+        # ---------------------------------------------------------------------------
+
+        # Backend to use: file | ollama | openai | anthropic | groq | mistral | cohere |
+        #                 deepseek | google | together | openrouter | perplexity
+        # Default is "file": models run as local llamafiles, no server install needed.
+        # KDEPS_DEFAULT_BACKEND=file
+
+        # Base URL for the LLM API (overrides the backend default endpoint).
+        # The file backend picks its own local port — set this only to target an
+        # external OpenAI-compatible server instead of a local llamafile.
+        # KDEPS_LLM_BASE_URL=http://localhost:11434
+
+        # Ollama host (used when backend=ollama).
+        # OLLAMA_HOST=http://localhost:11434
+
+        # Comma-separated list of models to load or make available.
+        # KDEPS_LLM_MODELS=llama3.2
+
+        # JSON blob for the full LLM router config (advanced — usually set by kdeps
+        # from config.yaml; override here only if you need fine-grained routing).
+        # KDEPS_LLM_ROUTER=
+
+        # ---------------------------------------------------------------------------
+        # LLM API keys — set the key for whichever backend you use
+        # ---------------------------------------------------------------------------
+
+        # OPENAI_API_KEY=sk-...
+        # ANTHROPIC_API_KEY=sk-ant-...
+        # GROQ_API_KEY=gsk_...
+        # MISTRAL_API_KEY=...
+        # COHERE_API_KEY=...
+        # DEEPSEEK_API_KEY=...
+        # GOOGLE_API_KEY=...
+        # TOGETHER_API_KEY=...
+        # OPENROUTER_API_KEY=sk-or-...
+        # PERPLEXITY_API_KEY=pplx-...
+
+        # ---------------------------------------------------------------------------
+        # Chat resource defaults (resource_defaults.chat in config.yaml)
+        # ---------------------------------------------------------------------------
+
+        # KDEPS_CHAT_TIMEOUT=60s
+        # KDEPS_CHAT_CONTEXT_LENGTH=4096
+        # KDEPS_CHAT_STREAMING=false
+        # KDEPS_CHAT_TEMPERATURE=0.7
+        # KDEPS_CHAT_MAX_TOKENS=4096
+        # KDEPS_CHAT_TOP_P=0.9
+        # KDEPS_CHAT_FREQUENCY_PENALTY=0.0
+        # KDEPS_CHAT_PRESENCE_PENALTY=0.0
+        # KDEPS_CHAT_MAX_OUTPUT_BYTES=1048576
+
+        # ---------------------------------------------------------------------------
+        # HTTP client resource defaults
+        # ---------------------------------------------------------------------------
+
+        # KDEPS_HTTP_TIMEOUT=30s
+        # KDEPS_HTTP_FOLLOW_REDIRECTS=true
+        # KDEPS_HTTP_MAX_RESPONSE_BYTES=10485760
+        # KDEPS_HTTP_PROXY=http://proxy:8080
+        # KDEPS_HTTP_RETRY_MAX_ATTEMPTS=3
+        # KDEPS_HTTP_RETRY_BACKOFF=1s
+        # KDEPS_HTTP_RETRY_MAX_BACKOFF=30s
+        # KDEPS_HTTP_RETRY_ON=429,503
+
+        # ---------------------------------------------------------------------------
+        # Python executor defaults
+        # ---------------------------------------------------------------------------
+
+        # KDEPS_PYTHON_TIMEOUT=60s
+        # KDEPS_PYTHON_MAX_OUTPUT_BYTES=1048576
+        # KDEPS_PYTHON_VERSION=3.12
+
+        # ---------------------------------------------------------------------------
+        # Shell exec resource defaults
+        # ---------------------------------------------------------------------------
+
+        # KDEPS_EXEC_TIMEOUT=30s
+        # KDEPS_EXEC_MAX_OUTPUT_BYTES=1048576
+
+        # ---------------------------------------------------------------------------
+        # SQL resource defaults
+        # ---------------------------------------------------------------------------
+
+        # KDEPS_SQL_TIMEOUT=30s
+        # KDEPS_SQL_MAX_ROWS=1000
+
+        # ---------------------------------------------------------------------------
+        # Error handling defaults
+        # ---------------------------------------------------------------------------
+
+        # Action when a resource fails: fail | continue | retry
+        # KDEPS_ON_ERROR_ACTION=fail
+        # KDEPS_ON_ERROR_MAX_RETRIES=3
+        # KDEPS_ON_ERROR_RETRY_DELAY=1s
+
+        # ---------------------------------------------------------------------------
+        # Web search executor endpoints
+        # ---------------------------------------------------------------------------
+
+        # Override default search provider base URLs if you self-host or proxy them.
+        # KDEPS_DDG_URL=https://api.duckduckgo.com
+        # KDEPS_BRAVE_URL=https://api.search.brave.com
+        # KDEPS_BING_URL=https://api.bing.microsoft.com
+        # KDEPS_TAVILY_URL=https://api.tavily.com
+
+        # ---------------------------------------------------------------------------
+        # Agent loop
+        # ---------------------------------------------------------------------------
+
+        # Model and backend of the agent loop (a chat step with loop:).
+        # KDEPS_AGENT_MODEL=llama3.2
+        # KDEPS_AGENT_BACKEND=file
+        # KDEPS_AGENT_BASE_URL=
+
+        # ---------------------------------------------------------------------------
+        # Paths
+        # ---------------------------------------------------------------------------
+
+        # Path to the kdeps config file (default: ~/.kdeps/config.yaml).
+        # KDEPS_CONFIG_PATH=~/.kdeps/config.yaml
+
+        # Directory where installed agents are stored (default: ~/.kdeps/agents/).
+        # KDEPS_AGENTS_DIR=~/.kdeps/agents
+
+        # Directory where installed components are stored (default: ~/.kdeps/components/).
+        # KDEPS_COMPONENT_DIR=~/.kdeps/components
+
+        # Directory where model files are stored (default: ~/.kdeps/models/).
+        # KDEPS_MODELS_DIR=~/.kdeps/models
+
+        # File for the responses that an HTTP step with cache: keeps (default: one
+        # temporary file for each kdeps process).
+        # KDEPS_MEMORY_DB_PATH=~/.kdeps/http-cache.db
+
+        # Input file path for the file input source (also settable via --file flag).
+        # KDEPS_FILE_PATH=
+
+        # ---------------------------------------------------------------------------
+        # Runtime behaviour
+        # ---------------------------------------------------------------------------
+
+        # Enable offline mode — skip network calls and model downloads.
+        # KDEPS_OFFLINE_MODE=false
+
+        # Which tool calls a chat or agent loop may make without a person:
+        # read-only | workspace-write | danger-full-access (default) | ask.
+        # ask: a person approves each call that can change state (kdeps approve).
+        # KDEPS_PERMISSION_MODE=ask
+
+        # In ask mode, TypeSafe's JEV answers first and a person is asked only when
+        # JEV is unsure (needs TYPESAFE_API_KEY or the secret typesafe_api_key).
+        # KDEPS_ASK_JUDGE=jev
+        # KDEPS_ASK_JUDGE_MIN_CONFIDENCE=0.9
+
+        # Enable debug logging.
+        # KDEPS_DEBUG=false
+
+        # Enable call-chain instrumentation tracing.
+        # KDEPS_INSTRUMENT=false
+
+        # Log format: text | json
+        # KDEPS_LOG_FORMAT=text
+
+        # Disable ANSI colour output (respected by most CLI tools).
+        # NO_COLOR=
+    public/index.html.j2: |
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>{{ name }}</title>
+          <link rel="icon" href="data:,">
+          <style>
+            :root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --text: #1b2430; --muted: #5c6773; --line: #cfd6de; --accent: #0b7285; --on: #fff; --bad: #b42318; }
+            @media (prefers-color-scheme: dark) {
+              :root { --bg: #10151b; --card: #19212a; --text: #e6ebf0; --muted: #9aa7b4; --line: #35414e; --accent: #3bc9db; --on: #06232a; --bad: #ff9c92; }
+            }
+            * { box-sizing: border-box; }
+            body { margin: 0; padding: 48px 20px; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
+            main { max-width: 680px; margin: 0 auto; }
+            h1 { margin: 0; font-size: 30px; line-height: 1.25; overflow-wrap: anywhere; }
+            p { margin: 8px 0 0; }
+            form { margin-top: 28px; }
+            label { display: block; margin-bottom: 6px; font-weight: 600; }
+            .row { display: flex; flex-wrap: wrap; gap: 10px; }
+            .hint { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+            input { flex: 1 1 260px; min-width: 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: inherit; font: inherit; }
+            button { padding: 11px 20px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on); font: inherit; font-weight: 600; cursor: pointer; }
+            button:disabled { opacity: .6; cursor: default; }
+            :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+            #result { margin-top: 24px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow-wrap: anywhere; }
+            #result > :first-child { margin-top: 0; }
+            #result > :last-child { margin-bottom: 0; }
+            #result :is(p, ul, ol, pre, table, blockquote, h1, h2, h3, h4, h5, h6) { margin: 12px 0; }
+            #result :is(h1, h2, h3, h4, h5, h6) { font-size: 19px; line-height: 1.3; }
+            #result h1 { font-size: 23px; }
+            #result h2 { font-size: 21px; }
+            #result :is(ul, ol) { padding-left: 26px; }
+            #result li :is(p, ul, ol) { margin: 4px 0; }
+            #result code { padding: 1px 5px; border-radius: 4px; background: var(--bg); font: 15px/1.5 ui-monospace, monospace; }
+            #result pre { padding: 12px 14px; border-radius: 8px; background: var(--bg); overflow-x: auto; }
+            #result pre code { padding: 0; white-space: pre; }
+            #result table { display: block; overflow-x: auto; border-collapse: collapse; }
+            #result :is(th, td) { padding: 6px 12px; border: 1px solid var(--line); text-align: left; overflow-wrap: normal; }
+            #result blockquote { padding-left: 14px; border-left: 3px solid var(--line); color: var(--muted); }
+            #result hr { border: 0; border-top: 1px solid var(--line); }
+            #result a { color: var(--accent); }
+            .note { margin-top: 12px; color: var(--muted); font-size: 15px; }
+            #result[data-state="busy"] { color: var(--muted); }
+            #result[data-state="error"] { color: var(--bad); }
+          </style>
+        </head>
+        <body>
+          <main>
+            <h1>{{ name }}</h1>
+            <p>Ask your agent a question.</p>
+
+            <form id="token-form" hidden>
+              <label for="token">API token</label>
+              <p class="hint">Only the first time. To print the token, run <code>kdeps config --token</code> in a terminal.</p>
+              <div class="row">
+                <input id="token" type="password" required autocomplete="off">
+                <button>Save</button>
+              </div>
+            </form>
+
+            <form id="ask-form" hidden>
+              <label for="q">Your question</label>
+              <div class="row">
+                <input id="q" value="Hello!" required autocomplete="off">
+                <button>Ask</button>
+              </div>
+            </form>
+
+            <div id="result" role="status" hidden></div>
+            <p id="pybot" class="note" hidden>This answer is from PyBot, a rule-based chatbot, not an AI model. For a language model on this computer, run <code>kdeps model llama3.2</code> in the project folder (1.1 GB download).</p>
+          </main>
+
+          <script>
+            const tokenForm = document.getElementById('token-form');
+            const tokenInput = document.getElementById('token');
+            const askForm = document.getElementById('ask-form');
+            const askInput = document.getElementById('q');
+            const askButton = askForm.querySelector('button');
+            const result = document.getElementById('result');
+            const pybot = document.getElementById('pybot');
+
+            // The token stays in this browser. It is never part of this file.
+            const tokenKey = 'kdeps-api-token';
+
+            // Show the token form until there is a token, then the question form.
+            function showForm() {
+              const ready = Boolean(localStorage.getItem(tokenKey));
+              tokenForm.hidden = ready;
+              askForm.hidden = !ready;
+              (ready ? askInput : tokenInput).focus();
+            }
+
+            // state is busy, done or error: the style of the box follows it.
+            function show(state, text) {
+              result.dataset.state = state;
+              result.textContent = text;
+              result.hidden = false;
+              pybot.hidden = true;
+            }
+
+            // The answer of a model is Markdown: show its headings, lists, tables and
+            // code. A value that is not text (a list or an object) is shown as JSON.
+            function showAnswer(answer) {
+              show('done', '');
+              if (typeof answer === 'string') renderMarkdown(answer, result);
+              else result.appendChild(document.createElement('pre')).textContent = JSON.stringify(answer, null, 2);
+            }
+
+            // markdown:start
+            // renderMarkdown adds the Markdown in text to the element box. The text
+            // comes from a model, so it is never read as HTML: each element is made
+            // here by name, and the words of the model go in as text only. HTML in the
+            // answer shows as it is written. A link opens only an http, https or
+            // mailto address. A picture is not loaded: it shows as a link.
+            function renderMarkdown(text, box) {
+              const add = (parent, name) => parent.appendChild(document.createElement(name));
+              const addText = (parent, value) => parent.appendChild(document.createTextNode(value));
+
+              function addLink(parent, address, label) {
+                let url = null;
+                try { url = new URL(address, document.baseURI); } catch { /* not an address */ }
+                if (!url || !['http:', 'https:', 'mailto:'].includes(url.protocol)) return addText(parent, label);
+                const link = add(parent, 'a');
+                link.setAttribute('href', url.href);
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+                return link;
+              }
+
+              // In order: \*, `code`, [text](address) or ![text](address), **bold**,
+              // __bold__, ~~struck~~, *italic*, _italic_, a bare address.
+              const mark = /\\([\\`*_{}[\]()#+\-.!|~>])|`([^`]+)`|(!?)\[([^\]]*)\]\(\s*<?([^\s()<>]+)>?(?:\s+"[^"]*")?\s*\)|\*\*(\S(?:.*?\S)?)\*\*|(?<![A-Za-z0-9])__(\S(?:.*?\S)?)__(?![A-Za-z0-9])|~~(\S(?:.*?\S)?)~~|\*([^*\s](?:[^*]*[^*\s])?)\*|(?<![A-Za-z0-9])_([^_\s](?:[^_]*[^_\s])?)_(?![A-Za-z0-9])|(https?:\/\/[^\s<>"]*[^\s<>.,;:!?)\]'"*_])/;
+
+              function inline(parent, value) {
+                let rest = value;
+                for (let m = mark.exec(rest); m; m = mark.exec(rest)) {
+                  if (m.index) addText(parent, rest.slice(0, m.index));
+                  rest = rest.slice(m.index + m[0].length);
+                  if (m[1] !== undefined) addText(parent, m[1]);
+                  else if (m[2] !== undefined) add(parent, 'code').textContent = m[2];
+                  else if (m[5] !== undefined) {
+                    const label = m[4] || m[5];
+                    const link = addLink(parent, m[5], label);
+                    if (link.nodeType !== 1) continue;
+                    if (m[3]) addText(link, label); else inline(link, label);
+                  } else if (m[6] !== undefined) inline(add(parent, 'strong'), m[6]);
+                  else if (m[7] !== undefined) inline(add(parent, 'strong'), m[7]);
+                  else if (m[8] !== undefined) inline(add(parent, 'del'), m[8]);
+                  else if (m[9] !== undefined) inline(add(parent, 'em'), m[9]);
+                  else if (m[10] !== undefined) inline(add(parent, 'em'), m[10]);
+                  else addText(addLink(parent, m[11], m[11]), m[11]);
+                }
+                if (rest) addText(parent, rest);
+              }
+
+              const fence = /^ {0,3}(`{3,}|~{3,})/;
+              const heading = /^ {0,3}(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/;
+              const rule = /^ {0,3}([-*_])(?:\s*\1){2,}\s*$/;
+              const quote = /^ {0,3}>\s?/;
+              const item = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/;
+              const tableRule = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+              const blank = (line) => line.trim() === '';
+              const indent = (line) => line.length - line.trimStart().length;
+              const cells = (line) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((cell) => cell.trim().replaceAll('\\|', '|'));
+              const isTable = (lines, i) => lines[i].includes('|') && i + 1 < lines.length && lines[i + 1].includes('-') && tableRule.test(lines[i + 1]);
+
+              // tight: the text of a list item goes in the item itself, with no <p>.
+              function blocks(parent, lines, tight) {
+                let i = 0;
+                while (i < lines.length) {
+                  const line = lines[i];
+                  let m;
+                  if (blank(line)) { i++; continue; }
+
+                  if ((m = fence.exec(line))) {
+                    const code = [];
+                    for (i++; i < lines.length && !lines[i].trim().startsWith(m[1]); i++) code.push(lines[i]);
+                    i++;
+                    add(add(parent, 'pre'), 'code').textContent = code.join('\n');
+                    continue;
+                  }
+                  if ((m = heading.exec(line))) {
+                    inline(add(parent, `h${m[1].length}`), m[2]);
+                    i++;
+                    continue;
+                  }
+                  if (rule.test(line)) { add(parent, 'hr'); i++; continue; }
+                  if (quote.test(line)) {
+                    const inner = [];
+                    for (; i < lines.length && quote.test(lines[i]); i++) inner.push(lines[i].replace(quote, ''));
+                    blocks(add(parent, 'blockquote'), inner, false);
+                    continue;
+                  }
+                  if (isTable(lines, i)) {
+                    const table = add(parent, 'table');
+                    const head = add(add(table, 'thead'), 'tr');
+                    const names = cells(line);
+                    for (const name of names) inline(add(head, 'th'), name);
+                    const body = add(table, 'tbody');
+                    for (i += 2; i < lines.length && !blank(lines[i]) && lines[i].includes('|'); i++) {
+                      const row = add(body, 'tr');
+                      const values = cells(lines[i]);
+                      for (let c = 0; c < names.length; c++) inline(add(row, 'td'), values[c] || '');
+                    }
+                    continue;
+                  }
+                  if ((m = item.exec(line))) {
+                    const base = m[1].length;
+                    const ordered = /\d/.test(m[2]);
+                    const list = add(parent, ordered ? 'ol' : 'ul');
+                    if (ordered && parseInt(m[2], 10) !== 1) list.setAttribute('start', String(parseInt(m[2], 10)));
+                    while (i < lines.length) {
+                      m = item.exec(lines[i]);
+                      if (!m || m[1].length > base + 1 || m[1].length < base || /\d/.test(m[2]) !== ordered || rule.test(lines[i])) break;
+                      const width = m[1].length + m[2].length + 1;
+                      const inner = [m[3]];
+                      let loose = false;
+                      for (i++; i < lines.length; i++) {
+                        if (blank(lines[i])) {
+                          let next = i;
+                          while (next < lines.length && blank(lines[next])) next++;
+                          if (next === lines.length || indent(lines[next]) < base + 2) break;
+                          loose = true;
+                          inner.push('');
+                        } else if (indent(lines[i]) >= base + 2) {
+                          inner.push(lines[i].slice(Math.min(indent(lines[i]), width)));
+                        } else break;
+                      }
+                      const li = add(list, 'li');
+                      const task = /^\[([ xX])\]\s+(.*)$/.exec(inner[0]);
+                      if (task) {
+                        const box = add(li, 'input');
+                        box.setAttribute('type', 'checkbox');
+                        box.setAttribute('disabled', '');
+                        if (task[1] !== ' ') box.setAttribute('checked', '');
+                        inner[0] = ` ${task[2]}`;
+                      }
+                      blocks(li, inner, !loose);
+                      // A blank line between two items keeps them in one list.
+                      let next = i;
+                      while (next < lines.length && blank(lines[next])) next++;
+                      if (next < lines.length && item.test(lines[next])) i = next;
+                    }
+                    continue;
+                  }
+
+                  // A paragraph: up to a blank line or the start of another block.
+                  const target = tight ? parent : add(parent, 'p');
+                  for (let first = true; i < lines.length; i++, first = false) {
+                    const next = lines[i];
+                    if (blank(next)) break;
+                    if (!first && (fence.test(next) || heading.test(next) || rule.test(next) || quote.test(next) || item.test(next) || isTable(lines, i))) break;
+                    if (!first) add(target, 'br');
+                    inline(target, first && tight ? next : next.trim());
+                  }
+                }
+              }
+
+              blocks(box, String(text).replace(/\r\n?/g, '\n').split('\n'), false);
+            }
+            // markdown:end
+
+            // A newer kdeps run --dev prints a link that ends in #code=... The code works
+            // once: it gets the API token, so the token is never in a link.
+            async function signIn() {
+              const code = new URLSearchParams(location.hash.slice(1)).get('code');
+              if (!code) return;
+              history.replaceState(null, '', location.pathname);
+              const response = await fetch('/_kdeps/sign-in', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code }),
+              }).catch(() => null);
+              if (response?.ok) {
+                localStorage.setItem(tokenKey, (await response.json()).token);
+                result.hidden = true;
+              } else if (!localStorage.getItem(tokenKey)) {
+                show('error', 'This link was used before or is too old. Start kdeps again for a new one, or enter the token.');
+              }
+            }
+
+            async function ask(q) {
+              const response = await fetch('/api/v1/chat', {
+                method: 'POST',
+                headers: {
+                  'Authorization': `Bearer ${localStorage.getItem(tokenKey)}`,
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ q }),
+              });
+              const body = await response.json().catch(() => null);
+              if (response.status === 401) {
+                localStorage.removeItem(tokenKey);
+                showForm();
+                throw new Error('The server did not accept this token. Enter it again.');
+              }
+              if (!response.ok) throw new Error(body?.error?.message || `The server answered with status ${response.status}.`);
+              return body;
+            }
+
+            tokenForm.addEventListener('submit', (event) => {
+              event.preventDefault();
+              localStorage.setItem(tokenKey, tokenInput.value.trim());
+              tokenInput.value = '';
+              result.hidden = true;
+              showForm();
+            });
+
+            askForm.addEventListener('submit', async (event) => {
+              event.preventDefault();
+              askButton.disabled = true;
+              show('busy', 'Waiting for the answer...');
+              try {
+                const body = await ask(askInput.value.trim());
+                showAnswer(body.data.answer); // the field in resources/response.yaml
+                // The model that answered: the note goes away after kdeps model.
+                pybot.hidden = body.data.model !== 'pybot';
+              } catch (error) {
+                // fetch throws a TypeError when it gets no answer at all.
+                show('error', error instanceof TypeError ? 'No answer from the server. Is kdeps still running?' : error.message);
+              }
+              askButton.disabled = false;
+            });
+
+            // The second one: a new link opened in this tab changes only the hash.
+            signIn().then(showForm);
+            window.addEventListener('hashchange', () => signIn().then(showForm));
+          </script>
+        </body>
+        </html>
+    resources/llm.yaml.j2: |
+        actionId: llm
+        name: LLM Chat
+
+        validations:
+          methods: [POST]
+          routes: [/api/v1/chat]
+          required: [q]          # kdeps run prints a curl command that sends every required field
+          rules:
+            - {field: q, type: string}
+          check:
+            - get('q') != ''
+          error:
+            code: 400
+            message: "'q' is required"
+
+        chat:
+          model:
+            # PyBot: a rule-based chatbot with no model weights (14 MB download).
+            # For a language model, run: kdeps model llama3.2 (1B, 1.1 GB llamafile, offline).
+            # For better answers and tool calls, run: kdeps model ministral3 (3B, 3.2 GB).
+            # Default backend is "file": the model runs as a local server, no install needed.
+            # To use ollama instead: set KDEPS_DEFAULT_BACKEND=ollama and installOllama: true in workflow.yaml
+            name: pybot
+            timeout: 60s
+          context:
+            scenario:
+              # Who the agent is and how it answers. Write your own text here.
+              # A language model follows it. PyBot does not: it has fixed answers.
+              - role: system
+                prompt: |
+                  You are a helpful assistant.
+                  Answer in a few short sentences.
+            # What the model gets for each request: q is the question of the user.
+            prompt: "{% raw %}{{ get('q') }}{% endraw %}"
+    resources/response.yaml.j2: |
+        actionId: response
+        name: API Response
+        flow:
+          requires:
+            - llm
+
+        validations:
+          methods: [POST]
+          routes: [/api/v1/chat]
+
+        apiResponse:
+          success: true
+          response:
+            # chat output is the raw response object; the reply text is at .message.content
+            answer: get('llm').message.content
+            # the model that answered: the page in public/ says when it is PyBot
+            model: get('llm').model
+    workflow.yaml.j2: |
+        apiVersion: kdeps.io/v1
+        kind: Workflow
+
+        metadata:
+          name: {{ name }}
+          description: {{ description }}
+          version: "{{ version }}"
+          targetActionId: response
+
+        deploy:
+          apiServer:
+            hostIp: "0.0.0.0"
+            portNum: {{ port }}
+            routes:
+              - path: /api/v1/chat
+                methods: [POST]
+                description: Ask the agent a question   # a model reads this when the agent is its tool
+
+          # The page in public/, on the same port. It asks for the API token once.
+          webServer:
+            routes:
+              - path: /
+                serverType: static
+                publicPath: ./public
+
+        # kdeps test runs these cases in-process, with no port bound.
+        # They need no model. Add a case for each behavior you want to keep.
+        evals:
+          - name: health
+            request:
+              path: /health
+            assert:
+              status: 200
+
+          - name: rejects an empty question
+            request:
+              method: POST
+              path: /api/v1/chat
+              body:
+                q: ""
+            assert:
+              status: 400
+
+          # mock: gives the chat step llm a fixed reply, so this case needs no model.
+          - name: answers a question
+            request:
+              method: POST
+              path: /api/v1/chat
+              body:
+                q: "Hello!"
+            mock:
+              llm: "Hi there!"
+            assert:
+              status: 200
+              body:
+                jsonPath:
+                  - path: $.data.answer
+                    equals: "Hi there!"
