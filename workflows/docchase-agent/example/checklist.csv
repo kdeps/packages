@@ -1,0 +1,11 @@
+client,contact,email,document,period,due
+Harbor Bakery,Mara Lindqvist,mara@harborbakery.example,Bank statement checking 4410,December 2026,2027-01-15
+Harbor Bakery,Mara Lindqvist,mara@harborbakery.example,Credit card statement,December 2026,2027-01-15
+Harbor Bakery,Mara Lindqvist,mara@harborbakery.example,Payroll report,December 2026,2027-01-15
+Harbor Bakery,Mara Lindqvist,mara@harborbakery.example,Sales report from the till,December 2026,2027-01-15
+Pine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Bank statement,December 2026,2027-01-18
+Pine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Loan statement for the X-ray unit,December 2026,2027-01-18
+Pine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Payroll report,December 2026,2027-01-18
+Cedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Bank statement,December 2026,2027-01-12
+Cedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Mileage log,December 2026,2027-01-12
+Cedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Supplier invoices,December 2026,2027-01-12
