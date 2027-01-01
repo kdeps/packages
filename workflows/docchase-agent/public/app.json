@@ -1,0 +1,553 @@
+{
+ "name": "docchase-agent",
+ "version": "1.0.0",
+ "title": "Document chaser",
+ "tagline": "Asks each client for the documents that are missing, reads what they write back, and tells you whom to call.",
+ "accent": "#4338ca",
+ "docs": "https://github.com/kdeps/packages/tree/main/workflows/docchase-agent#readme",
+ "actions": [
+  {
+   "id": "load",
+   "title": "Send the checklist",
+   "method": "POST",
+   "path": "/api/v1/checklist",
+   "group": "Checklist",
+   "hint": "One row for each document that you need from a client. You do not have to rename your columns: the agent knows the usual names.",
+   "button": "Send the rows",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "csv",
+     "label": "CSV text",
+     "type": "textarea",
+     "rows": 10,
+     "required": true,
+     "help": "Columns: client, contact, email, document, period, due"
+    },
+    {
+     "name": "replace",
+     "label": "Remove everything that is there first",
+     "type": "bool"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Example: three clients, December",
+     "values": {
+      "csv": "client,contact,email,document,period,due\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,Bank statement checking 4410,December,{{now+7d|date}}\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,Credit card statement,December,{{now+7d|date}}\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,Payroll report,December,{{now+7d|date}}\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,Sales report from the till,December,{{now+7d|date}}\nPine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Bank statement,December,{{now+7d|date}}\nPine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Loan statement for the X-ray unit,December,{{now+7d|date}}\nPine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Payroll report,December,{{now+7d|date}}\nCedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Bank statement,December,{{now+5d|date}}\nCedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Mileage log,December,{{now+5d|date}}\nCedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Supplier invoices,December,{{now+5d|date}}\n",
+      "replace": true
+     }
+    },
+    {
+     "label": "Run the whole example (8 calls, about 30 seconds)",
+     "runs": [
+      {
+       "action": "load",
+       "values": {
+        "csv": "client,contact,email,document,period,due\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,Bank statement checking 4410,December,{{now+7d|date}}\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,Credit card statement,December,{{now+7d|date}}\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,Payroll report,December,{{now+7d|date}}\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,Sales report from the till,December,{{now+7d|date}}\nPine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Bank statement,December,{{now+7d|date}}\nPine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Loan statement for the X-ray unit,December,{{now+7d|date}}\nPine Dental Studio,Dr. Ilya Brandt,office@pinedental.example,Payroll report,December,{{now+7d|date}}\nCedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Bank statement,December,{{now+5d|date}}\nCedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Mileage log,December,{{now+5d|date}}\nCedar Plumbing,Tom Okafor,tom@cedarplumbing.example,Supplier invoices,December,{{now+5d|date}}\n",
+        "replace": true
+       }
+      },
+      {
+       "action": "round",
+       "values": {}
+      },
+      {
+       "action": "reply",
+       "values": {
+        "email": "mara@harborbakery.example",
+        "text": "Hi, attached are the bank statement and the payroll report. The till report I will send on Friday. We closed the credit card in September so there is no statement for it.",
+        "files": "chk4410_dec.pdf, Gusto-payroll-December.pdf"
+       }
+      },
+      {
+       "action": "reply",
+       "values": {
+        "email": "office@pinedental.example",
+        "text": "Please find the bank statement attached. Payroll will follow on Monday. Is a scan of the loan statement fine?",
+        "files": "bank-statement-dec.pdf"
+       }
+      },
+      {
+       "action": "round",
+       "values": {
+        "now": "{{now+3d}}"
+       }
+      },
+      {
+       "action": "round",
+       "values": {
+        "now": "{{now+6d}}"
+       }
+      },
+      {
+       "action": "round",
+       "values": {
+        "now": "{{now+9d}}"
+       }
+      },
+      {
+       "action": "decide",
+       "values": {
+        "id": 2,
+        "action": "waive",
+        "by": "Dana"
+       }
+      }
+     ],
+     "then": "report"
+    }
+   ],
+   "view": {
+    "order": [
+     "added",
+     "missing",
+     "clients",
+     "already_there",
+     "ignored"
+    ],
+    "hide": [
+     "next"
+    ]
+   }
+  },
+  {
+   "id": "list",
+   "title": "Documents",
+   "method": "GET",
+   "path": "/api/v1/checklist",
+   "auto": true,
+   "hint": "Every document with its state, and how far each client is. No model: it answers at once.",
+   "fields": [
+    {
+     "name": "status",
+     "label": "State",
+     "type": "select",
+     "options": [
+      "missing",
+      "waiting",
+      "promised",
+      "decide",
+      "call",
+      "received",
+      "waived"
+     ]
+    },
+    {
+     "name": "client",
+     "label": "Client",
+     "placeholder": "a part of the name or the email"
+    }
+   ],
+   "view": {
+    "order": [
+     "asked",
+     "missing",
+     "received",
+     "waived",
+     "for_a_person_to_decide",
+     "clients",
+     "documents"
+    ],
+    "columns": {
+     "clients": [
+      "client",
+      "received",
+      "percent",
+      "missing",
+      "complete",
+      "to_call",
+      "last_message",
+      "last_answer"
+     ],
+     "documents": [
+      "id",
+      "client",
+      "document",
+      "period",
+      "state",
+      "due",
+      "days_late",
+      "times_asked",
+      "promised_until",
+      "file",
+      "received_by",
+      "note"
+     ]
+    }
+   }
+  },
+  {
+   "id": "round",
+   "title": "Do a round",
+   "method": "POST",
+   "path": "/api/v1/chase",
+   "group": "Work",
+   "hint": "Writes one message to each client who owes documents and is due for one, and lists whom to call. The agent also does a round by itself every working day at 9:00. No model.",
+   "button": "Do a round now",
+   "fields": [
+    {
+     "name": "now",
+     "label": "As if it were",
+     "placeholder": "2027-01-05 09:00",
+     "help": "Empty is now. A later day shows the reminders."
+    }
+   ],
+   "view": {
+    "lead": [
+     "summary"
+    ],
+    "order": [
+     "day",
+     "sent",
+     "to_call",
+     "messages"
+    ],
+    "columns": {
+     "messages": [
+      "to",
+      "kind",
+      "text",
+      "state"
+     ],
+     "to_call": [
+      "client",
+      "contact",
+      "email",
+      "missing",
+      "last_message",
+      "new"
+     ]
+    }
+   }
+  },
+  {
+   "id": "reply",
+   "title": "A client wrote back",
+   "method": "POST",
+   "path": "/api/v1/replies",
+   "hint": "The answer of a client, with the names of the attached files. A local model reads each sentence; the agent ticks a document off only when a file is there for it, and never waives one.",
+   "slow": "A local model reads each sentence: 2 to 6 seconds.",
+   "button": "Read the message",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "email",
+     "label": "From (email)",
+     "required": true
+    },
+    {
+     "name": "text",
+     "label": "Message",
+     "type": "textarea",
+     "rows": 4,
+     "required": true
+    },
+    {
+     "name": "files",
+     "label": "Attached files",
+     "placeholder": "statement.pdf, payroll.pdf",
+     "help": "The names, with commas between them"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Two files, one later, one that does not exist",
+     "values": {
+      "email": "mara@harborbakery.example",
+      "text": "Hi, attached are the bank statement and the payroll report. The till report I will send on Friday. We closed the credit card in September so there is no statement for it.",
+      "files": "chk4410_dec.pdf, Gusto-payroll-December.pdf"
+     }
+    },
+    {
+     "label": "A file, a promise and a question",
+     "values": {
+      "email": "office@pinedental.example",
+      "text": "Please find the bank statement attached. Payroll will follow on Monday. Is a scan of the loan statement fine?",
+      "files": "bank-statement-dec.pdf"
+     }
+    },
+    {
+     "label": "Files and \"the rest comes tomorrow\"",
+     "values": {
+      "email": "tom@cedarplumbing.example",
+      "text": "Sorry for the delay. Here are the invoices and my mileage. The bank statement comes tomorrow.",
+      "files": "invoices_dec.pdf, mileage.xlsx"
+     }
+    },
+    {
+     "label": "Says sent, but no file",
+     "values": {
+      "email": "tom@cedarplumbing.example",
+      "text": "I sent the bank statement last week already, please check your inbox."
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "reply"
+    ],
+    "order": [
+     "client",
+     "understood",
+     "needs_person",
+     "why",
+     "still_open",
+     "asks_again_after",
+     "sent",
+     "documents",
+     "sentences"
+    ],
+    "columns": {
+     "documents": [
+      "document",
+      "what",
+      "file",
+      "decided_by",
+      "model_said"
+     ],
+     "sentences": [
+      "sentence",
+      "model_chose"
+     ]
+    }
+   }
+  },
+  {
+   "id": "decide",
+   "title": "Decide a document",
+   "method": "POST",
+   "path": "/api/v1/documents",
+   "hint": "The decision of a person. Send a file back with the reason, and the client reads it in the next message.",
+   "button": "Save",
+   "fields": [
+    {
+     "name": "id",
+     "label": "Document id",
+     "type": "number",
+     "required": true
+    },
+    {
+     "name": "action",
+     "label": "Decision",
+     "type": "select",
+     "options": [
+      "received",
+      "waive",
+      "send_back",
+      "keep",
+      "reopen"
+     ],
+     "required": true,
+     "help": "received: it is there. waive: not needed. send_back: the file is not right. keep: the client says there is none, and it is needed. reopen: ask again"
+    },
+    {
+     "name": "reason",
+     "label": "Reason, for the client",
+     "placeholder": "This statement is for November: please send the one for December."
+    },
+    {
+     "name": "by",
+     "label": "Your name"
+    }
+   ],
+   "examples": [
+    {
+     "label": "Send a file back",
+     "values": {
+      "id": 1,
+      "action": "send_back",
+      "reason": "This statement is for November: please send the one for December.",
+      "by": "Dana"
+     }
+    }
+   ],
+   "view": {
+    "order": [
+     "document",
+     "client"
+    ],
+    "hide": [
+     "next"
+    ]
+   }
+  },
+  {
+   "id": "messages",
+   "title": "Messages",
+   "method": "GET",
+   "path": "/api/v1/messages",
+   "group": "See",
+   "auto": true,
+   "hint": "Every message in and out. Those that a person must read come first, with the reason.",
+   "fields": [
+    {
+     "name": "email",
+     "label": "One client (email)"
+    },
+    {
+     "name": "needs_person",
+     "label": "Only those for a person",
+     "type": "bool"
+    }
+   ],
+   "view": {
+    "order": [
+     "needs_person",
+     "drafts",
+     "sent",
+     "failed"
+    ],
+    "columns": {
+     "messages": [
+      "id",
+      "at",
+      "direction",
+      "client",
+      "kind",
+      "text",
+      "files",
+      "understood",
+      "needs_person",
+      "why",
+      "state"
+     ]
+    }
+   }
+  },
+  {
+   "id": "handled",
+   "title": "Close a message",
+   "method": "POST",
+   "path": "/api/v1/messages",
+   "hint": "When a person answered a message, close it here with its id.",
+   "button": "Close",
+   "fields": [
+    {
+     "name": "handled",
+     "label": "Message id",
+     "type": "number",
+     "required": true
+    }
+   ],
+   "view": {
+    "order": [
+     "needs_person"
+    ],
+    "columns": {
+     "messages": [
+      "id",
+      "at",
+      "direction",
+      "client",
+      "text",
+      "needs_person",
+      "why"
+     ]
+    }
+   }
+  },
+  {
+   "id": "report",
+   "title": "Report",
+   "method": "GET",
+   "path": "/api/v1/report",
+   "auto": true,
+   "hint": "How complete each client is, how much the agent ticked off without a person, and whom to call.",
+   "view": {
+    "lead": [
+     "summary"
+    ],
+    "columns": {
+     "clients": [
+      "client",
+      "received",
+      "percent",
+      "missing",
+      "complete",
+      "to_call",
+      "messages_without_answer",
+      "last_message",
+      "last_answer"
+     ],
+     "to_call": [
+      "client",
+      "contact",
+      "email",
+      "missing",
+      "last_message"
+     ],
+     "latest": [
+      "at",
+      "what",
+      "client",
+      "document",
+      "by",
+      "detail"
+     ]
+    },
+    "order": [
+     "clients_complete",
+     "documents_asked",
+     "received",
+     "waived",
+     "missing",
+     "ticked_off_by_the_agent",
+     "ticked_off_by_the_agent_share",
+     "days_from_first_message_to_document",
+     "promised_for_later",
+     "past_the_due_day",
+     "for_a_person_to_decide",
+     "messages_for_a_person_to_read",
+     "messages_written",
+     "replies",
+     "to_call",
+     "clients",
+     "latest"
+    ]
+   }
+  },
+  {
+   "id": "ask",
+   "title": "Ask a question",
+   "method": "POST",
+   "path": "/api/v1/ask",
+   "group": "Ask",
+   "hint": "A question about the documents in plain words. An agent loop writes its own SELECT statements; it can read and cannot change anything.",
+   "slow": "A local model in an agent loop: 1 to 4 minutes.",
+   "button": "Ask",
+   "prefill": true,
+   "fields": [
+    {
+     "name": "question",
+     "label": "Question",
+     "type": "textarea",
+     "rows": 2,
+     "required": true
+    }
+   ],
+   "examples": [
+    {
+     "label": "What is open for one client",
+     "values": {
+      "question": "What is still open for Pine Dental Studio?"
+     }
+    },
+    {
+     "label": "Whom to call",
+     "values": {
+      "question": "Whom do we have to call?"
+     }
+    }
+   ],
+   "view": {
+    "lead": [
+     "answer"
+    ],
+    "markdown": [
+     "answer"
+    ]
+   }
+  }
+ ]
+}
