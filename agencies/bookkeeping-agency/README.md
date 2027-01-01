@@ -223,7 +223,8 @@ cannot change anything. Ask one thing in each question.
   accruals, no sales tax split, no payroll detail. It does not replace an
   accountant, and it files nothing.
 - The page needs no token, so the routes are `public: true` and the agency
-  listens on `127.0.0.1` only. The name of the reviewer is a statement, not a
+  listens on `127.0.0.1` only. Another website in your browser cannot use them:
+  `cors` names only this page, and a `POST` must be JSON. The name of the reviewer is a statement, not a
   login. To open the agency to a network, remove `public: true` from
   `agents/desk/workflow.yaml`, set `KDEPS_API_AUTH_TOKEN`, type the token at
   the bottom of the page, and set `BOOKS_REVIEWERS`.

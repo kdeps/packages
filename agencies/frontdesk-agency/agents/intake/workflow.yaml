@@ -8,7 +8,7 @@ metadata:
     Entry agent. It screens the message for emergency words, asks the triage and
     lead agents at the same time, asks the reply agent, saves the inquiry and
     alerts the team about an emergency.
-  version: "1.3.3"
+  version: "1.3.4"
   targetActionId: answer
 
 deploy:
@@ -169,6 +169,7 @@ resources:
           Content-Type: application/json
         data:
           text: "EMERGENCY inquiry #{{ output('save').id }} ({{ get('category') }}): {{ get('summary') }} | {{ default(get('leadName'), 'no name') }} {{ default(get('leadPhone'), 'no phone') }}"
+        failOnError: true   # an answer such as 404 or 500 is a failed alert
         timeout: 10s
 
   # Step 5: score the inquiry as a lead. FRONTDESK_LEADSCORE_URL is the address
