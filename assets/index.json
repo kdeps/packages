@@ -557,7 +557,7 @@
       ]
     },
     "components/archive_read": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "List and unpack the files of an archive or the attachments of a saved email",
       "category": "components",
       "versions": [
@@ -584,6 +584,18 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 143,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "b98f55d84985df34d6cd37503253fb0545dcc7f0d412f58038034cd57deb1c79",
+          "kdeps": "\u003e=3.43.3",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/archive_read": "any"
+          },
+          "commit": "245477dad393c0c51e098e15410013263e31a33c",
+          "tokens": 143,
+          "date": "2027-01-01T04:10:37.723882798Z"
         }
       ]
     },
@@ -1126,7 +1138,7 @@
       ]
     },
     "components/calendar_write": {
-      "latest": "1.3.0",
+      "latest": "1.4.0",
       "description": "Add, change or cancel an event in a calendar (.ics file or CalDAV server)",
       "category": "components",
       "versions": [
@@ -1177,6 +1189,18 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 672,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "fd945905d661ff2f6a76b462a1d7b3fe17952efe25428e7c08c1f81870f3f684",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/calendar_write": "any"
+          },
+          "commit": "245477dad393c0c51e098e15410013263e31a33c",
+          "tokens": 672,
+          "date": "2027-01-01T04:10:37.723882798Z"
         }
       ]
     },
@@ -5175,7 +5199,7 @@
       ]
     },
     "components/site_read": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Read the pages of a whole website",
       "category": "components",
       "versions": [
@@ -5202,6 +5226,18 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 247,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "2e9382b3c63bef3189b3eeba2c9a8096df7ca7888a5762c16ed053e6468bf000",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/site_read": "any"
+          },
+          "commit": "245477dad393c0c51e098e15410013263e31a33c",
+          "tokens": 247,
+          "date": "2027-01-01T04:10:37.723882798Z"
         }
       ]
     },
@@ -5449,7 +5485,7 @@
       ]
     },
     "components/sql": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Run SQL against PostgreSQL, MySQL/MariaDB, SQLite, SQL Server or Oracle - one query, or several in a transaction",
       "category": "components",
       "versions": [
@@ -5542,6 +5578,18 @@
           "commit": "656298dab5f3a4517471e47055448b8b2b436d15",
           "tokens": 355,
           "date": "2026-12-25T10:13:27.71269695Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "74f267c34b7b720bdb20808e00485cd997c3873f4aad4422a6866e94f7f63a94",
+          "kdeps": "\u003e=3.41.1",
+          "requires": {
+            "schemas/v1": "\u003e=1.0.4",
+            "tools/sql_ops": "\u003e=1.2.0"
+          },
+          "commit": "245477dad393c0c51e098e15410013263e31a33c",
+          "tokens": 377,
+          "date": "2027-01-01T04:10:37.723882798Z"
         }
       ]
     },
@@ -5699,7 +5747,7 @@
       ]
     },
     "components/sql_read": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Run one read-only SQL statement against a named connection through the kdeps API",
       "category": "components",
       "versions": [
@@ -5726,6 +5774,18 @@
           "commit": "656298dab5f3a4517471e47055448b8b2b436d15",
           "tokens": 200,
           "date": "2026-12-25T10:13:27.71269695Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "1ca5d76de91f2d07d7433b9df060593e06cf14cbd81943d8926ce4b220b565c7",
+          "kdeps": "\u003e=3.41.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_read": "\u003e=1.1.0"
+          },
+          "commit": "245477dad393c0c51e098e15410013263e31a33c",
+          "tokens": 211,
+          "date": "2027-01-01T04:10:37.723882798Z"
         }
       ]
     },
@@ -19213,7 +19273,7 @@
       ]
     },
     "tools/sql_ops": {
-      "latest": "1.2.1",
+      "latest": "1.2.2",
       "description": "Run SQL against a named connection in config.yaml sql_connections and return the rows or a change summary. Databases: PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, Oracle. One statement (query + params), or several in one transaction (transaction + queries). Requires: connectionName.",
       "category": "tools",
       "versions": [
@@ -19244,6 +19304,13 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 444,
           "date": "2026-12-30T13:20:57.419219946Z"
+        },
+        {
+          "version": "1.2.2",
+          "sha256": "b6070615a8bc6a39eea89ea6437058c336d3dc10aecbf509479a95a9027d9a55",
+          "commit": "245477dad393c0c51e098e15410013263e31a33c",
+          "tokens": 454,
+          "date": "2027-01-01T04:10:37.723882798Z"
         }
       ]
     },
@@ -19269,7 +19336,7 @@
       ]
     },
     "tools/sql_read": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "description": "Answer from a database: run one read-only SQL statement (SELECT, WITH, VALUES, SHOW, EXPLAIN, DESCRIBE) against a named connection in config.yaml sql_connections and return the rows. Databases: PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, Oracle. It cannot change data: the statement runs in a read-only transaction that is always rolled back. connectionName may be left out when one connection is set. To list tables, query the database catalog (information_schema.tables, or sqlite_master for SQLite).",
       "category": "tools",
       "versions": [
@@ -19293,6 +19360,13 @@
           "commit": "7d24399585ed59df82ca836d287720d4628f2735",
           "tokens": 380,
           "date": "2026-12-30T13:20:57.419219946Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "4603f44d4aea7cf3b3fd495ef6c2632638d32ea26bc4f38cf9534ae46e5814e0",
+          "commit": "245477dad393c0c51e098e15410013263e31a33c",
+          "tokens": 391,
+          "date": "2027-01-01T04:10:37.723882798Z"
         }
       ]
     },
