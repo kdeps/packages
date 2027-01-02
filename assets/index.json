@@ -17385,7 +17385,7 @@
       ]
     },
     "templates/email-bot": {
-      "latest": "1.0.0",
+      "latest": "1.0.1",
       "category": "templates",
       "versions": [
         {
@@ -17397,6 +17397,16 @@
           },
           "commit": "16edf3658414166762509196bc0056f310ec1839",
           "date": "2027-01-02T13:34:30.667515218Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "10ed6a9558a6c71ea002d8e394aa6f5d4b32f8ada842d05f4b3cc4c5dc4bc992",
+          "kdeps": "\u003e=3.50.1",
+          "requires": {
+            "components/email_send": "\u003e=1.2.0"
+          },
+          "commit": "9cb3a2295173946103903d7752e225e4d146da18",
+          "date": "2027-01-02T14:52:04.842487361Z"
         }
       ]
     },
@@ -18607,8 +18617,8 @@
       ]
     },
     "tools/email_read": {
-      "latest": "1.1.0",
-      "description": "Read emails of the mailbox in EMAIL_ADDRESS over IMAP, the newest first. Filter by sender, subject, date and unread. Returns a JSON list. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
+      "latest": "1.2.0",
+      "description": "Read emails of the mailbox in EMAIL_ADDRESS over IMAP, the newest first. Filter by sender, subject, date and unread. Returns a JSON list. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password. Outlook and Microsoft 365 need kdeps secret sign-in instead of a password.",
       "category": "tools",
       "versions": [
         {
@@ -18626,12 +18636,20 @@
           "commit": "16edf3658414166762509196bc0056f310ec1839",
           "tokens": 465,
           "date": "2027-01-02T13:34:30.667515218Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "8c55cfc695633cc62510454872b099443e7e0bc38dc2b7866ae9793d7fb50dc3",
+          "kdeps": "\u003e=3.50.1",
+          "commit": "9cb3a2295173946103903d7752e225e4d146da18",
+          "tokens": 484,
+          "date": "2027-01-02T14:52:04.842487361Z"
         }
       ]
     },
     "tools/email_send": {
-      "latest": "1.3.0",
-      "description": "Send an email from the address in EMAIL_ADDRESS, with text or HTML and attachments. Returns JSON with message_id and the addresses it went to. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
+      "latest": "1.4.0",
+      "description": "Send an email from the address in EMAIL_ADDRESS, with text or HTML and attachments. Returns JSON with message_id and the addresses it went to. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password. Outlook and Microsoft 365 need kdeps secret sign-in instead of a password.",
       "category": "tools",
       "versions": [
         {
@@ -18665,12 +18683,20 @@
           "commit": "16edf3658414166762509196bc0056f310ec1839",
           "tokens": 559,
           "date": "2027-01-02T13:34:30.667515218Z"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "e105c0f30d53f7dfa40f4e556d66d0efbf7f2372eb7b50b30e4661705d1c9119",
+          "kdeps": "\u003e=3.50.1",
+          "commit": "9cb3a2295173946103903d7752e225e4d146da18",
+          "tokens": 578,
+          "date": "2027-01-02T14:52:04.842487361Z"
         }
       ]
     },
     "tools/email_update": {
-      "latest": "1.0.0",
-      "description": "Move emails of the mailbox in EMAIL_ADDRESS to a folder, or mark them as read, unread or flagged, over IMAP. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
+      "latest": "1.1.0",
+      "description": "Move emails of the mailbox in EMAIL_ADDRESS to a folder, or mark them as read, unread or flagged, over IMAP. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password. Outlook and Microsoft 365 need kdeps secret sign-in instead of a password.",
       "category": "tools",
       "versions": [
         {
@@ -18680,6 +18706,14 @@
           "commit": "16edf3658414166762509196bc0056f310ec1839",
           "tokens": 268,
           "date": "2027-01-02T13:34:30.667515218Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "af016f15489695d2237b5b02b75b594ae4b6443c1d0f93ab61795eecec4c50a0",
+          "kdeps": "\u003e=3.50.1",
+          "commit": "9cb3a2295173946103903d7752e225e4d146da18",
+          "tokens": 287,
+          "date": "2027-01-02T14:52:04.842487361Z"
         }
       ]
     },
