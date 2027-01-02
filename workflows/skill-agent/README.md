@@ -12,9 +12,9 @@ against its spec.
 
 ## You need
 
-A folder to work in, such as the repository to review, and about 3 GB of disk
-space for one local model (`ministral3`), which downloads the first time. No
-API key.
+A folder to work in, such as the repository to review, and 3.2 GB of disk
+space for one local model (`ministral3`), which downloads at the first start. A
+computer with 8 GB of memory. No API key.
 
 [git](https://kdeps.com/workflow/programs#git) and [Python 3](https://kdeps.com/workflow/programs#python), for the
 steps and the tools that read the repository.

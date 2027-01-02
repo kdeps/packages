@@ -34,8 +34,10 @@ POST /api/v1/records    CSV text, JSON rows, or a CSV or Excel file
 
 ## You need
 
-About 3 GB of disk space for one local model (`ministral3`), which downloads
-the first time. No API key. Your data stays on your machine.
+3.2 GB of disk space for one local model (`ministral3`), which downloads at the
+first start, and a computer with 8 GB of memory. No API key. Your data stays on your machine.
+
+Without a graphics card, an answer to a question (`/api/v1/ask`) takes 1 to 5 minutes.
 
 ## Run it
 

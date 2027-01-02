@@ -40,9 +40,11 @@ POST /api/v1/ask        an agent loop answers questions with sql_read
 
 ## You need
 
-About 5 GB of disk space for two local models (`llama3.2:3b` and
-`ministral3`), which download the first time. No API key. Your data stays on
+5.5 GB of disk space for two local models (`llama3.2:3b` and `ministral3`), which
+download at the first start, and a computer with 16 GB of memory. No API key. Your data stays on
 your machine.
+
+Without a graphics card, an answer to a question (`/api/v1/ask`) takes 1 to 5 minutes.
 
 ## Run it
 

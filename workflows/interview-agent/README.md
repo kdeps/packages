@@ -30,8 +30,10 @@ POST /api/v1/interviews   notes of one interview
 
 ## You need
 
-About 5 GB of disk space for two local models (`llama3.2:3b` and
-`ministral3`), which download the first time. No API key.
+5.5 GB of disk space for two local models (`llama3.2:3b` and `ministral3`), which
+download at the first start, and a computer with 16 GB of memory. No API key.
+
+Without a graphics card, an answer to a question (`/api/v1/ask`) takes 1 to 5 minutes.
 
 ## Run it
 
@@ -103,7 +105,7 @@ the script a file with the same fields: `python3 load.py my-interviews.json`.
 curl -X POST http://127.0.0.1:17250/api/v1/interviews \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"customer": "Mara, office manager", "segment": "agency", "notes": "Mara runs the office of a 12-person design agency. ..."}'
+  -d '{"customer": "Mara, office manager", "segment": "agency", "notes": "Mara runs the office of a 12-person design agency. Every Friday she reads the hours of each project in the time tracker and types them into the invoice. \"I type the same hours twice,\" she said. Last month she billed a client for 14 hours where the tracker had 41. She tried to import a CSV file, but our import page rejected it. \"The import said invalid file and nothing else, so I gave up.\""}'
 ```
 
 ![The empathy map and the problems of one interview](https://raw.githubusercontent.com/kdeps/packages/main/workflows/interview-agent/screenshots/interview.png)

@@ -29,12 +29,14 @@ POST /api/v1/competitors  { name, url | notes }
 
 ## You need
 
-About 5 GB of disk space for two local models (`llama3.2:3b` and
-`ministral3`), which download the first time. No API key. An internet
+5.5 GB of disk space for two local models (`llama3.2:3b` and `ministral3`), which
+download at the first start, and a computer with 16 GB of memory. No API key. An internet
 connection for the web search.
 
 [Python 3](https://kdeps.com/workflow/programs#python), for the steps that search the
 web and read a page.
+
+Without a graphics card, an answer to a question (`/api/v1/ask`) takes 1 to 5 minutes.
 
 ## Run it
 
