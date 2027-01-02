@@ -100,6 +100,12 @@ kdeps run .
 
 It listens on `http://127.0.0.1:17330`. The data is in `data/docchase.db`.
 
+Leave it running. For the commands on this page, open a second terminal and set the same token there:
+
+```bash
+export KDEPS_API_AUTH_TOKEN=dev-token
+```
+
 ## Use it in the browser
 
 Open `http://127.0.0.1:17330/` and type the token once. Each route has a form
@@ -156,8 +162,10 @@ your own names (`company`, `e-mail`, `doc`, `month`, `deadline`...).
 ```bash
 curl -s -X POST http://127.0.0.1:17330/api/v1/checklist \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" -H "Content-Type: application/json" \
-  -d "$(jq -Rs '{csv: .}' example/checklist.csv)"
+  -d "$(curl -s https://raw.githubusercontent.com/kdeps/packages/main/workflows/docchase-agent/example/checklist.csv | jq -Rs '{csv: .}')"
 ```
+
+This sends the [example checklist](example/checklist.csv) and needs [jq](https://jqlang.org). For your own file: `-d "$(jq -Rs '{csv: .}' my-checklist.csv)"`.
 
 ```json
 {"added": 10, "missing": 10, "clients": 3, "already_there": 0, "ignored": []}

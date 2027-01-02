@@ -74,6 +74,12 @@ export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
 
+Leave it running. For the commands on this page, open a second terminal and set the same token there:
+
+```bash
+export KDEPS_API_AUTH_TOKEN=dev-token
+```
+
 ## Use it in the browser
 
 The package has its own web interface. Start it, and open <http://127.0.0.1:17320/> (kdeps prints
@@ -122,8 +128,10 @@ Every call needs `-H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN"`.
 ```bash
 curl -X POST http://127.0.0.1:17320/api/v1/appointments \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" -H "Content-Type: application/json" \
-  -d "$(jq -Rs '{csv: ., replace: true}' example/calendar.csv)"
+  -d "$(curl -s https://raw.githubusercontent.com/kdeps/packages/main/workflows/noshow-agent/example/calendar.csv | jq -Rs '{csv: ., replace: true}')"
 ```
+
+This sends the [example calendar](example/calendar.csv) and needs [jq](https://jqlang.org). For your own file: `-d "$(jq -Rs '{csv: ., replace: true}' my-calendar.csv)"`.
 
 In Windows PowerShell, the `curl` commands on this page fail as written. [Call your agent from a program](https://kdeps.com/workflow/call-your-agent#powershell) has the form that works.
 

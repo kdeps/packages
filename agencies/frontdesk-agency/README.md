@@ -56,6 +56,12 @@ export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
 
+Leave it running. For the commands on this page, open a second terminal and set the same token there:
+
+```bash
+export KDEPS_API_AUTH_TOKEN=dev-token
+```
+
 ```bash
 curl -X POST http://127.0.0.1:17200/api/v1/inquiry \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" \

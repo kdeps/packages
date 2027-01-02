@@ -1,5 +1,5 @@
 name: competitor-agency
-version: "1.1.5"
+version: "1.1.6"
 type: agency
 description: "AI competitive landscape desk: web search and page reading into a competitor map of pricing, segments, strengths and weaknesses, with a positioning brief and an agent loop for questions"
 license: Apache-2.0

@@ -9,7 +9,7 @@ metadata:
     your notes), asks the researcher agent for the profile, keeps the
     competitor map, counts the competitors for each segment and asks the
     strategist agent where a product can stand.
-  version: "1.1.5"
+  version: "1.1.6"
   targetActionId: answer
 
 deploy:
@@ -278,8 +278,28 @@ resources:
   # --- POST /api/v1/ask ------------------------------------------------------
   # An agent loop: the model writes its own SELECT statements with sql_read,
   # reads the rows and answers. sql_read cannot change the data.
+  # The counts for the model: a small model counts rows badly, and did not call
+  # a statement for it.
+  - actionId: counts
+    name: Count the competitors for the model
+    validations:
+      methods: [POST]
+      routes: [/api/v1/ask]
+    component:
+      name: sql
+      with:
+        connectionName: competitors
+        query: |
+          SELECT (SELECT COUNT(*) FROM competitors) AS total,
+                 coalesce((SELECT group_concat(segment || ' ' || competitors || ' (' || names || ')', '; ') FROM segment_counts), 'none') AS segments,
+                 coalesce((SELECT group_concat(name, ', ') FROM competitors WHERE free_plan = 'yes'), 'none') AS free_plan,
+                 coalesce((SELECT group_concat(name || ' (' || price || ')', '; ') FROM competitors WHERE free_plan = 'no'), 'none') AS no_free_plan
+        format: row
+
   - actionId: ask
     name: Answer a question about the map
+    flow:
+      requires: [counts]
     validations:
       methods: [POST]
       routes: [/api/v1/ask]
@@ -299,17 +319,26 @@ resources:
         timeout: 5m
       context:
         role: user
-        prompt: "{{ get('question') }}"
+        # The counts stand next to the question: in the system prompt the model did not use them.
+        prompt: |
+          Counted from the map now. These counts are correct and complete:
+          - Competitors in the map: {{ output('counts').total }}
+          - Competitors for each segment, the most first: {{ output('counts').segments }}
+          - These have a free plan: {{ output('counts').free_plan }}
+          - Only these have no free plan, with the price: {{ output('counts').no_free_plan }}
+
+          Question: {{ get('question') }}
         scenario:
           - role: system
             prompt: |
               You help a product team with its map of competitors in {{ env.COMPETITOR_MARKET | default("a software market") }}.
-              Answer in English, from the database only. Call sql_read with one SQLite SELECT statement on the connection "competitors", read the rows, then answer in a few plain sentences. Call sql_read again when you need more rows.
+              Answer in English, from the database only. When the counts above the question answer it, answer from them in one or two plain sentences and call no tool. For all other questions, call sql_read with one SQLite SELECT statement on the connection "competitors", read the rows, then answer in a few plain sentences. Call sql_read again when you need more rows.
 
               The table:
-              competitors(id, name, url, pricing_model, price, segments, strengths, weaknesses, summary, evidence, researched_at, sources)
+              competitors(id, name, url, pricing_model, price, free_plan, segments, strengths, weaknesses, summary, evidence, researched_at, sources)
               - pricing_model is one of: {{ env('COMPETITOR_PRICING', 'unknown') }}
               - price is the plans and prices in words
+              - free_plan is 'yes', 'no' or 'unknown'
               - segments is a list with ", " between the words, from: {{ env('COMPETITOR_SEGMENTS', 'other') }}
               - strengths and weaknesses are short sentences with "; " between them
               - evidence says what the profile comes from: 'page', 'search', 'notes' or 'none'
@@ -317,6 +346,8 @@ resources:
               Statements that work. Change only the words in the WHERE part:
               - All competitors: SELECT name, pricing_model, price, segments FROM competitors ORDER BY name
               - Who sells to one segment: SELECT name, price FROM competitors WHERE segments LIKE '%enterprise%'
+              - Who has no free plan, and the price: SELECT name, price FROM competitors WHERE free_plan = 'no'
+              - Who has a free plan: SELECT name, price FROM competitors WHERE free_plan = 'yes'
               - Who has one pricing model: SELECT name, price FROM competitors WHERE pricing_model = 'freemium'
               - Strengths and weaknesses: SELECT name, strengths, weaknesses FROM competitors
               - About a subject (one short word): SELECT name, summary FROM competitors WHERE lower(strengths || weaknesses || summary || price) LIKE '%offline%'
@@ -333,7 +364,7 @@ resources:
   - actionId: answer
     name: Answer
     flow:
-      requires: [known, saveCompetitor, rows, coverage, pricing, callStrategist, ask]
+      requires: [known, saveCompetitor, rows, coverage, pricing, callStrategist, counts, ask]
     apiResponse:
       success: true
       response: "{{ output('ask') != nil ? {answer: trim(output('ask').message.content)} : output('saveCompetitor') != nil ? {id: output('saveCompetitor').id, name: output('saveCompetitor').name, pricing_model: get('pricingModel', 'memory'), price: get('profile', 'memory').price, replaced: output('known').n > 0, segments: default(get('segments', 'memory'), []), strengths: get('profile', 'memory').strengths, weaknesses: get('profile', 'memory').weaknesses, summary: get('profile', 'memory').summary, evidence: default(get('evidence', 'memory'), []), sources: default(get('sources', 'memory'), []), warning: len(default(get('evidence', 'memory'), [])) == 0 ? 'Nothing was found about this competitor: give a url or notes' : ''} : info('method') == 'GET' ? {competitors: output('rows').data, count: len(output('rows').data), segments: output('coverage').data, open_segments: default(get('open', 'memory'), []), pricing: output('pricing').data, markdown: get('markdown', 'memory')} : {product: trim(get('product')), position: default(output('callStrategist')?.position, ''), watch: default(output('callStrategist')?.watch, ''), opportunities: default(get('opportunities', 'memory'), []), threats: default(get('threats', 'memory'), []), unused_pricing: default(get('unused', 'memory'), []), open_segments: default(get('open', 'memory'), []), crowded_segments: default(get('served', 'memory'), []), pricing: output('pricing').data, count: len(output('rows').data)} }}"
@@ -566,6 +597,8 @@ evals:
       ask: "Acme Notes has a free plan."
     assert:
       status: 200
+      steps:
+        ask: {prompt: "Competitors in the map: 5"}
       body:
         jsonPath:
           - {path: $.data.answer, equals: "Acme Notes has a free plan."}
