@@ -1,0 +1,29 @@
+name: Skill agent (temporary)
+on:
+  push:
+    branches: [claude/project-thread-bcxm0m]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        task: ["Review the changes of the last commit (HEAD~1..HEAD)", "Review the changes since HEAD~1"]
+    steps:
+      - name: Follow the page
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          curl -LsSf https://raw.githubusercontent.com/kdeps/kdeps/main/install.sh | sh -s -- 3.50.0
+          export PATH="$HOME/.local/bin:$PATH" KDEPS_API_AUTH_TOKEN=dev-token
+          kdeps install skill-agent | tail -1
+          git clone -q https://github.com/kdeps/packages p; cd p; git config user.email a@b.c; git config user.name a; git checkout -q -b change
+          printf 'def average(numbers):\n    total = 0\n    for n in numbers:\n        total += n\n    return total / len(numbers)\n\ndef load(path):\n    return eval(open(path).read())\n' > stats.py; git add stats.py; git commit -qm "add average and load"
+          kdeps run skill-agent > ../s.log 2>&1 < /dev/null &
+          for _ in $(seq 900); do grep -q 'eady!' s.log ../s.log 2>/dev/null && break; sleep 1; done
+          echo "BEGIN"; S=$SECONDS
+          jq -n --arg t "$TASK" '{task: $t}' | curl -s -m 3900 -X POST http://127.0.0.1:17310/api/v1/run -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" -H 'Content-Type: application/json' -d @- ; echo; echo "--- $((SECONDS-S)) s"
+          grep -A1 "ool call" ../s.log; echo END
