@@ -20370,12 +20370,12 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps validate",
+        "kdeps new",
         "kdeps run",
         "kdeps schema",
         "kdeps explain",
         "kdeps alerts",
-        "kdeps build",
-        "kdeps info"
+        "kdeps build"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -20767,12 +20767,12 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps validate",
+        "kdeps new",
         "kdeps run",
         "kdeps config",
         "kdeps doctor",
         "kdeps alerts",
-        "kdeps build",
-        "kdeps env"
+        "kdeps build"
       ],
       "code": [
         "kdeps (agent loop)",
