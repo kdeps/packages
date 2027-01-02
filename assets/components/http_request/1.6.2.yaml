@@ -1,0 +1,101 @@
+version: 1.6.2
+kdeps: '>=3.48.0'
+requires:
+    schemas/v1: '>=2.59.0'
+    tools/http_request: any
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: http_request
+          description: "Get data from a web address (URL) or send data to it: call any HTTP API"
+          version: "1.6.2"
+        interface:
+          inputs:
+            - name: url
+              type: string
+              required: true
+              description: The web address to call, such as https://api.example.com/items
+            - name: method
+              type: string
+              description: GET reads (default). POST, PUT, PATCH and DELETE send or change data
+            - name: query
+              type: object
+              description: "Values for the part of the address after the ?, such as {city: Paris}. kdeps encodes them; a list repeats the name"
+            - name: headers
+              type: object
+              description: "HTTP headers, such as {Accept: application/json}"
+            - name: data
+              type: object
+              description: "What to send with POST, PUT or PATCH, such as {name: Ann}. It goes as JSON, or in the format of a Content-Type header"
+            - name: failOnError
+              type: boolean
+              default: false
+              suggest: true
+              description: "true: an answer such as 404 or 500 stops the run at this step. false: the step gives the answer and you read statusCode"
+            - name: timeout
+              type: string
+              description: How long to wait for the answer, such as 30s
+            - name: files
+              type: object
+              description: "Files to upload, as {field: path of the file}. The values of data go with them as the text fields of the form"
+            - name: saveTo
+              type: string
+              description: Save the answer in this file, for a download. Write the whole path, from /. The result has savedTo and bytes in place of the body
+            - name: pages
+              type: object
+              description: For a list that the API gives in pages. true gets every page as one list in data; a number is the most pages; or a block with items, next, param, by, more, max, maxItems and wait
+            - name: retry
+              type: object
+              description: "Try again when the call fails, such as {maxAttempts: 3, backoff: 2s}. Also maxBackoff and retryOn (status codes). Three attempts when maxAttempts is not set"
+            - name: cache
+              type: object
+              description: "Keep the answer and use it again for a time, such as {ttl: 10m}. key is a name of your own for the kept answer"
+            - name: connectionName
+              type: string
+              connection: http
+              description: The name of an HTTP connection in ~/.kdeps/config.yaml, which has the sign-in and the proxy
+            - name: accountName
+              type: string
+              description: The name of an account of your agent in ~/.kdeps/config.yaml. kdeps signs in with its user name and password (Basic Auth)
+            - name: followRedirects
+              type: boolean
+              description: false stops when the address sends the call to another address. Without it, kdeps goes there
+            - name: tls
+              type: object
+              description: "Certificates for an https address of your own: certFile, keyFile, caFile. insecureSkipVerify: true checks no certificate"
+          # The handler returns the executor's structured result (statusCode, headers,
+          # body, url, method), the same shape the native resource produced.
+          output: "{{ fromJSON(output('call').body) }}"
+          # Every field that a result can have: body and data, savedTo and bytes with
+          # saveTo, count, pages, complete and stopped with pages.
+          outputFields: [body, data, statusCode, status, headers, savedTo, bytes, count, pages, complete, stopped]
+        resources:
+          - actionId: call
+            name: HTTP request
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/http_request/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 600s  # hard stop for the call; the request's own timeout fires first
+              data:
+                url: "{{ get('http_request.url') }}"
+                query: "{{ get('http_request.query') }}"
+                method: "{{ get('http_request.method') }}"
+                timeout: "{{ get('http_request.timeout') }}"
+                headers: "{{ get('http_request.headers') }}"
+                data: "{{ get('http_request.data') }}"
+                files: "{{ get('http_request.files') }}"
+                failOnError: "{{ get('http_request.failOnError') }}"
+                saveTo: "{{ get('http_request.saveTo') }}"
+                retry: "{{ get('http_request.retry') }}"
+                cache: "{{ get('http_request.cache') }}"
+                pages: "{{ get('http_request.pages') }}"
+                connectionName: "{{ get('http_request.connectionName') }}"
+                accountName: "{{ get('http_request.accountName') }}"
+                followRedirects: "{{ get('http_request.followRedirects') }}"
+                tls: "{{ get('http_request.tls') }}"

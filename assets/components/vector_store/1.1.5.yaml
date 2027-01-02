@@ -1,0 +1,76 @@
+version: 1.1.5
+kdeps: '>=3.10.0'
+requires:
+    schemas/v1: any
+    tools/vector_store: any
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: vector_store
+          description: Save documents in your vector database and find those that fit a question. Needs a vector database of your own, such as Qdrant, and an embedding model
+          version: "1.1.3"
+        interface:
+          inputs:
+            - name: operation
+              type: string
+              required: true
+              description: add_documents saves documents. similarity_search finds the ones that fit a question
+            - name: collection
+              type: string
+              required: true
+              description: The name of the collection, index or table in the database
+            - name: documents
+              type: array
+              description: "For add_documents: the documents to save, each an object with content and, when you want, metadata"
+            - name: query
+              type: string
+              description: "For similarity_search: the question, in plain words"
+            - name: url
+              type: string
+              description: The address of the database
+            - name: provider
+              type: string
+              description: "Which database: qdrant (default), chroma, pinecone, azureaisearch, opensearch, elasticsearch, weaviate, pgvector, postgres, alloydb, cloudsql, mariadb, dolt, mysql, mongodb, redis or bedrock"
+            - name: apiKey
+              type: string
+              description: The key of the database. For mongodb the database name (default kdeps); for opensearch and elasticsearch user:pass
+            - name: topK
+              type: number
+              default: 5
+              description: "For similarity_search: how many documents to give"
+            - name: embedModel
+              type: string
+              description: The model that turns texts into numbers to compare, such as text-embedding-3-small
+            - name: embedBackend
+              type: string
+              description: "Who runs that model: openai, ollama, google, or system (what KDEPS_DEFAULT_BACKEND says)"
+            - name: embedBaseURL
+              type: string
+              description: The address of a model server of your own that speaks the OpenAI API
+          # body is the handler text. The HTTP envelope stays inside the call.
+          output: "{{ output('call').body }}"
+        resources:
+          - actionId: call
+            name: Vector store operation
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/vector_store/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 120s  # hard stop for the call; the store and embedding backend are remote
+              data:
+                operation: "{{ get('vector_store.operation') }}"
+                collection: "{{ get('vector_store.collection') }}"
+                provider: "{{ get('vector_store.provider') }}"
+                url: "{{ get('vector_store.url') }}"
+                apiKey: "{{ get('vector_store.apiKey') }}"
+                documents: "{{ get('vector_store.documents') }}"
+                query: "{{ get('vector_store.query') }}"
+                topK: "{{ get('vector_store.topK') }}"
+                embedModel: "{{ get('vector_store.embedModel') }}"
+                embedBackend: "{{ get('vector_store.embedBackend') }}"
+                embedBaseURL: "{{ get('vector_store.embedBaseURL') }}"

@@ -1,0 +1,52 @@
+version: 1.1.2
+kdeps: '>=3.39.0'
+requires:
+    schemas/v1: any
+    tools/ocr_image: any
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: ocr_image
+          description: Get the text out of a picture, such as a photo of a receipt (OCR), on your computer
+          version: "1.1.2"
+        setup:
+          osPackages: [tesseract-ocr]
+          provides: [tesseract]   # already on PATH: no package manager runs
+        interface:
+          inputs:
+            - name: file
+              type: string
+              required: true
+              description: Absolute path to the image (png, jpg/jpeg, tiff, bmp, gif, webp). For a scanned PDF use ocr_pdf
+            - name: language
+              type: string
+              default: eng
+              description: "The language of the text, as a code of tesseract: eng, or eng+fra for two"
+            - name: psm
+              type: integer
+              default: 1
+              description: "How tesseract reads the page (--psm): 1 finds the layout and turns the picture, 3 finds only the layout"
+            - name: oem
+              type: integer
+              default: 3
+              description: Which engine of tesseract reads the text (--oem). 3 takes the one that is there
+          # body is the extracted text. A missing tesseract is an error. The HTTP envelope stays inside the call.
+          output: "{{ output('call').body }}"
+        resources:
+          - actionId: call
+            name: OCR
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/ocr_image/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 120s
+              data:
+                file: "{{ get('ocr_image.file') }}"
+                language: "{{ get('ocr_image.language') }}"
+                psm: "{{ get('ocr_image.psm') }}"
+                oem: "{{ get('ocr_image.oem') }}"

@@ -1,0 +1,95 @@
+version: 1.0.2
+kdeps: '>=3.10.0'
+requires:
+    schemas/v1: any
+    tools/computer_use: any
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: computer_use
+          description: "Do a task on this computer's screen with Agent S. Needs a screen and the key of a vision model, such as OPENROUTER_API_KEY"
+          version: "1.0.2"
+        interface:
+          inputs:
+            - name: task
+              type: string
+              required: true
+              description: "What to do on the screen, in plain words"
+            - name: provider
+              type: string
+              default: open_router
+              description: "Who runs the model that plans the work: open_router, openai, anthropic, gemini, azure or vllm"
+            - name: model
+              type: string
+              default: google/gemini-3.8-flash
+              description: The model that plans the work. It must be able to read pictures
+            - name: apiKey
+              type: string
+              description: The key of that provider. Without it, kdeps reads the environment variable of the provider, such as OPENROUTER_API_KEY
+            - name: maxSteps
+              type: integer
+              default: 15
+              description: The most steps before the component stops
+            - name: modelUrl
+              type: string
+              description: The address of the planning model. Default https://openrouter.ai/api/v1 for open_router
+            - name: groundProvider
+              type: string
+              default: open_router
+              description: "Who runs the model that finds things on the screen: open_router, huggingface or vllm"
+            - name: groundModel
+              type: string
+              default: bytedance/ui-tars-1.5-7b
+              description: The model that finds things on the screen
+            - name: groundUrl
+              type: string
+              default: https://openrouter.ai/api/v1
+              description: The address of that model
+            - name: groundApiKey
+              type: string
+              description: The key for that model. Default apiKey, then OPENROUTER_API_KEY
+            - name: groundingWidth
+              type: integer
+              default: 1920
+              description: "Width of the grounding model's coordinate space (1000 for UI-TARS-72B)"
+            - name: groundingHeight
+              type: integer
+              default: 1080
+              description: "Height of the grounding model's coordinate space (1000 for UI-TARS-72B)"
+            - name: reflection
+              type: boolean
+              default: true
+              description: Let a second call to the model check each step
+            - name: outputDir
+              type: string
+              description: "Folder for one screenshot per step"
+          # The tool returns {success, finished, failed, steps, screen}.
+          output: "{{ fromJSON(output('call').body) }}"
+        resources:
+          - actionId: call
+            name: Computer use
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/computer_use/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 1800s  # hard stop for the whole task; maxSteps usually ends it first
+              data:
+                task: "{{ get('computer_use.task') }}"
+                provider: "{{ get('computer_use.provider') }}"
+                model: "{{ get('computer_use.model') }}"
+                modelUrl: "{{ get('computer_use.modelUrl') }}"
+                apiKey: "{{ get('computer_use.apiKey') }}"
+                groundProvider: "{{ get('computer_use.groundProvider') }}"
+                groundModel: "{{ get('computer_use.groundModel') }}"
+                groundUrl: "{{ get('computer_use.groundUrl') }}"
+                groundApiKey: "{{ get('computer_use.groundApiKey') }}"
+                groundingWidth: "{{ get('computer_use.groundingWidth') }}"
+                groundingHeight: "{{ get('computer_use.groundingHeight') }}"
+                maxSteps: "{{ get('computer_use.maxSteps') }}"
+                reflection: "{{ get('computer_use.reflection') }}"
+                outputDir: "{{ get('computer_use.outputDir') }}"

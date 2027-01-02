@@ -983,7 +983,7 @@
       ]
     },
     "components/browser": {
-      "latest": "1.2.1",
+      "latest": "1.2.2",
       "description": "Use a web page as a person does: click, fill in forms, sign in, take a screenshot",
       "category": "components",
       "versions": [
@@ -1045,6 +1045,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 501,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.2.2",
+          "sha256": "aa1321f0654bcd9565bee5433fb5be9c1a517a64a47062efe92f443ef55e9772",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/browser": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 531,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -1575,7 +1587,7 @@
       ]
     },
     "components/computer_use": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Do a task on this computer's screen with Agent S. Needs a screen and the key of a vision model, such as OPENROUTER_API_KEY",
       "category": "components",
       "versions": [
@@ -1602,6 +1614,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 509,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "99ff52972415d62f0681b3e0e3ef5833abd734bd33a2d2957a0b203c4efb0078",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/computer_use": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 546,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -1881,7 +1905,7 @@
       ]
     },
     "components/email_read": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Read emails of a mailbox over IMAP, as a list. Needs a mailbox: EMAIL_ADDRESS and EMAIL_PASSWORD",
       "category": "components",
       "versions": [
@@ -1920,11 +1944,23 @@
           "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
           "tokens": 320,
           "date": "2027-01-01T01:00:48.73965584Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "e76696e8883d7c802ccf79abae71f9e94d8cbc4282ae35a3d0f29a05a2f9151d",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.61.0",
+            "tools/email_read": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 320,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
     "components/email_send": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Send an email, with text or HTML and attachments. Needs a mailbox: EMAIL_ADDRESS and EMAIL_PASSWORD",
       "category": "components",
       "versions": [
@@ -1963,11 +1999,23 @@
           "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
           "tokens": 305,
           "date": "2027-01-01T01:00:48.73965584Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "01e08b5fd1c4e8ea60af1e2530d2a1466c786442f0f93358c7f7202c82f479dc",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/email_send": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 305,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
     "components/embedding": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "description": "Save texts on this computer and search them by their words, with no database server",
       "category": "components",
       "versions": [
@@ -2040,6 +2088,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 495,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "bdb789fab6f39974308be1b370ab9e095c47f06b0893fbd59006e02602b5c6a7",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/embedding": "\u003e=1.2.0"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 523,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -2277,7 +2337,7 @@
       ]
     },
     "components/exec": {
-      "latest": "1.3.1",
+      "latest": "1.3.2",
       "description": "Run a shell command or a program, and get its output and exit code",
       "category": "components",
       "versions": [
@@ -2374,6 +2434,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 245,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.3.2",
+          "sha256": "30fd9357e81cf2b6d8543225888f236ab734d51ea0aa60c5e6c7beafd9e1b6ca",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/exec": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 242,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -2445,7 +2517,7 @@
       ]
     },
     "components/file": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "description": "Work with files and folders: read, write, copy, move, delete, list",
       "category": "components",
       "versions": [
@@ -2538,6 +2610,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 421,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "999626cd0e7412e61f374989921c8d220a8435602bb4d2194ebb75fd1c821bc5",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/file_ops": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 445,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -2769,7 +2853,7 @@
       ]
     },
     "components/generate_image": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Make a picture from a text. Needs an OpenAI key in OPENAI_API_KEY, or a server of your own",
       "category": "components",
       "versions": [
@@ -2796,6 +2880,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 346,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "8020b3c5ed02f5423b55e1f28c62c3634aa1875059b3aa4025f7113fe85e8431",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/generate_image": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 346,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -3420,7 +3516,7 @@
       ]
     },
     "components/http_request": {
-      "latest": "1.6.1",
+      "latest": "1.6.2",
       "description": "Get data from a web address (URL) or send data to it: call any HTTP API",
       "category": "components",
       "versions": [
@@ -3548,6 +3644,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 584,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.6.2",
+          "sha256": "432beab9fb4fdecfcfbdc7a37d57651d26c3ce8e05885e6cd1238e5806b92ac5",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/http_request": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 718,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -4022,7 +4130,7 @@
       ]
     },
     "components/later_add": {
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "description": "Run the workflow again at a later time: a reminder, a follow-up",
       "category": "components",
       "versions": [
@@ -4049,6 +4157,18 @@
           "commit": "0d4f4e38b7f00416a6f8641811038c60f4fca2f7",
           "tokens": 367,
           "date": "2027-01-01T01:00:48.73965584Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "0531926fc47c7b68de88ab53311c10630b3c7e38461918cc2df29531c0049ddc",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/later_add": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 367,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -4190,7 +4310,7 @@
       ]
     },
     "components/load_document": {
-      "latest": "1.9.1",
+      "latest": "1.9.2",
       "description": "Get the text of a document: PDF, Word, Excel, PowerPoint, or a web page",
       "category": "components",
       "versions": [
@@ -4366,6 +4486,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 382,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.9.2",
+          "sha256": "1d1681564fbf87f7d3568e842ef942137c733a4b7dc2461c8fbe9073c9ffb54b",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/load_document": "\u003e=1.8.0"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 382,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -4924,7 +5056,7 @@
       ]
     },
     "components/ocr_image": {
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "description": "Get the text out of a picture, such as a photo of a receipt (OCR), on your computer",
       "category": "components",
       "versions": [
@@ -4995,11 +5127,23 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 171,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "b806cdd4783030fb3e2f0d03269bffaa13b954d4de19e6a8bedea7d463a06cd6",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/ocr_image": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 185,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
     "components/ocr_pdf": {
-      "latest": "1.0.1",
+      "latest": "1.0.2",
       "description": "Get the text out of a scanned PDF (OCR), on your computer",
       "category": "components",
       "versions": [
@@ -5026,6 +5170,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 149,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "c708c87f09b05c645777a70ec230fb28bf018fafe2c965007a773024c21c7a25",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/ocr_pdf": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 158,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -5209,7 +5365,7 @@
       ]
     },
     "components/python": {
-      "latest": "1.3.1",
+      "latest": "1.3.2",
       "description": "Run Python code, and use what it prints in the next step",
       "category": "components",
       "versions": [
@@ -5306,6 +5462,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 352,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.3.2",
+          "sha256": "80afc281ce8adfa45cb9c7d6339a5e3d7d46d0873a803b085fdd956310a9dd64",
+          "kdeps": "\u003e=3.32.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.10.0",
+            "tools/python": "\u003e=1.2.0"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 357,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -5544,7 +5712,7 @@
       ]
     },
     "components/search_local": {
-      "latest": "1.4.1",
+      "latest": "1.4.2",
       "description": "Find files on this computer by name or by the text in them",
       "category": "components",
       "versions": [
@@ -5647,6 +5815,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 282,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.4.2",
+          "sha256": "7c17630d677fdecea45386e7c236ae0e8d1b197ce6ca45ef1f333a478d88b6d3",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/search_local": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 293,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -6157,7 +6337,7 @@
       ]
     },
     "components/sql": {
-      "latest": "1.3.0",
+      "latest": "1.3.1",
       "description": "Run SQL against PostgreSQL, MySQL/MariaDB, SQLite, SQL Server or Oracle - one query, or several in a transaction",
       "category": "components",
       "versions": [
@@ -6262,6 +6442,18 @@
           "commit": "245477dad393c0c51e098e15410013263e31a33c",
           "tokens": 377,
           "date": "2027-01-01T04:10:37.723882798Z"
+        },
+        {
+          "version": "1.3.1",
+          "sha256": "51eb073492cfd9bb4a8b82203a5f4b31986f46eb5f6b7e4611dd6e0f142c6a0a",
+          "kdeps": "\u003e=3.41.1",
+          "requires": {
+            "schemas/v1": "\u003e=1.0.4",
+            "tools/sql_ops": "\u003e=1.2.0"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 388,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -6908,7 +7100,7 @@
       ]
     },
     "components/transcribe_audio": {
-      "latest": "1.3.2",
+      "latest": "1.3.3",
       "description": "Turn speech in an audio or video file into text. Needs a key of OpenAI (OPENAI_API_KEY) or Groq (GROQ_API_KEY), or a server of your own",
       "category": "components",
       "versions": [
@@ -7013,6 +7205,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 310,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.3.3",
+          "sha256": "46b8b6e6c88c8b7d70a07c5e2aeff7d51e3d93bbaea7c4977f7d6b333d2077eb",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/transcribe_audio": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 331,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },
@@ -7092,7 +7296,7 @@
       ]
     },
     "components/vector_store": {
-      "latest": "1.1.4",
+      "latest": "1.1.5",
       "description": "Save documents in your vector database and find those that fit a question. Needs a vector database of your own, such as Qdrant, and an embedding model",
       "category": "components",
       "versions": [
@@ -7164,6 +7368,18 @@
           "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
           "tokens": 433,
           "date": "2027-01-02T09:33:29.011539911Z"
+        },
+        {
+          "version": "1.1.5",
+          "sha256": "ee31fd77b680daabe2fb1788da7d8f223937dc819b2605a37bfe8b769526cdc5",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/vector_store": "any"
+          },
+          "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
+          "tokens": 455,
+          "date": "2027-01-02T10:25:45.265961494Z"
         }
       ]
     },

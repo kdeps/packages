@@ -1,0 +1,68 @@
+version: 1.4.2
+kdeps: '>=3.48.0'
+requires:
+    schemas/v1: '>=2.59.0'
+    tools/search_local: any
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: search_local
+          description: Find files on this computer by name or by the text in them
+          version: "1.4.2"
+        interface:
+          inputs:
+            - name: query
+              type: string
+              description: The words to look for. Give a query or a glob
+            - name: path
+              type: string
+              description: The folder to look in. Without it, the folder where kdeps runs
+            - name: glob
+              type: string
+              description: Only files with a name that fits, such as *.go
+            - name: limit
+              type: number
+              default: 3
+              description: The most results to return
+            - name: index
+              type: boolean
+              description: true keeps an index of the folder, and gives the files that fit best first
+            - name: fuzzy
+              type: boolean
+              description: "With index: also find words with a spelling mistake"
+            - name: maxDistance
+              type: integer
+              default: 2
+              description: "With fuzzy: how many letters can be different"
+            - name: indexDBPath
+              type: string
+              description: The file of the index. Without it, a file in the kdeps data of the folder
+            - name: graphBoost
+              type: boolean
+              description: "With index: files that a good result links to come higher"
+          # fromJSON returns the result map (results, count) rather than JSON text.
+          output: "{{ fromJSON(output('call').body) }}"
+          outputFields: [results, count, path, folders, errors]
+        resources:
+          - actionId: call
+            name: Search local files
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/search_local/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 30s
+              data:
+                query: "{{ get('search_local.query') }}"
+                path: "{{ get('search_local.path') }}"
+                glob: "{{ get('search_local.glob') }}"
+                limit: "{{ get('search_local.limit') }}"
+                index: "{{ get('search_local.index') }}"
+                fuzzy: "{{ get('search_local.fuzzy') }}"
+                maxDistance: "{{ get('search_local.maxDistance') }}"
+                indexDBPath: "{{ get('search_local.indexDBPath') }}"
+                graphBoost: "{{ get('search_local.graphBoost') }}"

@@ -1,0 +1,68 @@
+version: 1.9.2
+kdeps: '>=3.48.0'
+requires:
+    schemas/v1: any
+    tools/load_document: '>=1.8.0'
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: load_document
+          description: "Get the text of a document: PDF, Word, Excel, PowerPoint, or a web page"
+          version: "1.9.2"
+        interface:
+          inputs:
+            - name: source
+              type: string
+              required: true
+              description: Path of the document, or a web address that begins with https://
+            - name: type
+              type: string
+              description: Document type, such as pdf, docx, xlsx, pptx, html, markdown, csv, json, jsonl, xml, yaml, toml, archive (zip, tar), email (eml, msg, mbox) or subtitles (srt, vtt). Omitted types follow the file extension
+            - name: sections
+              type: boolean
+              description: Markdown and HTML - true gives one document for each heading with the text below it. Subtitles - one for each minute
+            - name: chunkSize
+              type: number
+              default: 0
+              description: Split into chunks of this many characters (for RAG). 0 = no splitting
+            - name: chunkOverlap
+              type: number
+              default: 0
+              description: Characters of overlap between consecutive chunks
+            - name: columns
+              type: array
+              description: CSV and Excel - optional column filter. Empty loads all columns
+            - name: records
+              type: string
+              description: JSON, XML, YAML and TOML - where the records are, such as orders or Invoice.InvoiceLine. Gives one document for each record
+            - name: password
+              type: string
+              description: PDF only - decryption password for encrypted PDFs
+            - name: chunkSplitter
+              type: string
+              description: Splitting strategy when chunkSize is set - recursive (default), token, or markdown
+          # body is the handler text. The HTTP envelope stays inside the call.
+          output: "{{ output('call').body }}"
+        resources:
+          - actionId: call
+            name: Load a document
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/load_document/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 300s  # a page on the web can be slow
+              data:
+                source: "{{ get('load_document.source') }}"
+                type: "{{ get('load_document.type') }}"
+                columns: "{{ get('load_document.columns') }}"
+                records: "{{ get('load_document.records') }}"
+                sections: "{{ get('load_document.sections') }}"
+                password: "{{ get('load_document.password') }}"
+                chunkSize: "{{ get('load_document.chunkSize') }}"
+                chunkOverlap: "{{ get('load_document.chunkOverlap') }}"
+                chunkSplitter: "{{ get('load_document.chunkSplitter') }}"
