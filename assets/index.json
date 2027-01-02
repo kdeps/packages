@@ -15096,7 +15096,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.74.0",
+      "latest": "2.75.0",
       "category": "schemas",
       "versions": [
         {
@@ -15793,6 +15793,13 @@
           "kdeps": "\u003e=3.50.0",
           "commit": "ffa70090006fabc1f8d553d55a5560961b6ebe9c",
           "date": "2027-01-02T00:48:18.463855105Z"
+        },
+        {
+          "version": "2.75.0",
+          "sha256": "d7a4ede506a0a5ce2b50595259239215b9972608a42d83c7435ea6eec0ad98cf",
+          "kdeps": "\u003e=3.50.0",
+          "commit": "273697dcf7d04afb77e6b4b05c48f44953a036da",
+          "date": "2027-01-02T05:58:23.316278883Z"
         }
       ]
     },
@@ -20345,6 +20352,7 @@
         "kdeps run",
         "kdeps schema",
         "kdeps explain",
+        "kdeps alerts",
         "kdeps build",
         "kdeps info"
       ],
@@ -20372,8 +20380,8 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps new",
-        "kdeps run",
         "kdeps validate",
+        "kdeps run",
         "kdeps export mcp",
         "kdeps build",
         "kdeps replay"
@@ -20741,9 +20749,9 @@
         "kdeps run",
         "kdeps config",
         "kdeps doctor",
+        "kdeps alerts",
         "kdeps build",
-        "kdeps env",
-        "kdeps model-server client-config"
+        "kdeps env"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -20805,9 +20813,9 @@
         "kdeps validate",
         "kdeps run",
         "kdeps schema",
+        "kdeps alerts",
         "kdeps doctor",
-        "kdeps env",
-        "kdeps explain"
+        "kdeps env"
       ],
       "code": [
         "kdeps (agent loop)",
