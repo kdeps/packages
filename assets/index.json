@@ -21306,6 +21306,7 @@
         "kdeps validate",
         "kdeps run",
         "kdeps ask",
+        "kdeps measure",
         "kdeps export mcp",
         "kdeps build"
       ],
