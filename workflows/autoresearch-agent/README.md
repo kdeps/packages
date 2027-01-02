@@ -38,7 +38,8 @@ or to put back, and the budget are code (`scripts/autoresearch.py`).
 
 ## You need
 
-`python3`, [`uv`](https://docs.astral.sh/uv/), a folder with an experiment to
+[Python 3](https://kdeps.com/workflow/programs#python),
+[uv](https://kdeps.com/workflow/resources/python#install-uv), a folder with an experiment to
 start it in, and about 3 GB of disk space for one local model (`ministral3`),
 which downloads the first time. No API key.
 

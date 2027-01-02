@@ -16,6 +16,9 @@ A folder to work in, such as the repository to review, and about 3 GB of disk
 space for one local model (`ministral3`), which downloads the first time. No
 API key.
 
+[git](https://kdeps.com/workflow/programs#git) and [Python 3](https://kdeps.com/workflow/programs#python), for the
+steps and the tools that read the repository.
+
 ## Run it
 
 The agent works in the folder where you start kdeps. Start it in the
