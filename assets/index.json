@@ -20775,6 +20775,7 @@
         "kdeps model-server build",
         "kdeps model-server export iso",
         "kdeps model-server export k8s",
+        "kdeps model-server router",
         "kdeps model-server run"
       ],
       "code": [
