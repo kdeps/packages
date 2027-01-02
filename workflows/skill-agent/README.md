@@ -31,6 +31,12 @@ export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run skill-agent
 ```
 
+Leave it running. For the commands on this page, open a second terminal and set the same token there:
+
+```bash
+export KDEPS_API_AUTH_TOKEN=dev-token
+```
+
 ```bash
 curl -X POST http://127.0.0.1:17310/api/v1/run \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" \
@@ -83,7 +89,7 @@ A skill that fits has these properties:
   "Assumptions".
 - It only reads. This agent has no tool that writes.
 
-The agent stops after 40 model calls for one request (`loop.maxRounds` in `workflow.yaml`).
+The agent stops after 12 model calls for one request (`loop.maxRounds` in `workflow.yaml`).
 
 ## What the agent can do
 
@@ -124,6 +130,10 @@ The review has the form that the skill asks for, but it is not deep: the
 change has a shell command that is made from an argument, and the review calls
 that "straightforward". A model of 3B parameters proves that the agent works.
 For a review that you can trust, use a larger model.
+
+Version 1.1.4 gives the model room for a longer skill and a longer diff. On the
+same kind of computer a review of a small change took 30 minutes, and it found
+the unsafe `eval` in that change. A cloud model is much faster.
 
 ## Test it
 
