@@ -140,6 +140,12 @@ kdeps install prioritize
 kdeps test .                       # 3 evals
 export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .                        # port 17280
+```
+
+Leave it running. In a second terminal, in the same folder:
+
+```bash
+export KDEPS_API_AUTH_TOKEN=dev-token
 
 curl -X POST http://127.0.0.1:17280/api/v1/prioritize \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" \

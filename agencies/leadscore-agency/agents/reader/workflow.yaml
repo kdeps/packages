@@ -62,6 +62,8 @@ resources:
       - set('demo', lower(string(get('r').demo_requested ?? '')))
       - set('budget', lower(string(get('r').budget_confirmed ?? '')))
       - "set('noteText', lower(string(get('note') ?? '')))"
+      # The model can miss a plain "we would like a quote": these words say it as well.
+      - "set('asks', get('noteText') matches env('LEADSCORE_ASK_WORDS', '(like|want|need|send|give|get|request|asked|please)[^.!?]{0,40}(quote|demo|trial|price offer)') && !(get('noteText') matches '(not|no|never|n.t) [^.!?]{0,40}(quote|demo|trial|price offer)'))"
       - "set('digits', replace(replace(replace(get('noteText'), ',', ''), '.', ''), ' ', ''))"
       - "set('empText', get('emp') matches '^[0-9]+([.][0-9]+)?$' ? string(int(float(get('emp')))) : '')"
     apiResponse:
@@ -74,7 +76,7 @@ resources:
         timeline_days: >-
           get('days') matches '^[0-9]+([.][0-9]+)?$' ? float(get('days')) : ''
         demo_requested: >-
-          get('demo') in ['true', 'yes'] ? ((get('noteText') matches env('LEADSCORE_DEMO_WORDS', 'demo|trial|quote|offer|proposal|meeting|call|pricing|price')) ? 1 : '') : (get('demo') in ['false', 'no'] ? 0 : '')
+          get('demo') in ['true', 'yes'] ? ((get('noteText') matches env('LEADSCORE_DEMO_WORDS', 'demo|trial|quote|offer|proposal|meeting|call|pricing|price')) ? 1 : '') : (get('demo') in ['false', 'no'] ? 0 : (get('asks') ? 1 : ''))
         budget_confirmed: >-
           get('budget') in ['true', 'yes'] ? ((get('noteText') matches env('LEADSCORE_BUDGET_WORDS', 'budget|fund|money|financ|approved|set aside')) ? 1 : '') : (get('budget') in ['false', 'no'] ? 0 : '')
 
@@ -123,3 +125,24 @@ evals:
           - {path: $.role, equals: decision_maker}
           - {path: $.demo_requested, equals: 1}
           - {path: $.budget_confirmed, equals: ""}
+
+  # The model misses a request that the note has in plain words.
+  - name: finds a request for a quote that the model missed
+    input:
+      note: "Hello, we would like a quote for a new boiler for our office."
+    mock:
+      read: {employees: null, role: null, timeline_days: 14, demo_requested: null, budget_confirmed: null}
+    assert:
+      body:
+        jsonPath:
+          - {path: $.demo_requested, equals: 1}
+
+  - name: does not take a refusal for a request
+    input:
+      note: "They do not want a demo now."
+    mock:
+      read: {employees: null, role: null, timeline_days: null, demo_requested: null, budget_confirmed: null}
+    assert:
+      body:
+        jsonPath:
+          - {path: $.demo_requested, equals: ""}

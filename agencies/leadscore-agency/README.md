@@ -49,9 +49,15 @@ Or run it from the source folder:
 
 ```bash
 kdeps validate .
-kdeps test .                          # 28 evals, no model and no network
+kdeps test .                          # 30 evals, no model and no network
 export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
+```
+
+Leave it running. For the commands on this page, open a second terminal and set the same token there:
+
+```bash
+export KDEPS_API_AUTH_TOKEN=dev-token
 ```
 
 ## Use it in the browser
@@ -219,7 +225,7 @@ for that rule, and decide.
 To try both checks with made-up data:
 
 ```bash
-python3 demo/seed.py http://127.0.0.1:17220 $KDEPS_API_AUTH_TOKEN   # 24 leads with outcomes, no model
+curl -s https://raw.githubusercontent.com/kdeps/packages/main/agencies/leadscore-agency/demo/seed.py | python3 - http://127.0.0.1:17220 $KDEPS_API_AUTH_TOKEN   # 24 leads with outcomes, no model
 ```
 
 ## Ask the data
@@ -276,6 +282,7 @@ business, change the rules: company size means little for a household.
 | `LEADSCORE_MODEL` | `llama3.2:3b` | The model of the reader and the explainer |
 | `LEADSCORE_ASK_MODEL` | `ministral3` | The model of `/api/v1/ask`. It must call tools |
 | `LEADSCORE_DEMO_WORDS`, `LEADSCORE_BUDGET_WORDS` | English words | Regular expressions. The reader accepts "asked for a demo" or "has a budget" only when the note has one of the words |
+| `LEADSCORE_ASK_WORDS` | "like/want/need/send … a quote/demo/trial" in English | A regular expression. When the model finds no request and the note matches, the reader counts it as a request for a demo |
 | `KDEPS_API_AUTH_TOKEN` | none | The bearer token of the API |
 
 The data is in `agents/desk/data/leadscore.db` (SQLite).
