@@ -33,6 +33,9 @@ About 5 GB of disk space for two local models (`llama3.2:3b` and
 `ministral3`), which download the first time. No API key. An internet
 connection for the web search.
 
+[Python 3](https://kdeps.com/workflow/programs#python), for the steps that search the
+web and read a page.
+
 ## Run it
 
 Install it from [kdeps.io](https://kdeps.io):
