@@ -66,7 +66,7 @@ kdeps test agencies/frontdesk-agency
 
    ```bash
    python3 .github/scripts/check_packages.py --base origin/main
-   (cd .github/a11y && npm ci && npx playwright install chromium && npm test)
+   (cd tools/a11y && npm ci && npx playwright install chromium && npm test)
    ```
 5. After the merge here, run `kdeps publish` with the raw URL of the archive on `main`. Save its output as `formulas/<name>.yaml` in kdeps/registry, with `github: kdeps/packages` and `readme: <folder>/README.md`.
 
