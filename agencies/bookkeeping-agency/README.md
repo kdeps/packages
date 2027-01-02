@@ -59,8 +59,10 @@ POST /api/v1/ask           an agent loop answers questions with sql_read        
 
 ## You need
 
-About 3 GB of disk space for one local model (`ministral3`), which downloads
-the first time. No API key. The bank lines stay on your machine.
+3.2 GB of disk space for one local model (`ministral3`), which downloads at the
+first start, and a computer with 8 GB of memory. No API key. The bank lines stay on your machine.
+
+Without a graphics card, an answer to a question (`/api/v1/ask`) takes 1 to 5 minutes.
 
 ## Run it
 
@@ -122,7 +124,8 @@ In Windows PowerShell, the `curl` commands on this page fail as written. [Call y
 ```
 
 The same file can be sent twice: a line that is there is not saved again.
-`"suggest": false` runs no model.
+`"suggest": false` runs no model. Else the answer comes when the model has a
+suggestion for each new vendor: wait for it before you decide the lines.
 
 ### 2. Review the exceptions
 
@@ -149,7 +152,8 @@ curl -X POST http://127.0.0.1:17300/api/v1/decisions \
   -d '{"transaction": 3, "decision": "accept", "reviewer": "Ana", "remember": true, "seconds": 5.5}'
 ```
 
-- `accept` books the line into `account`, or into the suggested account.
+- `accept` books the line into `account`, or into the suggested account. A
+  line with no suggestion needs `account`, such as `"account": "Rent"`.
   With `"remember": true` the agency makes a rule for this vendor of this
   client, and books the other lines of the vendor that wait only for a rule
   (`also_booked`).

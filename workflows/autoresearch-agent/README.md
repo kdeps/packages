@@ -40,8 +40,9 @@ or to put back, and the budget are code (`scripts/autoresearch.py`).
 
 [Python 3](https://kdeps.com/workflow/programs#python),
 [uv](https://kdeps.com/workflow/resources/python#install-uv), a folder with an experiment to
-start it in, and about 3 GB of disk space for one local model (`ministral3`),
-which downloads the first time. No API key.
+start it in, and 3.2 GB of disk space for one local model (`ministral3`),
+which downloads at the first start. A computer with 8 GB of memory. No API key.
+Without a graphics card, each attempt takes 1 to 3 minutes.
 
 ## Run it
 

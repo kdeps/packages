@@ -35,9 +35,11 @@ A finding that points to a message that does not exist is dropped.
 
 ## You need
 
-About 3 GB of disk space for one local model (`ministral3`), which downloads
-the first time. No API key. For your own digest, access to Slack or Jira; the
+3.2 GB of disk space for one local model (`ministral3`), which downloads at the
+first start, and a computer with 8 GB of memory. No API key. For your own digest, access to Slack or Jira; the
 example needs neither.
+
+Without a graphics card, an answer to a question (`/api/v1/ask`) takes 1 to 5 minutes.
 
 ## Run it
 

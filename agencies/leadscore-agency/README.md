@@ -32,8 +32,10 @@ POST /api/v1/ask         an agent loop answers questions of the team with sql_re
 
 ## You need
 
-About 5 GB of disk space for two local models (`llama3.2:3b` and
-`ministral3`), which download the first time. No API key.
+5.5 GB of disk space for two local models (`llama3.2:3b` and `ministral3`), which
+download at the first start, and a computer with 16 GB of memory. No API key.
+
+Without a graphics card, an answer to a question (`/api/v1/ask`) takes 1 to 5 minutes.
 
 ## Run it
 
@@ -173,7 +175,7 @@ Tell the desk how each lead ended:
 ```bash
 curl -X POST http://127.0.0.1:17220/api/v1/outcome \
   -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" -H "Content-Type: application/json" \
-  -d '{"id": 25, "won": true}'
+  -d '{"id": 1, "won": true}'
 ```
 
 `GET /api/v1/accuracy` then answers two questions, with numbers only:
@@ -184,7 +186,7 @@ curl -X POST http://127.0.0.1:17220/api/v1/outcome \
   that a rule counted for, against the other closed leads. A rule that adds
   points but does not win more often has the verdict `review`.
 
-With the 24 demo leads:
+With the 24 demo leads of [the next step](#4-check-that-no-group-scores-lower-for-its-profile):
 
 ```json
 "findings": [

@@ -52,8 +52,10 @@ on your own messages: the safe way out (a person reads it) is what counts.
 
 ## You need
 
-About 5 GB of disk space for two local models (`llama3.2:3b` and
-`ministral3`), which download the first time. No API key.
+5.5 GB of disk space for two local models (`llama3.2:3b` and `ministral3`), which
+download at the first start, and a computer with 16 GB of memory. No API key.
+
+Without a graphics card, an answer to a question (`/api/v1/ask`) takes 1 to 5 minutes.
 
 ## Run it
 
@@ -141,6 +143,10 @@ Ana Reyes,+1 555 0101,Cleaning,Dr. Lee,2027-01-05 09:00,120,6,0
 Ben Ortiz,+1 555 0102,Cleaning,Dr. Lee,2027-01-05 10:00,120,2,2
 ,,Cleaning,Dr. Kim,2027-01-06 15:00,120,,
 ```
+
+The example has dates in January 2027. A round writes only to clients with an
+appointment that is still to come, so change the dates, or use the example of the
+web page, which starts tomorrow.
 
 A row without a client is a **free place**. The agent knows the usual column
 names (`name`, `patient`, `mobile`, `type`, `with`, `date` and `time`, `price`,
