@@ -1,0 +1,32 @@
+version: 1.0.4
+kdeps: '>=3.10.0'
+requires:
+    schemas/v1: any
+    tools/wikipedia: any
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: wikipedia
+          description: Look up a subject on Wikipedia and get the text about it
+          version: "1.0.2"
+        interface:
+          inputs:
+            - name: query
+              type: string
+              required: true
+              description: Topic to look up
+          output: "{{ output('call').body }}"
+        resources:
+          - actionId: call
+            name: Lookup
+            httpClient:
+              method: POST
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/wikipedia/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 30s
+              data:
+                query: "{{ get('wikipedia.query') }}"

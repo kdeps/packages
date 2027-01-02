@@ -141,8 +141,8 @@
       ]
     },
     "components/a2a": {
-      "latest": "1.1.0",
-      "description": "Call one skill of an A2A agent, local or remote, through the kdeps API",
+      "latest": "1.1.1",
+      "description": "Ask an agent of another system that speaks A2A to do a task",
       "category": "components",
       "versions": [
         {
@@ -168,12 +168,24 @@
           "commit": "2f33a1e4b7ce8a8135d8823b1f8a5a0e89771807",
           "tokens": 317,
           "date": "2026-12-17T06:27:36.719840782Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "cc6402bd01c3bc6954413bc60fac0f9bc8779dcea2ce4c6436d891610c6e84f3",
+          "kdeps": "\u003e=3.32.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.10.0",
+            "tools/a2a_call": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 314,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/airtable_delete": {
-      "latest": "1.0.1",
-      "description": "Delete an Airtable record. Needs an Airtable token in AIRTABLE_TOKEN",
+      "latest": "1.0.2",
+      "description": "Delete a record from an Airtable table. Needs an Airtable token in AIRTABLE_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -199,12 +211,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 55,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "5b88ef6d3849189777d7f4c41f14bd7a5596cc301cdecbd258b91e746d7fa741",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_delete": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 58,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/airtable_get": {
-      "latest": "1.1.1",
-      "description": "Read the Airtable API. Needs an Airtable token in AIRTABLE_TOKEN",
+      "latest": "1.1.2",
+      "description": "Get records from an Airtable table. Needs an Airtable token in AIRTABLE_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -253,12 +277,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 110,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "f9cf923bc6ebf4b73aeb45597ecc769e73d00a08f9e42e369c7b306efaf71b4f",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_get": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 113,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/airtable_patch": {
-      "latest": "1.0.2",
-      "description": "Update Airtable records. Needs an Airtable token in AIRTABLE_TOKEN",
+      "latest": "1.0.3",
+      "description": "Change records in an Airtable table. Needs an Airtable token in AIRTABLE_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -295,12 +331,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 93,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "48719397ba4128746d7165d51485f9127b3f4c00aec99535adb020b51b6e5067",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_patch": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 96,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/airtable_post": {
-      "latest": "1.0.2",
-      "description": "Write to the Airtable API. Needs an Airtable token in AIRTABLE_TOKEN",
+      "latest": "1.0.3",
+      "description": "Add records to an Airtable table. Needs an Airtable token in AIRTABLE_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -337,12 +385,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 89,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "81ae4b554553311487df19226a0e99a04d8d94cd382612fa89eb21d5b2d39b74",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/airtable_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 91,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/approval_grant": {
-      "latest": "1.0.3",
-      "description": "Grant a pending approval token through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Say yes to an action that waits for approval",
       "category": "components",
       "versions": [
         {
@@ -388,12 +448,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 45,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "d23e384ee46349ec081064fc11c813d343332a82c1cf3beda36247efeeb13534",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_grant": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 43,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/approval_list": {
-      "latest": "1.0.4",
-      "description": "List approval tokens through the kdeps API",
+      "latest": "1.0.5",
+      "description": "List the actions that wait for approval, and those that have it",
       "category": "components",
       "versions": [
         {
@@ -451,12 +523,24 @@
           "commit": "c87fddf5a8b2e91d66f81a78f384996d6e7fa967",
           "tokens": 58,
           "date": "2026-12-17T11:42:16.265928377Z"
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "595dc677978b23785f2c6863dcf7473687d189fee15d9fe2866667632d1aba5a",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_list": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 63,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/approval_request": {
-      "latest": "1.0.3",
-      "description": "Request an approval token through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Ask a person to approve an action before it runs",
       "category": "components",
       "versions": [
         {
@@ -502,12 +586,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 72,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "ca48d687c2b6da5c2bc3f973e7671b551d2fe233ec2a1828e08113c61ed6c710",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_request": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 72,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/approval_revoke": {
-      "latest": "1.0.3",
-      "description": "Revoke an approval token through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Take back an approval that was given",
       "category": "components",
       "versions": [
         {
@@ -553,6 +649,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 37,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "cdd984688e30dc882649f296f27d977ce1d942d0834b0689f3b20440dc09de72",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/approval_revoke": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 34,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -631,8 +739,8 @@
       ]
     },
     "components/bash_exec": {
-      "latest": "1.1.0",
-      "description": "Run a shell command through the kdeps API",
+      "latest": "1.1.1",
+      "description": "Run a shell command and get its output as text, also in the background. To use the exit code, take exec",
       "category": "components",
       "versions": [
         {
@@ -690,12 +798,24 @@
           "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
           "tokens": 108,
           "date": "2026-12-25T09:04:48.031076445Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "9341aa68b2b151543f701e0b505508040ed62063c4abe5f3a3797a8d1d6fc609",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_exec": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 123,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/bash_job_list": {
-      "latest": "1.0.3",
-      "description": "List background shell jobs through the kdeps API",
+      "latest": "1.0.4",
+      "description": "List the shell commands that run in the background",
       "category": "components",
       "versions": [
         {
@@ -741,12 +861,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 17,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "9dcc0c2b9791e7ce34f6bc448d1b69b13c767d69f66855f13cc7a62b786f0ca9",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_job_list": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 17,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/bash_job_stop": {
-      "latest": "1.0.0",
-      "description": "Stop a background shell job through the kdeps API",
+      "latest": "1.0.1",
+      "description": "Stop a shell command that runs in the background",
       "category": "components",
       "versions": [
         {
@@ -760,12 +892,24 @@
           "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
           "tokens": 40,
           "date": "2026-12-25T09:04:48.031076445Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "64b3252cac8996e88159a855dd9b45ec368779b4b273006ca3de76a62e61778a",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_job_stop": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 39,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/bash_job_wait": {
-      "latest": "1.1.0",
-      "description": "Wait for a background shell job through the kdeps API",
+      "latest": "1.1.1",
+      "description": "Wait for a shell command in the background, and get its output",
       "category": "components",
       "versions": [
         {
@@ -823,12 +967,24 @@
           "commit": "cd83d0f152c966869b9efb34d600d6d9a961b9f1",
           "tokens": 80,
           "date": "2026-12-25T09:04:48.031076445Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "b7e047c691c8508a88472955d4ac0108285fdb8f9033c5d638a6656493d7e006",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/bash_job_wait": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 82,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/browser": {
-      "latest": "1.2.0",
-      "description": "Drive a real browser with Playwright through the kdeps API",
+      "latest": "1.2.1",
+      "description": "Use a web page as a person does: click, fill in forms, sign in, take a screenshot",
       "category": "components",
       "versions": [
         {
@@ -877,12 +1033,24 @@
           "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
           "tokens": 495,
           "date": "2026-12-24T02:49:21.654172535Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "aa0da8ceb0e5c44cca995d753fcc82fc88c250b3d69a4f556660e6ec5ac453bc",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/browser": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 501,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/browser_cdp_open": {
-      "latest": "1.0.1",
-      "description": "Find the DevTools websocket of a running Chrome through the kdeps API",
+      "latest": "1.0.2",
+      "description": "Connect to a Chrome browser that is already open, by its DevTools address",
       "category": "components",
       "versions": [
         {
@@ -907,6 +1075,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 23,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.2",
+          "sha256": "22cfab20358bd6402a3430450a936b54292759bf3fb86f310eb4b5cecf340ba7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/browser_cdp_open": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 24,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -942,8 +1122,8 @@
       ]
     },
     "components/calculator": {
-      "latest": "1.1.2",
-      "description": "Evaluate a math expression through the kdeps API",
+      "latest": "1.1.3",
+      "description": "Work out a math expression, such as (3 + 4) * 2",
       "category": "components",
       "versions": [
         {
@@ -1000,6 +1180,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 47,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.3",
+          "sha256": "c05e175c9c537014e0356bfa44063301a7d0f21abd3ef7e05364a69ee5ab9bd0",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/calculator": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 46,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -1236,8 +1428,8 @@
       ]
     },
     "components/clipboard_copy": {
-      "latest": "1.0.2",
-      "description": "Copy text to the system clipboard through the kdeps API",
+      "latest": "1.0.3",
+      "description": "Copy text to the clipboard of this computer",
       "category": "components",
       "versions": [
         {
@@ -1273,6 +1465,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 37,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "988e0d84d2db81efd4a27bc7a795a18b4dd6c59454a173e80993da407c5339bf",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/clipboard_copy": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 34,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -1464,8 +1668,8 @@
       ]
     },
     "components/discord_get": {
-      "latest": "1.0.2",
-      "description": "Read the Discord API. Needs the token of a Discord bot in DISCORD_BOT_TOKEN",
+      "latest": "1.0.3",
+      "description": "Get messages, channels and members from Discord. Needs the token of a Discord bot in DISCORD_BOT_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -1502,12 +1706,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 52,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "35515ce0bd05b7b6ad757f659bf3682d68689279ec047d37b25d9be1c2d0ad9e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/discord_get": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 59,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/discord_post": {
-      "latest": "1.0.2",
-      "description": "Write to the Discord API. Needs the token of a Discord bot in DISCORD_BOT_TOKEN",
+      "latest": "1.0.3",
+      "description": "Send a message to a Discord channel. Needs the token of a Discord bot in DISCORD_BOT_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -1544,6 +1760,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 87,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "33966ac73653f90f3de903d130fe7d20dda28dd594d3ea5bb9dc15d2c9c068b7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/discord_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 90,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -1579,8 +1807,8 @@
       ]
     },
     "components/edit_file": {
-      "latest": "2.0.2",
-      "description": "Edit a file through the kdeps API and return the changed snippet",
+      "latest": "2.0.3",
+      "description": "Replace some text in a file, and get the changed lines",
       "category": "components",
       "versions": [
         {
@@ -1637,6 +1865,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 158,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "2.0.3",
+          "sha256": "b54662c6f560988b374a73648e5b13e9bbe58ec7b921bfb76e092a69f694c155",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/edit_file": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 156,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -1727,8 +1967,8 @@
       ]
     },
     "components/embedding": {
-      "latest": "1.1.0",
-      "description": "Run one embedding operation through the kdeps API",
+      "latest": "1.1.1",
+      "description": "Save texts on this computer and search them by their words, with no database server",
       "category": "components",
       "versions": [
         {
@@ -1788,12 +2028,24 @@
           "commit": "73080a67b4b74f435fc5bfe4de4a5719d2c94d5d",
           "tokens": 486,
           "date": "2026-12-31T11:20:04.648499016Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "f3a29b6dba1c2a39d216fe10683fdbd77f0765e17ee39e5260cd78fe6a933ec8",
+          "kdeps": "\u003e=3.47.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/embedding": "\u003e=1.2.0"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 495,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/embedding_search": {
-      "latest": "1.1.3",
-      "description": "Search the local embedding database through the kdeps API",
+      "latest": "1.1.4",
+      "description": "Search the texts that the embedding step saved",
       "category": "components",
       "versions": [
         {
@@ -1849,6 +2101,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 91,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.4",
+          "sha256": "d0cb23b6d0cd37dc7aa32d39fc519dba2accf9751795e198c2822a77f9c8ac22",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/embedding_search": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 88,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -2013,8 +2277,8 @@
       ]
     },
     "components/exec": {
-      "latest": "1.3.0",
-      "description": "Run a shell command through the kdeps API and return its stdout, stderr and exit code",
+      "latest": "1.3.1",
+      "description": "Run a shell command or a program, and get its output and exit code",
       "category": "components",
       "versions": [
         {
@@ -2098,12 +2362,24 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 250,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.3.1",
+          "sha256": "be3104a1204710b5087b3c51e2dcae14b6a1c6abf660248746831dcfc1b3cfa7",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/exec": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 245,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/feed_read": {
-      "latest": "1.3.0",
-      "description": "Read a news feed (RSS, Atom or JSON Feed) through the kdeps API",
+      "latest": "1.3.1",
+      "description": "Get the newest items of a news feed or a blog (RSS, Atom or JSON Feed)",
       "category": "components",
       "versions": [
         {
@@ -2153,12 +2429,24 @@
           "commit": "bc451ce5259832b05ef1aaf5036dfd58bed5750b",
           "tokens": 127,
           "date": "2027-01-01T01:38:29.625411197Z"
+        },
+        {
+          "version": "1.3.1",
+          "sha256": "9fedbe2a400e4d62745677bcaf5b151a95b8a2152045f939377ca6e3da4c9fd8",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.62.0",
+            "tools/feed_read": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 129,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/file": {
-      "latest": "1.1.0",
-      "description": "Structured filesystem operations (read, write, patch, list, delete, exists, mkdir, copy, move, append)",
+      "latest": "1.1.1",
+      "description": "Work with files and folders: read, write, copy, move, delete, list",
       "category": "components",
       "versions": [
         {
@@ -2238,6 +2526,18 @@
           "commit": "f24181de7600d20a80df949c40668d9157f5c233",
           "tokens": 430,
           "date": "2026-12-25T05:02:14.827565055Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "81f42790caa2a446558f2dcbcfb9bd71569bbc45b3160940c50f825dcd8f7e67",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/file_ops": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 421,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -2500,8 +2800,8 @@
       ]
     },
     "components/git": {
-      "latest": "1.1.0",
-      "description": "Structured git operations (status, diff, log, show, branch, remote, add, commit, checkout, init, clone, push, pull)",
+      "latest": "1.1.1",
+      "description": "Work with a git repository: status, diff, log, commit, branch, clone, pull, push",
       "category": "components",
       "versions": [
         {
@@ -2575,6 +2875,18 @@
           "commit": "44919905e4ab58c04515259103e1bd8b72575aa3",
           "tokens": 397,
           "date": "2026-12-24T07:00:29.236630771Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "12a0bbb48620a7c669d463d3b7ed0430e8c389f924ce49ac60ee23cef6395509",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/git_ops": "\u003e=2.2.0"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 388,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -2610,8 +2922,8 @@
       ]
     },
     "components/github_get": {
-      "latest": "1.1.1",
-      "description": "Read the GitHub REST API. Needs a GitHub token in GITHUB_TOKEN",
+      "latest": "1.1.2",
+      "description": "Get issues, pull requests, files and more from GitHub. Needs a GitHub token in GITHUB_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -2660,6 +2972,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 107,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "29b569d7a281760de0fc38420af97ab59de794af1702118d7b21cfc49da2851e",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/github_get": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 115,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -2695,8 +3019,8 @@
       ]
     },
     "components/github_post": {
-      "latest": "1.0.2",
-      "description": "Write to the GitHub REST API. Needs a GitHub token in GITHUB_TOKEN",
+      "latest": "1.0.3",
+      "description": "Open an issue or a pull request, or add a comment, on GitHub. Needs a GitHub token in GITHUB_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -2733,6 +3057,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 89,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "cf2032865d59195f48e6aeadfad665be4021b6aba87e37e3bf801d6d447ef80f",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/github_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 97,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -2935,8 +3271,8 @@
       ]
     },
     "components/hf_repo_files": {
-      "latest": "1.0.2",
-      "description": "List a HuggingFace repo's GGUF files through the kdeps API",
+      "latest": "1.0.3",
+      "description": "List the model files (GGUF) of a HuggingFace repository, to choose one to download",
       "category": "components",
       "versions": [
         {
@@ -2972,12 +3308,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 43,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "80d192c2c5c6235f9eb9dd2172dc4aba7673c8f00cc7391afee128ff2b5b5358",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/hf_repo_files": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 49,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/hf_search": {
-      "latest": "1.0.2",
-      "description": "Search HuggingFace for GGUF repos through the kdeps API",
+      "latest": "1.0.3",
+      "description": "Find AI models to run on your computer (GGUF) on HuggingFace",
       "category": "components",
       "versions": [
         {
@@ -3013,6 +3361,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 65,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "0d5ca22baa24551d65843df68648cfabbafab033617789c09cbeb329dccbcae6",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/hf_search": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 66,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -3060,8 +3420,8 @@
       ]
     },
     "components/http_request": {
-      "latest": "1.6.0",
-      "description": "Make an HTTP request through the kdeps API",
+      "latest": "1.6.1",
+      "description": "Get data from a web address (URL) or send data to it: call any HTTP API",
       "category": "components",
       "versions": [
         {
@@ -3176,6 +3536,18 @@
           "commit": "6caca2acf5e91352adb0532cee3e1cf0158e31f4",
           "tokens": 577,
           "date": "2027-01-01T00:09:10.131573113Z"
+        },
+        {
+          "version": "1.6.1",
+          "sha256": "5285bb76c7893f72a2b729705054bd50eb3d3023a8a8691ecb83ed9047967f80",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/http_request": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 584,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -3242,8 +3614,8 @@
       ]
     },
     "components/instruct": {
-      "latest": "1.0.3",
-      "description": "Read one harness section or briefing through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Read the instructions that kdeps gives to its agent loop, one part at a time",
       "category": "components",
       "versions": [
         {
@@ -3289,6 +3661,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 63,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "d955dd02958769f12a34bc8c729ac924d84dc21b64245575c9eb5f2a6609cbe1",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/instruct": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 68,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -3411,8 +3795,8 @@
       ]
     },
     "components/jira_get": {
-      "latest": "1.1.1",
-      "description": "Read the Jira API. Needs a Jira account: JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN",
+      "latest": "1.1.2",
+      "description": "Find and read Jira issues. Needs a Jira account: JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -3461,12 +3845,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 105,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "2b2cde528115349554df6b715b32a6c5c4c3e9ae3edf08eb8d81b0c6bdab4be4",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jira_get": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 107,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/jira_post": {
-      "latest": "1.0.2",
-      "description": "Write to the Jira API. Needs a Jira account: JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN",
+      "latest": "1.0.3",
+      "description": "Create a Jira issue, or add a comment to one. Needs a Jira account: JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -3503,12 +3899,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 114,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "dc5b9ada89aab6d6da3b16060499d0c94b3d773b92412f9c147c11c51719b11e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jira_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 119,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/jira_put": {
-      "latest": "1.0.2",
-      "description": "Update Jira issues. Needs a Jira account: JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN",
+      "latest": "1.0.3",
+      "description": "Change a Jira issue. Needs a Jira account: JIRA_URL, JIRA_EMAIL and JIRA_API_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -3545,12 +3953,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 90,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "71f0478af9afc3b2645ce8ea40a761f62cd895f74f92ace655270a44e837c675",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/jira_put": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 90,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/knowledge_recall": {
-      "latest": "1.0.2",
-      "description": "Recall knowledge vault notes for a query through the kdeps API",
+      "latest": "1.0.3",
+      "description": "Find the notes about a subject in the knowledge vault of your agent",
       "category": "components",
       "versions": [
         {
@@ -3586,6 +4006,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 55,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "be47e57c92aa4b5eda8e2096b18bf23846ee71ffcc1b18da4404edb2badc6d1e",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/knowledge_recall": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 56,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -3695,8 +4127,8 @@
       ]
     },
     "components/list_files": {
-      "latest": "1.0.3",
-      "description": "List a directory through the kdeps API and return names and types",
+      "latest": "1.0.4",
+      "description": "List the files and folders in a folder",
       "category": "components",
       "versions": [
         {
@@ -3742,12 +4174,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 48,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "c309ae97c145d584f0aedb82fe0181f0d155877d1fcc50015a3bb8227c74d019",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/list_files": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 41,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/load_document": {
-      "latest": "1.9.0",
-      "description": "Load a document or a web page through the kdeps API",
+      "latest": "1.9.1",
+      "description": "Get the text of a document: PDF, Word, Excel, PowerPoint, or a web page",
       "category": "components",
       "versions": [
         {
@@ -3910,12 +4354,24 @@
           "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
           "tokens": 377,
           "date": "2026-12-31T12:06:17.417804224Z"
+        },
+        {
+          "version": "1.9.1",
+          "sha256": "969932d4f2f318b500ec4a6f44ea8732b4d2ebbfee18e283cc43d7058e915cec",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/load_document": "\u003e=1.8.0"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 382,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/mcp": {
-      "latest": "1.1.0",
-      "description": "Call one tool of an MCP server, local or remote, through the kdeps API",
+      "latest": "1.1.1",
+      "description": "Use a tool of an MCP server, on this computer or on the web",
       "category": "components",
       "versions": [
         {
@@ -3941,12 +4397,24 @@
           "commit": "2f33a1e4b7ce8a8135d8823b1f8a5a0e89771807",
           "tokens": 283,
           "date": "2026-12-17T06:27:36.719840782Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "e701a211331930f039cdfe7aeff9118784263a87bb1c5c5d6d5e7a67c3af30ed",
+          "kdeps": "\u003e=3.32.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.10.0",
+            "tools/mcp_call": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 280,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/md5_file": {
-      "latest": "1.0.3",
-      "description": "Hash a file through the kdeps API and return the path and MD5",
+      "latest": "1.0.4",
+      "description": "Get the MD5 checksum of a file, to see if the file changed",
       "category": "components",
       "versions": [
         {
@@ -3992,12 +4460,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 41,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "85a1de62a94b012b521663e18f07fd0b01d2d19f00044c7ec36b70e4ff4c30c6",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/md5_file": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 40,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/memory_delete": {
-      "latest": "1.0.3",
-      "description": "Delete a memory entry through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Delete a fact that your agent remembers",
       "category": "components",
       "versions": [
         {
@@ -4043,12 +4523,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 36,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "9cf1558d16d508a6089bec0b61c0a3f541bdd7ac86d5c386ef643276caa69691",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/memory_delete": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 35,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/memory_query": {
-      "latest": "1.1.3",
-      "description": "Run a relational memory query through the kdeps API",
+      "latest": "1.1.4",
+      "description": "Filter and count what your agent remembers and did, with a query",
       "category": "components",
       "versions": [
         {
@@ -4104,12 +4596,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 80,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.4",
+          "sha256": "007dc71c1e0245d0426c0e464f5fd543c36b0aaac353669545a1693f2b5930ef",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/memory_query": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 83,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/memory_save": {
-      "latest": "1.0.3",
-      "description": "Save a fact through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Remember a fact, so that your agent knows it in later runs",
       "category": "components",
       "versions": [
         {
@@ -4155,12 +4659,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 51,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "e9ade3a82015de3a8112b99b5a810143142343484cbfbdc8d623048e9bdc3245",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/memory_save": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 57,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/memory_search": {
-      "latest": "1.0.3",
-      "description": "Search persistent memory through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Find a fact that your agent saved before",
       "category": "components",
       "versions": [
         {
@@ -4206,12 +4722,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 40,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "b4d1b29245d263a452e238f25fff0c09821eef37b7912c8e83461c70cc5e37bf",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/memory_search": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 39,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/notion_get": {
-      "latest": "1.1.1",
-      "description": "Read the Notion API. Needs a Notion token in NOTION_TOKEN",
+      "latest": "1.1.2",
+      "description": "Get pages, blocks and users from Notion. Needs a Notion token in NOTION_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -4260,12 +4788,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 91,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "37296c2eaad59922bc23c3d2cdaaf0b82a1968af1caa695d039348d95f84815a",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/notion_get": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 96,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/notion_patch": {
-      "latest": "1.0.2",
-      "description": "Update Notion pages and blocks. Needs a Notion token in NOTION_TOKEN",
+      "latest": "1.0.3",
+      "description": "Change a page or its text in Notion. Needs a Notion token in NOTION_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -4302,12 +4842,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 91,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "690c70874554f590c5ff8c9955d1b25901e7ceeb787bf8d9e0f5dfd51aa72532",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/notion_patch": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 93,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/notion_post": {
-      "latest": "1.1.1",
-      "description": "Search, query and create in Notion. Needs a Notion token in NOTION_TOKEN",
+      "latest": "1.1.2",
+      "description": "Find pages, read a database or add a page in Notion. Needs a Notion token in NOTION_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -4356,12 +4908,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 130,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "5695ca566208b6303a947e73ca8842e80a059f768a4cafb8241654cc51f9695c",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/notion_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 134,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/ocr_image": {
-      "latest": "1.1.0",
-      "description": "Extract text from an image with tesseract through the kdeps API",
+      "latest": "1.1.1",
+      "description": "Get the text out of a picture, such as a photo of a receipt (OCR), on your computer",
       "category": "components",
       "versions": [
         {
@@ -4419,12 +4983,24 @@
           "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
           "tokens": 166,
           "date": "2026-12-24T02:49:21.654172535Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "3ee6ce5fc5703a7292b4d1fb6d77a5a7410551ee3459a04e0e8d2ad15f4837b5",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/ocr_image": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 171,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/ocr_pdf": {
-      "latest": "1.0.0",
-      "description": "Extract text from a scanned PDF with tesseract, on your computer",
+      "latest": "1.0.1",
+      "description": "Get the text out of a scanned PDF (OCR), on your computer",
       "category": "components",
       "versions": [
         {
@@ -4438,6 +5014,18 @@
           "commit": "05f3d79ab0245cd0ce15bbbcf50c6977d36f85ae",
           "tokens": 151,
           "date": "2026-12-24T02:49:21.654172535Z"
+        },
+        {
+          "version": "1.0.1",
+          "sha256": "a886d0400a2d88daeeb9382c181180ce448376641d02d047c7f33117a06753e8",
+          "kdeps": "\u003e=3.39.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/ocr_pdf": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 149,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -4621,8 +5209,8 @@
       ]
     },
     "components/python": {
-      "latest": "1.3.0",
-      "description": "Run a Python script through the kdeps API",
+      "latest": "1.3.1",
+      "description": "Run Python code, and use what it prints in the next step",
       "category": "components",
       "versions": [
         {
@@ -4706,6 +5294,18 @@
           "commit": "197e89368fc51b0a2b72ae2ee87fe827d900d70d",
           "tokens": 348,
           "date": "2026-12-30T08:30:21.458118775Z"
+        },
+        {
+          "version": "1.3.1",
+          "sha256": "6ec630386668343d46fc4cff4671f5960d11e3f1675a1bd755db9aefef599d00",
+          "kdeps": "\u003e=3.32.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.10.0",
+            "tools/python": "\u003e=1.2.0"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 352,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -4796,8 +5396,8 @@
       ]
     },
     "components/read_file": {
-      "latest": "1.1.3",
-      "description": "Read a file through the kdeps API and return its text",
+      "latest": "1.1.4",
+      "description": "Read a text file, with a number before each line. For the plain text, use file",
       "category": "components",
       "versions": [
         {
@@ -4853,6 +5453,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 210,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.1.4",
+          "sha256": "6395ba894a61dd82f4ba2ab59ba4df5702e842fa20a6abf51cfee6ae4c3be196",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/read_file": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 216,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -4932,8 +5544,8 @@
       ]
     },
     "components/search_local": {
-      "latest": "1.4.0",
-      "description": "Search local files through the kdeps API",
+      "latest": "1.4.1",
+      "description": "Find files on this computer by name or by the text in them",
       "category": "components",
       "versions": [
         {
@@ -5023,6 +5635,18 @@
           "commit": "22dea2472c96fcb141e9397ee35c62e42f9a1d52",
           "tokens": 277,
           "date": "2026-12-31T23:29:06.371376036Z"
+        },
+        {
+          "version": "1.4.1",
+          "sha256": "dfc7e2c4860252b3eecd5734b1ce5fa4ce7d714711d6d6a7655d49c813ae6d31",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/search_local": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 282,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -5254,8 +5878,8 @@
       ]
     },
     "components/slack_get": {
-      "latest": "1.1.1",
-      "description": "Read the Slack Web API. Needs the token of a Slack app in SLACK_BOT_TOKEN",
+      "latest": "1.1.2",
+      "description": "Get messages, channels and users from Slack. Needs the token of a Slack app in SLACK_BOT_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -5316,12 +5940,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 101,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "801aa7b0d0ac259c335a7fa5b05bdc882a27e4712a2be7aa2e3e2ec5d1ef6b1b",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/slack_get": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 106,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/slack_post": {
-      "latest": "1.0.3",
-      "description": "Write to the Slack Web API. Needs the token of a Slack app in SLACK_BOT_TOKEN",
+      "latest": "1.0.4",
+      "description": "Send a message to a Slack channel or person. Needs the token of a Slack app in SLACK_BOT_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -5370,6 +6006,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 91,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "7ecb072d3c59accc9234c70c8224bd27aaae9e4470930df5e0d0273ce51e8666",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/slack_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 95,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -5405,8 +6053,8 @@
       ]
     },
     "components/slack_socket_open": {
-      "latest": "1.0.2",
-      "description": "Open a Slack Socket Mode connection. Needs the app token of a Slack app in SLACK_APP_TOKEN",
+      "latest": "1.0.3",
+      "description": "Get the address for live events from Slack (Socket Mode). Needs the app token of a Slack app in SLACK_APP_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -5443,6 +6091,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 28,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "7fa63d4e53c0e4209cb647ac5dd594eb167d117d54a449ae30f5206450089be7",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/slack_socket_open": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 34,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -5606,8 +6266,8 @@
       ]
     },
     "components/sql_describe_table": {
-      "latest": "1.0.3",
-      "description": "Describe one SQLite table through the kdeps API",
+      "latest": "1.0.4",
+      "description": "List the columns of a table in a SQLite database file",
       "category": "components",
       "versions": [
         {
@@ -5653,12 +6313,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 62,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "0d18304f61aef411d8fc7376dd4645eec45b5ee51542d2abb1be563de3b3bcea",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_describe_table": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 63,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/sql_list_tables": {
-      "latest": "1.0.3",
-      "description": "List SQLite tables through the kdeps API",
+      "latest": "1.0.4",
+      "description": "List the tables in a SQLite database file",
       "category": "components",
       "versions": [
         {
@@ -5704,12 +6376,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 41,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "3389310a15d31f0d8ceb97fc1132c019aa4a3881700ff95c168fedaeb3cd4382",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_list_tables": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 41,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/sql_query": {
-      "latest": "1.0.3",
-      "description": "Run a read-only SQL query through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Read rows from a SQLite database file with SQL. It cannot change data",
       "category": "components",
       "versions": [
         {
@@ -5755,12 +6439,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 63,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "b3ac0defa1a3c5c1fde0dc2befa0fb55b3d4219fbcde700daba6fd35868542c3",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_query": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 68,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/sql_read": {
-      "latest": "1.2.0",
-      "description": "Run one read-only SQL statement against a named connection through the kdeps API",
+      "latest": "1.2.1",
+      "description": "Read rows from a database in your kdeps config with SQL. It cannot change data",
       "category": "components",
       "versions": [
         {
@@ -5798,12 +6494,24 @@
           "commit": "245477dad393c0c51e098e15410013263e31a33c",
           "tokens": 211,
           "date": "2027-01-01T04:10:37.723882798Z"
+        },
+        {
+          "version": "1.2.1",
+          "sha256": "6705f1ba2a7f7cb903ce56866b831a6a767c7315ab2d8494c708fcf5f499093a",
+          "kdeps": "\u003e=3.41.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/sql_read": "\u003e=1.1.0"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 210,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/stripe_get": {
-      "latest": "1.1.1",
-      "description": "Read the Stripe API. Needs a Stripe key in STRIPE_SECRET_KEY",
+      "latest": "1.1.2",
+      "description": "Get customers, payments and invoices from Stripe. Needs a Stripe key in STRIPE_SECRET_KEY",
       "category": "components",
       "versions": [
         {
@@ -5852,12 +6560,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 104,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.2",
+          "sha256": "ce1e4cd559382091ab8f7e7b5398e7a333a0edc7903933456ab4984aa57a072c",
+          "kdeps": "\u003e=3.39.1",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/stripe_get": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 112,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/stripe_post": {
-      "latest": "1.0.2",
-      "description": "Write to the Stripe API. Needs a Stripe key in STRIPE_SECRET_KEY",
+      "latest": "1.0.3",
+      "description": "Create a payment link, a customer or an invoice in Stripe. Needs a Stripe key in STRIPE_SECRET_KEY",
       "category": "components",
       "versions": [
         {
@@ -5894,6 +6614,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 108,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "f1c86186d44f4c026e6684dd5dabfa596f7cda64c385122b87be14eb02df3e8c",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/stripe_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 117,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -5941,8 +6673,8 @@
       ]
     },
     "components/tail_file": {
-      "latest": "1.0.3",
-      "description": "Read the last lines of a file through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Read the last lines of a file, such as a log",
       "category": "components",
       "versions": [
         {
@@ -5988,6 +6720,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 67,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "0ba22ef25f1c1e2afd28efc54c73bd79236cd6a08fd33f41e9b383928c627ace",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/tail_file": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 65,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -6025,8 +6769,8 @@
       ]
     },
     "components/telegram_get": {
-      "latest": "1.0.2",
-      "description": "Read the Telegram Bot API. Needs the token of a Telegram bot in TELEGRAM_BOT_TOKEN",
+      "latest": "1.0.3",
+      "description": "Get messages and chat details from Telegram. Needs the token of a Telegram bot in TELEGRAM_BOT_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -6063,12 +6807,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 57,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "1d7e7babf6d8ccb77df3c72e2db74e189c7d1ba9b74cf80e71db19e51ce9818f",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/telegram_get": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 62,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/telegram_post": {
-      "latest": "1.0.2",
-      "description": "Write to the Telegram Bot API. Needs the token of a Telegram bot in TELEGRAM_BOT_TOKEN",
+      "latest": "1.0.3",
+      "description": "Send a message to a Telegram chat. Needs the token of a Telegram bot in TELEGRAM_BOT_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -6105,6 +6861,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 81,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "6f83d02719cf1ea7bf1d4ec8342f8eec906c304d2156348125008f2cebbcf70c",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/telegram_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 82,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -6140,8 +6908,8 @@
       ]
     },
     "components/transcribe_audio": {
-      "latest": "1.3.1",
-      "description": "Transcribe audio or video through a Whisper API. Needs a key of OpenAI (OPENAI_API_KEY) or Groq (GROQ_API_KEY), or a server of your own",
+      "latest": "1.3.2",
+      "description": "Turn speech in an audio or video file into text. Needs a key of OpenAI (OPENAI_API_KEY) or Groq (GROQ_API_KEY), or a server of your own",
       "category": "components",
       "versions": [
         {
@@ -6233,12 +7001,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 310,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.3.2",
+          "sha256": "31985e15ce072048b1edb6d9cc0e8c518b994e404088ef9a0f71cc09a612d077",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/transcribe_audio": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 310,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/transcribe_audio_offline": {
-      "latest": "1.1.0",
-      "description": "Transcribe audio offline with whisper.cpp through the kdeps API",
+      "latest": "1.1.1",
+      "description": "Turn speech in an audio file into text on your computer (whisper.cpp): no API key",
       "category": "components",
       "versions": [
         {
@@ -6296,12 +7076,24 @@
           "commit": "5d9849c44d3ec4c96ef96f3078f950a3fb859e96",
           "tokens": 223,
           "date": "2026-12-31T12:06:17.417804224Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "bc5052d2b9ddde647d73e1ad6cd4f5dbf0d8aab199aeafda2f2d62eb230d1b3f",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/transcribe_audio_offline": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 227,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/vector_store": {
-      "latest": "1.1.3",
-      "description": "Run one vector store operation. Needs a vector database of your own, such as Qdrant, and an embedding model",
+      "latest": "1.1.4",
+      "description": "Save documents in your vector database and find those that fit a question. Needs a vector database of your own, such as Qdrant, and an embedding model",
       "category": "components",
       "versions": [
         {
@@ -6360,6 +7152,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 423,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.1.4",
+          "sha256": "0fbeb6406a9a10fa1a10c1a9002933c2bda3989ea5d58f5f88725d6604b9116f",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/vector_store": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 433,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -6427,8 +7231,8 @@
       ]
     },
     "components/web_scraper": {
-      "latest": "1.0.4",
-      "description": "Fetch a web page through the kdeps API and return its title, headings, text and links",
+      "latest": "1.0.5",
+      "description": "Get the title, text and links of one web page",
       "category": "components",
       "versions": [
         {
@@ -6486,12 +7290,24 @@
           "commit": "a88a807993d81b0695e4a967c01e71cce03cfe78",
           "tokens": 42,
           "date": "2026-12-30T01:32:30.113459294Z"
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "8f578f4deb6c20826706fc0838a1e76e6b74faca17263291bc0ac68a316e71e9",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/web_scraper": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 32,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/web_search": {
-      "latest": "1.1.0",
-      "description": "Search the web through the kdeps API",
+      "latest": "1.1.1",
+      "description": "Search the web for a question (DuckDuckGo): no API key",
       "category": "components",
       "versions": [
         {
@@ -6549,12 +7365,24 @@
           "commit": "9ac8e14b1b74d6cf2223e9f82c34bd458bf8ca16",
           "tokens": 88,
           "date": "2026-12-24T09:08:10.633362155Z"
+        },
+        {
+          "version": "1.1.1",
+          "sha256": "bb610b9d675de87f701247ad25d828887479209abb71b850112a9bcdeca8897d",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/web_search": "\u003e=2.1.0"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 93,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/whatsapp_post": {
-      "latest": "1.0.2",
-      "description": "Write to the WhatsApp Cloud API. Needs a WhatsApp Cloud API token in WHATSAPP_ACCESS_TOKEN",
+      "latest": "1.0.3",
+      "description": "Send a WhatsApp message. Needs a WhatsApp Cloud API token in WHATSAPP_ACCESS_TOKEN",
       "category": "components",
       "versions": [
         {
@@ -6591,12 +7419,24 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 105,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.3",
+          "sha256": "a3d42a7c9428cfc929b581b686edc8d0941049d1a9fc4827864f3e1db9d99432",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/whatsapp_post": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 103,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/wikipedia": {
-      "latest": "1.0.3",
-      "description": "Look up a Wikipedia topic through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Look up a subject on Wikipedia and get the text about it",
       "category": "components",
       "versions": [
         {
@@ -6642,12 +7482,24 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 34,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "35b9b299084bd669a59d1903ef44caf9892d755e10214f28ee19a8bc4e6573d1",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/wikipedia": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 37,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
     "components/wolfram_alpha": {
-      "latest": "1.0.4",
-      "description": "Query Wolfram Alpha for a computed answer. Needs a Wolfram Alpha app id in WOLFRAM_APP_ID",
+      "latest": "1.0.5",
+      "description": "Get the answer to a math or science question from Wolfram Alpha. Needs a Wolfram Alpha app id in WOLFRAM_APP_ID",
       "category": "components",
       "versions": [
         {
@@ -6705,6 +7557,18 @@
           "commit": "3e4a54540fae75f84e1ed4a1c6cc2d1db856f5ad",
           "tokens": 62,
           "date": "2026-12-31T23:35:06.105237669Z"
+        },
+        {
+          "version": "1.0.5",
+          "sha256": "de5f864e89cb9e42812299fdf406921079d6387ded5fb799ffea58e8f5fc57b6",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/wolfram_alpha": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 68,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },
@@ -6764,8 +7628,8 @@
       ]
     },
     "components/write_file": {
-      "latest": "1.0.3",
-      "description": "Write or overwrite a text file through the kdeps API",
+      "latest": "1.0.4",
+      "description": "Write text to a file. It replaces a file that is there",
       "category": "components",
       "versions": [
         {
@@ -6811,6 +7675,18 @@
           "commit": "8e0d7d3e8a1f989fe8f046a6d4e8bec019f496cd",
           "tokens": 58,
           "date": "2026-11-30T11:07:04.047265851Z"
+        },
+        {
+          "version": "1.0.4",
+          "sha256": "2620b4322f388b292ef00625dd53d68abaeaefe7f238f4856f4eb043d9dffffb",
+          "kdeps": "\u003e=3.10.0",
+          "requires": {
+            "schemas/v1": "any",
+            "tools/write_file": "any"
+          },
+          "commit": "37f2f3616792c6e10c6611a7e33554112ce95f09",
+          "tokens": 59,
+          "date": "2027-01-02T09:33:29.011539911Z"
         }
       ]
     },

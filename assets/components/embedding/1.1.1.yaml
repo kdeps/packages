@@ -1,0 +1,91 @@
+version: 1.1.1
+kdeps: '>=3.47.0'
+requires:
+    schemas/v1: any
+    tools/embedding: '>=1.2.0'
+files:
+    component.yaml: |
+        apiVersion: kdeps.io/v1
+        kind: Component
+        metadata:
+          name: embedding
+          description: Save texts on this computer and search them by their words, with no database server
+          version: "1.1.1"
+        interface:
+          inputs:
+            - name: operation
+              type: string
+              required: true
+              description: "index, search, upsert, replace, delete, vectorize, embed_query or rerank"
+            - name: text
+              type: string
+              description: Text to index, search for, upsert or delete
+            - name: documents
+              type: array
+              description: "More texts in one call, for index, upsert and replace: the documents of load_document or site_read. replace makes the collection hold only these"
+            - name: keep
+              type: array
+              description: "For replace: sources whose texts stay as they are"
+            - name: source
+              type: string
+              description: File or URL the text came from (index, upsert); search returns it in sources
+            - name: collection
+              type: string
+              description: Collection (namespace) inside the local embedding database
+            - name: dbPath
+              type: string
+              description: Path to the SQLite embedding database; defaults come from the embedding defaults
+            - name: limit
+              type: number
+              description: Maximum number of search results
+            - name: inputs
+              type: array
+              description: Texts to embed for vectorize and embed_query
+            - name: model
+              type: string
+              description: "Embedding model, for example text-embedding-3-small"
+            - name: backend
+              type: string
+              description: "Embedding backend: openai, ollama, google"
+            - name: baseURL
+              type: string
+              description: Custom base URL for an OpenAI-compatible backend
+            - name: rerankQuery
+              type: string
+              description: Query the candidate documents are ranked against (operation rerank)
+            - name: rerankDocuments
+              type: array
+              description: Candidate documents to rerank (operation rerank)
+            - name: rerankTopN
+              type: number
+              description: Number of top reranked results; 0 returns all
+          # Each call posts to the kdeps API tool, which runs the embedding executor;
+          # the component output is the executor's structured result.
+          output: "{{ fromJSON(output('call').body) }}"
+        resources:
+          - actionId: call
+            name: Embedding operation
+            httpClient:
+              method: POST
+              # In-process host. The HTTP executor calls the handler without dialing.
+              url: http://kdeps.api/apis/tools.kdeps.io/v1/tools/embedding/call
+              headers:
+                Content-Type: application/json
+              failOnError: true
+              timeout: 120s  # hard stop for the call; vectorize/rerank may hit a provider
+              data:
+                operation: "{{ get('embedding.operation') }}"
+                text: "{{ get('embedding.text') }}"
+                documents: "{{ get('embedding.documents') }}"
+                keep: "{{ get('embedding.keep') }}"
+                source: "{{ get('embedding.source') }}"
+                collection: "{{ get('embedding.collection') }}"
+                dbPath: "{{ get('embedding.dbPath') }}"
+                limit: "{{ get('embedding.limit') }}"
+                inputs: "{{ get('embedding.inputs') }}"
+                model: "{{ get('embedding.model') }}"
+                backend: "{{ get('embedding.backend') }}"
+                baseURL: "{{ get('embedding.baseURL') }}"
+                rerankQuery: "{{ get('embedding.rerankQuery') }}"
+                rerankDocuments: "{{ get('embedding.rerankDocuments') }}"
+                rerankTopN: "{{ get('embedding.rerankTopN') }}"
