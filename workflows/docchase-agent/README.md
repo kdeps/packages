@@ -38,7 +38,9 @@ You can also ask it questions in plain words.
 
 It goes with [bookkeeping-agency](../../agencies/bookkeeping-agency#readme):
 this agent gets the documents in, and the agency makes the books from them.
-See [With bookkeeping-agency](#with-bookkeeping-agency).
+When the two run next to each other, a bank line that the bookkeeper cannot
+place becomes a request here by itself, and the answer of the client goes
+back. See [With bookkeeping-agency](#with-bookkeeping-agency).
 
 ## What the model does, and what it does not
 
@@ -264,17 +266,68 @@ attached files.
 
 [bookkeeping-agency](../../agencies/bookkeeping-agency#readme) prepares the
 books of a month from a bank export, and a person reviews only the
-exceptions. It needs the documents first. Run the two next to each other
-(ports 17330 and 17300):
+exceptions. Some bank lines need the client: what was this payment for, and
+where is the receipt? Run the two next to each other, each with the address
+of the other, and that question is a document here:
 
-1. At the start of the month, send the checklist of each client here.
-2. The agent asks, reminds and ticks off. `GET /api/v1/checklist` shows which
-   clients are complete.
-3. For a complete client, send the bank export to
-   `POST /api/v1/transactions` of bookkeeping-agency.
-4. When bookkeeping-agency has a question about a bank line (`decision:
-   ask`), add it here as a document, such as "Receipt for 7 October, 50.00,
-   Odd Shop": the agent asks for it with the rest.
+```bash
+# terminal 1: this agent, port 17330
+export KDEPS_API_AUTH_TOKEN=dev-token
+DOCCHASE_BOOKS_URL=http://127.0.0.1:17300 kdeps run docchase-agent
+
+# terminal 2: the agency, port 17300
+export KDEPS_API_AUTH_TOKEN=dev-token
+BOOKS_DOCCHASE_URL=http://127.0.0.1:17330 BOOKS_DOCCHASE_TOKEN=dev-token kdeps run bookkeeping-agency
+```
+
+1. In the agency, the bookkeeper presses **Ask the client** on a bank line.
+   The line is a document here at once, with the question under it. The next
+   round asks for it, in the same message as everything else that is open:
+
+   ![The round asks for three bank lines, each with the question of the bookkeeper](https://raw.githubusercontent.com/kdeps/packages/main/workflows/docchase-agent/screenshots/web-books-round.png)
+
+2. The client answers. A file ticks the line off, as for every document. For
+   a bank line, words are an answer too ("that was the market stall fee"):
+   the agent stops asking, and the words go to the agency. So does "I have
+   no receipt", and "on Monday".
+
+   ![The answer of the client: a file, no receipt, and a promise](https://raw.githubusercontent.com/kdeps/packages/main/workflows/docchase-agent/screenshots/web-books-reply.png)
+
+3. The line is back in the review queue of the agency, with the file name or
+   the words. The bookkeeper books it; a line that is booked while the agent
+   still asks is closed here.
+
+   ![The documents of the bank lines, each with its ref](https://raw.githubusercontent.com/kdeps/packages/main/workflows/docchase-agent/screenshots/web-books-documents.png)
+
+The agency still decides everything about the books, and a person there
+reads each answer. This agent only carries the question and the answer.
+
+It works with any system, not only the agency. A row of the checklist can
+have a `ref` (the name of the document in your system) and a `note` (a
+sentence for the client, under the line):
+
+```bash
+curl -s -X POST http://127.0.0.1:17330/api/v1/checklist \
+  -H "Authorization: Bearer $KDEPS_API_AUTH_TOKEN" -H "Content-Type: application/json" \
+  -d '{"from": "bookkeeping-agency", "items": [{"client": "Harbor Bakery", "contact": "Mara Lindqvist",
+        "email": "mara@harborbakery.example", "period": "October 2026", "due": "2027-01-09",
+        "document": "Receipt for AMZN MKTP US 2K4, 412.00 on 14 October",
+        "ref": "books:13", "note": "What did you buy here?"}]}'
+```
+
+- The same `ref` again with a new `note` asks again (`asked_again`).
+- The same `ref` with `"status": "waived"` or `"received"` closes it (`closed`).
+- When the state of such a document changes, the agent sends one
+  `POST <DOCCHASE_BOOKS_URL>/api/v1/documents` with
+  `{"from": "docchase-agent", "updates": [{"ref", "state", "file", "said", "until", "by", "document"}]}`.
+  `state` is `received`, `answered` (words, no file), `none` (the client says
+  that there is none, or a person here waived it), `later` or `asked`. A call
+  that fails goes out again with the next round, answer or decision.
+
+Before the month starts, this agent also gets the usual documents in (the
+bank statement, the payroll report): send the checklist of each client here,
+and send the bank export to the agency when `GET /api/v1/checklist` shows
+that the client is complete.
 
 ## Settings
 
@@ -289,6 +342,8 @@ exceptions. It needs the documents first. Run the two next to each other
 | `DOCCHASE_CRON` | `0 9 * * *` | When the agent does a round by itself |
 | `DOCCHASE_TIMEZONE` | `UTC` | The time zone of the days |
 | `DOCCHASE_SEND_WEBHOOK` | empty | Where the messages go; empty keeps them as drafts |
+| `DOCCHASE_BOOKS_URL` | empty | The address of bookkeeping-agency, such as `http://127.0.0.1:17300`. It hears what the client answered about a bank line |
+| `DOCCHASE_BOOKS_TOKEN` | empty | Its API token, when its routes are not public |
 | `DOCCHASE_MODEL` | `ministral3` | The model that reads the sentences |
 | `DOCCHASE_ASK_MODEL` | `ministral3` | The model of the questions. It must call tools |
 
@@ -300,7 +355,7 @@ The words that connect a file name with a document are rows of the table
 
 ```bash
 kdeps validate .
-kdeps test .        # 29 tests, no model needed
+kdeps test .        # 39 tests, no model needed
 ```
 
 ## Limits
@@ -309,6 +364,8 @@ kdeps test .        # 29 tests, no model needed
   another step of yours) checks that the statement is the right one, and
   sends it back when it is not.
 - It writes and reads English.
+- For a document with a `ref`, every sentence that names it counts as the
+  answer, also a question back. A person in the other system reads it.
 - It does not send email by itself and does not read a mailbox: your mail
   tool calls the webhook and `POST /api/v1/replies`.
 - A sentence that says two things ("the statement is attached and payroll

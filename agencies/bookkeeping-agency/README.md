@@ -20,6 +20,10 @@ the month, and a person reviews only the exceptions:
   client and month, so you see it go down.
 - It checks the lines against the two balances of the bank statement, and
   **only a person can close a month**. A closed month does not change.
+- With [docchase-agent](../../workflows/docchase-agent#readme) next to it, a
+  line that you mark as a question goes to that agent. It **asks the client**
+  for the receipt, reminds them, and brings the answer back to your review
+  queue. See [With the document agent](#with-the-document-agent).
 - It has its own **web interface**. Each button calls the API, and the page
   shows the request and the response of each call, as `curl` or as HTTP.
 
@@ -41,10 +45,13 @@ POST /api/v1/transactions  the bank lines of one month ──► rules book what
 POST /api/v1/decisions     a person: accept (and remember), exclude, or ask the client
         │                  no person ──► 403, and a line in the audit log
 POST /api/v1/questions     books-writer ──► the message for the client; nothing is sent (model)
+        │                  with docchase-agent: that agent asks the client, and calls
+        │                  POST /api/v1/documents with the answer ──► back in the queue
         ▼
  GET /api/v1/books         profit and loss, the bank balance check, what stops the close
 POST /api/v1/close         a person closes the month; refused while a line waits
  GET /api/v1/clients       how much the rules booked and the review time, by client and month
+                           POST sets the email of a client, for the document agent
  GET /api/v1/rules         the accounts and the rules;  POST adds a rule
  GET /api/v1/audit         what was done and what was refused
 POST /api/v1/ask           an agent loop answers questions with sql_read              (model)
@@ -69,7 +76,7 @@ Or run it from the source folder:
 
 ```bash
 kdeps validate .
-kdeps test .                          # 38 evals, no model and no network
+kdeps test .                          # 52 evals, no model and no network
 export KDEPS_API_AUTH_TOKEN=dev-token
 kdeps run .
 ```
@@ -161,6 +168,71 @@ The writer agent writes the first sentences. It gets no bank line and no
 amount: the list is from the database, and a text of the model with a digit in
 it is dropped. Nothing is sent: copy the message into your mail.
 
+### With the document agent
+
+Without it, you send the message yourself and type the answer in. With
+[docchase-agent](../../workflows/docchase-agent#readme) next to the agency,
+the question goes out and the answer comes back by itself:
+
+```
+ you: "Ask the client"  ──►  docchase-agent: one message with every open line,
+                              reminders, and it reads what the client writes back
+ your review queue     ◄──   a file, the words of the client, or "there is no receipt"
+ you book the line      ──►  docchase-agent stops asking for it
+```
+
+Start the two, each with the address of the other:
+
+```bash
+# terminal 1: the document agent, port 17330
+export KDEPS_API_AUTH_TOKEN=dev-token
+DOCCHASE_BOOKS_URL=http://127.0.0.1:17300 kdeps run docchase-agent
+
+# terminal 2: the agency, port 17300
+export KDEPS_API_AUTH_TOKEN=dev-token
+BOOKS_DOCCHASE_URL=http://127.0.0.1:17330 BOOKS_DOCCHASE_TOKEN=dev-token kdeps run bookkeeping-agency
+```
+
+1. Write your question next to a line and press **Ask the client**. The first
+   time, save the email of the client (the page asks for it, or
+   `POST /api/v1/clients {"client": "Harbor Bakery", "email": "...", "contact": "..."}`).
+   Each line that waits shows what the document agent does with it.
+
+   ![Three lines wait for the client, and the document agent asks for them](https://raw.githubusercontent.com/kdeps/packages/main/agencies/bookkeeping-agency/screenshots/docs-asked.png)
+
+2. The document agent writes one message with all the lines and your
+   questions, and reminds the client when there is no answer. When the client
+   writes back, the line is in your review queue again, with the file name or
+   the words of the client. A line that the client promised for later stays
+   in the list below.
+
+   ![The answers of the client in the review queue](https://raw.githubusercontent.com/kdeps/packages/main/agencies/bookkeeping-agency/screenshots/docs-answered.png)
+
+3. You book the line as before. Nothing is booked without you: the answer of
+   a client only brings the line back. When you book a line that the agent
+   still asks for, it stops asking.
+
+   ![A decision, and the document agent stops asking](https://raw.githubusercontent.com/kdeps/packages/main/agencies/bookkeeping-agency/screenshots/docs-decided.png)
+
+If you need more (the client answered in words and you want the receipt),
+write a new question and press **Ask the client** again. If the document
+agent does not answer, your decision is kept, and the line is sent with the
+next decision. The audit log has each call and each answer.
+
+`POST /api/v1/documents` is the call of the document agent:
+
+```bash
+curl -X POST http://127.0.0.1:17300/api/v1/documents \
+  -H 'Content-Type: application/json' \
+  -d '{"updates": [{"ref": "books:13", "state": "received", "file": "amazon-order-oct14.pdf",
+                    "said": "The Amazon order was a new stand mixer bowl, receipt attached."}]}'
+```
+
+`state` is `received` (a file came), `answered` (words, no file), `none` (the
+client says that there is no document), `later` (the client asked for time,
+until `until`) or `asked`. The first three bring a line that waits back to
+the review queue.
+
 ### 4. Close the month
 
 The books show the profit and loss and the bank balance check. The close is
@@ -215,6 +287,9 @@ cannot change anything. Ask one thing in each question.
 | `BOOKS_DUPLICATE_DAYS` | `3` | Two lines of one vendor with the same amount in this number of days are a possible duplicate |
 | `BOOKS_REVIEWERS` | none | Names with commas between them. Only these people can decide a line or close a month |
 | `BOOKS_SUGGEST_MAX` | `25` | The coder agent gets at most this number of vendors in one import |
+| `BOOKS_DOCCHASE_URL` | none | The address of docchase-agent, such as `http://127.0.0.1:17330`. With it, a line that you mark as a question goes to that agent |
+| `BOOKS_DOCCHASE_TOKEN` | none | The API token of docchase-agent (its `KDEPS_API_AUTH_TOKEN`) |
+| `BOOKS_DOCCHASE_DUE_DAYS` | `7` | The days that the client gets for a receipt |
 | `BOOKS_MODEL` | `ministral3` | The model of the three agents. For the questions it must call tools |
 
 ## Before you use it for real books
@@ -239,11 +314,12 @@ On 4 CPUs with no GPU, with the example in `example/`:
 
 | What | Result |
 | :--- | :--- |
-| `kdeps test` | 38 of 38 evals pass, with no model |
+| `kdeps test` | 52 of 52 evals pass, with no model |
 | Import, rules and exceptions | October of the bakery: 17 of 30 lines booked by a rule, 13 for a person, the line that is there twice found, the bank balance off by its amount until it is excluded. November: 26 of 28 booked, 2 for a person |
 | Coder agent (`ministral3`) | 8 vendors with no rule in the two example clients: 4 accounts right, 2 that a bookkeeper could defend, 2 wrong (a cash withdrawal as Bank fees, an online shop as Contractors). 7 to 24 s for an import. `llama3.2:3b` was tried first and was not usable: it wrote the name of the vendor in place of an account |
 | Writer agent (`ministral3`) | Two sentences in 12 s, in English, with no number |
 | Questions (`ministral3`) | 3 of 3 right (the largest expenses, the open months, what waits), 55 s to 3 min. Asked to close a month, it said that a person must do it, but added a detail that was not true |
+| With docchase-agent | The two ran next to each other. Five lines were marked as questions; the client answered in four messages (a file, "I have no receipt", "on Monday", words with no file, a file for a question about the rent). Each answer came back to the right line, and a decision stopped the agent. `ministral3` read a message in 4 to 17 s |
 | Web interface | Each step was run in a browser by a script; the pictures above are from that run, so the review times in them are those of the script, not of a person |
 
 Not tested: a cloud model, the bank export of a real bank, and a month with
@@ -256,6 +332,7 @@ agency.yaml                      the three agents
 agents/desk/workflow.yaml        the routes, the steps and the evals
 agents/desk/db/001-books.sql     the tables, the chart of accounts, the rules for every client
 agents/desk/db/002-views.sql     the views that build the books of a month
+agents/desk/db/003-documents.sql the email of a client, and the document request of a bank line
 agents/desk/public/index.html    the web interface
 agents/coder/workflow.yaml       suggests an account
 agents/writer/workflow.yaml      writes the message for the client

@@ -1,6 +1,6 @@
 {
  "name": "docchase-agent",
- "version": "1.0.1",
+ "version": "1.1.0",
  "title": "Document chaser",
  "tagline": "Asks each client for the documents that are missing, reads what they write back, and tells you whom to call.",
  "accent": "#4338ca",
@@ -22,7 +22,7 @@
      "type": "textarea",
      "rows": 10,
      "required": true,
-     "help": "Columns: client, contact, email, document, period, due"
+     "help": "Columns: client, contact, email, document, period, due. A row of another system can also have ref (its name there) and note (a sentence for the client)"
     },
     {
      "name": "replace",
@@ -96,6 +96,12 @@
       }
      ],
      "then": "report"
+    },
+    {
+     "label": "Two bank lines of bookkeeping-agency",
+     "values": {
+      "csv": "client,contact,email,document,period,due,ref,note\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,\"Receipt for AMZN MKTP US 2K4, 412.00 on 14 October\",October,{{now+7d|date}},books:13,What did you buy here?\nHarbor Bakery,Mara Lindqvist,mara@harborbakery.example,\"Receipt for ATM WITHDRAWAL 0931, 300.00 on 26 October\",October,{{now+7d|date}},books:25,What was the cash for?\n"
+     }
     }
    ],
    "view": {
@@ -104,6 +110,8 @@
      "missing",
      "clients",
      "already_there",
+     "asked_again",
+     "closed",
      "ignored"
     ],
     "hide": [
@@ -172,7 +180,9 @@
       "promised_until",
       "file",
       "received_by",
-      "note"
+      "note",
+      "ref",
+      "client_said"
      ]
     }
    }
@@ -281,6 +291,14 @@
       "email": "tom@cedarplumbing.example",
       "text": "I sent the bank statement last week already, please check your inbox."
      }
+    },
+    {
+     "label": "An answer about two bank lines (bookkeeping-agency)",
+     "values": {
+      "email": "mara@harborbakery.example",
+      "text": "Hi, the Amazon order was a new stand mixer bowl and two whisks, receipt attached. The ATM cash was for the farmers market stall fee, I have no receipt for that.",
+      "files": "amazon-order-oct14.pdf"
+     }
     }
    ],
    "view": {
@@ -295,6 +313,7 @@
      "still_open",
      "asks_again_after",
      "sent",
+     "told_bookkeeping",
      "documents",
      "sentences"
     ],
@@ -304,7 +323,9 @@
       "what",
       "file",
       "decided_by",
-      "model_said"
+      "model_said",
+      "client_said",
+      "ref"
      ],
      "sentences": [
       "sentence",
@@ -365,7 +386,8 @@
    "view": {
     "order": [
      "document",
-     "client"
+     "client",
+     "told_bookkeeping"
     ],
     "hide": [
      "next"
