@@ -21553,12 +21553,12 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
-        "kdeps validate",
         "kdeps new",
-        "kdeps build",
+        "kdeps validate",
         "kdeps install",
         "kdeps list",
-        "kdeps replay"
+        "kdeps replay",
+        "kdeps test"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -21583,13 +21583,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps build",
+        "kdeps validate",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall"
+        "kdeps uninstall",
+        "kdeps build"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -21709,13 +21709,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps doctor",
-        "kdeps build",
         "kdeps install",
-        "kdeps list"
+        "kdeps list",
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -21748,13 +21748,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps new",
         "kdeps run",
+        "kdeps validate",
         "kdeps knowledge build",
-        "kdeps build",
         "kdeps doctor",
-        "kdeps install"
+        "kdeps install",
+        "kdeps list"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -21884,13 +21884,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps build",
+        "kdeps validate",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall"
+        "kdeps uninstall",
+        "kdeps build"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -21915,13 +21915,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps new",
+        "kdeps validate",
         "kdeps run",
-        "kdeps build",
         "kdeps install",
         "kdeps list",
-        "kdeps uninstall"
+        "kdeps uninstall",
+        "kdeps build"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -21953,7 +21953,7 @@
         "kdeps run",
         "kdeps validate",
         "kdeps doctor",
-        "kdeps token grant"
+        "kdeps allow"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -21978,13 +21978,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps build",
+        "kdeps validate",
         "kdeps doctor",
         "kdeps install",
-        "kdeps list"
+        "kdeps list",
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -22142,13 +22142,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps validate",
         "kdeps new",
+        "kdeps validate",
         "kdeps run",
-        "kdeps build",
         "kdeps doctor",
         "kdeps env",
-        "kdeps install"
+        "kdeps install",
+        "kdeps list"
       ],
       "code": [
         "kdeps (agent loop)",
