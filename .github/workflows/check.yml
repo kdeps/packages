@@ -1,0 +1,102 @@
+# Checks what people download with kdeps install: that each archive is a build
+# of its source and keeps its checksum, that each package is valid and passes
+# its own tests with the released kdeps, and that its web interface is accessible.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # A new kdeps release can break a package that did not change.
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kdeps/registry
+          path: .registry
+          sparse-checkout: formulas
+          persist-credentials: false
+      - run: python3 -c 'import yaml' || pip install --break-system-packages PyYAML==6.0.3
+      - name: Test the check itself
+        working-directory: .github/scripts
+        run: python3 -m unittest -v test_check_packages
+      - name: Check the archives, the checksums and the published releases
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          args=(--formulas .registry/formulas)
+          if [ -n "$BASE" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            args+=(--base "$(git merge-base "$BASE" HEAD)")
+          fi
+          python3 .github/scripts/check_packages.py "${args[@]}"
+
+  packages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the released kdeps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/kdeps" && cd "$RUNNER_TEMP/kdeps"
+          gh release download --repo kdeps/kdeps --pattern kdeps_Linux_x86_64.tar.gz --pattern '*_checksums.txt'
+          grep ' kdeps_Linux_x86_64.tar.gz$' ./*_checksums.txt | sha256sum --check --strict
+          tar xzf kdeps_Linux_x86_64.tar.gz kdeps
+          echo "$PWD" >> "$GITHUB_PATH"
+          ./kdeps --version
+      - name: Validate, test and verify each package
+        run: |
+          check() {
+            name=$(basename "$1") failed=0
+            for command in validate test verify; do
+              # A home folder for each package: they run at the same time.
+              log=$(HOME="$RUNNER_TEMP/home-$name" timeout 300 kdeps "$command" "$1" </dev/null 2>&1) && continue
+              failed=1
+              printf '%s\n::error::kdeps %s %s failed\n' "$log" "$command" "$1"
+            done
+            [ "$failed" = 0 ] && echo "ok $1"
+            return "$failed"
+          }
+          export -f check
+          for p in workflows/*/ agencies/*/ components/*/; do
+            mkdir -p "$RUNNER_TEMP/home-$(basename "$p")"
+            echo "${p%/}"
+          done | xargs -P 4 -I{} bash -c 'check {}'
+
+  accessibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check each web interface in light and dark mode
+        working-directory: .github/a11y
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+          npm test

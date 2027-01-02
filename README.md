@@ -50,6 +50,7 @@ kdeps test agencies/frontdesk-agency
 1. Change the source in its folder, and raise `metadata.version` (and `version` in `kdeps.pkg.yaml`).
 2. Run `kdeps validate`, `kdeps test` and `kdeps verify` on the folder.
 3. Run `kdeps build --to package <folder>`, and save the archive in the folder as `<version>.kagency`, `<version>.kdeps` or `<version>.komponent`. Keep the older archives: an install can name an older version.
+   The archive can have 1 MB at most: a `.kdepsignore` file with the line `screenshots/` leaves the pictures out. The README shows them from here.
    A package with an API also has `public/index.html` (the web interface, the same file in
    every package: copy it from another package) and `public/app.json` (the routes, the fields
    and the examples of this package), and this in `deploy:` of the workflow that has `apiServer`:
@@ -61,6 +62,16 @@ kdeps test agencies/frontdesk-agency
          serverType: static
          publicPath: ./public
    ```
-4. After the merge here, run `kdeps publish` with the raw URL of the archive on `main`. Save its output as `formulas/<name>.yaml` in kdeps/registry, with `github: kdeps/packages` and `readme: <folder>/README.md`.
+4. Open a pull request. CI runs [`check_packages.py`](.github/scripts/check_packages.py) (the archive is a build of the folder, no published file changed, each checksum is right), the tests of each package with the released kdeps, and an accessibility check of each web interface. To run them on your computer:
+
+   ```bash
+   python3 .github/scripts/check_packages.py --base origin/main
+   (cd .github/a11y && npm ci && npx playwright install chromium && npm test)
+   ```
+5. After the merge here, run `kdeps publish` with the raw URL of the archive on `main`. Save its output as `formulas/<name>.yaml` in kdeps/registry, with `github: kdeps/packages` and `readme: <folder>/README.md`.
 
 The [registry guide](https://kdeps.com/registry/) and the [formula specification](https://kdeps.com/reference/registry/formula-spec) on kdeps.com have the details.
+
+## License and security
+
+The packages are under the [Apache License 2.0](LICENSE). To report a security problem, read [SECURITY.md](SECURITY.md).
