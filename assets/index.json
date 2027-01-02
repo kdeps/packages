@@ -1905,7 +1905,7 @@
       ]
     },
     "components/email_read": {
-      "latest": "1.1.1",
+      "latest": "1.2.0",
       "description": "Read emails of a mailbox over IMAP, as a list. Needs a mailbox: EMAIL_ADDRESS and EMAIL_PASSWORD",
       "category": "components",
       "versions": [
@@ -1956,11 +1956,23 @@
           "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
           "tokens": 320,
           "date": "2027-01-02T10:25:45.265961494Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "3d95758ab2ac55f5a3b3198e04b6008d2d5ad1f4c8a3d3317b8f1d5c5e5565f1",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.61.0",
+            "tools/email_read": "\u003e=1.1.0"
+          },
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "tokens": 364,
+          "date": "2027-01-02T13:34:30.667515218Z"
         }
       ]
     },
     "components/email_send": {
-      "latest": "1.1.1",
+      "latest": "1.2.0",
       "description": "Send an email, with text or HTML and attachments. Needs a mailbox: EMAIL_ADDRESS and EMAIL_PASSWORD",
       "category": "components",
       "versions": [
@@ -2011,6 +2023,37 @@
           "commit": "5312c29109aa7ec8f74423dd8a4d38ec3424262f",
           "tokens": 305,
           "date": "2027-01-02T10:25:45.265961494Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "0cd397adf73993d194cd8e6af58a0bb4686cdddb32c71199fec5d55801f8bd51",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.59.0",
+            "tools/email_send": "\u003e=1.3.0"
+          },
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "tokens": 485,
+          "date": "2027-01-02T13:34:30.667515218Z"
+        }
+      ]
+    },
+    "components/email_update": {
+      "latest": "1.0.0",
+      "description": "Move emails to a folder, or mark them as read, unread or flagged. Needs a mailbox: EMAIL_ADDRESS and EMAIL_PASSWORD",
+      "category": "components",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "dafc95b8007200bdae962553395e99203ac1554bfb948e9c535f4d1b834f2ff1",
+          "kdeps": "\u003e=3.48.0",
+          "requires": {
+            "schemas/v1": "\u003e=2.61.0",
+            "tools/email_update": "any"
+          },
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "tokens": 206,
+          "date": "2027-01-02T13:34:30.667515218Z"
         }
       ]
     },
@@ -12441,6 +12484,23 @@
         }
       ]
     },
+    "listeners/email_inbox": {
+      "latest": "1.0.0",
+      "description": "New emails of the mailbox in EMAIL_ADDRESS: looks every minute and runs the workflow once for each email that comes after the first start. The event is the email: input('from'), input('subject'), input('text'). Newsletters, bounces and automatic answers are left out. The emails stay unread. Answer with the email_send component and answer: \"{{ input() }}\".",
+      "category": "listeners",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "aa2f0d90d168f1396b74d9f16c4b4e89e85f06ae35527c4bbd70af724abc199f",
+          "kdeps": "\u003e=3.50.1",
+          "requires": {
+            "tools/email_read": "\u003e=1.1.0"
+          },
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "date": "2027-01-02T13:34:30.667515218Z"
+        }
+      ]
+    },
     "listeners/slack_events": {
       "latest": "1.1.0",
       "description": "Slack events over Socket Mode (no public URL): runs the workflow once for each new message and each mention of the app. The event is the Slack event: input('text'), input('channel'), input('user'). Messages from bots, edits, deletes and joins are left out. Reply with the slack_post component (chat.postMessage). Needs SLACK_APP_TOKEN (xapp-) for the connection.",
@@ -13891,7 +13951,7 @@
       ]
     },
     "policy/permission": {
-      "latest": "1.37.0",
+      "latest": "1.38.0",
       "category": "guardrails",
       "versions": [
         {
@@ -14187,6 +14247,12 @@
           "sha256": "4039ee5d9242c5232917fb16b32b575a9e09c2986ee3e0c55956fff4982b79a9",
           "commit": "5ff67203828764157759efd2cbd377f28c5a036f",
           "date": "2026-12-31T15:12:40.5626073Z"
+        },
+        {
+          "version": "1.38.0",
+          "sha256": "8cabb5be83e3d90a977357602b8e8b9c3def6246a3d4c846b52482a4f2f0bd2e",
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "date": "2027-01-02T13:34:30.667515218Z"
         }
       ]
     },
@@ -16221,7 +16287,7 @@
       ]
     },
     "schemas/v1": {
-      "latest": "2.75.0",
+      "latest": "2.76.0",
       "category": "schemas",
       "versions": [
         {
@@ -16925,6 +16991,13 @@
           "kdeps": "\u003e=3.50.0",
           "commit": "273697dcf7d04afb77e6b4b05c48f44953a036da",
           "date": "2027-01-02T05:58:23.316278883Z"
+        },
+        {
+          "version": "2.76.0",
+          "sha256": "95135f326b253290790ed3ac74160e2435ad9095fa563ce3cb035c988b6aa9f7",
+          "kdeps": "\u003e=3.50.0",
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "date": "2027-01-02T13:34:30.667515218Z"
         }
       ]
     },
@@ -17308,6 +17381,22 @@
           "kdeps": "\u003e=3.39.1",
           "commit": "34cf17d6fb5f4458628106a4c085fec2787e5c87",
           "date": "2027-01-01T13:08:05.013703716Z"
+        }
+      ]
+    },
+    "templates/email-bot": {
+      "latest": "1.0.0",
+      "category": "templates",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "576ec4efe9db8dd9e8ee9fefc0413c72e61abbe436e5a064e1360924c74e4f71",
+          "kdeps": "\u003e=3.50.1",
+          "requires": {
+            "components/email_send": "\u003e=1.2.0"
+          },
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "date": "2027-01-02T13:34:30.667515218Z"
         }
       ]
     },
@@ -18518,7 +18607,7 @@
       ]
     },
     "tools/email_read": {
-      "latest": "1.0.0",
+      "latest": "1.1.0",
       "description": "Read emails of the mailbox in EMAIL_ADDRESS over IMAP, the newest first. Filter by sender, subject, date and unread. Returns a JSON list. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
       "category": "tools",
       "versions": [
@@ -18529,11 +18618,19 @@
           "commit": "1ff540e88bb0d79f99e4169384f10a16828c47a9",
           "tokens": 367,
           "date": "2026-12-24T08:50:21.935734908Z"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "565bb6c3179e3c988ad7d604ae3641ea5de235af4c2d47ffedb2abd60eac75cd",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "tokens": 465,
+          "date": "2027-01-02T13:34:30.667515218Z"
         }
       ]
     },
     "tools/email_send": {
-      "latest": "1.2.0",
+      "latest": "1.3.0",
       "description": "Send an email from the address in EMAIL_ADDRESS, with text or HTML and attachments. Returns JSON with message_id and the addresses it went to. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
       "category": "tools",
       "versions": [
@@ -18560,6 +18657,29 @@
           "commit": "72fdae399fef5fa2dae7891787294796260ce0d2",
           "tokens": 384,
           "date": "2026-12-31T02:52:06.916204615Z"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "15b97cc2bb2d71ce591c09b940946e99906e5e68aa7b802a0a3eca127ca0c37b",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "tokens": 559,
+          "date": "2027-01-02T13:34:30.667515218Z"
+        }
+      ]
+    },
+    "tools/email_update": {
+      "latest": "1.0.0",
+      "description": "Move emails of the mailbox in EMAIL_ADDRESS to a folder, or mark them as read, unread or flagged, over IMAP. Requires EMAIL_ADDRESS and EMAIL_PASSWORD, or the vault secrets email_address and email_password.",
+      "category": "tools",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "cf936fcf71b6bdc543b84814c03b846b83c59a0e1f875b72b6ece1c8f6ff0be9",
+          "kdeps": "\u003e=3.39.1",
+          "commit": "16edf3658414166762509196bc0056f310ec1839",
+          "tokens": 268,
+          "date": "2027-01-02T13:34:30.667515218Z"
         }
       ]
     },
