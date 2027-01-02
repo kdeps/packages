@@ -20403,9 +20403,9 @@
         "kdeps new",
         "kdeps validate",
         "kdeps run",
+        "kdeps ask",
         "kdeps export mcp",
-        "kdeps build",
-        "kdeps replay"
+        "kdeps build"
       ],
       "code": [
         "kdeps (agent loop)",
