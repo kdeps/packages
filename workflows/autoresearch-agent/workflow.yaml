@@ -10,7 +10,7 @@ metadata:
     the score is better. Each attempt is in a log.
 
     Entry point: POST /api/v1/run  { "budget": 5 }
-  version: "1.1.4"
+  version: "1.1.5"
   targetActionId: answer
 
 deploy:

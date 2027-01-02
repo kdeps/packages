@@ -13,7 +13,7 @@ metadata:
 
     Open http://127.0.0.1:17320/ for the web interface.
     Entry point: POST /api/v1/appointments, POST /api/v1/reminders, then POST /api/v1/replies
-  version: "1.0.1"
+  version: "1.0.2"
   targetActionId: answer
 
 deploy:

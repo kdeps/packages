@@ -1,5 +1,5 @@
 name: autoresearch-agent
-version: "1.1.4"
+version: "1.1.5"
 type: workflow
 description: "An improvement loop for one file: change, measure, keep only what scores better"
 license: Apache-2.0
