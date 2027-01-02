@@ -14808,7 +14808,7 @@
       ]
     },
     "recipes/gguf": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Alias for llama-server — GGUF weights via llama.cpp OpenAI-compatible /v1",
       "category": "model",
       "versions": [
@@ -14830,11 +14830,18 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "43255715a7737c09243a185e16898846a55d2407",
           "date": "2026-12-24T03:35:27.915251091Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "1331618ce5e7bdded3db9dde10e795622857b44490de85b980342d860d2d925a",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "55ac9256fa6d7a1c3b91a9b93f217fff2b5421e7",
+          "date": "2027-01-02T06:36:38.029973967Z"
         }
       ]
     },
     "recipes/llama-server": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "llama.cpp llama-server serving GGUF weights over OpenAI-compatible /v1",
       "category": "model",
       "versions": [
@@ -14856,11 +14863,18 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "43255715a7737c09243a185e16898846a55d2407",
           "date": "2026-12-24T03:35:27.915251091Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "7638e285324803e205810ea52328995dced269359dfab06a15e3f5f7f05e95bd",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "55ac9256fa6d7a1c3b91a9b93f217fff2b5421e7",
+          "date": "2027-01-02T06:36:38.029973967Z"
         }
       ]
     },
     "recipes/llamacpp": {
-      "latest": "1.1.0",
+      "latest": "1.2.0",
       "description": "Official llama.cpp server image (OpenAI-compatible /v1) for GGUF",
       "category": "model",
       "versions": [
@@ -14882,6 +14896,13 @@
           "kdeps": "\u003e=3.39.0",
           "commit": "43255715a7737c09243a185e16898846a55d2407",
           "date": "2026-12-24T03:35:27.915251091Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "a5c7c1bf10686853ebb7e11f267b92e7317561c477207af38455faeeb4ef1d8b",
+          "kdeps": "\u003e=3.39.0",
+          "commit": "55ac9256fa6d7a1c3b91a9b93f217fff2b5421e7",
+          "date": "2027-01-02T06:36:38.029973967Z"
         }
       ]
     },
