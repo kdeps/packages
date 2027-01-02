@@ -101,7 +101,7 @@ jobs:
         with:
           node-version: 24
       - name: Check each web interface in light and dark mode
-        working-directory: .github/a11y
+        working-directory: tools/a11y
         run: |
           npm ci
           npx playwright install --with-deps --only-shell chromium
