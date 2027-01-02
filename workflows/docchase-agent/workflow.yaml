@@ -9,10 +9,12 @@ metadata:
     client for the documents that are missing, reminds them, reads what they
     write back (sent, comes later, we have none), ticks off what arrived, and
     tells the team whom to call and which messages a person must read.
+    With bookkeeping-agency next to it, it also asks for the receipt of a
+    bank line, and gives the answer of the client back.
 
     Open http://127.0.0.1:17330/ for the web interface.
     Entry point: POST /api/v1/checklist, POST /api/v1/chase, then POST /api/v1/replies
-  version: "1.0.0"
+  version: "1.1.0"
   targetActionId: answer
 
 deploy:
@@ -22,7 +24,7 @@ deploy:
     routes:
       - path: /api/v1/checklist
         methods: [GET, POST]
-        description: POST the documents that you need as CSV text (csv) or as a list (items), one row for each document of a client. GET lists every document with its state, and how far each client is
+        description: POST the documents that you need as CSV text (csv) or as a list (items), one row for each document of a client; a row can have a ref (its name in another system) and a note for the client. GET lists every document with its state, and how far each client is
       - path: /api/v1/chase
         methods: [POST]
         description: One round of work. Writes one message to each client who owes documents and is due for a message, and lists whom to call. It also runs by itself every working day at 9:00
@@ -73,6 +75,10 @@ deploy:
       DOCCHASE_PROMISE_DAYS: "3"
       # Where the messages go. Empty: they stay in the outbox as drafts.
       DOCCHASE_SEND_WEBHOOK: ""
+      # The address of bookkeeping-agency, such as http://127.0.0.1:17300. It
+      # hears what the client answered about a bank line. Empty: no call.
+      DOCCHASE_BOOKS_URL: ""
+      DOCCHASE_BOOKS_TOKEN: ""
 
 databases:
   docchase:
@@ -90,6 +96,7 @@ resources:
         - {field: csv, type: string, maxLength: 400000, description: "The text of a CSV file with a header row: client, contact, email, document, period, due. One row for each document"}
         - {field: items, type: array, maxItems: 5000, description: "The rows as a list of objects, in place of csv"}
         - {field: replace, type: boolean, description: "Remove everything that is there first"}
+        - {field: from, type: string, maxLength: 80, description: "The system that sends the rows, such as bookkeeping-agency. It is in the log"}
       check:
         - len(default(input('items'), [])) > 0 || trim(string(default(input('csv'), ''))) != ''
       error:
@@ -112,7 +119,7 @@ resources:
           - {query: "DELETE FROM marks WHERE $1 = 'yes'", params: *wipe}
           # You do not have to rename your columns: the usual names are known.
           - query: |
-              INSERT INTO incoming (request, client, contact, email, document, period, due, status, problem)
+              INSERT INTO incoming (request, client, contact, email, document, period, due, status, source, note, problem)
               WITH cells AS (
                 SELECT r.key AS n,
                        CASE lower(trim(replace(replace(f.key, '_', ' '), '-', ' ')))
@@ -123,6 +130,8 @@ resources:
                          WHEN 'period' THEN 'period' WHEN 'month' THEN 'period' WHEN 'year' THEN 'period' WHEN 'for' THEN 'period' WHEN 'quarter' THEN 'period'
                          WHEN 'due' THEN 'due' WHEN 'due date' THEN 'due' WHEN 'deadline' THEN 'due' WHEN 'needed by' THEN 'due' WHEN 'by' THEN 'due'
                          WHEN 'status' THEN 'status' WHEN 'state' THEN 'status'
+                         WHEN 'ref' THEN 'source' WHEN 'reference' THEN 'source' WHEN 'source' THEN 'source'
+                         WHEN 'note' THEN 'note' WHEN 'question' THEN 'note' WHEN 'comment' THEN 'note'
                        END AS field,
                        trim(CAST(f.value AS TEXT)) AS v
                 FROM json_each($2) r, json_each(r.value) f
@@ -135,13 +144,16 @@ resources:
                        coalesce(max(CASE WHEN field = 'document' THEN v END), '') AS document,
                        coalesce(max(CASE WHEN field = 'period' THEN v END), '') AS period,
                        coalesce(max(CASE WHEN field = 'due' THEN v END), '') AS due,
-                       lower(coalesce(max(CASE WHEN field = 'status' THEN v END), '')) AS status
+                       lower(coalesce(max(CASE WHEN field = 'status' THEN v END), '')) AS status,
+                       lower(coalesce(max(CASE WHEN field = 'source' THEN v END), '')) AS source,
+                       substr(coalesce(max(CASE WHEN field = 'note' THEN v END), ''), 1, 300) AS note
                 FROM cells WHERE field IS NOT NULL GROUP BY n
               )
               SELECT $1, CASE WHEN client <> '' THEN client ELSE contact END, contact, email, document, period,
                      coalesce(date(NULLIF(due, '')), ''),
                      CASE WHEN status LIKE 'rec%' OR status IN ('yes', 'done', 'have', 'ok', 'in') THEN 'received'
                           WHEN status LIKE 'waiv%' OR status IN ('n/a', 'not needed') THEN 'waived' ELSE 'missing' END,
+                     source, note,
                      CASE WHEN document = '' THEN 'no document'
                           WHEN email = '' THEN 'no email of the client'
                           WHEN instr(email, '@') < 2 OR instr(email, ' ') > 0 THEN 'this is not an email address: ' || email
@@ -158,13 +170,52 @@ resources:
               ON CONFLICT(email) DO UPDATE SET name = excluded.name,
                 contact = CASE WHEN excluded.contact <> '' THEN excluded.contact ELSE clients.contact END
             params: &rid ["{{ info('ID') }}"]
+          # A row with a ref is a document of another system, such as a bank
+          # line of bookkeeping-agency: the ref is its name there.
           - query: |
-              INSERT OR IGNORE INTO docs (ref, request, email, document, period, due, status, added_at, received_at, received_by)
-              SELECT lower(email || '|' || document || '|' || period), request, email, document, period, due, status,
+              INSERT OR IGNORE INTO docs (ref, request, email, document, period, due, status, added_at, received_at, received_by, source, note)
+              SELECT CASE WHEN source <> '' THEN source ELSE lower(email || '|' || document || '|' || period) END, request, email, document, period, due, status,
                      strftime('%Y-%m-%d %H:%M', 'now', 'localtime'),
                      CASE WHEN status = 'received' THEN strftime('%Y-%m-%d %H:%M', 'now', 'localtime') ELSE '' END,
-                     CASE WHEN status = 'received' THEN 'the checklist' ELSE '' END
+                     CASE WHEN status = 'received' THEN $2 ELSE '' END,
+                     source, note
               FROM incoming WHERE request = $1 AND problem = '' ORDER BY id
+            params: &ridFrom
+              - "{{ info('ID') }}"
+              - "{{ default(trim(string(default(input('from'), ''))), 'the checklist') }}"
+          # The other system sends a document that is here already. "missing":
+          # it asks again, with a new note. "received" or "waived": it has
+          # what it needs, and the agent stops asking.
+          - query: |
+              INSERT INTO events (request, at, event, email, client, doc_id, document, by, detail)
+              SELECT $1, strftime('%Y-%m-%d %H:%M', 'now', 'localtime'),
+                     CASE WHEN i.status = 'missing' THEN 'reopened' WHEN i.status = 'waived' THEN 'waived' ELSE 'received' END,
+                     v.email, v.client, v.id, v.label, $2, CASE WHEN i.status = 'missing' THEN i.note ELSE 'not needed any more' END
+              FROM incoming i JOIN doc_view v ON v.source = i.source
+              JOIN docs d ON d.id = v.id
+              WHERE i.request = $1 AND i.problem = '' AND i.source <> '' AND d.request <> $1
+                AND ((i.status = 'missing' AND (d.status <> 'missing' OR d.proposed <> '' OR d.note <> i.note))
+                  OR (i.status <> 'missing' AND d.status = 'missing'))
+            params: *ridFrom
+          - query: |
+              UPDATE docs SET status = i.status,
+                     proposed = '', promised_until = '', notify = 0,
+                     note = CASE WHEN i.status = 'missing' THEN i.note ELSE '' END,
+                     file = CASE WHEN i.status = 'missing' THEN '' ELSE docs.file END,
+                     said = CASE WHEN i.status = 'missing' THEN '' ELSE docs.said END,
+                     received_at = CASE WHEN i.status = 'received' THEN strftime('%Y-%m-%d %H:%M', 'now', 'localtime') WHEN i.status = 'missing' THEN '' ELSE docs.received_at END,
+                     received_by = CASE WHEN i.status = 'received' THEN $2 WHEN i.status = 'missing' THEN '' ELSE docs.received_by END
+              FROM incoming i
+              WHERE i.request = $1 AND i.problem = '' AND i.source <> '' AND docs.source = i.source AND docs.request <> $1
+                AND docs.id IN (SELECT doc_id FROM events WHERE request = $1)
+            params: *ridFrom
+          # A question about a bank line does not wait for the next reminder:
+          # the next round writes to the client.
+          - query: |
+              UPDATE clients SET chases = 0, chased_at = '', call = 0, call_since = ''
+              WHERE email IN (SELECT i.email FROM incoming i WHERE i.request = $1 AND i.problem = '' AND i.source <> '' AND i.status = 'missing'
+                                AND (EXISTS (SELECT 1 FROM docs d WHERE d.source = i.source AND d.request = $1)
+                                  OR EXISTS (SELECT 1 FROM events e JOIN docs d ON d.id = e.doc_id WHERE e.request = $1 AND d.source = i.source)))
             params: *rid
 
   - actionId: loaded
@@ -184,18 +235,21 @@ resources:
                  (SELECT count(*) FROM docs WHERE request = $1 AND status = 'missing') AS missing,
                  (SELECT count(DISTINCT email) FROM docs WHERE request = $1) AS clients,
                  (SELECT count(*) FROM incoming i WHERE i.request = $1 AND i.problem = ''
-                    AND NOT EXISTS (SELECT 1 FROM docs d WHERE d.request = $1 AND d.ref = lower(i.email || '|' || i.document || '|' || i.period))) AS already_there,
+                    AND NOT EXISTS (SELECT 1 FROM docs d WHERE d.request = $1 AND d.ref = CASE WHEN i.source <> '' THEN i.source ELSE lower(i.email || '|' || i.document || '|' || i.period) END)
+                    AND NOT EXISTS (SELECT 1 FROM events e JOIN docs d ON d.id = e.doc_id WHERE e.request = $1 AND d.source = i.source AND i.source <> '')) AS already_there,
+                 (SELECT count(*) FROM events WHERE request = $1 AND event = 'reopened') AS asked_again,
+                 (SELECT count(*) FROM events WHERE request = $1 AND event IN ('waived', 'received')) AS closed,
                  coalesce((SELECT json_group_array(json_object('row', id - (SELECT min(id) FROM incoming WHERE request = $1) + 1, 'client', client, 'document', document, 'problem', problem))
                            FROM incoming WHERE request = $1 AND problem <> ''), '[]') AS ignored
         params: *rid
         format: row
     after:
       - >-
-        set('code', output('loaded').rows_read == 0 || (output('loaded').added == 0 && output('loaded').already_there == 0) ? 422 : 200)
+        set('code', output('loaded').rows_read == 0 || (output('loaded').added == 0 && output('loaded').already_there == 0 && output('loaded').asked_again == 0 && output('loaded').closed == 0) ? 422 : 200)
       - >-
         set('result', get('code') == 422
           ? {message: 'No row was saved: each row needs a client, an email and a document.', ignored: fromJSON(output('loaded').ignored)}
-          : {added: output('loaded').added, missing: output('loaded').missing, clients: output('loaded').clients, already_there: output('loaded').already_there, ignored: fromJSON(output('loaded').ignored), next: 'POST /api/v1/chase writes the first message to each client'})
+          : {added: output('loaded').added, missing: output('loaded').missing, clients: output('loaded').clients, already_there: output('loaded').already_there, asked_again: output('loaded').asked_again, closed: output('loaded').closed, ignored: fromJSON(output('loaded').ignored), next: 'POST /api/v1/chase writes the first message to each client'})
 
   # --- GET /api/v1/checklist -------------------------------------------------
   - actionId: list
@@ -224,7 +278,7 @@ resources:
                                  WHERE asked > 0 AND ($2 = '' OR instr(lower(client), $2) > 0 OR instr(email, $2) > 0) ORDER BY percent, client)), '[]') AS clients,
                  coalesce((SELECT json_group_array(json_object('id', id, 'client', client, 'document', document, 'period', period, 'state', state,
                                     'due', due, 'days_late', days_late, 'times_asked', times_asked, 'promised_until', promised_until,
-                                    'file', file, 'received_by', received_by, 'note', note))
+                                    'file', file, 'received_by', received_by, 'note', note, 'ref', source, 'client_said', said))
                            FROM (SELECT * FROM doc_view
                                  WHERE ($1 = '' OR status = $1 OR state = $1)
                                    AND ($2 = '' OR instr(lower(client), $2) > 0 OR instr(email, $2) > 0)
@@ -429,7 +483,7 @@ resources:
         connectionName: docchase
         queries:
           - query: |
-              INSERT OR REPLACE INTO req (request, now, today, firm, gap_days, max_messages, weekends, promise_days, email, said, files, heard, until)
+              INSERT OR REPLACE INTO req (request, now, today, firm, gap_days, max_messages, weekends, promise_days, email, said, files, heard, until, linked)
               WITH t AS (SELECT CASE WHEN $2 = '' THEN strftime('%Y-%m-%d %H:%M', 'now', 'localtime') ELSE coalesce(strftime('%Y-%m-%d %H:%M', replace($2, 'T', ' ')), strftime('%Y-%m-%d %H:%M', 'now', 'localtime')) END AS now),
                    x AS (SELECT t.now, date(t.now) AS today, ' ' || lower($5) || ' ' AS low FROM t)
               SELECT $1, x.now, x.today, $3, 3, 3, 1, CAST($11 AS INTEGER), lower(trim(CASE WHEN instr($4, '<') > 0 AND instr($4, '>') > instr($4, '<') THEN substr($4, instr($4, '<') + 1, instr($4, '>') - instr($4, '<') - 1) ELSE $4 END)), $5, $6, CASE WHEN json_valid($7) THEN $7 ELSE '[]' END,
@@ -445,9 +499,10 @@ resources:
                        WHEN x.low LIKE '%next week%' THEN date(x.today, '+7 days')
                        WHEN x.low LIKE '%this week%' OR x.low LIKE '%end of the week%' THEN date(x.today, 'weekday 5')
                        WHEN x.low LIKE '%end of the month%' OR x.low LIKE '%month end%' THEN date(x.today, 'start of month', '+1 month', '-1 day')
-                       ELSE date(x.today, '+' || CAST($11 AS INTEGER) || ' days') END)
+                       ELSE date(x.today, '+' || CAST($11 AS INTEGER) || ' days') END),
+                     CASE WHEN $8 <> '' THEN 1 ELSE 0 END
               FROM x
-              WHERE ($8 = $8) AND ($9 = $9) AND ($10 = $10)
+              WHERE ($9 = $9) AND ($10 = $10)
             params:
               - "{{ info('ID') }}"
               - "{{ trim(string(default(input('now'), ''))) }}"
@@ -456,7 +511,7 @@ resources:
               - "{{ get('said') }}"
               - "{{ json(default(get('fileNames'), [])) }}"
               - "{{ json(default(output('read'), [])) }}"
-              - "-"
+              - "{{ trim(env('DOCCHASE_BOOKS_URL', '')) }}"
               - "-"
               - "-"
               - "{{ env('DOCCHASE_PROMISE_DAYS', '3') }}"
@@ -464,17 +519,18 @@ resources:
           # it. A sentence is about the documents whose words it has; "the
           # rest" and "everything" are the documents that no sentence names.
           - query: |
-              INSERT INTO marks (request, doc_id, n, model, maybe_none)
+              INSERT INTO marks (request, doc_id, n, model, maybe_none, said, source)
               WITH o AS (
-                SELECT d.id, d.document, row_number() OVER (ORDER BY d.id) AS n
+                SELECT d.id, d.document, d.source, row_number() OVER (ORDER BY d.id) AS n
                 FROM docs d WHERE d.email = (SELECT email FROM req WHERE request = $1) AND d.status = 'missing'
               ), cls AS (
-                SELECT x.sn, x.low, (x.low LIKE '%closed%' OR x.low LIKE '%don''t have%' OR x.low LIKE '%do not have%' OR x.low LIKE '%doesn''t have%' OR x.low LIKE '%no longer%' OR x.low LIKE '%not applicable%' OR x.low LIKE '%n/a%' OR x.low LIKE '%never had%' OR x.low LIKE '%doesn''t exist%' OR x.low LIKE '%does not exist%' OR x.low LIKE '%there is no%' OR x.low LIKE '%there are no%' OR x.low LIKE '%there was no%' OR x.low LIKE '%we have no%' OR x.low LIKE '%i have no%' OR x.low LIKE '%no employees%' OR x.low LIKE '%didn''t have%' OR x.low LIKE '%did not have%' OR x.low LIKE '%cancelled%' OR x.low LIKE '%canceled%' OR x.low LIKE '% none%' OR x.low LIKE '%don''t use%' OR x.low LIKE '%do not use%' OR x.low LIKE '%paid off%' OR x.low LIKE '%no such%' OR x.low LIKE '%don''t keep%' OR x.low LIKE '%do not keep%' OR x.low LIKE '%didn''t keep%' OR x.low LIKE '%did not keep%' OR x.low LIKE '%not have a%' OR x.low LIKE '%not have any%' OR x.low LIKE '% no %') AS says_none,
+                SELECT x.sn, x.low, x.txt, (x.low LIKE '%closed%' OR x.low LIKE '%don''t have%' OR x.low LIKE '%do not have%' OR x.low LIKE '%doesn''t have%' OR x.low LIKE '%no longer%' OR x.low LIKE '%not applicable%' OR x.low LIKE '%n/a%' OR x.low LIKE '%never had%' OR x.low LIKE '%doesn''t exist%' OR x.low LIKE '%does not exist%' OR x.low LIKE '%there is no%' OR x.low LIKE '%there are no%' OR x.low LIKE '%there was no%' OR x.low LIKE '%we have no%' OR x.low LIKE '%i have no%' OR x.low LIKE '%no employees%' OR x.low LIKE '%didn''t have%' OR x.low LIKE '%did not have%' OR x.low LIKE '%cancelled%' OR x.low LIKE '%canceled%' OR x.low LIKE '% none%' OR x.low LIKE '%don''t use%' OR x.low LIKE '%do not use%' OR x.low LIKE '%paid off%' OR x.low LIKE '%no such%' OR x.low LIKE '%don''t keep%' OR x.low LIKE '%do not keep%' OR x.low LIKE '%didn''t keep%' OR x.low LIKE '%did not keep%' OR x.low LIKE '%not have a%' OR x.low LIKE '%not have any%' OR x.low LIKE '% no %') AS says_none,
                        CASE WHEN x.choice = 'attached' AND (x.low LIKE '%attach%' OR x.low LIKE '% sent%' OR x.low LIKE '%here is%' OR x.low LIKE '%here are%' OR x.low LIKE '%enclosed%' OR x.low LIKE '%find %' OR x.low LIKE '%upload%' OR x.low LIKE '%forward%' OR x.low LIKE '%included%' OR x.low LIKE '%sending you%' OR x.low LIKE '%see the%' OR x.low LIKE '%scan%' OR x.low LIKE '%photo%' OR x.low LIKE '% in the zip%' OR x.low LIKE '%export%') THEN 'sent'
                             WHEN x.choice = 'later' AND (x.low LIKE '%tomorrow%' OR x.low LIKE '%monday%' OR x.low LIKE '%tuesday%' OR x.low LIKE '%wednesday%' OR x.low LIKE '%thursday%' OR x.low LIKE '%friday%' OR x.low LIKE '%saturday%' OR x.low LIKE '%sunday%' OR x.low LIKE '%next week%' OR x.low LIKE '%this week%' OR x.low LIKE '%later%' OR x.low LIKE '%soon%' OR x.low LIKE '%will send%' OR x.low LIKE '%i''ll send%' OR x.low LIKE '%we''ll send%' OR x.low LIKE '%will follow%' OR x.low LIKE '%end of%' OR x.low LIKE '%working on%' OR x.low LIKE '%few days%' OR x.low LIKE '%couple of days%' OR x.low LIKE '%get it to you%' OR x.low LIKE '%get them to you%' OR x.low LIKE '%more time%' OR x.low LIKE '%still waiting%' OR x.low LIKE '%not yet%' OR x.low LIKE '% yet%' OR x.low LIKE '%as soon as%' OR x.low LIKE '%comes on%' OR x.low LIKE '%first%' OR x.low LIKE '%until%' OR x.low LIKE '% late%' OR x.low LIKE '%not available%' OR x.low LIKE '%tonight%' OR x.low LIKE '%will get%' OR x.low LIKE '%i''ll get%' OR x.low LIKE '%will have%' OR x.low LIKE '%by the %') THEN 'later'
                             WHEN x.choice = 'never' AND (x.low LIKE '%closed%' OR x.low LIKE '%don''t have%' OR x.low LIKE '%do not have%' OR x.low LIKE '%doesn''t have%' OR x.low LIKE '%no longer%' OR x.low LIKE '%not applicable%' OR x.low LIKE '%n/a%' OR x.low LIKE '%never had%' OR x.low LIKE '%doesn''t exist%' OR x.low LIKE '%does not exist%' OR x.low LIKE '%there is no%' OR x.low LIKE '%there are no%' OR x.low LIKE '%there was no%' OR x.low LIKE '%we have no%' OR x.low LIKE '%i have no%' OR x.low LIKE '%no employees%' OR x.low LIKE '%didn''t have%' OR x.low LIKE '%did not have%' OR x.low LIKE '%cancelled%' OR x.low LIKE '%canceled%' OR x.low LIKE '% none%' OR x.low LIKE '%don''t use%' OR x.low LIKE '%do not use%' OR x.low LIKE '%paid off%' OR x.low LIKE '%no such%' OR x.low LIKE '%don''t keep%' OR x.low LIKE '%do not keep%' OR x.low LIKE '%didn''t keep%' OR x.low LIKE '%did not keep%' OR x.low LIKE '%not have a%' OR x.low LIKE '%not have any%' OR x.low LIKE '% no %') THEN 'none'
                             ELSE '' END AS class
                 FROM (SELECT j.key AS sn, ' ' || lower(coalesce(json_extract(j.value, '$.text'), '')) || ' ' AS low,
+                             trim(coalesce(json_extract(j.value, '$.text'), '')) AS txt,
                              lower(coalesce(json_extract(j.value, '$.choice'), '')) AS choice
                       FROM req r, json_each(r.heard) j WHERE r.request = $1 AND j.type = 'object') x
               ), tok AS (
@@ -487,10 +543,17 @@ resources:
                   AND t.value NOT IN ('statement', 'statements', 'report', 'reports', 'the', 'for', 'from', 'and', 'all', 'copy', 'copies', 'list', 'monthly', 'account', 'your', 'our', 'form', 'file', 'pdf', 'with', 'unit')
                 UNION
                 SELECT d.id, fw.file_word FROM o d JOIN file_words fw ON instr(lower(d.document), fw.document_word) > 0 WHERE length(fw.file_word) >= 3
+              ), wc AS (
+                -- A word that every open document has ("receipt" in five receipts)
+                -- says little: a word that only some have counts far more.
+                SELECT w.doc_id, w.word,
+                       CASE WHEN (SELECT count(*) FROM o) > 1 AND (SELECT count(DISTINCT x.doc_id) FROM w x WHERE x.word = w.word) = (SELECT count(*) FROM o) THEN 1 ELSE 100 END AS weight
+                FROM w
               ), sc AS (
-                SELECT tok.sn, w.doc_id, count(DISTINCT w.word) AS score
-                FROM tok JOIN w ON tok.token = w.word OR (length(w.word) >= 4 AND tok.token LIKE w.word || '%') OR (length(tok.token) >= 4 AND w.word LIKE tok.token || '%')
-                GROUP BY tok.sn, w.doc_id
+                SELECT sn, doc_id, sum(weight) AS score
+                FROM (SELECT DISTINCT tok.sn, wc.doc_id, wc.word, wc.weight
+                      FROM tok JOIN wc ON tok.token = wc.word OR (length(wc.word) >= 4 AND tok.token LIKE wc.word || '%') OR (length(tok.token) >= 4 AND wc.word LIKE tok.token || '%'))
+                GROUP BY sn, doc_id
               ), named AS (
                 SELECT a.sn, a.doc_id FROM sc a WHERE a.score = (SELECT max(b.score) FROM sc b WHERE b.sn = a.sn)
               ), pairs AS (
@@ -504,7 +567,12 @@ resources:
               )
               SELECT $1, o.id, o.n,
                      CASE WHEN (SELECT count(DISTINCT class) FROM pairs WHERE pairs.doc_id = o.id) = 1 THEN (SELECT max(class) FROM pairs WHERE pairs.doc_id = o.id) ELSE '' END,
-                     EXISTS (SELECT 1 FROM named JOIN cls ON cls.sn = named.sn WHERE named.doc_id = o.id AND cls.class = '' AND cls.says_none)
+                     EXISTS (SELECT 1 FROM named JOIN cls ON cls.sn = named.sn WHERE named.doc_id = o.id AND cls.class = '' AND cls.says_none),
+                     -- What the client wrote about this document: the sentences that
+                     -- name it, or the whole message when nothing else is open.
+                     substr(coalesce((SELECT group_concat(txt, ' ') FROM (SELECT cls.txt FROM named JOIN cls ON cls.sn = named.sn WHERE named.doc_id = o.id ORDER BY cls.sn)),
+                              CASE WHEN (SELECT count(*) FROM o) = 1 AND length((SELECT said FROM req WHERE request = $1)) >= 25 THEN (SELECT said FROM req WHERE request = $1) ELSE '' END), 1, 600),
+                     o.source
               FROM o
             params: *rid
           # The file whose name fits a document: a word of the document (or a
@@ -544,8 +612,11 @@ resources:
                   WHEN model = 'sent' AND k.nfiles = 0 THEN 'no_file'
                   WHEN model = 'later' THEN 'later'
                   WHEN model = 'none' THEN 'propose_waive'
+                  -- A document of another system, and words about it with no file:
+                  -- the words are the answer, and a person there reads them.
+                  WHEN source <> '' AND said <> '' AND NOT (model = 'sent' AND k.nfiles = 0) THEN 'answered'
                   ELSE '' END,
-                decided_by = CASE WHEN file <> '' THEN 'file' WHEN model <> '' THEN 'model' ELSE '' END
+                decided_by = CASE WHEN file <> '' THEN 'file' WHEN model <> '' THEN 'model' WHEN source <> '' AND said <> '' THEN 'words' ELSE '' END
               FROM (SELECT json_array_length(r.files) AS nfiles,
                            json_array_length(r.files) - (SELECT count(DISTINCT file) FROM marks WHERE request = $1 AND file <> '') AS free_files,
                            (SELECT count(*) FROM marks WHERE request = $1 AND file = '' AND model = 'sent') AS claims
@@ -575,11 +646,20 @@ resources:
               WHERE id IN (SELECT doc_id FROM marks WHERE request = $1 AND verdict = 'propose_waive')
             params: *rid
           - query: |
+              UPDATE docs SET proposed = 'answer'
+              WHERE id IN (SELECT doc_id FROM marks WHERE request = $1 AND verdict = 'answered')
+            params: *rid
+          # The other system hears what changed (the steps "changed" and "tell").
+          - query: |
+              UPDATE docs SET notify = 1, said = coalesce((SELECT m.said FROM marks m WHERE m.request = $1 AND m.doc_id = docs.id), '')
+              WHERE source <> '' AND id IN (SELECT doc_id FROM marks WHERE request = $1 AND verdict IN ('received', 'later', 'propose_waive', 'answered'))
+            params: *rid
+          - query: |
               INSERT INTO events (request, at, event, email, client, doc_id, document, by, detail)
               SELECT m.request, r.now,
-                     CASE m.verdict WHEN 'received' THEN 'received' WHEN 'later' THEN 'promised' WHEN 'no_file' THEN 'no_file' ELSE 'waive_proposed' END,
+                     CASE m.verdict WHEN 'received' THEN 'received' WHEN 'later' THEN 'promised' WHEN 'no_file' THEN 'no_file' WHEN 'answered' THEN 'answered' ELSE 'waive_proposed' END,
                      v.email, v.client, v.id, v.label, m.decided_by,
-                     CASE m.verdict WHEN 'received' THEN m.file WHEN 'later' THEN 'until ' || r.until ELSE '' END
+                     CASE m.verdict WHEN 'received' THEN m.file WHEN 'later' THEN 'until ' || r.until WHEN 'answered' THEN m.said ELSE '' END
               FROM marks m JOIN req r ON r.request = m.request JOIN doc_view v ON v.id = m.doc_id
               WHERE m.request = $1 AND m.verdict <> '' ORDER BY m.n
             params: *rid
@@ -600,7 +680,9 @@ resources:
                     SELECT 'no client has this address' AS reason WHERE k.client = ''
                     UNION ALL SELECT 'nothing is open for this client' WHERE k.client <> '' AND k.open_n = 0
                     UNION ALL SELECT 'the client says that there is no ' || v.label || ': waive it or keep asking'
-                              FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict = 'propose_waive'
+                              FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict = 'propose_waive' AND (k.linked = 0 OR m.source = '')
+                    UNION ALL SELECT 'the client answered about ' || v.label || ' in words, with no file: read the answer'
+                              FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict = 'answered' AND k.linked = 0
                     UNION ALL SELECT 'the client says that ' || v.label || ' was sent, and no file came with this message'
                               FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict = 'no_file'
                     UNION ALL SELECT 'the client may say that there is no ' || v.label || ': read the message'
@@ -614,7 +696,7 @@ resources:
               )
               SELECT $1, k.now, 'in', k.email, k.client, 'reply', k.said, k.files, 'received',
                      coalesce((SELECT group_concat(what, '; ') FROM (
-                                 SELECT CASE m.verdict WHEN 'received' THEN 'received' WHEN 'later' THEN 'comes later' WHEN 'no_file' THEN 'said sent, but no file' ELSE 'the client has none' END || ': ' || v.label AS what
+                                 SELECT CASE m.verdict WHEN 'received' THEN 'received' WHEN 'later' THEN 'comes later' WHEN 'no_file' THEN 'said sent, but no file' WHEN 'answered' THEN 'answered in words' ELSE 'the client has none' END || ': ' || v.label AS what
                                  FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict <> '' ORDER BY m.n)),
                               CASE WHEN k.client = '' THEN 'unknown sender' WHEN k.open_n = 0 THEN 'nothing is open' ELSE 'nothing about a document' END),
                      y.why <> '', y.why
@@ -631,8 +713,9 @@ resources:
                        (SELECT group_concat('- ' || v.label, char(10)) FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict = 'no_file') AS nofile,
                        (SELECT group_concat('- ' || v.label, char(10)) FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict = 'later') AS later,
                        (SELECT group_concat('- ' || v.label, char(10)) FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict = 'propose_waive') AS none,
+                       (SELECT group_concat('- ' || v.label, char(10)) FROM marks m JOIN doc_view v ON v.id = m.doc_id WHERE m.request = $1 AND m.verdict = 'answered') AS told,
                        (SELECT group_concat('- ' || v.label || CASE WHEN v.due = '' THEN '' ELSE ', due on ' || v.due_text END, char(10)) FROM doc_view v
-                        WHERE v.email = r.email AND v.status = 'missing' AND v.id NOT IN (SELECT doc_id FROM marks WHERE request = $1 AND verdict IN ('no_file', 'later', 'propose_waive'))) AS rest,
+                        WHERE v.email = r.email AND v.status = 'missing' AND v.proposed = '' AND v.id NOT IN (SELECT doc_id FROM marks WHERE request = $1 AND verdict IN ('no_file', 'later', 'propose_waive', 'answered'))) AS rest,
                        (SELECT needs_person FROM messages WHERE request = $1 AND direction = 'in') AS person
                 FROM req r JOIN clients c ON c.email = r.email
                 WHERE r.request = $1 AND EXISTS (SELECT 1 FROM marks WHERE request = $1)
@@ -645,6 +728,7 @@ resources:
                        || CASE WHEN z.later IS NULL THEN '' ELSE char(10) || char(10) || 'You will send the following later. We will ask again after '
                             || CAST(substr(z.until, 9, 2) AS INTEGER) || ' ' || (SELECT name FROM months WHERE m = substr(z.until, 6, 2)) || ':' || char(10) || z.later END
                        || CASE WHEN z.none IS NULL THEN '' ELSE char(10) || char(10) || 'You told us that the following does not exist. Our team will check and come back to you:' || char(10) || z.none END
+                       || CASE WHEN z.told IS NULL THEN '' ELSE char(10) || char(10) || 'Thank you for what you told us about the following. Our team will come back to you if we need more:' || char(10) || z.told END
                        || CASE WHEN z.person = 1 AND z.none IS NULL AND z.nofile IS NULL THEN char(10) || char(10) || 'Someone from our team will read your message and answer you.' ELSE '' END
                        || CASE WHEN z.still = 0 THEN char(10) || char(10) || 'We now have everything that we asked for.'
                                WHEN z.rest IS NULL THEN '' ELSE char(10) || char(10) || 'Still open:' || char(10) || z.rest END
@@ -733,13 +817,85 @@ resources:
           - "{{ info('ID') }}"
           - "{{ get('sending') != true ? 'draft' : output('send')?.failed == true ? 'failed' : 'sent' }}"
 
+  # --- what another system hears -----------------------------------------------
+  # A document with a ref is a document of another system (a bank line of
+  # bookkeeping-agency). When its state changes, DOCCHASE_BOOKS_URL gets one
+  # POST /api/v1/documents with the list. A call that fails is sent again
+  # with the next round, answer or decision.
+  - actionId: changed
+    name: Read what the other system must hear
+    validations:
+      methods: [POST]
+      routes: [/api/v1/chase, /listen/tick, /api/v1/replies, /api/v1/documents]
+    flow:
+      requires: [stamp, decide]
+    component:
+      name: sql
+      with:
+        connectionName: docchase
+        query: |
+          SELECT coalesce((SELECT json_group_array(json_object('ref', ref, 'state', state, 'file', file, 'said', said, 'until', until, 'by', by, 'document', document))
+                           FROM (SELECT * FROM to_tell ORDER BY id LIMIT 200)), '[]') AS list
+        format: row
+    after:
+      - set('tellList', fromJSON(output('changed').list))
+      - >-
+        set('telling', len(get('tellList') ?? []) > 0 && trim(env('DOCCHASE_BOOKS_URL', '')) != '')
+
+  - actionId: tell
+    name: Tell bookkeeping-agency
+    validations:
+      methods: [POST]
+      routes: [/api/v1/chase, /listen/tick, /api/v1/replies, /api/v1/documents]
+      skip:
+        - get('telling') != true
+    flow:
+      requires: [changed]
+      onError:
+        action: continue
+        fallback: {failed: true}
+    component:
+      name: http_request
+      with:
+        method: POST
+        url: "{{ trimSuffix(trim(env('DOCCHASE_BOOKS_URL', '')), '/') + '/api/v1/documents' }}"
+        headers:
+          Content-Type: application/json
+          Authorization: "{{ 'Bearer ' + env('DOCCHASE_BOOKS_TOKEN', '') }}"
+        data:
+          from: docchase-agent
+          updates: "{{ get('tellList') ?? [] }}"
+        timeout: 20s
+        failOnError: true
+
+  - actionId: told
+    name: Keep what the other system knows
+    validations:
+      methods: [POST]
+      routes: [/api/v1/chase, /listen/tick, /api/v1/replies, /api/v1/documents]
+    flow:
+      requires: [tell]
+    before:
+      - >-
+        set('toldOk', get('telling') == true && output('tell')?.failed != true)
+    component:
+      name: sql
+      with:
+        connectionName: docchase
+        query: |
+          UPDATE docs SET notify = 0
+          WHERE $2 = 'yes' AND notify = 1 AND source IN (SELECT json_extract(j.value, '$.ref') FROM json_each($1) j)
+        params:
+          - "{{ json(get('tellList') ?? []) }}"
+          - "{{ get('toldOk') == true ? 'yes' : 'no' }}"
+
   - actionId: rounded
     name: Read what the round did
     validations:
       methods: [POST]
       routes: [/api/v1/chase, /listen/tick]
     flow:
-      requires: [stamp]
+      requires: [told]
     component:
       name: sql
       with:
@@ -783,7 +939,7 @@ resources:
       methods: [POST]
       routes: [/api/v1/replies]
     flow:
-      requires: [stamp]
+      requires: [told]
     component:
       name: sql
       with:
@@ -796,8 +952,8 @@ resources:
                  coalesce((SELECT body FROM messages WHERE request = $1 AND direction = 'out' ORDER BY id LIMIT 1), '') AS reply,
                  coalesce((SELECT state FROM messages WHERE request = $1 AND direction = 'out' ORDER BY id LIMIT 1), '') AS reply_state,
                  coalesce((SELECT json_group_array(json_object('document', v.label, 'what',
-                                    CASE m.verdict WHEN 'received' THEN 'received' WHEN 'later' THEN 'comes later' WHEN 'no_file' THEN 'said sent, but no file' WHEN 'propose_waive' THEN 'the client has none' ELSE 'still open' END,
-                                    'file', m.file, 'decided_by', m.decided_by, 'model_said', m.model))
+                                    CASE m.verdict WHEN 'received' THEN 'received' WHEN 'later' THEN 'comes later' WHEN 'no_file' THEN 'said sent, but no file' WHEN 'propose_waive' THEN 'the client has none' WHEN 'answered' THEN 'answered in words' ELSE CASE WHEN v.proposed <> '' THEN 'waits for a person' ELSE 'still open' END END,
+                                    'file', m.file, 'decided_by', m.decided_by, 'model_said', m.model, 'client_said', CASE WHEN m.source <> '' THEN m.said ELSE '' END, 'ref', m.source))
                            FROM (SELECT * FROM marks WHERE request = $1 ORDER BY n) m JOIN doc_view v ON v.id = m.doc_id), '[]') AS docs,
                  (SELECT count(*) FROM docs WHERE email = r.email AND status = 'missing') AS still,
                  r.until, r.heard
@@ -813,6 +969,7 @@ resources:
           asks_again_after: any(get('docMarks') ?? [], {#.what == 'comes later'}) ? output('acted').until : '',
           reply: output('acted').reply,
           sent: get('sending') == true && output('send')?.failed != true,
+          told_bookkeeping: get('toldOk') == true ? len(get('tellList') ?? []) : 0,
           documents: get('docMarks') ?? [],
           sentences: map(fromJSON(output('acted').heard) ?? [], {{sentence: #.text, model_chose: #.choice}})})
 
@@ -887,7 +1044,8 @@ resources:
                 received_by = CASE $3 WHEN 'received' THEN $5 WHEN 'waive' THEN received_by ELSE '' END,
                 file = CASE WHEN $3 IN ('send_back', 'reopen') THEN '' ELSE file END,
                 note = CASE WHEN $3 IN ('send_back', 'keep', 'reopen') THEN $4 ELSE '' END,
-                proposed = '', promised_until = ''
+                proposed = '', promised_until = '',
+                notify = CASE WHEN source <> '' THEN 1 ELSE 0 END
               WHERE id = CAST($2 AS INTEGER) AND $1 <> ''
             params: *decideP
           - query: |
@@ -904,14 +1062,14 @@ resources:
       methods: [POST]
       routes: [/api/v1/documents]
     flow:
-      requires: [decide]
+      requires: [told]
     component:
       name: sql
       with:
         connectionName: docchase
         query: |
           SELECT coalesce((SELECT json_object('id', id, 'client', client, 'document', document, 'period', period, 'state', state, 'due', due,
-                                    'file', file, 'received_by', received_by, 'note', note) FROM doc_view WHERE id = CAST($1 AS INTEGER)), 'null') AS doc,
+                                    'file', file, 'received_by', received_by, 'note', note, 'ref', source) FROM doc_view WHERE id = CAST($1 AS INTEGER)), 'null') AS doc,
                  coalesce((SELECT json_object('client', client, 'received', received + waived || ' of ' || asked, 'missing', missing,
                                     'complete', json(CASE WHEN complete = 'yes' THEN 'true' ELSE 'false' END))
                            FROM progress WHERE email = (SELECT email FROM docs WHERE id = CAST($1 AS INTEGER))), 'null') AS progress
@@ -924,6 +1082,7 @@ resources:
           : get('code') == 400 ? {message: "'reason' is required to send a file back: the client reads it in the next message"}
           : get('code') == 409 ? {message: 'This cannot be done: the document is ' + output('find').was}
           : {document: fromJSON(output('decided').doc), client: fromJSON(output('decided').progress),
+             told_bookkeeping: get('toldOk') == true ? len(get('tellList') ?? []) : 0,
              next: get('verb') in ['send_back', 'keep', 'reopen'] ? 'The next round asks the client for it' : ''})
 
   # --- GET, POST /api/v1/messages --------------------------------------------
@@ -1062,7 +1221,7 @@ resources:
               The tables:
               open_documents(client, document, period, due, days_late, state, times_asked, promised_until, note)
               - a document that a client did not send yet; due is text like '2027-01-15'; days_late is 0 when it is not late
-              - state is 'waiting' (the agent asks for it), 'promised' (the client asked for time until promised_until), 'decide' (the client says there is none, a person decides) or 'call' (the agent stopped writing, a person calls)
+              - state is 'waiting' (the agent asks for it), 'promised' (the client asked for time until promised_until), 'decide' (the client says there is none or answered in words, a person decides) or 'call' (the agent stopped writing, a person calls)
               received_documents(client, document, period, file, received_at, received_by)
               - a document that arrived; received_by is 'file' or 'model' when the agent ticked it off, else the name of a person
               progress(client, contact, email, asked, received, waived, missing, percent, complete, to_call)
@@ -1072,7 +1231,7 @@ resources:
               for_a_person(id, at, client, email, message, why)
               - messages of clients that a person of the team must read; why says what for
               events(at, event, client, document, by, detail)
-              - event is one of 'asked', 'received', 'promised', 'no_file', 'waive_proposed', 'waived', 'sent_back', 'kept', 'reopened', 'to_call', 'complete'
+              - event is one of 'asked', 'received', 'promised', 'no_file', 'answered', 'waive_proposed', 'waived', 'sent_back', 'kept', 'reopened', 'to_call', 'complete'
 
               Statements that work. Use one of them; change only the words in the WHERE part:
               - What is open for one client: SELECT document, period, due, state FROM open_documents WHERE client LIKE '%name%'
@@ -1484,3 +1643,175 @@ evals:
           - {path: $.data.summary, contains: "It is a weekend"}
           - {path: $.data.by_schedule, equals: true}
           - {path: "$.data.messages[0]", exists: false}
+
+  # --- with bookkeeping-agency -------------------------------------------------
+  # A bank line that a person there marked as a question is a document here.
+  - name: a bank line of bookkeeping-agency becomes a document
+    request:
+      method: POST
+      path: /api/v1/checklist
+      body: &bankLine
+        from: bookkeeping-agency
+        items:
+          - {client: "Test Cafe", contact: "Ana", email: "ana@testcafe.example", document: "Receipt for ODD SHOP, 50.00 on 7 October", period: "October 2026", due: "2026-12-28", ref: "books:6", note: "What did you buy here?"}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.added, equals: 1}
+          - {path: $.data.asked_again, equals: 0}
+
+  - name: the same bank line a second time changes nothing
+    request:
+      method: POST
+      path: /api/v1/checklist
+      body: *bankLine
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.added, equals: 0}
+          - {path: $.data.already_there, equals: 1}
+
+  # Test Cafe was on the list of clients to call: a new question starts the
+  # messages again, and the note of the bookkeeper is under the line.
+  - name: the next round asks for the receipt with the question of the bookkeeper
+    request:
+      method: POST
+      path: /api/v1/chase
+      body: {now: "2026-12-21 09:00"}
+    assert:
+      status: 200
+      steps:
+        tell:
+          ran: false
+      body:
+        jsonPath:
+          - {path: "$.data.messages[0].to", equals: "Test Cafe"}
+          - {path: "$.data.messages[0].kind", equals: "request"}
+          - {path: "$.data.messages[0].text", contains: "- Receipt for ODD SHOP, 50.00 on 7 October (October 2026), due on 28 December\n  What did you buy here?"}
+
+  # Words with no file are an answer for a bank line: the agent stops asking
+  # for it, and bookkeeping-agency hears the words.
+  - name: an answer in words goes to bookkeeping-agency
+    env:
+      DOCCHASE_BOOKS_URL: "http://127.0.0.1:9"
+    request:
+      method: POST
+      path: /api/v1/replies
+      body: {email: "ana@testcafe.example", text: "The Odd Shop payment was for cake boxes.", now: "2026-12-21 10:00"}
+    mock:
+      read: other
+      tell: {statusCode: 200, data: {success: true}}
+    assert:
+      status: 200
+      steps:
+        tell:
+          ran: true
+      body:
+        jsonPath:
+          - {path: "$.data.documents[2].what", equals: "answered in words"}
+          - {path: "$.data.documents[2].client_said", equals: "The Odd Shop payment was for cake boxes."}
+          - {path: "$.data.documents[2].ref", equals: "books:6"}
+          - {path: $.data.told_bookkeeping, equals: 1}
+          - {path: $.data.needs_person, equals: false}
+          - {path: $.data.reply, contains: "Thank you for what you told us about the following."}
+
+  - name: the answered bank line waits for a person, and is not asked for again
+    request:
+      path: /api/v1/checklist?status=decide
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: "$.data.documents[0].ref", equals: "books:6"}
+          - {path: "$.data.documents[0].client_said", contains: "cake boxes"}
+          - {path: "$.data.documents[1]", exists: false}
+
+  - name: the bookkeeper asks again with a new question
+    request:
+      method: POST
+      path: /api/v1/checklist
+      body:
+        from: bookkeeping-agency
+        items:
+          - {client: "Test Cafe", email: "ana@testcafe.example", document: "Receipt for ODD SHOP, 50.00 on 7 October", period: "October 2026", ref: "books:6", note: "Please send the receipt."}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.added, equals: 0}
+          - {path: $.data.asked_again, equals: 1}
+
+  # Without DOCCHASE_BOOKS_URL nothing is called; the change waits.
+  - name: a file for the bank line ticks it off
+    request:
+      method: POST
+      path: /api/v1/replies
+      body: {email: "ana@testcafe.example", text: "Here you go.", files: ["oddshop-receipt.pdf"], now: "2026-12-21 11:00"}
+    mock:
+      read: attached
+    assert:
+      status: 200
+      steps:
+        tell:
+          ran: false
+      body:
+        jsonPath:
+          - {path: "$.data.documents[2].what", equals: "received"}
+          - {path: "$.data.documents[2].file", equals: "oddshop-receipt.pdf"}
+          - {path: $.data.told_bookkeeping, equals: 0}
+
+  # The line was booked there: "waived" closes a document that is open, and
+  # does not change one that is received. The change that waited goes out
+  # with this call.
+  - name: bookkeeping-agency closes a document that it needs no more
+    request:
+      method: POST
+      path: /api/v1/checklist
+      body:
+        from: bookkeeping-agency
+        items:
+          - {client: "Test Cafe", email: "ana@testcafe.example", document: "Receipt for ODD SHOP, 50.00 on 7 October", period: "October 2026", ref: "books:6", status: "waived"}
+          - {client: "Test Cafe", email: "ana@testcafe.example", document: "Receipt for NEW VENDOR, 20.00 on 9 October", period: "October 2026", ref: "books:9"}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.added, equals: 1}
+          - {path: $.data.closed, equals: 0}
+
+  - name: a document that is open is closed by bookkeeping-agency
+    request:
+      method: POST
+      path: /api/v1/checklist
+      body:
+        from: bookkeeping-agency
+        items:
+          - {client: "Test Cafe", email: "ana@testcafe.example", document: "Receipt for NEW VENDOR, 20.00 on 9 October", period: "October 2026", ref: "books:9", status: "waived"}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.closed, equals: 1}
+
+  - name: a change that waited is told with the next decision
+    env:
+      DOCCHASE_BOOKS_URL: "http://127.0.0.1:9/"
+    request:
+      method: POST
+      path: /api/v1/documents
+      body: {id: 5, action: send_back, reason: "This receipt is from another shop.", by: "Kim"}
+    mock:
+      tell: {statusCode: 200, data: {success: true}}
+    assert:
+      status: 200
+      steps:
+        tell:
+          ran: true
+      body:
+        jsonPath:
+          - {path: $.data.document.ref, equals: "books:6"}
+          - {path: $.data.document.state, equals: "waiting"}
+          - {path: $.data.told_bookkeeping, equals: 1}
+

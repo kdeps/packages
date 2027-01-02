@@ -69,6 +69,12 @@
   .ex .head .date { color: var(--muted); font-size: 13px; }
   .ex .why { margin: 6px 0 2px; }
   .ex .from { color: var(--muted); font-size: 12.5px; }
+  [hidden] { display: none !important; }
+  .answer { background: var(--good-bg); border-radius: 8px; padding: 7px 11px; margin: 7px 0 2px; font-size: 13.5px; }
+  .answer b { color: var(--good); }
+  .answer q { display: block; margin-top: 2px; }
+  .answer.wait { background: var(--bg); border: 1px dashed var(--line); }
+  .answer.wait b { color: var(--muted); }
   .out { color: var(--bad); } .in { color: var(--good); }
   .checks { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: 13.5px; }
   .checks ul { margin: 4px 0 0; padding-left: 18px; }
@@ -138,7 +144,13 @@
     </div>
     <div class="card" id="waitCard" hidden>
       <h2>Waiting for an answer of the client <small id="waitSummary"></small></h2>
-      <p class="hint">The writer agent writes the first sentences of the message. The list of the lines is from the database. Nothing is sent.</p>
+      <p class="hint" id="waitHint">The writer agent writes the first sentences of the message. The list of the lines is from the database. Nothing is sent.</p>
+      <div class="checks" id="noEmail" hidden></div>
+      <div class="row" id="emailRow" hidden>
+        <input type="text" id="clientEmail" placeholder="Email of the client" class="grow">
+        <input type="text" id="clientContact" placeholder="Contact, for the greeting" style="width:220px">
+        <button class="ghost" id="saveEmail">Save for the document agent</button>
+      </div>
       <div id="waitList"></div>
       <div class="row"><button class="ghost" id="writeMsg">Write the message for the client</button><button class="ghost" id="copyMsg" hidden>Copy the message</button></div>
       <div id="message"></div>
@@ -247,7 +259,7 @@
     nov: { client: 'Harbor Bakery', opening: 9339.90, closing: 11186.97, csv: "date,description,amount\n2026-11-01,RENT 118 HARBOR ST,-2400.00\n2026-11-02,STRIPE PAYOUT 1102,1910.25\n2026-11-03,MILLSTONE FLOUR CO INV 2371,-620.00\n2026-11-04,SQUARE DEPOSIT,2301.40\n2026-11-05,CITY ELECTRIC AUTOPAY,-940.00\n2026-11-06,DAIRY FRESH FARMS,-311.75\n2026-11-08,ADOBE CREATIVE CLOUD,-54.99\n2026-11-09,STRIPE PAYOUT 1109,1722.10\n2026-11-10,MILLSTONE FLOUR CO INV 2408,-634.20\n2026-11-11,SQUARE DEPOSIT,2188.00\n2026-11-12,SHELL OIL 5521,-58.40\n2026-11-13,DAIRY FRESH FARMS,-298.00\n2026-11-13,GUSTO PAYROLL,-3850.00\n2026-11-16,MONTHLY SERVICE FEE,-15.00\n2026-11-16,STRIPE PAYOUT 1116,2004.80\n2026-11-17,BRIGHTSIDE CLEANING SVC,-180.00\n2026-11-18,PACKRIGHT BOXES & BAGS,-241.10\n2026-11-19,SQUARE DEPOSIT,2412.35\n2026-11-20,DAIRY FRESH FARMS,-325.00\n2026-11-23,COMCAST BUSINESS,-129.00\n2026-11-23,HARBOR INSURANCE GROUP,-210.00\n2026-11-24,STRIPE PAYOUT 1124,1856.00\n2026-11-25,ATM WITHDRAWAL 0931,-200.00\n2026-11-26,MILLSTONE FLOUR CO INV 2466,-611.90\n2026-11-27,SQUARE DEPOSIT,2530.20\n2026-11-27,GUSTO PAYROLL,-3850.00\n2026-11-28,GOOGLE ADS,-150.00\n2026-11-30,INTEREST PAID,1.31\n" },
     pine: { client: 'Pine Dental Studio', opening: 12150.00, closing: 14424.00, csv: "Posting Date,Description,Debit,Credit\n10/01/2026,PATIENT PAYMENTS CARD SETTLEMENT,,6240.00\n10/02/2026,MEDLINE DENTAL SUPPLY,1185.40,\n10/05/2026,RENT SUITE 4 PINE ST,3100.00,\n10/08/2026,PATIENT PAYMENTS CARD SETTLEMENT,,5810.50\n10/09/2026,VERIZON WIRELESS,96.20,\n10/13/2026,BRIGHT SMILE LAB,740.00,\n10/15/2026,ADP PAYROLL,7420.00,\n10/16/2026,PATIENT PAYMENTS CARD SETTLEMENT,,6102.25\n10/20/2026,STATE DENTAL BOARD LICENSE,350.00,\n10/22/2026,MEDLINE DENTAL SUPPLY,962.15,\n10/27/2026,MONTHLY SERVICE FEE,25.00,\n10/29/2026,TRANSFER TO SAVINGS,2000.00,\n" }
   };
-  var accounts = [], lastAt = performance.now(), lastMessage = '';
+  var accounts = [], lastAt = performance.now(), lastMessage = '', agent = {};
 
   function el(tag, attrs, kids) {
     var e = document.createElement(tag);
@@ -411,6 +423,19 @@
     }
     if (t.note) why.appendChild(el('span', { class: 'from', text: t.note }));
     box.appendChild(why);
+    // What the document agent (docchase-agent) got from the client for this line.
+    var doc = t.document;
+    if (doc && doc.state !== 'closed') {
+      var head = doc.state === 'received' ? 'The client sent a file: ' + (doc.file || '')
+        : doc.state === 'answered' ? 'The client answered'
+        : doc.state === 'none' ? 'The client says that there is no document'
+        : doc.state === 'later' ? 'The client sends it later. The document agent asks again after ' + (doc.until || 'some days')
+        : 'The document agent asks the client' + (doc.at ? ', since ' + doc.at.slice(0, 10) : '');
+      var got = doc.state === 'received' || doc.state === 'answered' || doc.state === 'none';
+      var a = el('div', { class: 'answer' + (got ? '' : ' wait') }, [el('b', { text: head })]);
+      if (doc.client_said) a.appendChild(el('q', { text: doc.client_said }));
+      box.appendChild(a);
+    }
     var sel = el('select');
     sel.appendChild(el('option', { value: '', text: 'Choose an account' }));
     accounts.forEach(function (a) { sel.appendChild(el('option', { value: a, text: a })); });
@@ -427,14 +452,16 @@
       if (remember.checked) b.remember = true;
       decide(t, b, accept);
     });
-    askBtn.addEventListener('click', function () { decide(t, { decision: 'ask', note: 'What was this for?' }, askBtn); });
+    var ques = el('input', { type: 'text', placeholder: 'Question for the client', style: 'width:210px' });
+    ques.value = doc && doc.state !== 'closed' ? '' : 'What was this for?';
+    askBtn.addEventListener('click', function () { decide(t, { decision: 'ask', note: ques.value.trim() || 'What was this for?' }, askBtn); });
     exclude.addEventListener('click', function () { decide(t, { decision: 'exclude' }, exclude); });
     var row = el('div', { class: 'row' }, [sel,
       el('span', { class: 'from', text: t.suggested ? (t.suggested_by === 'model' ? 'suggested by the coder agent' : 'the account of a rule') : 'no suggestion' }),
       el('label', null, [remember, ' Remember']), accept]);
-    if (t.status !== 'waiting') row.appendChild(askBtn);
     row.appendChild(exclude);
     box.appendChild(row);
+    if (t.status !== 'waiting') box.appendChild(el('div', { class: 'row' }, [ques, askBtn]));
     return box;
   }
   function loadReview(quiet) {
@@ -464,6 +491,22 @@
       cards.forEach(function (t) { q.appendChild(exception(t)); });
       wait.forEach(function (t) { w.appendChild(exception(t)); });
       $('waitCard').hidden = !wait.length;
+      // The document agent: connected or not, and where it writes.
+      var da = d.document_agent || {}, name = $('client').value;
+      agent = da;
+      var hint = clear($('waitHint'));
+      if (da.connected) {
+        hint.appendChild(document.createTextNode('The document agent ('));
+        hint.appendChild(el('a', { href: da.url, target: '_blank', rel: 'noopener', text: 'docchase-agent' }));
+        hint.appendChild(document.createTextNode(') writes to the client, reminds, and brings the answer back to the queue above. Nothing is booked without you. You can also write a message by hand.'));
+      } else {
+        hint.textContent = 'The writer agent writes the first sentences of the message. The list of the lines is from the database. Nothing is sent. With docchase-agent next to the agency (BOOKS_DOCCHASE_URL), that agent asks the client and brings the answer back.';
+      }
+      $('emailRow').hidden = !(da.connected && name);
+      $('noEmail').hidden = !(da.connected && name && !da.client_email && wait.length);
+      $('noEmail').textContent = name + ' has no email: the document agent cannot write. Save the email, and the lines below go to the agent.';
+      if (document.activeElement !== $('clientEmail')) $('clientEmail').value = da.client_email || '';
+      if (document.activeElement !== $('clientContact')) $('clientContact').value = da.client_contact || '';
       $('waitSummary').textContent = wait.length + (wait.length === 1 ? ' line' : ' lines');
       var badge = $('waiting'); badge.hidden = !d.to_review; badge.textContent = d.to_review;
       if (d.transactions && !d.to_review) step(3);
@@ -482,6 +525,12 @@
       box.appendChild(el('div', { class: 'msg', text: 'Subject: ' + d.subject + '\n\n' + d.message }));
       $('copyMsg').hidden = false;
     }, function (e) { clear(box); throw e; }));
+  });
+  $('saveEmail').addEventListener('click', function () {
+    var body = { client: $('client').value, email: $('clientEmail').value.trim() };
+    if ($('clientContact').value.trim()) body.contact = $('clientContact').value.trim();
+    if (!body.email) { fail(new Error('Write the email of the client first.')); return; }
+    busy(this, api('POST', '/api/v1/clients', body).then(function () { return loadReview(true); }));
   });
   $('copyMsg').addEventListener('click', function () { if (navigator.clipboard) navigator.clipboard.writeText(lastMessage); this.textContent = 'Copied'; });
 

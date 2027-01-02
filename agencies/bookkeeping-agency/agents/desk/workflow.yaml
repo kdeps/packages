@@ -9,11 +9,13 @@ metadata:
     rule knows, and puts the rest in a review queue for a person: a vendor
     with no rule, a possible duplicate, a large or an unusual amount. It keeps
     the time that the person needs for each client, the books of each month,
-    and an audit log. Only a person can close a month.
+    and an audit log. Only a person can close a month. With docchase-agent
+    next to it (BOOKS_DOCCHASE_URL), a line that a person marks as a question
+    goes to that agent, which asks the client and gives the answer back.
 
     Open http://127.0.0.1:17300/ for the web interface.
     Entry point: POST /api/v1/transactions  { "client": "...", "csv": "date,description,amount\n..." }
-  version: "1.0.5"
+  version: "1.1.0"
   targetActionId: answer
 
 deploy:
@@ -48,9 +50,13 @@ deploy:
         public: true
         description: A person closes a month (closed_by is required). Refused while a line waits or the bank balance differs. "reopen" opens it again
       - path: /api/v1/clients
-        methods: [GET]
+        methods: [GET, POST]
         public: true
-        description: For each client, how much the rules booked, what is open, and the review time for each month
+        description: GET, for each client, how much the rules booked, what is open, and the review time for each month. POST sets the email and the contact of a client, for the document agent
+      - path: /api/v1/documents
+        methods: [POST]
+        public: true
+        description: For docchase-agent. What the client answered about the lines that wait, a file, words, or that there is no document. The line goes back to the review queue; it books nothing
       - path: /api/v1/questions
         methods: [POST]
         public: true
@@ -83,6 +89,13 @@ deploy:
       # Two lines of one vendor with the same amount in this number of days
       # are a possible duplicate.
       BOOKS_DUPLICATE_DAYS: "3"
+      # The address of docchase-agent, such as http://127.0.0.1:17330, and its
+      # API token. With it, a line that a person marks as a question for the
+      # client becomes a document request there. Empty: nothing is sent.
+      BOOKS_DOCCHASE_URL: ""
+      BOOKS_DOCCHASE_TOKEN: ""
+      # The client gets this number of days for a receipt.
+      BOOKS_DOCCHASE_DUE_DAYS: "7"
 
 databases:
   books:
@@ -443,6 +456,9 @@ resources:
                            FROM (SELECT doc FROM txn_docs
                                  WHERE status IN ('review', 'waiting') AND ($1 = '' OR client = $1) AND ($2 = '' OR month = $2)
                                  ORDER BY (status = 'waiting'), client, date, id LIMIT 500)), '[]') AS docs,
+                 coalesce((SELECT email FROM clients WHERE key = $1), '') AS email,
+                 coalesce((SELECT contact FROM clients WHERE key = $1), '') AS contact,
+                 (SELECT count(*) FROM transactions WHERE status = 'review' AND doc_state IN ('received', 'answered', 'none') AND ($1 = '' OR client = $1) AND ($2 = '' OR month = $2)) AS answered,
                  (SELECT count(*) FROM transactions WHERE status = 'review' AND ($1 = '' OR client = $1) AND ($2 = '' OR month = $2)) AS review,
                  (SELECT count(*) FROM transactions WHERE status = 'waiting' AND ($1 = '' OR client = $1) AND ($2 = '' OR month = $2)) AS waiting,
                  (SELECT count(*) FROM transactions WHERE ($1 = '' OR client = $1) AND ($2 = '' OR month = $2)) AS total,
@@ -455,6 +471,8 @@ resources:
     after:
       - >-
         set('result', {transactions: output('queue').total, booked_by_rule: output('queue').auto, to_review: output('queue').review, waiting_for_client: output('queue').waiting,
+          answered_by_the_client: output('queue').answered,
+          document_agent: {connected: trim(env('BOOKS_DOCCHASE_URL', '')) != '', url: trim(env('BOOKS_DOCCHASE_URL', '')), client_email: output('queue').email, client_contact: output('queue').contact},
           exceptions: fromJSON(output('queue').docs), accounts: fromJSON(output('queue').accounts)})
 
   # --- POST /api/v1/decisions ------------------------------------------------
@@ -526,7 +544,11 @@ resources:
           - query: |
               UPDATE transactions SET status = CASE $2 WHEN 'accept' THEN 'reviewed' WHEN 'exclude' THEN 'excluded' ELSE 'waiting' END,
                      account = CASE WHEN $2 = 'accept' THEN $3 END,
-                     decided_by = $4, decided_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), note = $5
+                     decided_by = $4, decided_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), note = $5,
+                     doc_state = CASE WHEN $2 = 'ask' THEN '' ELSE doc_state END,
+                     doc_file = CASE WHEN $2 = 'ask' THEN '' ELSE doc_file END,
+                     doc_said = CASE WHEN $2 = 'ask' THEN '' ELSE doc_said END,
+                     doc_until = CASE WHEN $2 = 'ask' THEN '' ELSE doc_until END
               WHERE id = CAST($1 AS INTEGER) AND $6 = ''
             params: &decisionParams
               - "{{ string(input('transaction')) }}"
@@ -569,13 +591,106 @@ resources:
                      CASE WHEN $5 <> '' THEN ' (' || $5 || ')' ELSE '' END || substr($8, 1, 0)
             params: *decisionParams
 
+  # --- the document agent (docchase-agent) -----------------------------------
+  # After a decision, a message for the client or a new email of a client,
+  # the document agent hears what changed: the lines that wait for the client
+  # (it asks for the receipt, with the note of the person), and the lines that
+  # a person decided in the meantime (it stops asking). One POST to its
+  # checklist. A call that fails is sent again with the next one.
+  - actionId: pending
+    name: Read what the document agent must hear
+    validations:
+      methods: [POST]
+      routes: [/api/v1/decisions, /api/v1/questions, /api/v1/clients]
+    flow:
+      requires: [decide, asked, contact]
+    component:
+      name: sql
+      with:
+        connectionName: books
+        query: |
+          SELECT coalesce((SELECT json_group_array(json_object('ref', ref, 'client', client, 'contact', contact, 'email', email, 'document', document,
+                                    'period', period, 'due', date('now', '+' || max(1, CAST($1 AS INTEGER)) || ' days'), 'note', note, 'status', status))
+                           FROM (SELECT * FROM doc_sync ORDER BY id LIMIT 200)), '[]') AS list
+        params:
+          - "{{ env('BOOKS_DOCCHASE_DUE_DAYS', '7') }}"
+        format: row
+    after:
+      - set('syncList', fromJSON(output('pending').list))
+      - >-
+        set('syncing', len(get('syncList') ?? []) > 0 && trim(env('BOOKS_DOCCHASE_URL', '')) != '')
+
+  - actionId: push
+    name: Tell the document agent
+    validations:
+      methods: [POST]
+      routes: [/api/v1/decisions, /api/v1/questions, /api/v1/clients]
+      skip:
+        - get('syncing') != true
+    flow:
+      requires: [pending]
+      onError:
+        action: continue
+        fallback: {failed: true}
+    component:
+      name: http_request
+      with:
+        method: POST
+        url: "{{ trimSuffix(trim(env('BOOKS_DOCCHASE_URL', '')), '/') + '/api/v1/checklist' }}"
+        headers:
+          Content-Type: application/json
+          Authorization: "{{ 'Bearer ' + env('BOOKS_DOCCHASE_TOKEN', '') }}"
+        data:
+          from: bookkeeping-agency
+          items: "{{ get('syncList') ?? [] }}"
+        timeout: 20s
+        failOnError: true
+
+  - actionId: pushed
+    name: Keep what the document agent knows
+    validations:
+      methods: [POST]
+      routes: [/api/v1/decisions, /api/v1/questions, /api/v1/clients]
+    flow:
+      requires: [push]
+    before:
+      - >-
+        set('syncOk', get('syncing') == true && output('push')?.failed != true)
+    component:
+      name: sql
+      with:
+        connectionName: books
+        queries:
+          - query: |
+              UPDATE transactions SET doc_state = CASE WHEN status = 'waiting' THEN 'asked' ELSE 'closed' END,
+                     doc_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), doc_request = $3
+              WHERE $2 = 'sent' AND id IN (SELECT CAST(substr(json_extract(j.value, '$.ref'), 7) AS INTEGER) FROM json_each($1) j)
+            params: &syncParams
+              - "{{ json(get('syncList') ?? []) }}"
+              - "{{ get('syncing') != true ? 'off' : get('syncOk') == true ? 'sent' : 'failed' }}"
+              - "{{ info('ID') }}"
+          - query: |
+              INSERT INTO audit (at, actor, action, outcome, detail)
+              SELECT strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), 'agent', 'document agent',
+                     CASE WHEN $2 = 'sent' THEN 'done' ELSE 'failed: the document agent did not answer; the next call sends it again' END,
+                     (SELECT count(*) FROM json_each($1) j WHERE json_extract(j.value, '$.status') = 'missing') || ' lines to ask the client for, ' ||
+                     (SELECT count(*) FROM json_each($1) j WHERE json_extract(j.value, '$.status') = 'waived') || ' lines that need no document any more' || substr($3, 1, 0)
+              WHERE $2 <> 'off'
+            params: *syncParams
+    after:
+      - >-
+        set('agentSays', trim(env('BOOKS_DOCCHASE_URL', '')) == '' ? 'not connected: set BOOKS_DOCCHASE_URL to the address of docchase-agent, and it asks the client'
+          : get('syncing') != true ? 'nothing to send'
+          : get('syncOk') == true ? 'sent: ' + string(len(filter(get('syncList') ?? [], {#.status == 'missing'}))) + ' to ask for, ' + string(len(filter(get('syncList') ?? [], {#.status == 'waived'}))) + ' to stop asking for'
+          : 'failed: the document agent did not answer; the next call sends it again')
+
   - actionId: decided
     name: Read the line again
     validations:
       methods: [POST]
       routes: [/api/v1/decisions]
     flow:
-      requires: [decide]
+      requires: [pushed]
     component:
       name: sql
       with:
@@ -583,7 +698,8 @@ resources:
         query: |
           SELECT coalesce((SELECT doc FROM txn_docs WHERE id = CAST($1 AS INTEGER)), '{}') AS doc,
                  (SELECT count(*) FROM transactions WHERE note = 'same vendor as line ' || $1) AS also,
-                 (SELECT count(*) FROM transactions x JOIN transactions t ON t.id = CAST($1 AS INTEGER) AND x.client = t.client AND x.month = t.month WHERE x.status = 'review') AS left_open
+                 (SELECT count(*) FROM transactions x JOIN transactions t ON t.id = CAST($1 AS INTEGER) AND x.client = t.client AND x.month = t.month WHERE x.status = 'review') AS left_open,
+                 coalesce((SELECT c.email FROM clients c JOIN transactions t ON t.client = c.key WHERE t.id = CAST($1 AS INTEGER)), '') AS email
         params:
           - "{{ string(input('transaction')) }}"
         format: row
@@ -594,7 +710,10 @@ resources:
           : {decision: get('what'), by: get('who'), transaction: fromJSON(output('decided').doc),
              rule_saved: get('what') == 'accept' && input('remember') == true,
              also_booked: get('what') == 'accept' && input('remember') == true ? output('decided').also : 0,
-             left_to_review: output('decided').left_open})
+             left_to_review: output('decided').left_open,
+             document_agent: get('what') == 'ask' && trim(env('BOOKS_DOCCHASE_URL', '')) != '' && output('decided').email == ''
+               ? 'not sent: the client has no email. POST /api/v1/clients {"client": "...", "email": "..."} sends it'
+               : get('agentSays', 'memory')})
 
   # --- GET /api/v1/books -----------------------------------------------------
   - actionId: books
@@ -720,19 +839,58 @@ resources:
           ? {message: 'Refused: ' + get('problem'), blockers: get('before').blockers, logged: true}
           : fromJSON(output('closed').doc))
 
+  # --- POST /api/v1/clients --------------------------------------------------
+  # The email and the contact of a client: where the document agent writes.
+  - actionId: contact
+    name: Save the email of the client
+    validations:
+      methods: [POST]
+      routes: [/api/v1/clients]
+      required: [client]
+      rules:
+        - {field: client, type: string, minLength: 1, maxLength: 80, description: "The name of the client"}
+        - {field: email, type: string, maxLength: 200, description: "Where the document agent writes to the client"}
+        - {field: contact, type: string, maxLength: 80, description: "The person there, for the greeting"}
+      check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+        - trim(string(default(input('client'), ''))) != ''
+        - trim(string(default(input('email'), ''))) == '' || trim(string(default(input('email'), ''))) matches '^[^@ ]+@[^@ ]+[.][^@ ]+$'
+      error:
+        code: 400
+        message: "Send 'client' and an 'email' such as name@example.com, as JSON (Content-Type: application/json)"
+    component:
+      name: sql
+      with:
+        connectionName: books
+        queries:
+          - query: |
+              INSERT INTO clients (key, name, email, contact) VALUES (lower($1), $1, lower($2), $3)
+              ON CONFLICT(key) DO UPDATE SET email = CASE WHEN excluded.email <> '' THEN excluded.email ELSE clients.email END,
+                                             contact = CASE WHEN excluded.contact <> '' THEN excluded.contact ELSE clients.contact END
+            params: &contactParams
+              - "{{ trim(string(input('client'))) }}"
+              - "{{ trim(string(default(input('email'), ''))) }}"
+              - "{{ trim(string(default(input('contact'), ''))) }}"
+          - query: |
+              INSERT INTO audit (at, actor, action, outcome, detail)
+              SELECT strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), 'agent', 'client', 'done', $1 || ': ' || CASE WHEN $2 <> '' THEN 'email ' || lower($2) ELSE '' END || CASE WHEN $3 <> '' THEN ' contact ' || $3 ELSE '' END
+            params: *contactParams
+
   # --- GET /api/v1/clients ---------------------------------------------------
   - actionId: overview
     name: Read the review time of each client
     validations:
-      methods: [GET]
+      methods: [GET, POST]
       routes: [/api/v1/clients]
+    flow:
+      requires: [pushed]
     component:
       name: sql
       with:
         connectionName: books
         query: |
           SELECT coalesce((SELECT json_group_array(json_object(
-                     'client', c.name,
+                     'client', c.name, 'email', NULLIF(c.email, ''), 'contact', NULLIF(c.contact, ''),
                      'months', (SELECT count(*) FROM month_stats s WHERE s.client = c.key),
                      'transactions', (SELECT coalesce(sum(transactions), 0) FROM month_stats s WHERE s.client = c.key),
                      'automatic_percent', (SELECT CASE WHEN sum(transactions) > 0 THEN round(sum(automatic) * 100.0 / sum(transactions), 0) ELSE 0 END FROM month_stats s WHERE s.client = c.key),
@@ -749,7 +907,7 @@ resources:
         format: row
     after:
       - >-
-        set('result', {clients: fromJSON(output('overview').docs)})
+        set('result', info('method') == 'POST' ? {saved: true, document_agent: get('agentSays', 'memory'), clients: fromJSON(output('overview').docs)} : {clients: fromJSON(output('overview').docs)})
 
   # --- POST /api/v1/questions ------------------------------------------------
   - actionId: asked
@@ -811,13 +969,14 @@ resources:
       methods: [POST]
       routes: [/api/v1/questions]
     flow:
-      requires: [callWriter]
+      requires: [callWriter, pushed]
     component:
       name: sql
       with:
         connectionName: books
         query: |
-          SELECT 1 AS ok
+          SELECT (SELECT count(*) FROM transactions WHERE client = $1 AND status = 'waiting' AND ($2 = '' OR month = $2) AND doc_state IN ('asked', 'later')) AS by_agent
+        params: *monthParams
         format: row
     after:
       - set('intro', trim(string(output('callWriter')?.text ?? '')))
@@ -830,7 +989,91 @@ resources:
              subject: 'Your books for ' + get('asked').mon + ': ' + string(get('asked').n) + (get('asked').n == 1 ? ' question' : ' questions'),
              message: 'Hello,\n\n' + get('opening') + '\n\n' + get('asked').items + '\n\nThank you.',
              written_by_model: get('intro') != '', sent: false,
-             next: 'Nothing is sent. Send the message to the client; when the answer is there, decide each line with POST /api/v1/decisions'})
+             asked_by_the_document_agent: output('questions').by_agent,
+             document_agent: get('agentSays', 'memory'),
+             next: output('questions').by_agent == get('asked').n
+               ? 'The document agent asks the client for these lines, and the answer comes back to the review queue. This message is for you to send by hand, if you want to'
+               : 'Nothing is sent. Send the message to the client; when the answer is there, decide each line with POST /api/v1/decisions'})
+
+  # --- POST /api/v1/documents ------------------------------------------------
+  # docchase-agent calls this. It says what the client answered about a line
+  # that waits: a file, words, or that there is no document. The line goes
+  # back to the review queue with the answer. Nothing is booked here: a person
+  # decides the line as before.
+  - actionId: docIn
+    name: Take the answers of the client from the document agent
+    validations:
+      methods: [POST]
+      routes: [/api/v1/documents]
+      required: [updates]
+      rules:
+        - {field: updates, type: array, maxItems: 500, description: "One object for each line: ref ('books:' and the id of the line), state (asked, later, received, answered, none), file, said, until"}
+        - {field: from, type: string, maxLength: 80}
+      check:
+        - default(get('Content-Type', 'header'), '') startsWith 'application/json'
+      error:
+        code: 400
+        message: "Send 'updates', a list of objects with ref and state, as JSON (Content-Type: application/json)"
+    component:
+      name: sql
+      with:
+        connectionName: books
+        queries:
+          - query: |
+              UPDATE transactions SET
+                doc_state = u.state, doc_file = u.file, doc_said = u.said, doc_until = u.until,
+                doc_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), doc_request = $2,
+                status = CASE WHEN transactions.status = 'waiting' AND u.state IN ('received', 'answered', 'none') THEN 'review' ELSE transactions.status END,
+                reasons = CASE WHEN transactions.status = 'waiting' AND u.state IN ('received', 'answered', 'none')
+                  THEN trim(replace(replace(replace(transactions.reasons || '; ', 'the client sent a file; ', ''), 'the client answered; ', ''), 'the client says that there is no document; ', '')
+                         || CASE u.state WHEN 'received' THEN 'the client sent a file' WHEN 'answered' THEN 'the client answered' ELSE 'the client says that there is no document' END, '; ')
+                  ELSE transactions.reasons END
+              FROM (SELECT CAST(substr(json_extract(j.value, '$.ref'), 7) AS INTEGER) AS id,
+                           lower(coalesce(json_extract(j.value, '$.state'), '')) AS state,
+                           substr(coalesce(json_extract(j.value, '$.file'), ''), 1, 200) AS file,
+                           substr(coalesce(json_extract(j.value, '$.said'), ''), 1, 600) AS said,
+                           substr(coalesce(json_extract(j.value, '$.until'), ''), 1, 10) AS until
+                    FROM json_each($1) j WHERE j.type = 'object' AND json_extract(j.value, '$.ref') LIKE 'books:%') u
+              WHERE transactions.id = u.id AND u.state IN ('asked', 'later', 'received', 'answered', 'none')
+                AND transactions.status IN ('waiting', 'review') AND transactions.doc_state <> 'closed'
+                AND NOT EXISTS (SELECT 1 FROM months m WHERE m.client = transactions.client AND m.month = transactions.month AND m.status = 'closed')
+            params: &docParams
+              - "{{ json(default(input('updates'), [])) }}"
+              - "{{ info('ID') }}"
+          - query: |
+              INSERT INTO audit (at, actor, action, outcome, detail)
+              SELECT strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), 'document agent', 'answer of the client', 'done',
+                     'line ' || t.id || ' of ' || c.name || ' ' || t.month || ': ' || t.description || ' ' || printf('%.2f', t.amount) || ': ' ||
+                     CASE t.doc_state WHEN 'received' THEN 'the file ' || t.doc_file WHEN 'answered' THEN 'an answer in words' WHEN 'none' THEN 'the client says that there is no document'
+                                      WHEN 'later' THEN 'comes later, until ' || t.doc_until ELSE 'asked again' END ||
+                     CASE WHEN t.status = 'review' AND t.doc_state IN ('received', 'answered', 'none') THEN '; back in the review queue' ELSE '' END || substr($1, 1, 0)
+              FROM transactions t JOIN clients c ON c.key = t.client WHERE t.doc_request = $2 ORDER BY t.id
+            params: *docParams
+
+  - actionId: docDone
+    name: Read what changed
+    validations:
+      methods: [POST]
+      routes: [/api/v1/documents]
+    flow:
+      requires: [docIn]
+    component:
+      name: sql
+      with:
+        connectionName: books
+        query: |
+          SELECT (SELECT count(*) FROM transactions WHERE doc_request = $2) AS updated,
+                 (SELECT count(*) FROM transactions WHERE doc_request = $2 AND status = 'review' AND doc_state IN ('received', 'answered', 'none')) AS back,
+                 (SELECT count(*) FROM json_each($1) j WHERE j.type = 'object') AS sent,
+                 coalesce((SELECT json_group_array(json(doc)) FROM (SELECT d.doc FROM txn_docs d JOIN transactions t ON t.id = d.id WHERE t.doc_request = $2 ORDER BY d.id)), '[]') AS docs
+        params: *docParams
+        format: row
+    after:
+      - >-
+        set('result', {updated: output('docDone').updated, back_in_the_review_queue: output('docDone').back,
+          ignored: output('docDone').sent - output('docDone').updated,
+          transactions: fromJSON(output('docDone').docs),
+          next: 'Nothing is booked. A person decides each line: POST /api/v1/decisions'})
 
   # --- /api/v1/rules ---------------------------------------------------------
   - actionId: ruleAdd
@@ -968,9 +1211,10 @@ resources:
               Answer in English, from the database only. Call sql_read with one SQLite SELECT statement on the connection "books", read the rows, then answer in a few plain sentences. Call sql_read again when you need more rows.
 
               The tables:
-              transactions(id, client, month, date, description, amount, account, suggested, reasons, status, decided_by)
+              transactions(id, client, month, date, description, amount, account, suggested, reasons, status, decided_by, doc_state, doc_file, doc_said)
               - one line of a bank statement; client is the name of the client in lowercase; month is like '2026-10'; amount is below 0 for money out
               - status: 'auto' a rule booked it; 'review' it waits for a person; 'waiting' it waits for an answer of the client; 'reviewed' a person booked it; 'excluded' not a real line
+              - doc_state, doc_file, doc_said: what the document agent got from the client for this line; doc_state is '' (nothing asked), 'asked', 'later', 'received' (doc_file is the file), 'answered' (doc_said has the words of the client), 'none' or 'closed'
               - reasons says why a line went to a person
               pl(client, month, account, kind, lines, total)
               - the profit and loss; kind is 'income', 'expense' or 'other'; total is above 0 for income and for an expense
@@ -987,6 +1231,7 @@ resources:
               - What one vendor got: SELECT date, description, amount, account FROM transactions WHERE client = 'harbor bakery' AND description LIKE '%electric%'
               - The review time of each month: SELECT client, month, transactions, automatic, round(review_seconds / 60.0, 1) AS review_minutes FROM month_stats ORDER BY client, month
               - Which months are open: SELECT client, month, to_review, waiting FROM month_stats WHERE status = 'open'
+              - What the clients answered: SELECT client, date, description, amount, doc_state, doc_file, doc_said FROM transactions WHERE doc_state IN ('received', 'answered', 'none')
               - What was refused: SELECT at, actor, action, outcome, detail FROM audit WHERE outcome LIKE 'refused%'
 
               Rules:
@@ -1003,7 +1248,7 @@ resources:
   - actionId: answer
     name: Answer
     flow:
-      requires: [imported, lines, queue, decided, books, closed, overview, questions, ruleAdded, ruleList, log, ask]
+      requires: [imported, lines, queue, decided, books, closed, overview, questions, docDone, ruleAdded, ruleList, log, ask]
     apiResponse:
       success: "{{ default(get('code', 'memory'), 200) == 200 }}"
       statusCode: "{{ default(get('code', 'memory'), 200) }}"
@@ -1451,3 +1696,239 @@ evals:
       body: {question: " "}
     assert:
       status: 400
+
+  # --- with docchase-agent ---------------------------------------------------
+  - name: the email of a client is saved for the document agent
+    request:
+      method: POST
+      path: /api/v1/clients
+      body: {client: "Test Cafe", email: "Ana@TestCafe.example", contact: "Ana"}
+    assert:
+      status: 200
+      steps:
+        push:
+          ran: false
+      body:
+        jsonPath:
+          - {path: $.data.saved, equals: true}
+          - {path: "$.data.clients[0].email", equals: "ana@testcafe.example"}
+          - {path: "$.data.clients[0].contact", equals: "Ana"}
+
+  - name: an email must be an email
+    request:
+      method: POST
+      path: /api/v1/clients
+      body: {client: "Test Cafe", email: "ana at testcafe"}
+    assert:
+      status: 400
+
+  # Without BOOKS_DOCCHASE_URL the agency works as before: nothing is called.
+  - name: a question is not sent when no document agent is connected
+    request:
+      method: POST
+      path: /api/v1/decisions
+      body: {transaction: 17, decision: ask, reviewer: "Ana", note: "Why is this four times the usual bill?"}
+    assert:
+      status: 200
+      steps:
+        push:
+          ran: false
+      body:
+        jsonPath:
+          - {path: $.data.transaction.description, equals: "CITY ELECTRIC"}
+          - {path: $.data.transaction.status, equals: waiting}
+          - {path: $.data.transaction.document, equals: null}
+          - {path: $.data.document_agent, contains: "not connected"}
+
+  # The address does not answer: the decision is kept, and the line is sent
+  # with the next call.
+  - name: a document agent that does not answer does not stop the decision
+    env:
+      BOOKS_DOCCHASE_URL: "http://127.0.0.1:9"
+    request:
+      method: POST
+      path: /api/v1/decisions
+      body: {transaction: 17, decision: ask, reviewer: "Ana", note: "Why is this four times the usual bill?"}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.transaction.status, equals: waiting}
+          - {path: $.data.transaction.document, equals: null}
+          - {path: $.data.document_agent, contains: "failed"}
+
+  - name: the line that waited goes to the document agent with the next call
+    env:
+      BOOKS_DOCCHASE_URL: "http://127.0.0.1:9/"
+    request:
+      method: POST
+      path: /api/v1/questions
+      body: {client: "Test Cafe", write: false}
+    mock:
+      push: {statusCode: 200, data: {success: true}}
+    assert:
+      status: 200
+      steps:
+        push:
+          ran: true
+      body:
+        jsonPath:
+          - {path: $.data.lines, equals: 1}
+          - {path: $.data.asked_by_the_document_agent, equals: 1}
+          - {path: $.data.document_agent, equals: "sent: 1 to ask for, 0 to stop asking for"}
+          - {path: $.data.next, contains: "The document agent asks the client"}
+
+  # The document agent brings the words of the client. The line is back in
+  # the review queue; nothing is booked. A line that is not there, and a
+  # document of another system, are ignored.
+  - name: the answer of the client comes back to the review queue
+    request:
+      method: POST
+      path: /api/v1/documents
+      body:
+        from: docchase-agent
+        updates:
+          - {ref: "books:17", state: answered, said: "That bill was for two months; they did not charge us in October."}
+          - {ref: "books:999", state: received, file: "x.pdf"}
+          - {ref: "crm:1", state: received, file: "y.pdf"}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.updated, equals: 1}
+          - {path: $.data.back_in_the_review_queue, equals: 1}
+          - {path: $.data.ignored, equals: 2}
+          - {path: "$.data.transactions[0].status", equals: review}
+          - {path: "$.data.transactions[0].account", equals: null}
+          - {path: "$.data.transactions[0].reasons[1]", equals: "the client answered"}
+          - {path: "$.data.transactions[0].document.state", equals: answered}
+          - {path: "$.data.transactions[0].document.client_said", contains: "for two months"}
+
+  - name: the review queue shows what the client answered
+    env:
+      BOOKS_DOCCHASE_URL: "http://127.0.0.1:9"
+    request:
+      path: /api/v1/exceptions?client=test%20cafe&month=2026-11
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.to_review, equals: 1}
+          - {path: $.data.answered_by_the_client, equals: 1}
+          - {path: $.data.document_agent.connected, equals: true}
+          - {path: $.data.document_agent.client_email, equals: "ana@testcafe.example"}
+          - {path: "$.data.exceptions[0].document.state", equals: answered}
+
+  # The person wants the bill itself: a new question starts a new request.
+  - name: a person asks again after an answer
+    env:
+      BOOKS_DOCCHASE_URL: "http://127.0.0.1:9"
+    request:
+      method: POST
+      path: /api/v1/decisions
+      body: {transaction: 17, decision: ask, reviewer: "Ana", note: "Please send the bill."}
+    mock:
+      push: {statusCode: 200, data: {success: true}}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.transaction.status, equals: waiting}
+          - {path: $.data.transaction.document.state, equals: asked}
+          - {path: $.data.transaction.document.client_said, equals: null}
+
+  - name: a promise of the client keeps the line waiting
+    request:
+      method: POST
+      path: /api/v1/documents
+      body: {updates: [{ref: "books:17", state: later, until: "2026-12-04"}]}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.updated, equals: 1}
+          - {path: $.data.back_in_the_review_queue, equals: 0}
+          - {path: "$.data.transactions[0].status", equals: waiting}
+          - {path: "$.data.transactions[0].document.until", equals: "2026-12-04"}
+
+  - name: a file of the client comes back to the review queue
+    request:
+      method: POST
+      path: /api/v1/documents
+      body: {updates: [{ref: "books:17", state: received, file: "city-electric-nov.pdf", said: "Here is the bill."}]}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.back_in_the_review_queue, equals: 1}
+          - {path: "$.data.transactions[0].reasons[1]", equals: "the client sent a file"}
+          - {path: "$.data.transactions[0].reasons[2]", exists: false}
+          - {path: "$.data.transactions[0].document.file", equals: "city-electric-nov.pdf"}
+
+  # The file is there: the document agent has nothing more to do.
+  - name: a person books the line with the answer
+    env:
+      BOOKS_DOCCHASE_URL: "http://127.0.0.1:9"
+    request:
+      method: POST
+      path: /api/v1/decisions
+      body: {transaction: 17, decision: accept, reviewer: "Ana", seconds: 7}
+    assert:
+      status: 200
+      steps:
+        push:
+          ran: false
+      body:
+        jsonPath:
+          - {path: $.data.transaction.status, equals: reviewed}
+          - {path: $.data.transaction.account, equals: Utilities}
+          - {path: $.data.document_agent, equals: "nothing to send"}
+
+  # A line that is decided while the document agent still asks: it stops.
+  - name: the document agent asks for a second line
+    env:
+      BOOKS_DOCCHASE_URL: "http://127.0.0.1:9"
+    request:
+      method: POST
+      path: /api/v1/decisions
+      body: {transaction: 16, decision: ask, reviewer: "Ana", note: "Is this one ours?"}
+    mock:
+      push: {statusCode: 200, data: {success: true}}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.transaction.document.state, equals: asked}
+
+  - name: a decision stops the document agent
+    env:
+      BOOKS_DOCCHASE_URL: "http://127.0.0.1:9"
+    request:
+      method: POST
+      path: /api/v1/decisions
+      body: {transaction: 16, decision: accept, reviewer: "Ana", seconds: 3}
+    mock:
+      push: {statusCode: 200, data: {success: true}}
+    assert:
+      status: 200
+      steps:
+        push:
+          ran: true
+      body:
+        jsonPath:
+          - {path: $.data.transaction.status, equals: reviewed}
+          - {path: $.data.transaction.document.state, equals: closed}
+          - {path: $.data.document_agent, equals: "sent: 0 to ask for, 1 to stop asking for"}
+
+  - name: an answer for a line that is decided changes nothing
+    request:
+      method: POST
+      path: /api/v1/documents
+      body: {updates: [{ref: "books:16", state: received, file: "late.pdf"}]}
+    assert:
+      status: 200
+      body:
+        jsonPath:
+          - {path: $.data.updated, equals: 0}
+          - {path: $.data.ignored, equals: 1}
+
