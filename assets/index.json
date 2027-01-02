@@ -20280,8 +20280,8 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
-        "kdeps new",
         "kdeps validate",
+        "kdeps new",
         "kdeps build",
         "kdeps install",
         "kdeps list",
@@ -20310,9 +20310,9 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps validate",
         "kdeps build",
         "kdeps install",
         "kdeps list",
@@ -20341,11 +20341,11 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps run",
         "kdeps validate",
+        "kdeps run",
         "kdeps schema",
-        "kdeps add",
         "kdeps explain",
+        "kdeps build",
         "kdeps info"
       ],
       "code": [
@@ -20385,7 +20385,7 @@
     },
     "docker": {
       "purpose": "The Dockerfile, entrypoint and supervisor templates of a kdeps image.",
-      "mode": "cli",
+      "mode": "workflow",
       "flow": [
         {
           "label": "kdeps build or kdeps export"
@@ -20402,10 +20402,11 @@
         }
       ],
       "usedBy": [
+        "kdeps validate",
         "kdeps build"
       ],
       "code": [
-        "kdeps build",
+        "kdeps validate",
         "docker.(*Builder).GenerateDockerfile",
         "docker.dockerTemplate"
       ]
@@ -20433,9 +20434,9 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps validate",
         "kdeps doctor",
         "kdeps build",
         "kdeps install",
@@ -20472,9 +20473,9 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps validate",
         "kdeps knowledge build",
         "kdeps build",
         "kdeps doctor",
@@ -20488,7 +20489,7 @@
     },
     "k8s": {
       "purpose": "The Deployment, Service and NetworkPolicy templates of a Kubernetes export.",
-      "mode": "cli",
+      "mode": "workflow",
       "flow": [
         {
           "label": "kdeps build --to k8s"
@@ -20505,10 +20506,11 @@
         }
       ],
       "usedBy": [
+        "kdeps validate",
         "kdeps build"
       ],
       "code": [
-        "kdeps build",
+        "kdeps validate",
         "k8s.(*Generator).GenerateManifests",
         "k8s.(*Generator).renderManifest"
       ]
@@ -20536,6 +20538,7 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps run",
         "kdeps build",
         "kdeps knowledge build",
@@ -20572,6 +20575,7 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps run",
+        "kdeps validate",
         "kdeps map",
         "kdeps explain",
         "kdeps replay"
@@ -20605,9 +20609,9 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps validate",
         "kdeps build",
         "kdeps install",
         "kdeps list",
@@ -20636,13 +20640,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps validate",
         "kdeps build",
         "kdeps install",
         "kdeps list",
-        "kdeps model"
+        "kdeps uninstall"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -20699,9 +20703,9 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps validate",
         "kdeps build",
         "kdeps doctor",
         "kdeps install",
@@ -20733,8 +20737,8 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
-        "kdeps run",
         "kdeps validate",
+        "kdeps run",
         "kdeps config",
         "kdeps doctor",
         "kdeps build",
@@ -20797,12 +20801,12 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps new",
-        "kdeps run",
         "kdeps validate",
+        "kdeps run",
         "kdeps schema",
-        "kdeps add",
         "kdeps doctor",
-        "kdeps env"
+        "kdeps env",
+        "kdeps explain"
       ],
       "code": [
         "kdeps (agent loop)",
@@ -20828,6 +20832,7 @@
       "usedBy": [
         "kdeps (agent loop)",
         "kdeps new",
+        "kdeps validate",
         "kdeps run",
         "kdeps build",
         "kdeps knowledge add",
@@ -20861,13 +20866,13 @@
       ],
       "usedBy": [
         "kdeps (agent loop)",
+        "kdeps validate",
         "kdeps new",
         "kdeps run",
-        "kdeps validate",
-        "kdeps add",
         "kdeps build",
         "kdeps doctor",
-        "kdeps env"
+        "kdeps env",
+        "kdeps install"
       ],
       "code": [
         "kdeps (agent loop)",
