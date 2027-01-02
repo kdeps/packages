@@ -1,6 +1,6 @@
 {
  "name": "docchase-agent",
- "version": "1.0.0",
+ "version": "1.0.1",
  "title": "Document chaser",
  "tagline": "Asks each client for the documents that are missing, reads what they write back, and tells you whom to call.",
  "accent": "#4338ca",

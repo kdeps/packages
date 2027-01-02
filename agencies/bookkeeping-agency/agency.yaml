@@ -14,7 +14,7 @@ metadata:
 
     Web interface: http://127.0.0.1:17300/
     Entry point: POST /api/v1/transactions  { "client": "...", "csv": "date,description,amount\n..." }
-  version: "1.0.5"
+  version: "1.0.6"
   targetAgentId: books-desk
 
 agents:

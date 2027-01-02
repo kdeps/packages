@@ -12,7 +12,7 @@ metadata:
 
     Open http://127.0.0.1:17330/ for the web interface.
     Entry point: POST /api/v1/checklist, POST /api/v1/chase, then POST /api/v1/replies
-  version: "1.0.0"
+  version: "1.0.1"
   targetActionId: answer
 
 deploy:

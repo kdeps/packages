@@ -1,5 +1,5 @@
 name: docchase-agent
-version: "1.0.0"
+version: "1.0.1"
 type: workflow
 description: "Document chaser for an accounting or bookkeeping firm: asks each client for the documents that are missing, reminds them, reads what they write back (sent, later, we have none), ticks off what arrived and tells the team whom to call; with a web interface"
 license: Apache-2.0
