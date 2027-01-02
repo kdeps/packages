@@ -1,6 +1,6 @@
 {
  "name": "noshow-agent",
- "version": "1.0.1",
+ "version": "1.0.2",
  "title": "No-show agent",
  "tagline": "Reminds clients of their appointments, understands what they write back, and fills each freed place from the waitlist.",
  "accent": "#0e7490",

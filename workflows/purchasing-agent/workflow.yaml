@@ -12,7 +12,7 @@ metadata:
 
     Open http://127.0.0.1:17290/ for the web interface.
     Entry point: POST /api/v1/stock, POST /api/v1/offers, then POST /api/v1/orders
-  version: "1.0.5"
+  version: "1.0.6"
   targetActionId: answer
 
 deploy:

@@ -9,7 +9,7 @@ metadata:
     them ranked as JSON, or as a page with a value versus effort chart.
 
     Entry point: POST /api/v1/prioritize  { "items": [...], "capacity": 10 }
-  version: "1.1.0"
+  version: "1.1.1"
   targetActionId: answer
 
 deploy:

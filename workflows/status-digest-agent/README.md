@@ -231,4 +231,4 @@ read. Up to 1000 Slack people and 999 messages for each channel and period.
 | `workflow.yaml` | The workflow: steps, prompts, SQL and evals |
 | `db/001-status.sql` | The SQLite tables and views |
 | `example/activity.json`, `example/load.py` | One day of an invented team, and the script that sends it |
-| `1.0.0.kdeps` | The package that `kdeps install` downloads |
+| `<version>.kdeps` | The package that `kdeps install` downloads |

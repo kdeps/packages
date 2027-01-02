@@ -13,18 +13,19 @@
 -->
 <style>
 :root{
-  --accent:#4f46e5; --bg:#f6f7f9; --panel:#fff; --ink:#15181e; --mute:#667085; --line:#e3e6eb;
-  --soft:#f0f2f5; --code:#0f1420; --codeink:#d7dce5; --ok:#0f8a4f; --okbg:#e3f6ec; --warn:#a15c00; --warnbg:#fdf0d5;
-  --bad:#c0282d; --badbg:#fde5e5; --info:#2456c7; --infobg:#e4ecfd; --radius:10px;
+  --accent:#4f46e5; --bg:#f6f7f9; --panel:#fff; --ink:#15181e; --mute:#596275; --line:#e3e6eb;
+  --soft:#f0f2f5; --code:#0f1420; --codeink:#d7dce5; --ok:#0b6e3e; --okbg:#e3f6ec; --warn:#a15c00; --warnbg:#fdf0d5;
+  --link:color-mix(in srgb,var(--accent) 92%,#000); --bad:#b8242a; --badbg:#fde5e5; --info:#2456c7; --infobg:#e4ecfd; --radius:10px;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e1116; --panel:#161a21; --ink:#e7eaf0; --mute:#98a2b3; --line:#272d38; --soft:#1e232c;
   --code:#0a0d12; --okbg:#10321f; --ok:#5fd397; --warnbg:#3a2a08; --warn:#f2b84b; --badbg:#3d1517; --bad:#ff8a8a;
-  --infobg:#16264a; --info:#8fb1ff;
+  --infobg:#16264a; --info:#8fb1ff; --link:color-mix(in srgb,var(--accent) 45%,#fff);
 }}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html,body{margin:0;height:100%}
 body{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -43,7 +44,7 @@ header{display:flex;align-items:center;gap:14px;padding:12px 20px;background:var
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;padding:9px 18px}
 .btn.primary:disabled{opacity:.6;cursor:progress}
 .btn.small{padding:3px 9px;font-size:12px}
-a{color:var(--accent)}
+a{color:var(--link)}
 main{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(0,460px);gap:16px;padding:16px 20px;max-width:1560px;margin:0 auto;align-items:start}
 nav{position:sticky;top:72px;display:flex;flex-direction:column;gap:4px}
 nav .group{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:12px 8px 2px}
@@ -76,11 +77,13 @@ textarea.code{font:12.5px/1.45 var(--mono);min-height:140px}
 .examples{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 .examples span{color:var(--mute);font-size:12.5px}
 .chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:3px 10px;font-size:12.5px;cursor:pointer}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip:hover{border-color:var(--link);color:var(--link)}
 .slow{color:var(--mute);font-size:12.5px}
 .timer{font:12.5px var(--mono);color:var(--mute)}
 .spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite;display:inline-block;vertical-align:-2px}
 @keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .empty{color:var(--mute);text-align:center;padding:26px 10px}
 .lead{font-size:15.5px;line-height:1.6;background:var(--soft);border-left:3px solid var(--accent);border-radius:6px;padding:12px 14px;margin:0 0 14px}
 p.lead{white-space:pre-wrap}
@@ -131,6 +134,7 @@ dialog code{font:12.5px var(--mono);background:var(--soft);padding:1px 5px;borde
 </style>
 </head>
 <body>
+<div class="sr" id="live" role="status"></div>
 <header>
   <div class="logo" id="logo">k</div>
   <div class="brand"><h1 id="title">kdeps</h1><p id="tagline"></p></div>
@@ -147,22 +151,22 @@ dialog code{font:12.5px var(--mono);background:var(--soft);padding:1px 5px;borde
   <aside>
     <div class="card">
       <h3>API request <span class="sp"></span>
-        <span class="tabs" id="reqTabs"><button type="button" data-v="http" class="on">HTTP</button><button type="button" data-v="curl">curl</button></span>
-        <button class="btn small" id="copyReq" type="button">Copy</button></h3>
-      <pre id="req"></pre>
+        <span class="tabs" id="reqTabs"><button type="button" data-v="http" class="on" aria-pressed="true">HTTP</button><button type="button" data-v="curl" aria-pressed="false">curl</button></span>
+        <button class="btn small" id="copyReq" type="button" aria-label="Copy the API request">Copy</button></h3>
+      <pre id="req" tabindex="0" role="region" aria-label="API request"></pre>
     </div>
     <div class="card">
       <h3>API response <span class="sp"></span><span class="meta" id="resMeta"></span><span class="status" id="resStatus" hidden></span>
-        <button class="btn small" id="copyRes" type="button" hidden>Copy</button></h3>
-      <pre id="res"><span class="h">The response of the last call shows here.</span></pre>
+        <button class="btn small" id="copyRes" type="button" aria-label="Copy the API response" hidden>Copy</button></h3>
+      <pre id="res" tabindex="0" role="region" aria-label="API response"><span class="h">The response of the last call shows here.</span></pre>
     </div>
   </aside>
 </main>
-<dialog id="tokenDlg">
+<dialog id="tokenDlg" aria-labelledby="tokenTitle">
   <form method="dialog">
-    <h2>API token</h2>
+    <h2 id="tokenTitle">API token</h2>
     <p>The API of this package needs the token that kdeps was started with: the value of <code>KDEPS_API_AUTH_TOKEN</code>. On the machine that runs it, <code>kdeps config --token</code> prints it. The token stays in this browser.</p>
-    <input type="password" id="tokenInput" placeholder="dev-token" autocomplete="off">
+    <input type="password" id="tokenInput" aria-labelledby="tokenTitle" placeholder="dev-token" autocomplete="off">
     <div class="row"><button class="btn primary" value="save">Save</button><button class="btn" value="cancel">Cancel</button></div>
   </form>
 </dialog>
@@ -197,6 +201,8 @@ const TONE = {
 };
 const tone = v => { const s = String(v).toLowerCase(); for (const [t, words] of Object.entries(TONE)) if (words.includes(s)) return t; return ''; };
 const when = v => { const m = /^(\d{4}-\d\d-\d\d)[T ](\d\d:\d\d)(:\d\d(\.\d+)?)?(Z|[+-]\d\d:?\d\d)?$/.exec(String(v)); return m ? m[1] + ' ' + m[2] : String(v); };
+/* Says what happened to a person who does not see the result change. */
+const say = text => { $('live').textContent = text; };
 const tag = v => el('span', { class: 'tag ' + tone(v), text: String(v) });
 
 /* ---- a small Markdown reader: headings, lists, tables, quotes, bold, code ---- */
@@ -229,7 +235,7 @@ function markdown(src) {
       t.append(el('thead', null, head));
       const body = el('tbody'); i += 2;
       while (i < lines.length && lines[i].trim().startsWith('|')) { const r = el('tr'); cells(lines[i]).forEach(c => r.append(inline(c, el('td')))); body.append(r); i++; }
-      t.append(body); root.append(el('div', { class: 'scroll', style: 'margin-bottom:10px' }, t));
+      t.append(body); root.append(el('div', { class: 'scroll', style: 'margin-bottom:10px', tabindex: '0', role: 'region', 'aria-label': 'Table' }, t));
     }
     else if (/^\s*>\s?/.test(l)) { const q = el('blockquote'); while (i < lines.length && /^\s*>\s?/.test(lines[i])) { q.append(inline(lines[i].replace(/^\s*>\s?/, ''), el('div'))); i++; } root.append(q); }
     else if (/^\s*([-*•]|\d+[.)])\s+/.test(l)) {
@@ -259,7 +265,7 @@ function table(rows, first) {
   rows.forEach(r => Object.keys(r).forEach(k => { if (!cols.includes(k) && rows.some(x => !blank(x[k]))) cols.push(k); }));
   const t = el('table', null, el('thead', null, el('tr', null, cols.map(c => el('th', { text: label(c) })))));
   t.append(el('tbody', null, rows.map(r => el('tr', null, cols.map(c => el('td', null, cell(r[c])))))));
-  return el('div', { class: 'scroll' }, t);
+  return el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Table' }, t);
 }
 function render(data, view, depth) {
   view = view || {}; depth = depth || 0;
@@ -310,7 +316,7 @@ function paint(json, into) {
 
 /* ---- the form of one action, and the request it makes ---- */
 function inputFor(f) {
-  const id = 'f-' + f.name, common = { id, name: f.name, placeholder: f.placeholder || '' };
+  const id = 'f-' + f.name, common = { id, name: f.name, placeholder: f.placeholder || '', 'aria-required': f.required && !f.or ? 'true' : null, 'aria-describedby': f.help ? id + '-help' : null };
   if (f.type === 'textarea' || f.type === 'json') return el('textarea', { ...common, class: f.type === 'json' ? 'code' : '', rows: f.rows || (f.type === 'json' ? 8 : 4), spellcheck: f.type === 'json' ? 'false' : null });
   if (f.type === 'select' || f.type === 'bool') {
     const opts = f.type === 'bool' ? ['', 'true', 'false'] : (f.required ? [] : ['']).concat(f.options || []);
@@ -406,14 +412,14 @@ function preview() {
 
 function showAction(a, values, quiet) {
   action = a;
-  [...$('nav').querySelectorAll('button')].forEach(b => b.classList.toggle('on', b.dataset.id === a.id));
+  [...$('nav').querySelectorAll('button')].forEach(b => { const on = b.dataset.id === a.id; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const card = $('formCard'); card.replaceChildren();
   card.append(el('h2', { text: a.title }), el('p', { class: 'route' }, el('span', { class: 'method ' + a.method, text: a.method }), ' ' + a.path));
   if (a.hint) card.append(el('p', { class: 'hint', text: a.hint }));
   const form = el('form', { onsubmit: e => { e.preventDefault(); run(); }, oninput: preview, onchange: preview });
   if ((a.examples || []).length) form.append(el('div', { class: 'examples' }, el('span', { text: 'Try an example:' }), a.examples.map(x => el('button', { type: 'button', class: 'chip', text: x.label, onclick: () => (x.runs ? batch(x) : setValues(x.values)) }))));
   if ((a.fields || []).length) form.append(el('div', { class: 'fields' }, a.fields.map(f => el('div', { class: 'field' + (f.wide || f.type === 'textarea' || f.type === 'json' ? ' wide' : '') },
-    el('label', { for: 'f-' + f.name }, f.label || label(f.name), f.required ? el('em', { text: ' *' }) : null), inputFor(f), f.help ? el('small', { text: f.help }) : null))));
+    el('label', { for: 'f-' + f.name }, f.label || label(f.name), f.required ? el('em', { text: ' *' }) : null), inputFor(f), f.help ? el('small', { id: 'f-' + f.name + '-help', text: f.help }) : null))));
   form.append(el('div', { class: 'row' }, el('button', { class: 'btn primary', id: 'runBtn', text: a.button || (a.method === 'GET' ? 'Load' : 'Run') }),
     el('span', { class: 'timer', id: 'timer' }), a.slow ? el('span', { class: 'slow', text: a.slow }) : null));
   card.append(form);
@@ -425,12 +431,12 @@ function showAction(a, values, quiet) {
 async function run() {
   if (busy) return false;
   const r = collect(), box = $('result');
-  if (r.errors.length) { box.replaceChildren(el('div', { class: 'err', text: r.errors.join('\n') })); return false; }
+  if (r.errors.length) { box.replaceChildren(el('div', { class: 'err', text: r.errors.join('\n') })); say(r.errors.join(' ')); return false; }
   if (!token()) { askToken(); return false; }
   busy = true;
   const ran = action, btn = $('runBtn'), t0 = performance.now(); btn.disabled = true;
   const tick = setInterval(() => { const t = $('timer'); if (t) t.textContent = ((performance.now() - t0) / 1000).toFixed(0) + ' s'; }, 500);
-  box.replaceChildren(el('div', { class: 'empty' }, el('span', { class: 'spin' }), ' Working' + (ran.slow ? '. ' + ran.slow : '') ));
+  box.replaceChildren(el('div', { class: 'empty' }, el('span', { class: 'spin' }), ' Working' + (ran.slow ? '. ' + ran.slow : '') )); say('Working');
   $('res').replaceChildren(el('span', { class: 'h', text: 'Waiting for the response.' })); $('resStatus').hidden = true; $('resMeta').textContent = '';
   let status = 0, text = '', type = '', failed = null;
   try {
@@ -443,7 +449,7 @@ async function run() {
   const secs = ((performance.now() - t0) / 1000).toFixed(secsDigits(t0)) + ' s';
   if ($('timer')) $('timer').textContent = secs;
   const pre = $('res'); pre.replaceChildren();
-  if (failed) { pre.textContent = String(failed); box.replaceChildren(el('div', { class: 'err', text: 'The package did not answer. Is kdeps still running? ' + failed.message })); health(); return false; }
+  if (failed) { pre.textContent = String(failed); box.replaceChildren(el('div', { class: 'err', text: 'The package did not answer. Is kdeps still running? ' + failed.message })); say('The package did not answer.'); health(); return false; }
   let json = null; if (type.includes('json')) { try { json = JSON.parse(text); } catch (e) { /* shown as text */ } }
   lastRes = json ? JSON.stringify(json, null, 2) : text;
   pre.append(el('span', { class: 'h', text: head }));
@@ -451,6 +457,7 @@ async function run() {
   if (json) paint(shown, pre); else pre.append(shown);
   const st = $('resStatus'); st.hidden = false; st.textContent = status; st.className = 'status ' + (status < 400 ? 'ok' : 'bad');
   $('resMeta').textContent = secs; $('copyRes').hidden = false;
+  say(status < 400 ? 'The result is ready.' : 'The request failed with status ' + status + '.');
   if (status === 401 || status === 403) { box.replaceChildren(el('div', { class: 'err', text: 'The API refused the token. Set the token that kdeps was started with.' })); askToken(); return false; }
   box.replaceChildren();
   if (type.includes('html')) { box.append(el('iframe', { class: 'page', sandbox: '', srcdoc: text, title: 'Page' })); return status < 400; }
@@ -490,7 +497,7 @@ async function start() {
   const foot = el('div', { class: 'foot' }, el('div', { text: app.name + (app.version ? ' ' + app.version : '') }));
   if (app.docs) foot.append(el('a', { href: app.docs, target: '_blank', rel: 'noopener noreferrer', text: 'Guide and settings' }));
   nav.append(foot);
-  $('reqTabs').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; reqView = v; [...$('reqTabs').children].forEach(b => b.classList.toggle('on', b.dataset.v === v)); preview(); });
+  $('reqTabs').addEventListener('click', e => { const v = e.target.dataset.v; if (!v) return; reqView = v; [...$('reqTabs').children].forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', String(b.dataset.v === v)); }); preview(); });
   $('copyReq').addEventListener('click', e => copy(reqView === 'curl' ? $('req').dataset.copy.replace('$KDEPS_API_AUTH_TOKEN', token() || '$KDEPS_API_AUTH_TOKEN') : $('req').dataset.copy, e.currentTarget));
   $('copyRes').addEventListener('click', e => copy(lastRes, e.currentTarget));
   $('tokenBtn').addEventListener('click', askToken);

@@ -1,5 +1,5 @@
 name: noshow-agent
-version: "1.0.1"
+version: "1.0.2"
 type: workflow
 description: "Appointment reminders for a clinic, salon or home service business: reminds clients, understands their replies (confirm, cancel, another time), fills each freed place from the waitlist and shows the no-show risk of each appointment; with a web interface"
 license: Apache-2.0
