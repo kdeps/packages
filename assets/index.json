@@ -15897,7 +15897,7 @@
       ]
     },
     "templates/api-service": {
-      "latest": "3.0.30",
+      "latest": "3.0.31",
       "category": "templates",
       "versions": [
         {
@@ -16098,6 +16098,13 @@
           "kdeps": "\u003e=3.50.0",
           "commit": "4ceba8ae5aee34db4a133ed4009fe34f61fb8563",
           "date": "2027-01-02T01:41:23.904652479Z"
+        },
+        {
+          "version": "3.0.31",
+          "sha256": "621e84d0e16b1c3767cf42a9be656218279437767e3d830a36cb2f2324f4347e",
+          "kdeps": "\u003e=3.50.0",
+          "commit": "3b46826de933f699071419d68d58f6d933a21f42",
+          "date": "2027-01-02T08:35:36.889171709Z"
         }
       ]
     },
@@ -16284,7 +16291,7 @@
       ]
     },
     "templates/sql-agent": {
-      "latest": "3.2.4",
+      "latest": "3.2.5",
       "category": "templates",
       "versions": [
         {
@@ -16387,6 +16394,13 @@
           "kdeps": "\u003e=3.41.1",
           "commit": "519d15a3ea18b4a5e0252698e25265a30391cab9",
           "date": "2027-01-01T07:49:52.381306271Z"
+        },
+        {
+          "version": "3.2.5",
+          "sha256": "746dc899ab07fa57bf478db88b232a8451af74b07dd107132860381e39160028",
+          "kdeps": "\u003e=3.41.1",
+          "commit": "3b46826de933f699071419d68d58f6d933a21f42",
+          "date": "2027-01-02T08:35:36.889171709Z"
         }
       ]
     },
